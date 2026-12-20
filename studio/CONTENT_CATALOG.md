@@ -98,6 +98,12 @@ This generated corpus index does not replace source, decision or contribution re
 | PRODUCT-VIDEO-GAME-001 | [Стартовый пакет компьютерной игры](../products/video-game/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 | PRODUCT-YOUTUBE-001 | [Стартовый пакет видео](../products/youtube/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 
+## research
+
+| ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |
+| --- | --- | --- | --- | --- |
+| RES-VOL-001 | [Максимилиан Волошин. Десять стихотворений для 48/24 / Maximilian Voloshin. Ten poems for 48/24](../research/history/drafts/voloshin-poetry.md) | 0.1.0 | draft | alexanderyashin |
+
 ## world
 
 | ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |

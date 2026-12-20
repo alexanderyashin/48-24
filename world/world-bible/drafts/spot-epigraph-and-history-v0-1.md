@@ -34,6 +34,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-20 · редактура и р
 
 Иван уже сгенерировал несколько стихотворных проб. Это стилизации для 48/24. Их тексты в карточку не включены. Подлинные строки Волошина приведены в эпиграфе.
 
+[Десять стихотворений Волошина для 48/24](../../../research/history/drafts/voloshin-poetry.md) · цитаты, полные тексты по ссылкам и вопросы к сценам. Для двух циклов начните с «Северовостока», для уральской ветки — с «Пара».
+
 ### Философия мира
 
 **Рамка Александра.** Дальнейшее излагает авторский замысел исследования. Выбор эпиграфа и поэтического ориентира не означает согласия обоих авторов с каждым выводом или с переводом.
@@ -85,6 +87,8 @@ Working translation of the opening of Maximilian Voloshin’s “Rebellion” fr
 Alexander Yashin reports that he and Ivan Konyushkov chose Maximilian Voloshin as **the poet of the age**. When writing verse about 48/24, the coauthors ask themselves **“How would Voloshin have described our world if he had lived in it?”**
 
 Ivan has already generated several trial poems in Voloshin’s style for 48/24. The drafts are not reproduced here. The Russian epigraph quotes Voloshin’s own words.
+
+[Ten poems by Voloshin for 48/24](../../../research/history/drafts/voloshin-poetry.md) · excerpts, links to full texts and scene prompts. Start with “The Northeast Wind” for the two cycles and “Steam” for the Urals branch line.
 
 ### The philosophy of the world
 

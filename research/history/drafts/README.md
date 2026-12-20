@@ -23,7 +23,9 @@
 
 [drafts](README.md) · [canon](../canon/README.md) · [archive](../archive/README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Файлы рядом / Files here
+
+- [Максимилиан Волошин. Десять стихотворений для 48/24 / Maximilian Voloshin. Ten poems for 48/24](voloshin-poetry.md) — `voloshin-poetry.md`.
 
 ### Подходящие формы / Relevant forms
 
