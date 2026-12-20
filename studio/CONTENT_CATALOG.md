@@ -111,5 +111,5 @@ This generated corpus index does not replace source, decision or contribution re
 | WORLD-SOCIETY-001 | [Общество повседневность и религия](../world/society/drafts/society-and-daily-life-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-TECHNOLOGY-001 | [Технологии и военная материальная культура](../world/technology/drafts/technology-and-military-culture-v0-1.md) | 0.1.0 | draft | unassigned |
 | SRC-SPOT-001 | [SPOT 0.1 — импорт исходного состояния проекта](../world/world-bible/drafts/spot-0-1-import.md) | 0.1.0 | draft | unassigned |
-| WORLD-PHILOSOPHY-001 | [SPOT · 48/24 — Эпиграф и детерминизм истории / Epigraph and historical determinism](../world/world-bible/drafts/spot-epigraph-and-history-v0-1.md) | 0.1.0 | draft | alexanderyashin |
+| WORLD-PHILOSOPHY-001 | [SPOT · 48/24 — Эпиграф и детерминизм истории / Epigraph and historical determinism](../world/world-bible/drafts/spot-epigraph-and-history-v0-1.md) | 0.1.1 | draft | alexanderyashin |
 | WORLD-RULES-001 | [Правила мира и фантастические допущения](../world/world-bible/drafts/world-rules-v0-1.md) | 0.1.0 | draft | unassigned |

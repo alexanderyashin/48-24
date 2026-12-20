@@ -2,7 +2,7 @@
 id: WORLD-PHILOSOPHY-001
 title: "SPOT · 48/24 — Эпиграф и детерминизм истории / Epigraph and historical determinism"
 status: draft
-version: "0.1.0"
+version: "0.1.1"
 owner: alexanderyashin
 reviewers: []
 updated: "2026-12-20"
@@ -28,7 +28,15 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-20 · редактура и р
 
 **Выбор соавторов со слов Александра Яшина, 20 декабря 2026 года.** Эпиграф общего мира 48/24 заканчивается на третьей строке, точкой после «мятежом». Четвёртая строка остаётся у Волошина. Именно здесь читатель впервые сталкивается с противоречием. Против кого восстать, если сам Бог был мятежом?
 
-**Рамка Александра.** Дальнейшее излагает авторский замысел исследования. Выбор эпиграфа не означает согласия обоих авторов с каждым выводом или с переводом.
+### Волошин как певец эпохи
+
+По словам Александра Яшина, они с Иваном Конюшковым выбрали Максимилиана Волошина как поэтический ориентир для 48/24. Работая над стихами, соавторы задаются вопросом **«Как описал бы Волошин наш мир, живи он в нём?»**
+
+Иван уже сгенерировал несколько стихотворных проб. Это стилизации для 48/24. Их тексты в карточку не включены. Подлинные строки Волошина приведены в эпиграфе.
+
+### Философия мира
+
+**Рамка Александра.** Дальнейшее излагает авторский замысел исследования. Выбор эпиграфа и поэтического ориентира не означает согласия обоих авторов с каждым выводом или с переводом.
 
 ### Что в свершившемся было неизбежно?
 
@@ -72,7 +80,15 @@ Working translation of the opening of Maximilian Voloshin’s “Rebellion” fr
 > Rebellion was against God,<br>
 > And God was rebellion.
 
-**Alexander’s framework.** The following account sets out the inquiry behind the epic. The shared choice of epigraph does not imply joint approval of every interpretation or of the translation.
+### Voloshin as the poet of the age
+
+Alexander Yashin reports that he and Ivan Konyushkov chose Maximilian Voloshin as **the poet of the age**. When writing verse about 48/24, the coauthors ask themselves **“How would Voloshin have described our world if he had lived in it?”**
+
+Ivan has already generated several trial poems in Voloshin’s style for 48/24. The drafts are not reproduced here. The Russian epigraph quotes Voloshin’s own words.
+
+### The philosophy of the world
+
+**Alexander’s framework.** The following account sets out the inquiry behind the epic. Agreement on the epigraph and the poetic model does not imply joint approval of every interpretation or of the translation.
 
 ### How much of what happened was inevitable?
 
