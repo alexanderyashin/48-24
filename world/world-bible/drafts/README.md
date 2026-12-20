@@ -34,6 +34,7 @@
 ### Файлы рядом / Files here
 
 - [SPOT 0.1 — импорт исходного состояния проекта](spot-0-1-import.md) — `spot-0-1-import.md`.
+- [SPOT · 48/24 — Эпиграф и детерминизм истории / Epigraph and historical determinism](spot-epigraph-and-history-v0-1.md) — `spot-epigraph-and-history-v0-1.md`.
 - [Правила мира и фантастические допущения](world-rules-v0-1.md) — `world-rules-v0-1.md`.
 
 ### Подходящие формы / Relevant forms
