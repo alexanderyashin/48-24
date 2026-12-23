@@ -25,6 +25,8 @@
 
 ### Файлы рядом / Files here
 
+- [4824-ep002-davlenie.pdf](4824-ep002-davlenie.pdf) — `4824-ep002-davlenie.pdf`.
+- [4824-ep002-davlenie.pdf.asset.json](4824-ep002-davlenie.pdf.asset.json) — `4824-ep002-davlenie.pdf.asset.json`.
 - [ep002-pressure-v1-0-en.txt](ep002-pressure-v1-0-en.txt) — `ep002-pressure-v1-0-en.txt`.
 - [ep002-pressure-v1-0-ru.txt](ep002-pressure-v1-0-ru.txt) — `ep002-pressure-v1-0-ru.txt`.
 - [Давление / Pressure](ep002-pressure-v1-0.md) — `ep002-pressure-v1-0.md`.

@@ -1,0 +1,66 @@
+{
+  "id": "ART-IVAN-EP002-STORYBOARD",
+  "title": "EP002 «Давление». Раскадровка / Pressure storyboard",
+  "status": "review",
+  "version": "0.1.1",
+  "owner": "ivan-konyushkov",
+  "reviewers": [
+    "alexanderyashin"
+  ],
+  "updated": "2026-12-23",
+  "source": "EP002-RU-1.0, ep002-pressure-v1-0-ru.txt · Иван Конюшков / Ivan Konyushkov. 2026-12-23.",
+  "ai_assistance": "OpenAI ChatGPT, 2026-12-23. Иллюстрации и вёрстка по тексту и указаниям Ивана Конюшкова / Illustrations and layout based on the story and direction supplied by Ivan Konyushkov.",
+  "rights_holder": "Иван Конюшков и правообладатели проекта 48/24 в пределах их прав / Ivan Konyushkov and the 48/24 rights holders to the extent of their respective rights.",
+  "license": "Иван Конюшков разрешил размещение в репозитории 48/24 для согласования с соавтором. Применяется LICENSE проекта. / Ivan Konyushkov authorized posting in the 48/24 repository for coauthor review under the project LICENSE.",
+  "clearance": "project-authorized",
+  "sha256": "894ddbc0b02f1b6fec89ee55338df2fbf298bed466ff0e2eae39535fafc39286",
+  "bytes": 7049411,
+  "derived_from": [
+    "EP002-RU-1.0"
+  ],
+  "canon_refs": [],
+  "generator": {
+    "tool": "OpenAI ChatGPT Image Generation, ReportLab",
+    "model": null,
+    "seed": null
+  },
+  "human_contribution": "Иван Конюшков утвердил текст, задал формат и уточнил действия чернорабочего, травму и реакцию инженера, облик семьи в его видении. / Ivan Konyushkov approved the text, chose the format and directed revisions to the labourer’s actions, the engineer’s injury and reaction, and his vision of the family.",
+  "proof_reference": "Поручение Ивана Конюшкова от 23.12.2026 о размещении EP002 для согласования в PR #11 / Ivan Konyushkov’s submission instruction of 2026-12-23 for coauthor review in PR #11.",
+  "provider_terms": [
+    "https://openai.com/policies/terms-of-use/",
+    "https://openai.com/policies/sharing-publication-policy/"
+  ],
+  "font_subsets": {
+    "license": "SIL Open Font License 1.1",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "families": [
+      "IBM Plex Sans 3.201",
+      "Lora 3.008",
+      "Oswald 4.103",
+      "Playfair Display 1.203"
+    ]
+  },
+  "original": {
+    "filename": "4824_EP002_Davlenie.pdf",
+    "sha256": "a4bf50c1e1b27af5e8c02c9db95dedab4fba277488533aa3230f85a7eb30eab0",
+    "bytes": 17765997
+  },
+  "format": {
+    "mime": "application/pdf",
+    "language": "ru",
+    "english_text": "ep002-pressure-v1-0-en.txt",
+    "pages": 29,
+    "frames": 75,
+    "revised_frames": [
+      39,
+      45,
+      50,
+      51,
+      55,
+      56,
+      66,
+      69
+    ]
+  },
+  "note": "Копия для рецензирования со сжатыми иллюстрациями в исходном разрешении. Художественные решения предварительные. / Review copy with recompressed illustrations at their original resolution. Visual choices are provisional."
+}
