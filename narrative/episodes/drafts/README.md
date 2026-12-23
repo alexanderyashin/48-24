@@ -25,6 +25,9 @@
 
 ### Файлы рядом / Files here
 
+- [ep002-pressure-v1-0-en.txt](ep002-pressure-v1-0-en.txt) — `ep002-pressure-v1-0-en.txt`.
+- [ep002-pressure-v1-0-ru.txt](ep002-pressure-v1-0-ru.txt) — `ep002-pressure-v1-0-ru.txt`.
+- [Давление / Pressure](ep002-pressure-v1-0.md) — `ep002-pressure-v1-0.md`.
 - [Форматы произведений и разработка выпусков](episode-development-v0-1.md) — `episode-development-v0-1.md`.
 - [Архитектура повествования и рассказчик](narrative-architecture-v0-1.md) — `narrative-architecture-v0-1.md`.
 
