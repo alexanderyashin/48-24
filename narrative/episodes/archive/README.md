@@ -23,7 +23,9 @@
 
 [drafts](../drafts/README.md) · [canon](../canon/README.md) · [archive](README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Файлы рядом / Files here
+
+- [Давление / Pressure · 1.0](ep002-pressure-v1-0.md) — `ep002-pressure-v1-0.md`.
 
 ### Подходящие формы / Relevant forms
 

@@ -134,11 +134,11 @@ The labourer leaves home with the knife.
 
 The engineer tries to fix the fault.
 
-The labourer spots a passer-by carrying groceries.
+A passer-by carrying a basket of groceries turns into a dark alley. The labourer is waiting just around the corner, his scarf pulled up to his eyes. There is no one else in the alley.
 
 The machinery slowly comes to life. The tension mounts.
 
-Just as the engineer fixes the fault, a jet of scalding steam erupts. His arm is badly burned.
+Just as the engineer fixes the fault, a jet of scalding steam erupts. His left hand is badly burned.
 
 A scream.
 
@@ -148,25 +148,25 @@ The needle returns to the normal operating range.
 
 The boiler is working properly again.
 
-The factory whistle sounds across the industrial district, telling the workers that production has resumed.
+The labourer lunges out of the shadows. The factory whistle sounds the instant the knife enters the man's side. Part of the blade is visible between the handle and the man's coat. The factory is running again.
 
-The labourer stops.
+The man slumps against the wall. The basket slips from his hands.
 
-He looks towards the factory.
+The labourer stares at the blood on his fingers. He looks up at the wounded man. He takes a step back.
 
-He puts the knife away.
+Overhead shot. The knife lies on the wet cobblestones at the wounded man's feet. Beside it are the overturned basket, bread and potatoes. The labourer runs out of the alley onto a wide street, taking nothing. The whistle is still sounding.
 
 ### Scene 7. The Price
 
 The repair crew pull the injured engineer out.
 
-Production resumes. The workers return to the plant and receive their overdue wages.
+The workers return to the factory. The pay clerk hands out their overdue wages. The labourer takes his money in silence.
 
-The labourer buys food and goes home. His children greet him with delight.
+He spends the money on food. At home the children rush to greet him with shouts of joy. He stands in the doorway, clutching the parcel to his chest.
 
 We cut to the engineer in hospital.
 
-A doctor examines the injured arm. It becomes clear that it cannot be saved.
+The doctor removes the dressing. The engineer's left hand is disfigured. It cannot be saved.
 
 Preparations for surgery.
 
@@ -178,7 +178,7 @@ Some time later.
 
 We return to the camera angles of the opening scene.
 
-The labourer's family is having supper. The children eat their fill. The parents smile.
+The children eat their fill, laughing. Their mother laughs with them. Their father sits in gloomy silence, lost in thought. His soup is going cold. He gazes at his right palm for a long time. It is clean. Slowly he hides his hand under the table.
 
 Cut.
 
@@ -186,7 +186,7 @@ The engineer's family has gathered for a special dinner to celebrate his return 
 
 A clean tablecloth. Fine crockery. Meat cooked for the occasion. His wife and child are overjoyed that he has come home alive.
 
-The engineer sits at the table. One sleeve of his shirt is empty.
+The engineer looks down. His left arm rests on the table. A bandage shows beneath his cuff. His hand is gone.
 
 He tries to cut the meat by himself. The plate slides across the table.
 
@@ -206,7 +206,7 @@ He bursts out shouting and knocks the plate off the table.
 
 The crash of breaking china.
 
-The engineer breathes heavily. He looks at his empty sleeve, then at his frightened wife and child.
+The engineer breathes heavily. He looks at his bandaged wrist, then at his frightened wife and child.
 
 **Smash cut.**
 
@@ -246,11 +246,11 @@ Black screen.
 
 ### The Labourer
 
-An ordinary man trying to provide for his family. He has no criminal inclinations.
+He lives from payday to payday. On the day of the accident there is hardly anything left to eat at home.
 
-With no savings, no work and no way to obtain food, he is gradually driven towards crime.
+By the fourth day of the shutdown he is ready to attack a stranger to feed his children.
 
-The resumption of production keeps him from crossing that line.
+The children have eaten their fill. He paid for the food with his wages. He can still see the man he stabbed.
 
 ### The Engineer
 
@@ -260,7 +260,7 @@ His chief motivation is the fear of losing his social standing. He fears losing 
 
 He performs a heroic act, driven in part by self-interest.
 
-After the amputation, that fear grows into a sense of inevitable catastrophe. The engineer believes his future is sealed and that he can no longer protect his family from poverty.
+After his left hand is amputated, that fear grows into a sense of inevitable catastrophe. The engineer believes his future is sealed and that he can no longer protect his family from poverty.
 
 ### Plant Management
 
@@ -270,13 +270,13 @@ They see fixing the fault as part of the engineer's professional duties. It earn
 
 ## Central Idea
 
-The engineer saves hundreds of families from hunger, prevents a crime and gets the plant running again.
+The engineer gets the factory running again. Hundreds of families can afford to buy food once more. For the man in the alley, everything hangs on a single second.
 
-Yet in trying to avoid a fall in social standing, he finds himself facing the very fate he so desperately feared.
+Both fathers feared they would have nothing to feed their children. Now the table is laid in both homes.
 
-He saves others, but he cannot save himself.
+One hides the hand he used to stab a man. The other tries to cut his meat with one hand.
 
-The audience never receives direct confirmation that the engineer's family will indeed fall into poverty. The final images of the Black Quarters reflect his subjective experience, his fear and his fatalistic vision of the future.
+We never learn whether the wounded man survives. The future of the engineer's family is also left open. In the faces of the destitute mother and child, the engineer sees what he fears most.
 
 No public recognition, no reward, no consolation, no heroic triumph.
 
@@ -301,9 +301,9 @@ The title “Pressure” has several meanings:
 - The pressure management puts on the engineer.
 - The psychological pressure driving both protagonists to desperate measures.
 
-The principal device is parallel editing. The pace gradually accelerates, the days are counted off, and the final scenes mirror the opening ones.
+The cuts grow faster with each day of the shutdown. At dinner we return to the camera angles of the opening scene. We linger on the labourer's palm. At the other table, the engineer looks down at his bandaged wrist.
 
-The factory whistle and pressure gauge have particular significance. At the start, the whistle warns of catastrophe. At the climax, it becomes a symbol of salvation. At the end, it underscores the indifference of an industrial world that keeps running in the face of one man's tragedy.
+At the start, the alarm whistle interrupts both families' morning routines. In the alley the first note of the factory whistle coincides with the knife strike. It sounds throughout the shot of the overturned basket. At the end it sounds over the city again as the engineer weeps in his flat.
 
 ## Questions for Joint Discussion
 
@@ -311,7 +311,7 @@ The factory whistle and pressure gauge have particular significance. At the star
 2. The pay system and the grounds for withholding wages.
 3. Social protections in the event of an industrial injury.
 4. Access to mechanical prostheses for engineers.
-5. The employment prospects of a person who has lost a limb.
+5. The employment prospects of a person who has lost a hand.
 6. The geography and layout of the Black Quarters.
 7. The exact date and location of the events.
 
