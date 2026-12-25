@@ -25,6 +25,11 @@
 
 ### Файлы рядом / Files here
 
+- [4824-ep002-davlenie.pdf](4824-ep002-davlenie.pdf) — `4824-ep002-davlenie.pdf`.
+- [4824-ep002-davlenie.pdf.asset.json](4824-ep002-davlenie.pdf.asset.json) — `4824-ep002-davlenie.pdf.asset.json`.
+- [ep002-pressure-v1-1-en.txt](ep002-pressure-v1-1-en.txt) — `ep002-pressure-v1-1-en.txt`.
+- [ep002-pressure-v1-1-ru.txt](ep002-pressure-v1-1-ru.txt) — `ep002-pressure-v1-1-ru.txt`.
+- [Давление / Pressure](ep002-pressure-v1-1.md) — `ep002-pressure-v1-1.md`.
 - [Форматы произведений и разработка выпусков](episode-development-v0-1.md) — `episode-development-v0-1.md`.
 - [Архитектура повествования и рассказчик](narrative-architecture-v0-1.md) — `narrative-architecture-v0-1.md`.
 

@@ -47,6 +47,9 @@ This generated corpus index does not replace source, decision or contribution re
 | CHAR014 | [Представитель церкви](../narrative/characters/drafts/char014-church-representative-v0-1.md) | 0.1.0 | draft | unassigned |
 | CHAR015 | [Контрабандист и посредник](../narrative/characters/drafts/char015-smuggler-and-intermediary-v0-1.md) | 0.1.0 | draft | unassigned |
 | CHAR016 | [Казачий атаман или вольный предводитель](../narrative/characters/drafts/char016-cossack-or-free-leader-v0-1.md) | 0.1.0 | draft | unassigned |
+| EP002 | [Давление / Pressure · 1.0](../narrative/episodes/archive/ep002-pressure-v1-0.md) | 1.0.0 | superseded | ivan-konyushkov |
+| ART-IVAN-EP002-STORYBOARD | [EP002 «Давление». Раскадровка / Pressure storyboard (паспорт / sidecar)](../narrative/episodes/drafts/4824-ep002-davlenie.pdf.asset.json) | 1.1.0 | review | ivan-konyushkov |
+| EP002 | [Давление / Pressure](../narrative/episodes/drafts/ep002-pressure-v1-1.md) | 1.1.0 | review | ivan-konyushkov |
 | NAR-EPISODE-DEVELOPMENT-001 | [Форматы произведений и разработка выпусков](../narrative/episodes/drafts/episode-development-v0-1.md) | 0.1.0 | draft | unassigned |
 | NAR-ARCHITECTURE-001 | [Архитектура повествования и рассказчик](../narrative/episodes/drafts/narrative-architecture-v0-1.md) | 0.1.0 | draft | unassigned |
 | NAR-LOGLINE-001 | [Варианты логлайна для авторского выбора](../narrative/premise/drafts/logline-options-v0-1.md) | 0.1.0 | draft | unassigned |
