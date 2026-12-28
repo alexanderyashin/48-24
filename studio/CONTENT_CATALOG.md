@@ -98,16 +98,25 @@ This generated corpus index does not replace source, decision or contribution re
 | PRODUCT-VIDEO-GAME-001 | [Стартовый пакет компьютерной игры](../products/video-game/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 | PRODUCT-YOUTUBE-001 | [Стартовый пакет видео](../products/youtube/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 
+## research
+
+| ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |
+| --- | --- | --- | --- | --- |
+| RES-IVAN-EVERYDAY-BRIEF | [Быт и культура · Задание на исследование / Everyday life and culture · Research brief](../research/history/drafts/everyday-life-brief.md) | 0.1.0 | draft | ivan-konyushkov |
+| RES-IVAN-EVERYDAY-NOTES | [Быт и культура · Итоги и пробелы / Everyday life and culture · Findings and gaps](../research/history/drafts/everyday-life-findings.md) | 0.1.0 | draft | ivan-konyushkov |
+
 ## world
 
 | ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |
 | --- | --- | --- | --- | --- |
 | WORLD-CHRONOLOGY-001 | [Исторические циклы и хронология](../world/chronology/drafts/historical-cycles-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-ECONOMY-001 | [Экономика и социальная инфраструктура](../world/economy/drafts/economy-and-infrastructure-v0-1.md) | 0.1.0 | draft | unassigned |
+| WLD-IVAN-REGIONS-1941 | [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](../world/economy/drafts/resources-and-supply/regional-markets-1941.md) | 0.1.0 | draft | ivan-konyushkov |
 | WORLD-FACTIONS-001 | [Фракции и матрица конфликтов](../world/factions/drafts/factions-and-conflicts-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-GEOGRAPHY-001 | [География и логистика](../world/geography/drafts/geography-and-logistics-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-INTERNATIONAL-001 | [Международная система](../world/institutions/drafts/international-system-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-INSTITUTIONS-001 | [Государство и институты](../world/institutions/drafts/state-and-institutions-v0-1.md) | 0.1.0 | draft | unassigned |
+| WLD-IVAN-WORKER-1941 | [Один день рабочей семьи · Зима 1941 года / A working family’s day · Winter 1941](../world/society/drafts/daily-life/worker-household-1941.md) | 0.1.0 | draft | ivan-konyushkov |
 | WORLD-SOCIETY-001 | [Общество повседневность и религия](../world/society/drafts/society-and-daily-life-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-TECHNOLOGY-001 | [Технологии и военная материальная культура](../world/technology/drafts/technology-and-military-culture-v0-1.md) | 0.1.0 | draft | unassigned |
 | SRC-SPOT-001 | [SPOT 0.1 — импорт исходного состояния проекта](../world/world-bible/drafts/spot-0-1-import.md) | 0.1.0 | draft | unassigned |

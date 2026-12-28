@@ -25,7 +25,9 @@ A draft area for ideas, models, sketches, and sources. Document entities and the
 
 [drafts](../README.md) · [canon](../../canon/README.md) · [archive](../../archive/README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Файлы рядом / Files here
+
+- [Один день рабочей семьи · Зима 1941 года / A working family’s day · Winter 1941](worker-household-1941.md) — `worker-household-1941.md`.
 
 ### Подходящие формы / Relevant forms
 
