@@ -2,13 +2,13 @@
 id: WLD-IVAN-MEDIA-1941
 title: "Кто видит и кто показывает · 1941 / Who sees and who screens · 1941"
 status: draft
-version: "0.1.0"
+version: "0.1.1"
 owner: ivan-konyushkov
 reviewers: []
 updated: "2026-12-28"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-CALL2, WLD-IVAN-REGIONS-1941, WLD-IVAN-WORKER-1941, WORLD-TECHNOLOGY-001"
+source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, WLD-IVAN-REGIONS-1941, WLD-IVAN-WORKER-1941, WORLD-TECHNOLOGY-001"
 ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, редакторские предложения и перевод / synthesis, editorial proposals and translation"
 ---
 
@@ -26,10 +26,10 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 | Канал | У кого есть доступ | Какое ограничение показать |
 | --- | --- | --- |
-| Радио | Центр добивается присутствия общих передач в регионах. | В комнате Васи в этой версии нет электричества. Где он слышит сводку, кто включает приёмник и на что тот работает? |
+| Радио | Центр добивается присутствия общих передач в регионах. | Если в рабочих домах нет электричества, где рабочие слышат сводку, кто включает приёмник и на что тот работает? |
 | Местная печать | Своя редакция, типография, местная цензура. Выпуски столичных газет дорого развозить массово. | Передать сообщение и перевезти тираж — разные задачи. Кто отбирает новости для перепечатки? |
 | Электрическая передача изображения | Ведомства, дорогие специально оборудованные места. Возможна государственная пропаганда. | Установить, идёт ли передача в прямом эфире и сохраняется ли запись. Домашний телевизор у рабочего в этой версии отсутствует. |
-| Синематограф и общий экран | Обычный билет для Васи дорог. Завод может оплатить показ для всех. | Кто выбрал программу и привёз копию? Проектор на площади сам по себе не требует прямой трансляции. |
+| Синематограф и общий экран | По этой версии обычный билет дорог для большинства рабочих. Завод может оплатить показ для всех. | Кто выбрал программу и привёз копию? Проектор на площади сам по себе не требует прямой трансляции. |
 | Фотография и частная киносъёмка | Фотографию предполагают более доступной. Камеру для движущегося изображения могут позволить себе состоятельный путешественник, инженер или клуб. | Право снимать, возможность проявить и скопировать плёнку, право на массовый прокат и доступ к сети требуют отдельных ответов. |
 
 **Уточнение по ходу разговора.** Сначала возможность частной съёмки почти исключали из-за цены. Позднее допустили, что обеспеченный человек может потратить плёнку даже на случайную уличную ссору. Он покажет её в своём кругу. Свободный выход такой ленты в массовый прокат сочли маловероятным из-за цензуры. Стоимость, носитель, наличие звука и способ копирования ещё предстоит выбрать.
@@ -69,10 +69,10 @@ In the proposed model St Petersburg wants to address the whole Empire by radio. 
 
 | Channel | Access | Limit to show |
 | --- | --- | --- |
-| Radio | The centre wants common programmes heard in the regions. | Vasya’s room has no electricity in this version. Where does he hear the bulletin, who switches on the receiver and what powers it? |
+| Radio | The centre wants common programmes heard in the regions. | If workers’ homes have no electricity, where do workers hear the bulletin, who switches on the receiver and what powers it? |
 | Local press | Regional editors, printing works and censors. Moving metropolitan newspaper runs in bulk is expensive. | Transmitting a story and hauling a print run are different tasks. Who selects reports for reprinting? |
 | Electrical image transmission | Officials and costly, specially equipped venues. State propaganda is possible. | Does the signal go out live and does a recording survive? The worker has no home television in this version. |
-| Cinema and public screens | An ordinary ticket is costly for Vasya. The works might sponsor a public show. | Who selected the programme and brought the print? A projector in the square can show a film without a live feed. |
+| Cinema and public screens | In this version most workers find an ordinary ticket expensive. The works might sponsor a public show. | Who selected the programme and brought the print? A projector in the square can show a film without a live feed. |
 | Photography and private filming | Photography is expected to be more accessible. A wealthy traveller, engineer or club might afford a motion picture camera. | Permission to film, access to developing and copying, rights to mass distribution and access to a network are separate questions. |
 
 **Change during discussion.** At first the cost seemed to rule out private filming almost entirely. Later the speakers allowed that a wealthy observer might even spend film on a chance street quarrel and show it to friends. Censorship would make unrestricted mass distribution unlikely. Cost, medium, sound and copying remain open.

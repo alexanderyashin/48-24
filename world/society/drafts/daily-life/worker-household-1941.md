@@ -2,13 +2,13 @@
 id: WLD-IVAN-WORKER-1941
 title: "Один день рабочей семьи · Зима 1941 года / A working family’s day · Winter 1941"
 status: draft
-version: "0.2.0"
+version: "0.2.1"
 owner: ivan-konyushkov
 reviewers: []
 updated: "2026-12-28"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-DAY, SRC-IVAN-LIFE-TALK, SRC-IVAN-LIFE-CALL2, WORLD-SOCIETY-001, WORLD-ECONOMY-001"
+source: "SRC-IVAN-LIFE-DAY, SRC-IVAN-LIFE-TALK, SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, WORLD-SOCIETY-001, WORLD-ECONOMY-001"
 ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, вопросы, пробы сцен и перевод / synthesis, questions, scene sketches and translation"
 ---
 
@@ -18,11 +18,15 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 <a id="ru"></a>
 
-## Что рабочий видит, когда просыпается?
+## Кого мы называем Васей
+
+**Уточнение Ивана. «Вася» — собирательный образ большинства заводских рабочих в мире 48/24.** Так соавторы обсуждают привычные для этой группы условия жизни, оценки и реакции. У «Васи» нет собственной биографии и сюжетной линии. Возраст, семья, образование и место жительства меняются от примера к примеру.
+
+### Что рабочий видит, когда просыпается?
 
 **Предложение Ивана.** Первым делом он видит свою семью. Жильё настолько тесное, что близкие у него перед глазами, едва он проснулся. **В разговоре соавторов** возникла вторая деталь. Куда ни посмотри, вещи сделаны на предприятиях родного края. Он мог сам участвовать в их производстве. Насколько ему по карману заменить хотя бы одну из них?
 
-Речь об одном тридцатилетнем рабочем в альтернативном 1941 году. Иван видит его бедным человеком из угнетённого класса. [Во второй беседе](#vasya) появился вариант того, как сам рабочий объясняет своё положение. Город и специальность в первом портрете остаются открытыми.
+Иван описывает заводских рабочих как бедный, угнетённый класс. [Во второй беседе](#vasya) обсуждалось, как сами рабочие могут оценивать своё положение. Для примера ниже взят день семьи с детьми. Город и специальность остаются открытыми.
 
 ### Предложение Ивана по ходу дня
 
@@ -50,7 +54,7 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 **Рабочая версия.** Да, если сравнивает себя с теми, кто остался в деревне. У него есть комната, работа, круг знакомых и возможность выйти на сцену в заводском театре. На личную паровую повозку денег нет, но она ему и не нужна. До цеха он ходит пешком. На билет в синематограф, возможно, придётся копить. Уязвимость семьи, которую описал Иван, совместима с гордостью рабочего за своё положение. Когда и с кем он начнёт себя сравнивать иначе?
 
-Вася — условное имя для обсуждения. Разговор начался с рабочего Петербурга, а затем перешёл к жителю регионального города-завода. У столицы, речного порта и промышленного посёлка могут быть разные рынки труда. Семейный человек из первого портрета и молодой выпускник интерната пока представляют два возможных случая. Их биографии можно связать, если показать, как выпускник обзавёлся семьёй и жильём.
+Разговор начался с рабочих Петербурга, затем речь зашла о жителях регионального города-завода. Сравнение семейного рабочего и молодого выпускника интерната помогает увидеть, какие черты сохраняются у большинства, а какие зависят от поколения, места и семейного положения.
 
 #### Как попадают на завод
 
@@ -62,7 +66,7 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 Один из вариантов предполагает, что город постоянно пополняют молодые приезжие из ближайших сёл. Эта первая поездка может остаться самой дальней в жизни. Билет с пересадками купить возможно, но в чужом краю похожий заработок, непривычная речь и мало людей, готовых поручиться за новичка. У инженера и состоятельного студента другие причины и средства для поездок. Доступ выпускника заводской школы к дальнейшему образованию остаётся предметом спора. Условия приёма в библиотеку тоже не выяснены.
 
-**Проверка хронологии от редактора.** Тридцатилетний в 1941 году родился примерно в 1911-м. Если он попал в интернат семилетним, такое заведение должно было работать в его округе уже около 1918 года. Чтобы объяснять события 1917 года сплочённостью заводских выпускников, нужны более ранние поколения или другой механизм.
+**Условный пример для проверки хронологии.** Человек, которому в 1941 году исполнилось тридцать, родился примерно в 1911-м. Если он попал в интернат семилетним, такое заведение должно было работать в его округе уже около 1918 года. Чтобы объяснять события 1917 года сплочённостью заводских выпускников, нужны более ранние поколения или другой механизм.
 
 #### С кем он себя сравнивает
 
@@ -110,11 +114,15 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 <a id="en"></a>
 
-## What does the worker see when he wakes up?
+## Who does Vasya stand for?
+
+**Ivan’s clarification. “Vasya” is a collective portrait of the majority of factory workers in 48/24.** The coauthors use the name to discuss living conditions, attitudes and responses common to this group. Vasya has no individual biography or story arc. Age, household, schooling and location vary across examples.
+
+### What does the worker see when he wakes up?
 
 **Ivan’s proposal.** He sees his family first. The room is so small that everyone is in sight the moment he opens his eyes. **The coauthors’ discussion** adds a second detail. Almost everything he sees was made by firms in his region. He may have helped make some of it. Could he afford to replace even one of those things?
 
-The subject is one thirty-year-old worker in the alternate 1941. Ivan sees him as poor and a member of an oppressed class. The [second conversation](#vasya-en) suggests how the man might explain his own circumstances. The initial portrait leaves his town and trade unspecified.
+Ivan describes factory workers as a poor, oppressed class. The [second conversation](#vasya-en) explores how workers might assess their own position. The example below follows a household with children. Town and trade remain open.
 
 ### The day as Ivan pictures it
 
@@ -142,7 +150,7 @@ Pay at the end of the shift belongs to this first portrait. A daily rate and sam
 
 **Working version.** Yes, if he compares himself with those who stayed in the village. He has a room, work, a circle of friends and a chance to act in the works theatre. A steam carriage is beyond his means, but he walks to the workshop and has little use for one. A cinema ticket might take some saving. The insecurity Ivan described can coexist with pride in one’s station. When might he start comparing himself with someone else?
 
-Vasya is a name of convenience. The discussion started with a St Petersburg worker and shifted to a regional factory town. The capital, a river port and an industrial settlement may have different labour markets. The family man in the first portrait and the young boarding school graduate are two possible cases. Joining their biographies would require showing how the graduate acquired a home and started a family.
+The discussion moved from workers in St Petersburg to residents of a regional factory town. Comparing a worker with a family and a recent boarding school graduate helps distinguish traits common to most workers from those that vary by generation, location or household.
 
 #### Routes to the works
 
@@ -154,7 +162,7 @@ Vasya is a name of convenience. The discussion started with a St Petersburg work
 
 One model relies on a steady flow of young people from nearby villages. That first journey may be the longest a worker ever makes. A trip with changes is feasible, but a distant region offers similar pay, unfamiliar speech and few people who will vouch for a newcomer. Engineers and wealthy students have different reasons and means to travel. Access to further study after factory school remains disputed. Library admission was also left open.
 
-**Editorial chronology check.** Someone aged thirty in 1941 was born around 1911. If admitted at seven, a boarding school in that district had to operate by about 1918. Any explanation of events in 1917 based on factory graduates’ loyalty needs earlier cohorts or another mechanism.
+**Hypothetical example for checking the chronology.** Someone aged thirty in 1941 was born around 1911. If admitted at seven, a boarding school in that district had to operate by about 1918. Any explanation of events in 1917 based on factory graduates’ loyalty needs earlier cohorts or another mechanism.
 
 #### Who matters to him?
 

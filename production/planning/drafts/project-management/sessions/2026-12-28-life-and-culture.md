@@ -2,13 +2,13 @@
 id: PM-IVAN-LIFE-02
 title: "Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander"
 status: draft
-version: "0.1.0"
+version: "0.1.1"
 owner: ivan-konyushkov
 reviewers: []
 updated: "2026-12-28"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-LIFE-TALK, WLD-IVAN-WORKER-1941, WLD-IVAN-REGIONS-1941"
+source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, SRC-IVAN-LIFE-TALK, WLD-IVAN-WORKER-1941, WLD-IVAN-REGIONS-1941"
 ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, редакторские предложения и перевод / synthesis, editorial proposals and translation"
 ---
 
@@ -22,13 +22,13 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 ### С чего начать разговор
 
-**У Васи заболел ребёнок. Утром у обоих родителей смена. Кто может остаться дома, кто за это заплатит и к кому они пойдут за помощью?**
+**В рабочей семье заболел ребёнок. Утром у обоих родителей смена. Кто может остаться дома, кто за это заплатит и к кому они пойдут за помощью?**
 
-Это редакторская проба для обсуждения. Выберите один город и одну семью. Сначала каждый может дать свой ответ, затем сравните, в каких местах пришлось придумать правило мира.
+«Вася» обозначает большинство заводских рабочих. Заболевший ребёнок — условный пример. Для проверки выберите один город и одну семью. Сначала каждый может дать свой ответ, затем сравните, в каких местах пришлось придумать правило мира.
 
-1. **Женщина и её заработок.** Где работает жена Васи? Может ли она сама наняться, распорядиться заработком, снять комнату или уйти от мужа? Что ей мешает в каждом случае — закон, деньги или мнение близких?
+1. **Женщина и её заработок.** Где работает мать ребёнка? Может ли она сама наняться, распорядиться заработком, снять комнату или уйти от мужа? Что ей мешает в каждом случае — закон, деньги или мнение близких?
 2. **Приход.** Если она постучит к священнику, чего она от него ждёт? Кто оплачивает помощь и может ли приход поддержать семью вопреки хозяину завода?
-3. **Сосед.** Васе нужна подмена. Человек за соседним станком может спасти ему место или забрать его смены. Что он сделает и почему завтра им обоим всё равно придётся работать рядом?
+3. **Сосед.** Отцу нужна подмена. Человек за соседним станком может спасти ему место или забрать его смены. Что он сделает и почему завтра им обоим всё равно придётся работать рядом?
 
 ### Если останется время
 
@@ -36,7 +36,7 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 | --- | --- | --- |
 | 4 | Чем Вася рискует из-за успехов соседа — лучшей сдельной работой, ставкой, комнатой, местом для сына? Что они всё же защищают вместе? | Механизм конкуренции и предел взаимовыручки |
 | 5 | Как выпускник интерната обзавёлся семьёй? Где познакомился с женой, кто дал жильё и при каком условии его отнимут? | Связь между двумя портретами рабочего |
-| 6 | В каком году открылась первая заводская школа? Что уже успело измениться к 1917 году, когда нашему тридцатилетнему было около шести? | Что могло повлиять на раннюю историю, а что появилось позднее |
+| 6 | В каком году открылась первая заводская школа? Что уже успело измениться к 1917 году, когда детям 1911 года рождения было около шести? | Что могло повлиять на раннюю историю, а что появилось позднее |
 | 7 | Кто решает, что ученик готов к практике, оплачиваемой работе и полной смене? Куда попадёт способный подросток, если мастер и родители спорят о продолжении учёбы? | Условия труда, роль семьи и цена образования |
 | 8 | Когда хозяин и священник спорят о воскресной смене, кто из них может остановить станки? Кого послушает сам Вася? | Разница между личной верой, обычаем и властью |
 | 9 | В каком месте Вася слышит центральное радио? Сколько из услышанного попадёт в завтрашнюю местную газету и кто выберет заголовок? | Доступ к электричеству, грамотность, цензура |
@@ -63,13 +63,13 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 ### Where to begin
 
-**Vasya’s child is ill. Both parents have a morning shift. Who can stay home, who will pay for it and where will they turn for help?**
+**A child in a working family is ill. Both parents have a morning shift. Who can stay home, who will pay for it and where will they turn for help?**
 
-This is an editorial exercise. Choose one town and one household. Each author can answer independently, then compare where each had to invent a rule of the world.
+“Vasya” stands for most factory workers. The sick child is a hypothetical example. Choose one town and one household. Each author can answer independently, then compare where each had to invent a rule of the world.
 
-1. **Women and earnings.** Where does Vasya’s wife work? Can she take a job, control her wages, rent a room or leave her husband? Which obstacles come from the law, money or relatives’ opinions?
+1. **Women and earnings.** Where does the child’s mother work? Can she take a job, control her wages, rent a room or leave her husband? Which obstacles come from the law, money or relatives’ opinions?
 2. **Parish.** If she knocks on the priest’s door, what does she expect? Who pays for help? Can the parish support the family against the owner’s wishes?
-3. **Neighbour.** Vasya needs someone to cover for him. The man at the next machine can save his job or take his shifts. What will he do and why must the two work together again tomorrow?
+3. **Neighbour.** The father needs someone to cover for him. The man at the next machine can save his job or take his shifts. What will he do and why must the two work together again tomorrow?
 
 ### If time permits
 
@@ -77,7 +77,7 @@ This is an editorial exercise. Choose one town and one household. Each author ca
 | --- | --- | --- |
 | 4 | What might Vasya lose to a better worker — lucrative piecework, a post, a room or his son’s place? What would the two defend together? | Competition and the limits of mutual aid |
 | 5 | How did the boarding school graduate start a family? Where did he meet his wife, who provided housing and what could cost them the room? | Link between the two portraits |
-| 6 | When did the first factory school open? What had already changed by 1917 when our thirty-year-old was about six? | Early causes and later effects |
+| 6 | When did the first factory school open? What had already changed by 1917 when children born in 1911 were about six? | Early causes and later effects |
 | 7 | Who decides when a pupil can train, earn wages and work full shifts? What happens to a gifted teenager if parents and foreman disagree about further study? | Work, family authority and the price of education |
 | 8 | If the owner and the priest disagree over Sunday work, who can stop the machines? Whom will Vasya obey? | Faith, custom and power |
 | 9 | Where does Vasya hear central radio? How much reaches tomorrow’s local paper and who chooses the headline? | Electricity, literacy and censorship |

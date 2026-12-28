@@ -2,19 +2,19 @@
 id: NAR-IVAN-PATHS
 title: "Вдоль и поперёк · Как поступок связывает героев / How a choice connects protagonists"
 status: draft
-version: "0.1.0"
+version: "0.1.1"
 owner: ivan-konyushkov
 reviewers: []
 updated: "2026-12-28"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-CALL2, NAR-PREMISE-001, WLD-IVAN-WORKER-1941"
+source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, NAR-PREMISE-001, WLD-IVAN-WORKER-1941"
 ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, редакторские предложения и перевод / synthesis, editorial proposals and translation"
 ---
 
 # Вдоль и поперёк · Как поступок связывает героев / How a choice connects protagonists
 
-[Русский](#ru) · [English](#en) · [Премиса / Premise](premise-v0-1.md) · [Вася / Vasya](../../../world/society/drafts/daily-life/worker-household-1941.md#vasya) · [К обсуждению / Discussion](../../../production/planning/drafts/project-management/sessions/2026-12-28-life-and-culture.md)
+[Русский](#ru) · [English](#en) · [Премиса / Premise](premise-v0-1.md) · [Собирательный образ рабочего / Collective portrait of factory workers](../../../world/society/drafts/daily-life/worker-household-1941.md#vasya) · [К обсуждению / Discussion](../../../production/planning/drafts/project-management/sessions/2026-12-28-life-and-culture.md)
 
 <a id="ru"></a>
 
@@ -24,7 +24,7 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 Хозяин завода приехал говорить с рабочими. Многие видят его экипаж в движении раз в году. Все оборачиваются. Этой реакцией можно показать редкость машины. **Почему один из зрителей после праздника сделает то, чего вчера ещё не собирался делать?**
 
-Эту ситуацию соавторы использовали для спора о герое и обывателе. В одном варианте Вася равнодушен к состоянию хозяина. В другом редкая машина восхищает целую площадь. Эти реакции могут совпасть в одном человеке. Любоваться каретой можно и без желания занять место пассажира.
+«Вася» обозначает большинство заводских рабочих. На примере праздника соавторы обсуждали, какую реакцию можно ожидать от многих и какой поступок требует объяснения через биографию конкретного героя. В одном варианте Вася равнодушен к состоянию хозяина. В другом редкая машина восхищает целую площадь. Эти реакции могут совпасть в одном человеке. Любоваться каретой можно и без желания занять место пассажира.
 
 ### Два ряда причин
 
@@ -52,7 +52,7 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 **Проверка сцены.** Если убрать прежнее событие, останется ли поступок понятным? Если убрать поступок, изменится ли хоть что-то в жизни следующего человека?
 
-Источник — второе обсуждение Ивана Конюшкова и Александра Яшина, фрагменты 975–1178, 1181–1752, 1753–2243, 2244–2375, 3334–3698. Реплики по именам не распределены. Защёлка и просьба о металле добавлены при редактуре. Связь Васи с рабочим из [ARC013](../../story-arcs/drafts/arc013-worker-and-noblewoman-v0-1.md) остаётся открытой. За рассмотрение отвечает Иван. Согласование текста и перевода впереди.
+Источник — второе обсуждение Ивана Конюшкова и Александра Яшина, фрагменты 975–1178, 1181–1752, 1753–2243, 2244–2375, 3334–3698. Реплики по именам не распределены. Защёлка и просьба о металле добавлены при редактуре. У рабочего из [ARC013](../../story-arcs/drafts/arc013-worker-and-noblewoman-v0-1.md) своя биография. Собирательный образ служит ориентиром для описания его среды. За рассмотрение отвечает Иван. Согласование текста и перевода впереди.
 
 <a id="en"></a>
 
@@ -62,7 +62,7 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 The factory owner has come to address his workers. Many see his carriage in motion once a year. Everyone turns. That response tells us how rare the vehicle is. **Why will one spectator go home and do something he had no intention of doing yesterday?**
 
-The coauthors used this situation to debate the difference between a protagonist and a bystander. In one version Vasya is indifferent to the owner’s wealth. In another the rare vehicle thrills the whole square. One person can feel both. Admiring a carriage need not make him want the passenger’s station in life.
+“Vasya” stands for the majority of factory workers. The festival helped the coauthors distinguish a common response from a choice that calls for a particular protagonist’s history. In one version Vasya is indifferent to the owner’s wealth. In another the rare vehicle thrills the whole square. One person can feel both. Admiring a carriage need not make him want the passenger’s station in life.
 
 ### Two lines of causation
 
@@ -90,6 +90,6 @@ That accounts for the second man’s interest. He still has to act. For instance
 
 **Scene test.** Would the action still make sense without the earlier experience? If the action vanished, would anything change in the next person’s life?
 
-Source — Ivan Konyushkov and Alexander Yashin’s second discussion, fragments 975–1178, 1181–1752, 1753–2243, 2244–2375 and 3334–3698. Individual remarks are unattributed. The latch and request for metal are editorial additions. Vasya has yet to be identified with any particular character, including the worker in [ARC013](../../story-arcs/drafts/arc013-worker-and-noblewoman-v0-1.md). Ivan is responsible for review. Both versions await review.
+Source — Ivan Konyushkov and Alexander Yashin’s second discussion, fragments 975–1178, 1181–1752, 1753–2243, 2244–2375 and 3334–3698. Individual remarks are unattributed. The latch and request for metal are editorial additions. The worker in [ARC013](../../story-arcs/drafts/arc013-worker-and-noblewoman-v0-1.md) has his own biography. The collective portrait provides social context. Ivan is responsible for review. Both versions await review.
 
 [DIV011, DIV022, GAP048–049, GAP052–053](../../../studio/registers/open-questions.csv) · [CAN011, CAN044](../../../studio/registers/decisions.csv)
