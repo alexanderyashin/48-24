@@ -2,13 +2,13 @@
 id: WLD-IVAN-REGIONS-1941
 title: "Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941"
 status: draft
-version: "0.1.0"
+version: "0.2.0"
 owner: ivan-konyushkov
 reviewers: []
 updated: "2026-12-28"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-TALK, WORLD-ECONOMY-001, WORLD-GEOGRAPHY-001, WORLD-RULES-001"
+source: "SRC-IVAN-LIFE-TALK, SRC-IVAN-LIFE-CALL2, WORLD-ECONOMY-001, WORLD-GEOGRAPHY-001, WORLD-RULES-001"
 ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка разговора, проверочные вопросы и перевод / discussion synthesis, review questions and translation"
 ---
 
@@ -56,6 +56,25 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка р
 - **Знания.** Предприятия могут содержать лаборатории и высшие школы по местному профилю. Для пробной карты обсуждалась связь руды, обработки металла и подготовки специалистов в Нижнем Тагиле. Дальние поездки обеспеченных студентов и связи учёных способны переносить знания через хозяйственные границы.
 - **Дирижабли.** Вариант государственного заказа предполагает одну или две казённые компании, отдельные узлы из разных регионов и место окончательной сборки. Проследить двигатель и оболочку до верфи, затем подъёмный газ, обслуживание и запасные части. Для объяснения первой поставки нужен уже существующий маршрут.
 
+<a id="centre"></a>
+
+### Второй разговор · Что может министр на чужом заводе?
+
+В первой модели оставалось неясно, как Петербург управляет территориями с сильными собственниками. Второй разговор предлагает проверить это на одном государственном заказе. У центра есть право действовать сразу в нескольких регионах, средства дальней связи и доступ к воздушным маршрутам. У владельца могут быть нужный казне завод, специалисты и сырьё. **В этой версии им приходится торговаться.**
+
+| Ситуация | Возможность центра | Ответ региона и пределы модели |
+| --- | --- | --- |
+| Министр собирается на частный завод | Первая версия предполагает лихорадочную подготовку к осмотру. Вторая предлагает вызвать представителей объединений в Петербург, где у министра больше возможностей. | Что именно позволяет чиновнику потребовать доступ к цеху? Частный владелец, получатель казённого заказа и концессионер могут находиться в разных положениях. |
+| Владелец перестаёт считаться с казной | Обсуждались денежное давление, перенос заказа на детали дирижабля, вмешательство тайной полиции, поиск компромата и даже смена хозяина. | Поставщик может в ответ задержать резину для той же машины. У кого раньше закончатся запасы? Кто способен заменить поставщика и сколько займёт переход? |
+| Спор пересекает границу округа | Немногочисленная общая служба могла бы вести дело по обе стороны. | У заводской дружины предполагается местная юрисдикция. Основание для вмешательства, пределы принуждения и порядок передачи дела не выбраны. |
+| Распределяется следующий заказ | Центр выбирает исполнителя и получает влияние через закупки. | Владельцы могут создавать союзы, продвигать своих людей и влиять на сам выбор. В разговоре коррупция рассматривается как часть механизма переговоров. |
+
+Возможная концентрация ключевых разработок и сборки аппаратуры связи близ Петербурга уточняет первую модель. Обсуждались привозные компоненты и импорт. Состав аппарата и целесообразность перевозки отдельных узлов остаются неизвестными. Вопрос о том, где собирают сами дирижабли, требует отдельного решения.
+
+**Для карты и рисунка.** Отмечать, кто произвёл вещь, кто оплатил её и кто умеет её чинить. Заводская лавка — один из предложенных путей покупки. Местная одежда, казённый аппарат и привозная камера в одном кадре могут показать три разных круга влияния. Марка прибора сама по себе не доказывает политических взглядов владельца. См. [печать, радио и частные съёмки](../../../society/drafts/media-and-public-opinion/news-and-private-film-1941.md).
+
+**Основание дополнения.** SRC-IVAN-LIFE-CALL2, фрагменты 1–39, 337–385, 407–792, 853–977. Варианты и вопросы разделены при редактуре. Юридическая форма федерации и статус частных владений остаются открытыми.
+
 ### Проверка на Нижнем Новгороде
 
 **Редакторское предложение для первой хозяйственной карты.** Сопоставить летний и зимний путь топлива к одному предприятию и продуктов к одной семье. На одной схеме поместить пристань на Оке, склады, две предполагаемые станции, мастерскую, жильё и лавку. В карточку каждого участка внести владельца, исполнителя, плату, время ожидания и того, кто несёт убыток при задержке. На полях указать население квартала, училище, торговые марки, облик домов и источник сведений. Реальные объекты до развилки и построенные в вымышленной истории отметить раздельно.
@@ -65,7 +84,7 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка р
 3. Если казна может свезти крупные агрегаты к одной верфи, почему ей трудно ввести сквозную накладную? Как вариант для проверки, права на казённый заказ и частную торговлю могут различаться.
 4. После изменения маршрута заново посчитать оплаченные смены. Сокращение числа перегрузок на одну тонну совместимо с ростом общего оборота. От ответа зависит судьба семьи в [двух пробах сцен](../../../society/drafts/daily-life/worker-household-1941.md).
 
-### Указатель к обсуждению
+### Указатель к первому обсуждению
 
 Номера относятся к фрагментам внутреннего источника SRC-IVAN-LIFE-TALK, начиная с единицы. В нём нет разметки говорящих. За рассмотрение отвечает Иван Конюшков. Устные исторические и зарубежные аналогии требуют сверки. Все модели, вопросы и редакторские проверки остаются на обсуждении.
 
@@ -109,6 +128,25 @@ Under the strong-region model, estate distinctions persist. Industrialists, loca
 - **Knowledge.** Firms might support laboratories and higher education in local specialities. Nizhny Tagil came up as a possible link between ore, metalworking and technical training. Wealthy students’ travels and scholarly ties could carry knowledge across economic boundaries.
 - **Airships.** A state contract might involve one or two government companies, components from different regions and a final assembly site. Trace an engine and envelope to the yard, then account for lifting gas, upkeep and spares. The first delivery needs a route already in existence.
 
+<a id="centre-en"></a>
+
+### Second conversation · What can a minister do on someone else’s factory floor?
+
+The first model left open how St Petersburg governs territories dominated by strong owners. The second conversation proposes testing this with a single state contract. The centre has powers across regional boundaries, long-distance communications and access to air routes. An owner may command the plant, specialists and materials the treasury needs. **In this version they have to bargain.**
+
+| Situation | What the centre might do | Regional response and limits |
+| --- | --- | --- |
+| A minister plans a visit | One version envisages frantic preparations for inspection. Another brings consortium representatives to St Petersburg, where the minister has more leverage. | What gives an official access to the shop floor? A private owner, a government contractor and a concession holder may have different obligations. |
+| An owner defies the treasury | Options include financial pressure, transferring an airship parts order, secret police intervention, compromising information and even replacing the owner. | The supplier could withhold rubber for that very airship. Who runs out of stock first? Who can replace the supplier, and how long will the switch take? |
+| A dispute crosses a district line | A small imperial service could pursue a case on both sides. | A factory guard would have local jurisdiction. Grounds for intervention, coercive powers and handover procedure remain undecided. |
+| The next contract is awarded | The centre selects a supplier and gains leverage through procurement. | Owners could form alliances, promote their own candidates and influence selection itself. Corruption was considered part of the bargaining process. |
+
+A possible concentration of core communications development and assembly near St Petersburg refines the earlier model. Regional components and imports came up. The device’s design and the economics of shipping particular parts remain open. The airship assembly location needs a separate decision.
+
+**For maps and drawings.** Record who made an object, who paid for it and who can repair it. The works shop is one suggested retail channel. Local clothes, an official communications terminal and an imported camera in one frame can suggest three spheres of influence. A maker’s mark alone tells us little about an owner’s political views. See [press, radio and private filming](../../../society/drafts/media-and-public-opinion/news-and-private-film-1941.md).
+
+**Source of additions.** SRC-IVAN-LIFE-CALL2, fragments 1–39, 337–385, 407–792, 853–977. Alternatives and questions were separated in editing. The legal form of the federation and status of private holdings remain open.
+
 ### A test in Nizhny Novgorod
 
 **Editorial proposal for the first economic map.** Compare summer and winter deliveries of fuel to one plant and food to one household. Plot a landing on the Oka, warehouses, two hypothetical stations, a workshop, housing and a shop. For each leg identify the owner, operator, charge, waiting time and who bears a delay. Add district population, a school, brands, architecture and sources. Distinguish sites predating the divergence from fictional construction.
@@ -118,7 +156,7 @@ Under the strong-region model, estate distinctions persist. Industrialists, loca
 3. If the treasury can deliver large assemblies to a single yard, why is a through waybill so difficult? Test whether public contracts and private trade fall under different powers.
 4. Recalculate paid shifts after rerouting. Fewer transfers per tonne can coexist with higher overall traffic. The answer affects the family in the [two scene sketches](../../../society/drafts/daily-life/worker-household-1941.md).
 
-### Discussion index
+### First discussion index
 
 Numbers refer to one-based fragments of internal source SRC-IVAN-LIFE-TALK. Speaker labels are absent. Ivan Konyushkov is responsible for review. Historical and international analogies from the discussion need checking. All proposals, questions and editorial tests remain open.
 

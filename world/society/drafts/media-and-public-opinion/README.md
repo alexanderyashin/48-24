@@ -25,7 +25,9 @@ A draft area for ideas, models, sketches, and sources. Document entities and the
 
 [drafts](../README.md) · [canon](../../canon/README.md) · [archive](../../archive/README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Файлы рядом / Files here
+
+- [Кто видит и кто показывает · 1941 / Who sees and who screens · 1941](news-and-private-film-1941.md) — `news-and-private-film-1941.md`.
 
 ### Подходящие формы / Relevant forms
 
