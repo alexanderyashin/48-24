@@ -25,6 +25,9 @@
 
 ### Файлы рядом / Files here
 
+- [ep005-wintering-v1-0-en.txt](ep005-wintering-v1-0-en.txt) — `ep005-wintering-v1-0-en.txt`.
+- [ep005-wintering-v1-0-ru.txt](ep005-wintering-v1-0-ru.txt) — `ep005-wintering-v1-0-ru.txt`.
+- [Зимовка / Wintering](ep005-wintering-v1-0.md) — `ep005-wintering-v1-0.md`.
 - [Форматы произведений и разработка выпусков](episode-development-v0-1.md) — `episode-development-v0-1.md`.
 - [Архитектура повествования и рассказчик](narrative-architecture-v0-1.md) — `narrative-architecture-v0-1.md`.
 
