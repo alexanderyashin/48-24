@@ -89,7 +89,7 @@ This generated corpus index does not replace source, decision or contribution re
 | PM-WORK-LOG-001 | [Выполненная работа / Work Log](../production/planning/drafts/project-management/WORK_LOG.md) | 0.1.0 | draft | alexanderyashin |
 | PM-SESSION-2026-11-19 | [Сессия 2026-11-19 / Session 2026-11-19](../production/planning/drafts/project-management/sessions/2026-11-19.md) | 0.1.0 | draft | alexanderyashin |
 | PM-SESSION-2026-11-21-NAVIGATION | [Навигация и инструкции / Navigation and instructions](../production/planning/drafts/project-management/sessions/2026-11-21-navigation.md) | 0.1.0 | draft | alexanderyashin |
-| PM-IVAN-LIFE-02 | [Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander](../production/planning/drafts/project-management/sessions/2026-12-28-life-and-culture.md) | 0.1.1 | draft | ivan-konyushkov |
+| PM-IVAN-LIFE-02 | [Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander](../production/planning/drafts/project-management/sessions/2026-12-28-life-and-culture.md) | 0.2.0 | draft | ivan-konyushkov |
 
 ## products
 
@@ -113,12 +113,12 @@ This generated corpus index does not replace source, decision or contribution re
 | --- | --- | --- | --- | --- |
 | WORLD-CHRONOLOGY-001 | [Исторические циклы и хронология](../world/chronology/drafts/historical-cycles-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-ECONOMY-001 | [Экономика и социальная инфраструктура](../world/economy/drafts/economy-and-infrastructure-v0-1.md) | 0.1.0 | draft | unassigned |
-| WLD-IVAN-REGIONS-1941 | [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](../world/economy/drafts/resources-and-supply/regional-markets-1941.md) | 0.3.0 | draft | ivan-konyushkov |
+| WLD-IVAN-REGIONS-1941 | [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](../world/economy/drafts/resources-and-supply/regional-markets-1941.md) | 0.4.0 | draft | ivan-konyushkov |
 | WORLD-FACTIONS-001 | [Фракции и матрица конфликтов](../world/factions/drafts/factions-and-conflicts-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-GEOGRAPHY-001 | [География и логистика](../world/geography/drafts/geography-and-logistics-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-INTERNATIONAL-001 | [Международная система](../world/institutions/drafts/international-system-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-INSTITUTIONS-001 | [Государство и институты](../world/institutions/drafts/state-and-institutions-v0-1.md) | 0.1.0 | draft | unassigned |
-| WLD-IVAN-WORKER-1941 | [Один день рабочей семьи · Зима 1941 года / A working family’s day · Winter 1941](../world/society/drafts/daily-life/worker-household-1941.md) | 0.2.1 | draft | ivan-konyushkov |
+| WLD-IVAN-WORKER-1941 | [Один день рабочей семьи · Зима 1941 года / A working family’s day · Winter 1941](../world/society/drafts/daily-life/worker-household-1941.md) | 0.3.0 | draft | ivan-konyushkov |
 | WLD-IVAN-MEDIA-1941 | [Кто видит и кто показывает · 1941 / Who sees and who screens · 1941](../world/society/drafts/media-and-public-opinion/news-and-private-film-1941.md) | 0.1.1 | draft | ivan-konyushkov |
 | WORLD-SOCIETY-001 | [Общество повседневность и религия](../world/society/drafts/society-and-daily-life-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-TECHNOLOGY-001 | [Технологии и военная материальная культура](../world/technology/drafts/technology-and-military-culture-v0-1.md) | 0.1.0 | draft | unassigned |
