@@ -2,14 +2,14 @@
 id: WLD-IVAN-REGIONS-1941
 title: "Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941"
 status: draft
-version: "0.3.0"
+version: "0.4.0"
 owner: ivan-konyushkov
 reviewers: []
 updated: "2026-12-29"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-TALK, SRC-IVAN-LIFE-CALL2, SRC-AY-RIVERS-1941, SRC-IVAN-RAIL-1941, SRC-RIVERS-REF-A, SRC-RIVERS-REF-B, WORLD-ECONOMY-001, WORLD-GEOGRAPHY-001, WORLD-RULES-001"
-ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка разговора, проверочные вопросы и перевод / discussion synthesis, review questions and translation · 2026-12-29 · сводка, схема перевалки и перевод / synthesis, transfer diagram and translation"
+source: "SRC-IVAN-LIFE-TALK, SRC-IVAN-LIFE-CALL2, SRC-AY-RIVERS-1941, SRC-IVAN-RAIL-1941, SRC-RIVERS-REF-A, SRC-RIVERS-REF-B, WORLD-ECONOMY-001, WORLD-GEOGRAPHY-001, WORLD-RULES-001, SRC-IVAN-LIFE-CALL3"
+ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка разговора, проверочные вопросы и перевод / discussion synthesis, review questions and translation · 2026-12-29 · сводка, схема перевалки и перевод / synthesis, transfer diagram and translation · OpenAI ChatGPT (GPT-6.2) · 2026-12-29 · тематическая сводка и рабочий перевод / thematic synthesis and draft translation"
 ---
 
 # Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941
@@ -92,6 +92,26 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка р
 **Для карты и рисунка.** Отмечать, кто произвёл вещь, кто оплатил её и кто умеет её чинить. Заводская лавка — один из предложенных путей покупки. Местная одежда, казённый аппарат и привозная камера в одном кадре могут показать три разных круга влияния. Марка прибора сама по себе не доказывает политических взглядов владельца. См. [печать, радио и частные съёмки](../../../society/drafts/media-and-public-opinion/news-and-private-film-1941.md).
 
 **Основание дополнения.** SRC-IVAN-LIFE-CALL2, фрагменты 1–39, 337–385, 407–792, 853–977. Варианты и вопросы разделены при редактуре. Юридическая форма федерации и статус частных владений остаются открытыми.
+
+<a id="rural-call3"></a>
+
+### Третий разговор · Земля, механизация и рабочая сила (29.12.2026)
+
+**Рабочая модель.** В альтернативной столыпинской России не происходит обсуждавшегося перераспределения земли по советскому образцу. Крупные землевладельцы преобразуются в коммерческих фермеров; доступ к земле ограничен. Механизация даёт преимущество хозяйству, способному купить трактор, и усиливает давление на мелких производителей. Сельское перенаселение и недостаток работы могут направлять часть детей и молодых людей в заводские интернаты и города ближайшего региона. Предприятия получают приток кадров без обязательных выплат сельским семьям. Это уточняет экономический стимул, а не утверждает единый механизм принудительного переселения.
+
+**Миграция.** Преимущественно внутри региона, из сёл к промышленным центрам; прямой запрет на въезд в город не предполагается. Упомянутая историческая практика фиктивного родства при переселении требует источников и не переносится автоматически в 1941 год. Миграция должна быть достаточной для компенсации предполагаемой городской естественной убыли. Числа и семейная модель — в [портрете рабочего](../../../society/drafts/daily-life/worker-household-1941.md#family-call3). Необходимо проверить земельные права, доступность кредита и техники, урожайность, спрос на сельский труд, объёмы миграции и вместимость интернатов. Аналогии с английскими огораживаниями и реальной советской аграрной политикой не верифицированы.
+
+<a id="air-control-call3"></a>
+
+### Третий разговор · Контроль центральной логистики и серые рынки
+
+**Договорённость о принципе.** Центр сохраняет действенный контроль над собственной дальней связью и центральными транспортными каналами. Легальное дирижабельное сообщение строго контролируется; систематическая беспрепятственная контрабанда по этим каналам разрушила бы исходную концепцию закрытости. Это не означает, что центр одинаково контролирует всю территорию, или что коррупция и единичные нарушения логически невозможны.
+
+**Развилка.** В беседе предложены две версии: (1) нелегальные воздушные перевозки существуют вне официальной системы; (2) даже при строгом контроле возможны отдельные сбои из-за человеческого фактора. Масштаб, риски, полномочия и правдоподобие не согласованы. Речной и другой наземный транспорт остаются возможными направлениями серого обмена в условиях региональной раздробленности. Не считать нелегальные дирижабли уже установленным массовым явлением.
+
+**Техника.** Обсуждались контроль производства аэростатов, подъёмного газа и оболочек, а также рентгеновский досмотр. Точная конструкция, энергообеспечение, масштаб и осуществимость досмотра целого судна не установлены; фраза о рентгене в расшифровке неоднозначна. Не утверждать существование такого аппарата или его отсутствие. Воздушный шар и управляемый дирижабль — разные типы аэростатов; дальность, частное владение и инфраструктура требуют отдельной проверки. Не заменять газ автоматически гелием и не считать межрегиональные полёты шарами обычными. Связь с GAP021, GAP032; вопросы остаются открытыми.
+
+Источник: SRC-IVAN-LIFE-CALL3. Сохранены принцип и конфликт вариантов; исторические и технические аналогии не проверены.
 
 ### Проверка на Нижнем Новгороде
 
@@ -183,6 +203,26 @@ A possible concentration of core communications development and assembly near St
 **For maps and drawings.** Record who made an object, who paid for it and who can repair it. The works shop is one suggested retail channel. Local clothes, an official communications terminal and an imported camera in one frame can suggest three spheres of influence. A maker’s mark alone tells us little about an owner’s political views. See [press, radio and private filming](../../../society/drafts/media-and-public-opinion/news-and-private-film-1941.md).
 
 **Source of additions.** SRC-IVAN-LIFE-CALL2, fragments 1–39, 337–385, 407–792, 853–977. Alternatives and questions were separated in editing. The legal form of the federation and status of private holdings remain open.
+
+<a id="rural-call3-en"></a>
+
+### Third discussion · Land, mechanisation and labour (29 December 2026)
+
+**Working model.** Alternate Stolypin-era Russia does not undergo the Soviet-style land redistribution discussed in the conversation. Large landowners become commercial farmers; access to land is limited. Mechanisation favours farms able to afford tractors and pressures small producers. Rural overpopulation and limited employment may direct some children and young people into factory boarding schools and nearby regional cities. Employers receive labour without necessarily paying rural families. This specifies an economic incentive, not a universal mechanism of forced relocation.
+
+**Migration.** Mainly within regions, from villages to industrial centres; no general prohibition on entering towns is assumed. The claimed historical practice of fictitious kinship for relocation needs sources and is not automatically transferred to 1941. Migration must offset the proposed urban natural decline. See [worker household and demography](../../../society/drafts/daily-life/worker-household-1941.md#family-call3-en). Test land rights, credit and machinery access, yields, rural labour demand, migration volumes and boarding-school capacity. Analogies with English enclosure and actual Soviet agricultural policy are unverified.
+
+<a id="air-control-call3-en"></a>
+
+### Third discussion · Central logistics control and grey markets
+
+**Agreement on principle.** The centre maintains effective control over its own long-distance communications and central transport channels. Legal airship services are tightly controlled; routine unimpeded smuggling through them would undermine the premise of restricted connectivity. This does not imply uniform control over all territory or rule out corruption and isolated failures.
+
+**Open alternatives.** Two variants were proposed: (1) illicit air transport exists outside official services; (2) isolated human failures remain possible despite strict control. Scale, risk, authority and plausibility are unresolved. River and other surface transport remain possible channels of grey exchange under regional fragmentation. Illicit airships are not established as a widespread phenomenon.
+
+**Technology.** The discussion considered control over aerostat production, lifting gas and envelopes, and X-ray inspection. Design, power, scale and feasibility of scanning a whole craft remain unknown; the transcript's statement about X-rays is ambiguous. Do not establish either the presence or absence of such a device. Balloons and steerable airships are different kinds of aerostat; range, private ownership and infrastructure need separate review. Do not assume helium or routine interregional balloon travel. Related to GAP021 and GAP032, which remain open.
+
+Source: SRC-IVAN-LIFE-CALL3. The principle and competing variants are preserved; historical and technical analogies remain unverified.
 
 ### A test in Nizhny Novgorod
 
