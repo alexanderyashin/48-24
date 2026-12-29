@@ -2,14 +2,14 @@
 id: PM-IVAN-LIFE-02
 title: "Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander"
 status: draft
-version: "0.1.1"
+version: "0.2.0"
 owner: ivan-konyushkov
 reviewers: []
-updated: "2026-12-28"
+updated: "2026-12-29"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, SRC-IVAN-LIFE-TALK, WLD-IVAN-WORKER-1941, WLD-IVAN-REGIONS-1941"
-ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, редакторские предложения и перевод / synthesis, editorial proposals and translation"
+source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, SRC-IVAN-LIFE-TALK, WLD-IVAN-WORKER-1941, WLD-IVAN-REGIONS-1941, SRC-IVAN-LIFE-CALL3"
+ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, редакторские предложения и перевод / synthesis, editorial proposals and translation · OpenAI ChatGPT (GPT-6.2) · 2026-12-29 · тематическая сводка и рабочий перевод / thematic synthesis and draft translation"
 ---
 
 # Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander
@@ -57,6 +57,21 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 Основа — второе обсуждение, в особенности фрагменты 3167–3200, 3201–3698, 3804–3917. Содержательные фрагменты сверены по тексту. В записи нет разметки говорящих. Ситуация с заболевшим ребёнком, формулировки и порядок вопросов редакторские. Историческая проверка, расчёты снабжения и согласование канона не проводились. Итоги передаются как черновики для авторов.
 
+<a id="call3"></a>
+
+### Итоги третьего разговора · 29 декабря 2026 года
+
+| Тема | Где записано | Статус |
+| --- | --- | --- |
+| Положение женщины, брак, семейные решения | [Рабочая семья](../../../../../world/society/drafts/daily-life/worker-household-1941.md#family-call3) | Рабочие договорённости о традиционных нормах и зависимости от слоя; конкретные права открыты. |
+| Детство, ясли, интернаты, родственные связи | [Рабочая семья](../../../../../world/society/drafts/daily-life/worker-household-1941.md#family-call3) | Модель присмотра и набора; качество, цена, возраст и психология требуют уточнения. |
+| Демография, земля, механизация, миграция | [Региональное хозяйство](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#rural-call3) | Причинная гипотеза; числа 0,7 и 8 не утверждены и требуют определения показателей. |
+| Центральная логистика, дирижабли, контрабанда | [Контроль транспорта](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#air-control-call3) | Принцип строгого контроля; исключения, техника и масштаб нелегальных перевозок открыты. |
+
+**Следующий разговор:** церковь, религия и общественная мораль. В конце встречи предложено продолжать короткие разговоры примерно по 20 минут ежедневно, по возможности. Это намерение, не гарантированный календарь.
+
+Редакторские вопросы для последующего уточнения: кто помогает семье при болезни ребёнка; как оплачиваются ясли и училище; какова демографическая модель с учётом смертности и миграции; как соотносятся нормы морали и право; где проходят пределы контроля центра. Отдельно проверить исторические аналогии, техническую осуществимость досмотра и хронологию интернатов. Исходная расшифровка не публикуется. SRC-IVAN-LIFE-CALL3 — предоставленный Иваном материал, говорящие не размечены, отдельные фразы искажены распознаванием. Итоги не являются каноном.
+
 <a id="en"></a>
 
 ## English
@@ -97,6 +112,21 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 The [worker portrait](../../../../../world/society/drafts/daily-life/worker-household-1941.md#vasya-en) now covers self-perception, generations, boarding schools and rivalry. The [economic model](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#centre-en) examines bargaining between the treasury and a supplier. Separate notes address [media access and short films](../../../../../world/society/drafts/media-and-public-opinion/news-and-private-film-1941.md#en) and [the logic of a protagonist’s choice](../../../../../narrative/premise/drafts/ordinary-life-and-the-hero.md#en). The speakers deferred the position of women and returned to church influence as a question for discussion. A conservative order was suggested. Women’s rights and parish powers remain open.
 
 Based on the second discussion, especially fragments 3167–3200, 3201–3698 and 3804–3917. Project passages were checked against the text. Speakers are unlabelled. The sick-child scenario, wording and sequence of questions are editorial. Historical verification, freight calculations and canon approval are outside this handoff. The materials are drafts for the authors.
+
+<a id="call3-en"></a>
+
+### Third discussion outcomes · 29 December 2026
+
+| Topic | Record | Status |
+| --- | --- | --- |
+| Women, marriage and family decisions | [Working family](../../../../../world/society/drafts/daily-life/worker-household-1941.md#family-call3-en) | Working agreements on traditional norms and class variation; specific rights open. |
+| Childhood, nurseries, boarding schools, kinship | [Working family](../../../../../world/society/drafts/daily-life/worker-household-1941.md#family-call3-en) | Care and recruitment model; quality, price, age and psychology need clarification. |
+| Demography, land, mechanisation, migration | [Regional economy](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#rural-call3-en) | Causal hypothesis; figures 0.7 and 8 unapproved and metrics undefined. |
+| Central logistics, airships, smuggling | [Transport control](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#air-control-call3-en) | Strict control principle; exceptions, technology and illicit transport scale open. |
+
+**Next discussion:** church, religion and public morality. The speakers proposed continuing brief conversations of about 20 minutes daily where possible. This is an intention, not a guaranteed schedule.
+
+Editorial follow-up questions: who helps when a child is ill; who pays for nursery care and vocational schooling; what demographic model accounts for mortality and migration; how moral norms relate to law; where central control ends. Separately verify historical analogies, inspection feasibility and boarding-school chronology. The original transcript is not published. SRC-IVAN-LIFE-CALL3 was supplied by Ivan; speakers are unlabelled and some phrases are distorted by speech recognition. Outcomes are not canon.
 
 [DIV008, DIV010–011, DIV014, DIV022 · GAP013–014, GAP018–023, GAP026–030, GAP038, GAP042–046, GAP049](../../../../../studio/registers/open-questions.csv) · [Источники / Sources](../../../../../studio/registers/source-register.csv) · [Вклад / Contributions](../../../../../studio/registers/contribution-register.csv)
 
