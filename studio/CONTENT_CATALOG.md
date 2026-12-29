@@ -113,7 +113,7 @@ This generated corpus index does not replace source, decision or contribution re
 | --- | --- | --- | --- | --- |
 | WORLD-CHRONOLOGY-001 | [Исторические циклы и хронология](../world/chronology/drafts/historical-cycles-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-ECONOMY-001 | [Экономика и социальная инфраструктура](../world/economy/drafts/economy-and-infrastructure-v0-1.md) | 0.1.0 | draft | unassigned |
-| WLD-IVAN-REGIONS-1941 | [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](../world/economy/drafts/resources-and-supply/regional-markets-1941.md) | 0.2.0 | draft | ivan-konyushkov |
+| WLD-IVAN-REGIONS-1941 | [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](../world/economy/drafts/resources-and-supply/regional-markets-1941.md) | 0.3.0 | draft | ivan-konyushkov |
 | WORLD-FACTIONS-001 | [Фракции и матрица конфликтов](../world/factions/drafts/factions-and-conflicts-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-GEOGRAPHY-001 | [География и логистика](../world/geography/drafts/geography-and-logistics-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-INTERNATIONAL-001 | [Международная система](../world/institutions/drafts/international-system-v0-1.md) | 0.1.0 | draft | unassigned |

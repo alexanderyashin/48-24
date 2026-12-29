@@ -2,19 +2,19 @@
 id: WLD-IVAN-REGIONS-1941
 title: "Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941"
 status: draft
-version: "0.2.0"
+version: "0.3.0"
 owner: ivan-konyushkov
 reviewers: []
-updated: "2026-12-28"
+updated: "2026-12-29"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-TALK, SRC-IVAN-LIFE-CALL2, WORLD-ECONOMY-001, WORLD-GEOGRAPHY-001, WORLD-RULES-001"
-ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка разговора, проверочные вопросы и перевод / discussion synthesis, review questions and translation"
+source: "SRC-IVAN-LIFE-TALK, SRC-IVAN-LIFE-CALL2, SRC-AY-RIVERS-1941, SRC-IVAN-RAIL-1941, SRC-RIVERS-REF-A, SRC-RIVERS-REF-B, WORLD-ECONOMY-001, WORLD-GEOGRAPHY-001, WORLD-RULES-001"
+ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка разговора, проверочные вопросы и перевод / discussion synthesis, review questions and translation · 2026-12-29 · сводка, схема перевалки и перевод / synthesis, transfer diagram and translation"
 ---
 
 # Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941
 
-[Русский](#ru) · [English](#en) · [Рабочая семья / Worker household](../../../society/drafts/daily-life/worker-household-1941.md) · [Историческая опора / Historical background](../../../../research/history/drafts/everyday-life-findings.md)
+[Русский](#ru) · [English](#en) · [Речные кластеры](#rivers) · [River clusters](#rivers-en) · [Рабочая семья / Worker household](../../../society/drafts/daily-life/worker-household-1941.md) · [Историческая опора / Historical background](../../../../research/history/drafts/everyday-life-findings.md)
 
 <a id="ru"></a>
 
@@ -47,6 +47,24 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка р
 | Река | Один перевозчик может провести груз через несколько регионов. Вдоль реки возможен торговый или таможенный союз с общим сбором. | Нанести отдельно перевозчика, границы союза, органы контроля и получателя платежа. Проверить сроки навигации и зимний запас. |
 | Небо | Под контролем центра быстро идут служебные пассажиры, почта, небольшие ценные грузы. Билет и проверка документов ограничивают доступ. Наземный путь с пересадками оставляет больше свободы. | Установить стоимость, допуск, погоду, дальность, запасные площадки и роль курьеров. Массовую перевозку нефти по воздуху обсуждение исключает из рабочей модели. |
 | Связь | Дорогая государственная сеть, радио, возможная электрическая передача монохромного изображения. Для личного письма остаётся почта. | Развести снимок, вещание и двусторонний разговор. Где питание, кто оператор и кто допускается к аппарату? Сравнение с 1970-ми обозначало замысел, технического стандарта пока нет. |
+
+<a id="rivers"></a>
+
+### Речные промышленные кластеры и железные дороги
+
+**Рабочая модель для 1941 года.** Александр Яшин предложил принцип деления хозяйства на речные кластеры 28 декабря 2026 года. Иван Конюшков уточнил условие о сквозном железнодорожном сообщении 29 декабря. Модель уточняет роль двух видов транспорта в таблице выше. Юридическая форма федерализации остаётся открытым вопросом.
+
+**Как провести границу кластера.** Одному городу не хватает ресурсов для всей цепочки производства. Связать всю Империю в единое хозяйство при таких затратах на перевозку тоже не удаётся. На хозяйственной карте нужно начать с завода и проследить, с каких пристаней к нему можно доставить сырьё и топливо напрямую по воде. Такие связи между поставщиками, заводами и рынками вытягивают промышленные кластеры вдоль судоходных рек. Соседние на карте города могут зависеть от разных рек. Принадлежность к одному бассейну сама по себе ещё не гарантирует прямого сообщения.
+
+**Что осталось от старых дорог.** В версии Ивана даже при федерализации страна остаётся разобщённой. У железных дорог нет единого стандарта, прямых сквозных железнодорожных маршрутов через Империю нет. По уточнению Александра, линии Российской империи сохранились, но после развилки железнодорожное строительство не получило нового импульса. Основную массу тяжёлых грузов перевозит многочисленный речной флот. Железным дорогам отведена вспомогательная роль. Редкие поперечные ветки ведут от реки к реке. В обоих концах такой ветки груз перегружают.
+
+**Сезон на пристани.** Баржи идут целыми караванами. На реке образуются заторы. Борьба за последние места на судах особенно ожесточается перед ледоставом и летом, когда из-за засухи река вот-вот обмелеет. Споры за фрахт доходят до драк. Груз, который не успели отправить, может пролежать на складе несколько месяцев.
+
+**Кто живёт рекой.** Фрахтовые маклеры ищут свободные суда, конторские служащие ведут учёт грузов и оформляют перевозки. На каждой перевалке нужны грузчики и складские рабочие. Участие стольких людей обходится дорого. За уровнем воды и состоянием судового хода следят постоянно. Работы на реке хватает круглый год, но у каждого края свой сезон массового найма. В разгар сезона артели живут в полевых лагерях. Порядок в них часто хромает. Каждый регион ведёт собственные проекты, единой государственной стройки нет. Общий размах этих работ Александр сравнил со строительством БАМа. Это авторская аналогия.
+
+**Открытый вопрос для карты.** Где именно прерывается сквозное движение по унаследованным линиям и почему? Для каждого стыка нужно выяснить, можно ли провести тот же вагон дальше, кто принимает накладную и где груз приходится перекладывать. Разная ширина колеи остаётся одним из возможных объяснений.
+
+[Схема перевалки и описания двух карт](#river-refs) · [Источники](../../../../studio/registers/source-register.csv) · SRC-AY-RIVERS-1941, SRC-IVAN-RAIL-1941
 
 ### Что производит край
 
@@ -83,6 +101,7 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка р
 2. Если железные дороги могут оплатить соединительную ветку, кто потеряет доход, кто вправе остановить работы и почему горожане поддержат его через тридцать лет после развилки?
 3. Если казна может свезти крупные агрегаты к одной верфи, почему ей трудно ввести сквозную накладную? Как вариант для проверки, права на казённый заказ и частную торговлю могут различаться.
 4. После изменения маршрута заново посчитать оплаченные смены. Сокращение числа перегрузок на одну тонну совместимо с ростом общего оборота. От ответа зависит судьба семьи в [двух пробах сцен](../../../society/drafts/daily-life/worker-household-1941.md).
+5. Одну партию топлива успели погрузить на последнюю баржу, вторая осталась на пристани. На сколько смен заводу хватит запасов? Успеет ли он получить вторую партию по железной дороге с перегрузками до остановки цеха?
 
 ### Указатель к первому обсуждению
 
@@ -120,6 +139,24 @@ Under the strong-region model, estate distinctions persist. Industrialists, loca
 | Air | The centre moves officials, mail and small valuable cargo quickly. Tickets and identity checks limit access. Overland travel with changes leaves greater freedom. | Establish cost, clearance, weather limits, range, diversion sites and courier roles. The working proposal excludes bulk oil by air. |
 | Communications | A costly state network, radio and possibly electrical transmission of monochrome images. Personal letters still travel by post. | Distinguish still images, broadcasting and two-way calls. Who supplies power, operates a terminal and gets access? The 1970s comparison was an aspiration. The specifications remain open. |
 
+<a id="rivers-en"></a>
+
+### River-based industrial clusters and railways
+
+**Working model for 1941.** On 28 December 2026, Alexander Yashin proposed grouping industrial activity along rivers. On 29 December, Ivan Konyushkov specified the constraint on through rail services. The model refines the roles of the two modes of transport in the table above. The legal form of the federation remains open.
+
+**Drawing a cluster boundary.** No city has all the resources it needs for an entire production chain. Local transport constraints also keep the Empire from operating as a single integrated economy. To draw an economic map, start at a factory and trace the landings from which raw materials and fuel can reach it directly by water. These links between suppliers, factories and markets shape industrial clusters along navigable rivers. Neighbouring towns may depend on different rivers. Sharing a drainage basin alone does not guarantee a direct route.
+
+**The inherited railways.** In Ivan’s account, the country remains fragmented even under federalisation. Railways lack common standards and there are no through rail routes across the Empire. Alexander adds that the old Russian imperial lines survived, but railway construction gained no new momentum after the divergence. A large river fleet carries most heavy freight. Railways play a supporting role. A few transverse lines connect one river to another, with cargo transfers at both ends.
+
+**The season at the landing.** Barges travel in long convoys. Traffic backs up on the river. As freeze-up approaches or summer drought threatens to lower the water, shippers compete for the last available cargo space. Fights break out over bookings. A consignment that misses its sailing may sit in a warehouse for months.
+
+**Who makes a living on the river.** Freight brokers find available vessels. Clerks track consignments and handle shipping documents. Each transfer needs porters and warehouse crews. All this labour makes transport expensive. Crews continually monitor water levels and the condition of the navigable channel. There is work on the river year-round, though each region has its own peak hiring season. At the height of the season, crews live in field camps where order is often hard to maintain. Each region runs its own projects. There is no single state construction programme. Alexander compared the combined scale of these works to the construction of the Baikal–Amur Mainline. This is an author’s analogy.
+
+**Open map question.** Where and why does through traffic break down on inherited lines? At each junction, establish whether a wagon can continue, who honours the waybill and where cargo must change hands. Different track gauges are one possible explanation.
+
+[Transfer diagram and descriptions of both maps](#river-refs) · [Sources](../../../../studio/registers/source-register.csv) · SRC-AY-RIVERS-1941, SRC-IVAN-RAIL-1941
+
 ### What a region makes
 
 - **Fuel and machinery.** The suggested comparison pits oil in Baku against lignite near Moscow. Oil still reaches Moscow. Compare the cost of useful work including delivery, storage, equipment and maintenance. Steam can use several heat sources. Local locomotives may differ in fireboxes and supply arrangements. Deposits, output and prices need checking.
@@ -155,6 +192,7 @@ A possible concentration of core communications development and assembly near St
 2. If two railways can pay for a link, who loses income, who has the power to block it and why would residents still support that person thirty years after the divergence?
 3. If the treasury can deliver large assemblies to a single yard, why is a through waybill so difficult? Test whether public contracts and private trade fall under different powers.
 4. Recalculate paid shifts after rerouting. Fewer transfers per tonne can coexist with higher overall traffic. The answer affects the family in the [two scene sketches](../../../society/drafts/daily-life/worker-household-1941.md).
+5. One fuel consignment made the last barge. A second stayed at the landing. How many shifts can the plant run on its reserves? Can the second consignment reach it by rail, including transfers, before the shop shuts down?
 
 ### First discussion index
 
@@ -170,6 +208,34 @@ Numbers refer to one-based fragments of internal source SRC-IVAN-LIFE-TALK. Spea
 | 1241–1316, 1317–1530 | Деревня, жильё, миграция и речь / Villages, housing, migration and speech |
 | 1531–2075 | Образование и специализация / Education and specialisation |
 | 2076–2532 | Производство дирижаблей и паровозов / Airship and locomotive production |
+
+<a id="river-refs"></a>
+
+## Путь груза и ориентиры для карты / Freight route and map references
+
+**Редакторская схема.** Два возможных пути от одного поставщика. Для отправки на вторую реку нужны две перевалки. Конкретные города, границы кластеров и направление течения здесь не заданы.
+
+**Editorial diagram.** Two possible routes from one supplier. Shipping to the second river requires two transfers. Towns, cluster boundaries and flow direction are unspecified.
+
+```mermaid
+flowchart TD
+    supply["Поставщик / Supplier"]
+    local["Завод на реке А / Factory on river A"]
+    quayA["Пристань А · С баржи в вагон / Landing A · Barge to wagon"]
+    quayB["Пристань Б · Из вагона на баржу / Landing B · Wagon to barge"]
+    remote["Завод на реке Б / Factory on river B"]
+    supply -->|"Река А / River A"| local
+    supply -->|"Река А / River A"| quayA
+    quayA -->|"Поперечная ветка / Rail link"| quayB
+    quayB -->|"Река Б / River B"| remote
+```
+
+| [Реестр / Register](../../../../studio/registers/source-register.csv) | Что можно прочесть по карте | What the map shows |
+| --- | --- | --- |
+| SRC-RIVERS-REF-A | На чёрно-белой схеме ширина полос передаёт расход воды. Грузооборот и доступную осадку судов нужно устанавливать отдельно. | Band width on the monochrome diagram represents water discharge. Freight volume and permissible draught require other evidence. |
+| SRC-RIVERS-REF-B | Цветная карта «Реки России» помогает сопоставить положение рек. По ней нельзя провести границы кластеров или восстановить пути сообщения Империи. | The colour map “Rivers of Russia” locates the rivers relative to one another. It cannot establish cluster boundaries or transport routes in the Empire. |
+
+Происхождение и права на обе иллюстрации уточняются. В реестре сохранены описания и контрольные суммы переданных файлов. / The origins and rights of both illustrations remain unverified. The register records descriptions and checksums of the supplied files.
 
 ## Связи / Related records
 
