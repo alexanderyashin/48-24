@@ -59,3 +59,4 @@ Major owners can agree on uniform conditions for entering a market while continu
 - [Казна и внутренний рынок / The treasury and the domestic market](../../../economy/drafts/trade-and-finance/imperial-revenue.md)
 - [Общеимперская срочная доставка / Imperial express service](../../../technology/drafts/transport-systems/imperial-express.md)
 - [Кому предъявляют требования / Who faces the workers’ demands](../../../society/drafts/social-structure/local-conflict.md)
+- [Двадцать лет покоя / Twenty years of peace](../../../chronology/drafts/twenty-years-of-peace.md)

@@ -26,6 +26,7 @@
 ### Файлы рядом / Files here
 
 - [Исторические циклы и хронология](historical-cycles-v0-1.md) — `historical-cycles-v0-1.md`.
+- [Двадцать лет покоя · 1911–1941 / Twenty years of peace · 1911–1941](twenty-years-of-peace.md) — `twenty-years-of-peace.md`.
 
 ### Подходящие формы / Relevant forms
 

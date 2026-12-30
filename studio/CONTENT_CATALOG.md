@@ -132,6 +132,7 @@ This generated corpus index does not replace source, decision or contribution re
 | ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |
 | --- | --- | --- | --- | --- |
 | WORLD-CHRONOLOGY-001 | [Исторические циклы и хронология](../world/chronology/drafts/historical-cycles-v0-1.md) | 0.1.0 | draft | unassigned |
+| WLD-AY-PEACE | [Двадцать лет покоя · 1911–1941 / Twenty years of peace · 1911–1941](../world/chronology/drafts/twenty-years-of-peace.md) | 0.1.0 | draft | alexanderyashin |
 | WORLD-ECONOMY-001 | [Экономика и социальная инфраструктура](../world/economy/drafts/economy-and-infrastructure-v0-1.md) | 0.1.0 | draft | unassigned |
 | WLD-IVAN-REGIONS-1941 | [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](../world/economy/drafts/resources-and-supply/regional-markets-1941.md) | 0.5.0 | draft | ivan-konyushkov |
 | WLD-AY-TREASURY | [Казна и внутренний рынок / The treasury and the domestic market](../world/economy/drafts/trade-and-finance/imperial-revenue.md) | 0.1.0 | draft | alexanderyashin |
