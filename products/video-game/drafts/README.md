@@ -49,6 +49,7 @@
 
 ### Файлы рядом / Files here
 
+- [48/24 · Жизнь в непрерывном мире / Life in a continuous world](living-world-v0-1.md) — `living-world-v0-1.md`.
 - [Стартовый пакет компьютерной игры](starting-package-v0-1.md) — `starting-package-v0-1.md`.
 
 ### Подходящие формы / Relevant forms

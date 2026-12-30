@@ -25,7 +25,9 @@ This is a working implementation area, not an approved engine or technology choi
 
 [drafts](../README.md) · [canon](../../canon/README.md) · [archive](../../archive/README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Файлы рядом / Files here
+
+- [Расчёт мира и макрорежим / World simulation and macro mode](world-simulation-v0-1.md) — `world-simulation-v0-1.md`.
 
 ### Подходящие формы / Relevant forms
 
