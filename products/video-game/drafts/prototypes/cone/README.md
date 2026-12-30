@@ -1,6 +1,6 @@
 # Баржа в порту? / Is the barge in port?
 
-**GAME-CONE-001 · v0.1.0 · draft · 2026-12-30**
+**GAME-CONE-001 · v0.1.1 · draft · 2026-12-30**
 
 [Архитектура / Design](../../technical-architecture/observer-v0-1.md) · [Часы / Clock](../clock/README.md) · [Поручения / Tasks](observation.js) · [Индекс / Index](index.js) · [Опыт / Trial](lab.js) · [Исходы / Outcomes](../inquiry/slots.js) · [Связь / Communication](../information/README.md)
 
@@ -40,7 +40,29 @@ RU · Отдельные тесты совмещают задания по ос�
 
 EN · Separate tests combine grain stock tasks, cancel frequent checks and select one record among 10,000 unrelated entries. The trial does not benchmark the world economy.
 
-**Происхождение / Provenance.** SRC-AY-LIGHTCONE · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin. [Основа / Baseline #33](https://github.com/alexanderyashin/48-24/tree/3a3b40a766b8fc76a264d42e2d3d56bfd9cfa91f) · [Права проекта / Project rights](../../../../../LICENSE).
+<a id="ports"></a>
+
+## Порты мира / World ports
+
+[Переход и обмен / Transit and exchange](ports.js) · [Проверки / Tests](ports.test.js) · [Расписание / Schedule](../../technical-architecture/clock-v0-1.md)
+
+RU · Вторая автономная страница той же сборки — `build/maps/world/ports-1911.html`. Предельный случай для расписания. В 600 портов одновременно приходит по 100 судов с одинаковыми условиями. Одна строка на порт. Время в пути X = 6 суток, ожидание Z = 2 часа, обработка Y = 4 часа. В 00:00 суда входят в порт, в 06:00 выходят. За судно передано на склад 12 т зерна и принято 8 т угля из его собственного резерва. Итого 720 000 т и 480 000 т соответственно.
+
+EN · Open the second offline page from the same build at `build/maps/world/ports-1911.html`. A scheduling stress case sends 100 equivalent vessels to each of 600 ports simultaneously, one record per port. Travel X = 6 days, waiting Z = 2 hours and handling Y = 4 hours. Ships enter at midnight and leave at 06:00. Each hands over 12 t of grain and takes on 8 t of coal from its own reservation. Totals are 720,000 t and 480,000 t respectively.
+
+| Разных сроков за сутки / Daily offsets | Максимум портов за минуту / Peak ports per minute | Зарегистрировано судов / Vessels registered |
+| ---: | ---: | ---: |
+| 1 | 600 | 60 000 |
+| 24 | 25 | 60 000 |
+| 96 | 7 | 60 000 |
+| 288 | 3 | 60 000 |
+| 1 440 | 1 | 60 000 |
+
+RU · Для каждого порта остаётся одна регистрация в сутки при наличии работы. Сравниваются два запуска очереди на одних и тех же записях. Итог по грузам вычисляется отдельно на конец суток для контроля. Это оценка распределения работы во времени. Она не измеряет затраты процессора и не доказывает производительность при мировой торговле. Параметры условны, один заход без отказов, выделенный запас на группу. Подбор групп по историческим данным остаётся отдельной задачей.
+
+EN · Each port still registers once a day when work is due. Two schedules run against the same records. The cargo audit is a separate end-of-day projection. This measures the distribution of jobs over time. CPU cost and world trade performance remain unmeasured. Synthetic inputs cover a single visit without failures and dedicated stock per group. Grouping historical inputs remains separate work.
+
+**Происхождение / Provenance.** SRC-AY-LIGHTCONE, SRC-AY-PORT-GROUPS · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin. [Основа / Baseline #33](https://github.com/alexanderyashin/48-24/tree/3a3b40a766b8fc76a264d42e2d3d56bfd9cfa91f) · [Права проекта / Project rights](../../../../../LICENSE).
 
 <!-- NAVIGATION:START -->
 ## Навигация / Navigation
@@ -63,6 +85,9 @@ EN · Separate tests combine grain stock tasks, cancel frequent checks and selec
 - [lab.js](lab.js) — `lab.js`.
 - [lab.test.js](lab.test.js) — `lab.test.js`.
 - [observation.js](observation.js) — `observation.js`.
+- [ports.html](ports.html) — `ports.html`.
+- [ports.js](ports.js) — `ports.js`.
+- [ports.test.js](ports.test.js) — `ports.test.js`.
 
 ### Подходящие формы / Relevant forms
 

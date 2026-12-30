@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-008"
 title: "Световой конус героя и частота расчёта / The character’s light cone and calculation cadence"
 status: "draft"
-version: "0.1.0"
+version: "0.1.1"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-LIGHTCONE, SRC-AY-CONE, PRODUCT-VIDEO-GAME-004 v0.1.7, PRODUCT-VIDEO-GAME-006 v0.1.2, PRODUCT-VIDEO-GAME-007 v0.1.1, GAME-CONE-001 v0.1.0"
+source: "SRC-AY-PORT-GROUPS, SRC-AY-LIGHTCONE, SRC-AY-CONE, PRODUCT-VIDEO-GAME-004 v0.1.7, PRODUCT-VIDEO-GAME-006 v0.1.3, PRODUCT-VIDEO-GAME-007 v0.1.1, GAME-CONE-001 v0.1.1"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -32,6 +32,24 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 2. Запрос доходит до исполнителя по существующему каналу. Служащий создаёт задание на проверку конкретного признака в определённом месте и в срок, когда он сможет это сделать. Телефон в конторе, просмотр старой ведомости или потерянное поручение такой проверки не создают.
 3. По порту назначения, признаку и ключу отправки движок находит одну запись группы. Известное окно возможного присутствия позволяет отбросить невозможный вариант. Пересечение окон означает лишь необходимость проверки. Отсутствие самих данных о пути оставляет ответ открытым.
 4. В момент проверки движок определяет один согласованный с группой исход перехода. В этом опыте ответ положителен при `вход ≤ момент проверки < выход`. При гибели входа нет. Отсутствие в порту одинаково совместимо с задержкой, уходом и гибелью. Из него нельзя узнать причину.
+
+### Как считать дальний порт
+
+**Сначала выбираем простейшую достаточную математику, затем назначаем сроки её вызова.** Редко запускать подробную симуляцию каждого судна всё ещё дорого. Для однородной группы в дальнем порту хватает одной записи.
+
+| Поле | Смысл |
+| --- | --- |
+| Участок, время отхода, число судов | Адрес и размер группы |
+| X | Время перехода до следующего порта |
+| Z | Суммарное ожидание в порту |
+| Y | Обслуживание после ожидания. Полная стоянка равна Z + Y |
+| Выгрузка Б, погрузка А | Товар и количество на одно судно. Для А нужен обеспеченный запас |
+
+Отход плюс X даёт вход, вход плюс Z — начало обслуживания, ещё Y — выход. Если портовые данные уже содержат полную стоянку, второй раз добавлять Z нельзя. Удалённая модель не заводит отдельных процессов назначения причала, вызова лоцмана и работы грузчиков. Их совокупное влияние входит в Z и Y. Потери или разные сроки пути могут разделить отправку на несколько групп по [правилу перехода](inquiry-v0-1.md).
+
+На выходе одной операцией на группу передаём Б со всех судов на склад, А из выделенного запаса на суда. Следующий участок получает время выхода и новый груз. Между границами нет промежуточных движений товара. В опыте запас закреплён за группой заранее. Если две группы претендуют на один запас или герою нужна частичная выгрузка, такой записи недостаточно. Потребуется разрешить именно эту зависимость до первого решения, на которое она влияет.
+
+Присутствие проверяется сравнением времени с границами даже тогда, когда судно ждёт. Вопрос о присутствии сам по себе не запускает подробную работу порта. При выделении одного судна для самостоятельного действия его долю надо исключить из группового расчёта до раздельной проводки. Простое чтение этого не требует. Сравнение группы со ста отдельными судами в тесте даёт одинаковые массы и число присутствующих до и после каждой границы.
 
 ### Граница конуса
 
@@ -76,6 +94,24 @@ This is **reverse causality in computation**. The requested answer determines wh
 2. An order reaches an executor along an existing channel. The clerk schedules a specific check at the place and time it can be performed. An available telephone, consulting an old register or an undelivered order creates no such check.
 3. Destination, property and dispatch key locate one group record. A known window of possible presence can rule out an impossible visit. Overlap only calls for a check. Missing route data leaves the answer open.
 4. At inspection the engine resolves one passage outcome consistent with the group. Here the answer is positive when `entry ≤ inspection < exit`. A loss has no entry. Delay, departure and loss can all produce absence. The reason remains unknown to the clerk.
+
+### Computing a distant port
+
+**Choose the simplest sufficient mathematics first, then decide when to run it.** Even infrequent detailed simulation of every vessel can be expensive. A homogeneous group in a distant port needs one record.
+
+| Field | Meaning |
+| --- | --- |
+| Leg, departure time, vessel count | Address and size of the group |
+| X | Travel time to the next port |
+| Z | Total waiting time in port |
+| Y | Handling after the wait. Total stay is Z + Y |
+| Unload B, load A | Product and quantity per vessel. A requires secured stock |
+
+Departure plus X gives entry. Entry plus Z gives the start of handling, with exit Y later. If an input already includes the full stay, avoid adding Z twice. The distant model folds berth assignment, pilotage and dock labour into Z and Y. Losses and different durations may split a dispatch into groups under the [passage rule](inquiry-v0-1.md).
+
+At exit one group operation hands B over to the warehouse and moves A from the group's dedicated stock onto the vessels. Exit time and the new cargo feed the next leg. There are no intermediate goods movements between boundaries. The fixture assumes stock allocated in advance. Competing claims or an action requiring partial unloading would need that specific dependency resolved before the first affected decision.
+
+A time comparison establishes port presence including the wait. A presence inquiry alone requires no detailed port operations. An independent action on one vessel requires removing its share before posting a separate transaction. Reading does not. The test compares one group against a hundred individual vessels for equal masses and presence counts across the boundaries.
 
 ### Boundary of the cone
 

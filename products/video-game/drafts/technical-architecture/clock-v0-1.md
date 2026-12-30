@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-006"
 title: "Такты единого симулятора / Simulation cadence"
 status: "draft"
-version: "0.1.2"
+version: "0.1.3"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-CONE, SRC-AY-INQUIRY, SRC-AY-CLOCK, PRODUCT-VIDEO-GAME-004 v0.1.6, PRODUCT-VIDEO-GAME-005 v0.1.0, GAME-CLOCK-001 v0.1.1"
+source: "SRC-AY-PORT-GROUPS, SRC-AY-CONE, SRC-AY-INQUIRY, SRC-AY-CLOCK, PRODUCT-VIDEO-GAME-004 v0.1.7, PRODUCT-VIDEO-GAME-005 v0.1.0, GAME-CLOCK-001 v0.1.1"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -47,6 +47,16 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 5. Если условия изменились, заменить прежний срок. Отмена ожидаемого прихода в физическом расчёте не сообщает о гибели судна конторе. У неё может оставаться собственный срок ожидания.
 
 Эти правила задают архитектуру. В пробе основания переданы явно. Визит означает, что герой уже добрался до порта и имеет доступ к регистрации. Срочная сводка заказана заранее и поручение уже находится у писаря. Выбор режима на авторском экране не посылает команду из поезда.
+
+### Разнести работу портов по суткам
+
+Суточная частота допускает разные часы регистрации. Каждый порт один раз получает свою минуту суток по единому времени симулятора. В его ведомость входят приходы после предыдущего срока и вплоть до текущего срока включительно. Если приход опоздал на минуту, его зарегистрируют в следующие сутки с исходным временем прихода. Пустая дата не будит порт. Для каждой очереди достаточно одного сигнала на ближайшую непустую дату.
+
+В [опыте с портами](../prototypes/cone/README.md#ports) делим сутки на S равных частей и распределяем P портов между ними. Для порядкового номера i от нуля минута равна `floor(i × S / P) × (1440 / S)`. S делит 1440. Распределение рассчитываем при настройке и сохраняем. Новый порт можно поместить в наименее загруженную допустимую минуту без переноса чужих сроков.
+
+Если регистрацию можно отложить, а груз нужен в 06:00, движение груза всё равно относится к 06:00. Вход, выход, регистрация и доставка выписки имеют собственные времена. Если по правилам конкретного порта до регистрации разгрузка запрещена, этот срок уже влияет на экономику. Его нельзя подбирать произвольно ради выравнивания нагрузки. В таком случае разносить можно только независимую вычислительную работу с соблюдением сроков.
+
+При равной работе на порт пик не выше `ceil(P / S)` обработок за минуту. Число обработок за полные сутки сохраняется. В большой гавани тысячи неоднородных групп могут оказаться дороже целой сети пристаней. Для такого случая потребуется балансировка по оценке стоимости, например по числу изменившихся групп.
 
 ### Один день в порту
 
@@ -110,6 +120,16 @@ Deadlines can change the world. If a contract permits a claim after three days o
 5. Replace the forecast when conditions change. Cancelling a projected arrival in the physical model tells the office nothing about a loss. Its own deadline may remain in force.
 
 These are design rules. The experiment supplies explicit triggers. A visit assumes the character has travelled to the port and has access to registration. The urgent request is already in the clerk's hands. Changing author settings sends no orders from a train.
+
+### Spreading port work over the day
+
+Daily registration permits different hours. Each port gets a fixed minute of the shared simulation day. Its return covers arrivals strictly after the previous cutoff through the current cutoff inclusive. A vessel one minute late is registered the next day with its original arrival time. Empty dates never wake a port. One pending alarm per port queue suffices for the next non-empty date.
+
+The [port experiment](../prototypes/cone/README.md#ports) divides a day into S equal slots for P ports. For zero-based ordinal i the minute is `floor(i × S / P) × (1440 / S)` with S dividing 1440. Allocate once and retain the assignment. A new port can take the least loaded eligible minute without shifting existing deadlines.
+
+If reporting can wait and cargo is due at 06:00, its transfer still takes effect at 06:00. Entry, exit, registration and delivery of a return have distinct times. Where unloading legally or operationally requires prior registration, the cutoff affects the economy. It cannot be changed arbitrarily for load balancing. Only independent work within its deadlines can be spread in that case.
+
+For equal work per port the peak is at most `ceil(P / S)` registrations per minute. Total daily registrations remain unchanged. A harbour handling thousands of diverse groups may cost more than an entire network of small ports. Such cases call for balancing by estimated cost, for example the number of changed groups.
 
 ### One day in port
 

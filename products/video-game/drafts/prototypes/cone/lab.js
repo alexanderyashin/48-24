@@ -1,6 +1,6 @@
 "use strict";
 // 7 May. Local shift minutes start at midnight. Route times start on 1 May.
-const ConeLab = ((Clock, Reports, Slots, Index, Observation) => {
+const ConeLab = ((Clock, Reports, Slots, Index, Observation, Ports) => {
   const START = 600, CLOSE = 1080, DAY = 1440, TODAY = 6 * DAY;
   const leg = Object.freeze({ destination: "Б", departed: 617,
     group: "А→Б/01.05", rank: 16, stay: 30 });
@@ -33,16 +33,18 @@ const ConeLab = ((Clock, Reports, Slots, Index, Observation) => {
     const demand = Observation.create({ clock, open({ place, id, feature }) {
       if (id !== address.id) throw new Error("Unknown trip");
       // Cache the stable passage outcome only while this task is active.
-      let arrival;
+      let visit;
       return { read(at) {
         const t = TODAY + at;
         if (!index.match({ id: leg.group, place, feature, at: t }).rows.length) return false;
-        if (arrival === undefined) {
+        if (visit === undefined) {
           const days = slots.days(leg.rank);
-          arrival = days === null ? null : leg.departed + days * DAY;
+          visit = days === null ? null : Ports.times({
+            departed: leg.departed, travel: days * DAY, wait: 0, service: leg.stay
+          });
           examined++;
         }
-        return arrival !== null && arrival <= t && t < arrival + leg.stay;
+        return visit !== null && Ports.inPort(visit, t);
       } };
     } });
 
@@ -114,6 +116,6 @@ const ConeLab = ((Clock, Reports, Slots, Index, Observation) => {
   return Object.freeze({ create, run });
 })(...(typeof module !== "undefined" && module.exports ?
   [require("../clock/clock"), require("../information/information"), require("../inquiry/slots"),
-    require("./index"), require("./observation")] :
-  [SimulationClock, Information, PassageSlots, ContactIndex, Observation]));
+    require("./index"), require("./observation"), require("./ports")] :
+  [SimulationClock, Information, PassageSlots, ContactIndex, Observation, PortGroups]));
 if (typeof module !== "undefined" && module.exports) module.exports = ConeLab;
