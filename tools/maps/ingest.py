@@ -110,7 +110,17 @@ def convert(file, layer, classes):
         raise ValueError("Unknown CRS or empty layer")
     fc = json.loads(frame.to_crs(4326).to_json(drop_id=True))
     for n, f in enumerate(fc["features"]):
-        f["id"] = token(str(f["properties"].get("id", f"import-{n}")))
+        props = f["properties"]
+        identity = props.get("map_id")
+        if identity is None:
+            identity = props.get("id")
+        if identity is None:
+            identity = f"import-{n}"
+        f["id"] = token(str(identity))
+        if props.get("id") is not None and str(props["id"]) != f["id"]:
+            raise ValueError("Conflicting id and map_id")
+        if "id" in props:
+            props["id"] = f["id"]
         check_shape(f, f["geometry"]["type"].removeprefix("Multi"))
     if len({f["id"] for f in fc["features"]}) != len(fc["features"]):
         raise ValueError("Duplicate IDs")

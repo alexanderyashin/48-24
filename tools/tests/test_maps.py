@@ -172,6 +172,14 @@ class SpatialChecks(unittest.TestCase):
             self.assertEqual(
                 {row[0] for row in pyogrio.list_layers(out / "atlas.gpkg")}, set(scene)
             )
+            with patch.object(ingest, "safe_output", return_value=out):
+                for name, fc in scene.items():
+                    ingest.convert(out / "atlas.gpkg", name, False)
+                    copy = m.load(out / "import.geojson")["features"]
+                    self.assertEqual(
+                        [f["id"] for f in copy], [f["id"] for f in fc["features"]], name
+                    )
+                    fc["features"] = copy
             export.game(scene, out)
             self.assertEqual(m.load(out / "game.json")["components"], [["a", "b", "c"]])
             scene["transport"]["features"][0]["properties"]["end"] = "missing"

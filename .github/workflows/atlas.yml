@@ -2,7 +2,7 @@ name: Maps and atlas 1911
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, 'work/sasha/atlas-1911']
+    branches: [main]
     paths:
       - 'art/maps/drafts/world-1911*'
       - 'tools/build.py'
@@ -25,10 +25,12 @@ on:
       - '.github/workflows/atlas.yml'
 permissions:
   contents: read
+env:
+  DEBIAN_FRONTEND: noninteractive
 jobs:
   atlas:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -36,16 +38,9 @@ jobs:
       - name: Install publishing tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends python3-venv texlive-xetex fonts-dejavu-core libcairo2 poppler-utils ffmpeg
+          sudo apt-get install -y --no-install-recommends python3-venv texlive-xetex fonts-dejavu-core libcairo2 poppler-utils
           python3 -m venv .venv
-          .venv/bin/python -m pip install -r tools/maps/requirements.txt
-      - name: Validate layers and build playable geometry, GIS data, viewer and proof frames
-        run: |
-          .venv/bin/python -m tools.maps check
-          .venv/bin/python -m unittest discover -s tools/tests -p test_maps.py -v
-          .venv/bin/python -m tools.maps build --profile hydro --targets web,geojson,gis,game,svg,png,pdf
-          .venv/bin/python -m tools.maps build --profile demo --until 1913 --targets all --width 960
-          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 build/maps/demo-*/atlas.webm | grep -Fx vp9
+          .venv/bin/python -m pip install -r tools/atlas-requirements.txt
       - name: Compile and check both editions
         run: |
           .venv/bin/python tools/build.py all --offline
@@ -67,7 +62,26 @@ jobs:
             build/atlas-1911/*/world.pdf
             build/atlas-1911/*/europe.pdf
             build/atlas-1911/world-1911.geojson
-
+  maps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install spatial tools
+        run: |
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y --no-install-recommends python3-venv ffmpeg libcairo2 fonts-dejavu-core
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r tools/maps/requirements.txt
+      - name: Validate layers and build playable geometry, GIS data, viewer and proof frames
+        run: |
+          .venv/bin/python -m tools.maps check
+          .venv/bin/python -m unittest discover -s tools/tests -p test_maps.py -v
+          .venv/bin/python -m tools.maps build --profile hydro --targets web,geojson,gis,game,svg,png,pdf
+          .venv/bin/python -m tools.maps build --profile demo --until 1913 --targets all --width 960
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 build/maps/demo-*/atlas.webm | grep -Fx vp9
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: maps-1911-hydro
