@@ -51,3 +51,11 @@ Major owners can agree on uniform conditions for entering a market while continu
 [Правила мира / World rules](../world-rules-v0-1.md) · [Институты / Institutions](../../../institutions/drafts/state-and-institutions-v0-1.md) · [Завод, регион и Империя / Factory, region and Empire](../../../economy/drafts/resources-and-supply/regional-markets-1941.md) · [Общество / Society](../../../society/drafts/society-and-daily-life-v0-1.md)
 
 [GAP010, GAP014, GAP028, GAP029](../../../../studio/registers/open-questions.csv) остаются открытыми. Состав законодательных органов, полномочия местных властей, структура собственности и ставки сборов требуют отдельных решений. / These questions remain open. Legislative bodies, local powers, ownership and tax rates require separate decisions.
+
+## Применение по темам / Applications by topic
+
+- [Петербург и региональные союзы / St Petersburg and regional alliances](../../../institutions/drafts/imperial-coalitions.md)
+- [Речные бассейны и частные дороги / River basins and private railways](../../../geography/drafts/transport-networks/basins-and-rail.md)
+- [Казна и внутренний рынок / The treasury and the domestic market](../../../economy/drafts/trade-and-finance/imperial-revenue.md)
+- [Общеимперская срочная доставка / Imperial express service](../../../technology/drafts/transport-systems/imperial-express.md)
+- [Кому предъявляют требования / Who faces the workers’ demands](../../../society/drafts/social-structure/local-conflict.md)

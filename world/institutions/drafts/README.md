@@ -39,6 +39,7 @@
 
 ### Файлы рядом / Files here
 
+- [Петербург и региональные союзы / St Petersburg and regional alliances](imperial-coalitions.md) — `imperial-coalitions.md`.
 - [Международная система](international-system-v0-1.md) — `international-system-v0-1.md`.
 - [Государство и институты](state-and-institutions-v0-1.md) — `state-and-institutions-v0-1.md`.
 

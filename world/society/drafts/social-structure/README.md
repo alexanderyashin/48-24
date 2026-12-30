@@ -25,7 +25,9 @@ A draft area for ideas, models, sketches, and sources. Document entities and the
 
 [drafts](../README.md) · [canon](../../canon/README.md) · [archive](../../archive/README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Файлы рядом / Files here
+
+- [Кому предъявляют требования / Who faces the workers’ demands](local-conflict.md) — `local-conflict.md`.
 
 ### Подходящие формы / Relevant forms
 

@@ -134,14 +134,19 @@ This generated corpus index does not replace source, decision or contribution re
 | WORLD-CHRONOLOGY-001 | [Исторические циклы и хронология](../world/chronology/drafts/historical-cycles-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-ECONOMY-001 | [Экономика и социальная инфраструктура](../world/economy/drafts/economy-and-infrastructure-v0-1.md) | 0.1.0 | draft | unassigned |
 | WLD-IVAN-REGIONS-1941 | [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](../world/economy/drafts/resources-and-supply/regional-markets-1941.md) | 0.5.0 | draft | ivan-konyushkov |
+| WLD-AY-TREASURY | [Казна и внутренний рынок / The treasury and the domestic market](../world/economy/drafts/trade-and-finance/imperial-revenue.md) | 0.1.0 | draft | alexanderyashin |
 | WORLD-FACTIONS-001 | [Фракции и матрица конфликтов](../world/factions/drafts/factions-and-conflicts-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-GEOGRAPHY-001 | [География и логистика](../world/geography/drafts/geography-and-logistics-v0-1.md) | 0.1.0 | draft | unassigned |
+| WLD-AY-BASINS | [Речные бассейны и частные дороги / River basins and private railways](../world/geography/drafts/transport-networks/basins-and-rail.md) | 0.1.0 | draft | alexanderyashin |
+| WLD-AY-COALITIONS | [Петербург и региональные союзы / St Petersburg and regional alliances](../world/institutions/drafts/imperial-coalitions.md) | 0.1.0 | draft | alexanderyashin |
 | WORLD-INTERNATIONAL-001 | [Международная система](../world/institutions/drafts/international-system-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-INSTITUTIONS-001 | [Государство и институты](../world/institutions/drafts/state-and-institutions-v0-1.md) | 0.1.0 | draft | unassigned |
 | WLD-IVAN-WORKER-1941 | [Один день рабочей семьи · Зима 1941 года / A working family’s day · Winter 1941](../world/society/drafts/daily-life/worker-household-1941.md) | 0.3.0 | draft | ivan-konyushkov |
 | WLD-IVAN-MEDIA-1941 | [Кто видит и кто показывает · 1941 / Who sees and who screens · 1941](../world/society/drafts/media-and-public-opinion/news-and-private-film-1941.md) | 0.1.1 | draft | ivan-konyushkov |
+| WLD-AY-LABOUR | [Кому предъявляют требования / Who faces the workers’ demands](../world/society/drafts/social-structure/local-conflict.md) | 0.1.0 | draft | alexanderyashin |
 | WORLD-SOCIETY-001 | [Общество повседневность и религия](../world/society/drafts/society-and-daily-life-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-TECHNOLOGY-001 | [Технологии и военная материальная культура](../world/technology/drafts/technology-and-military-culture-v0-1.md) | 0.1.0 | draft | unassigned |
+| WLD-AY-AIRMAIL | [Общеимперская срочная доставка / Imperial express service](../world/technology/drafts/transport-systems/imperial-express.md) | 0.1.0 | draft | alexanderyashin |
 | WLD-AY-ENFORCEMENT | [Кто обеспечивает исполнение имперского закона / Who enforces imperial law](../world/world-bible/drafts/mechanics/imperial-enforcement.md) | 0.1.0 | draft | alexanderyashin |
 | SRC-SPOT-001 | [SPOT 0.1 — импорт исходного состояния проекта](../world/world-bible/drafts/spot-0-1-import.md) | 0.1.0 | draft | unassigned |
 | WORLD-RULES-001 | [Правила мира и фантастические допущения](../world/world-bible/drafts/world-rules-v0-1.md) | 0.1.0 | draft | unassigned |

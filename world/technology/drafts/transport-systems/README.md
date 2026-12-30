@@ -25,7 +25,9 @@ A draft area for ideas, models, sketches, and sources. Document entities and the
 
 [drafts](../README.md) · [canon](../../canon/README.md) · [archive](../../archive/README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Файлы рядом / Files here
+
+- [Общеимперская срочная доставка / Imperial express service](imperial-express.md) — `imperial-express.md`.
 
 ### Подходящие формы / Relevant forms
 
