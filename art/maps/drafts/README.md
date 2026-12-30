@@ -23,7 +23,12 @@
 
 [drafts](README.md) · [canon](../canon/README.md) · [archive](../archive/README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Файлы рядом / Files here
+
+- [world-1911-labels.csv](world-1911-labels.csv) — `world-1911-labels.csv`.
+- [world-1911.csv](world-1911.csv) — `world-1911.csv`.
+- [world-1911.json](world-1911.json) — `world-1911.json`.
+- [Политическая карта мира / Political map of the world · 1911](world-1911.md) — `world-1911.md`.
 
 ### Подходящие формы / Relevant forms
 
