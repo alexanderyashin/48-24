@@ -15,6 +15,7 @@ on:
       - 'products/video-game/drafts/prototypes/inquiry/**'
       - 'products/video-game/drafts/prototypes/cone/**'
       - 'products/video-game/drafts/prototypes/transitions/**'
+      - 'products/video-game/drafts/prototypes/identity/**'
       - '.github/workflows/world.yml'
   push:
     branches: [main]
@@ -30,6 +31,7 @@ on:
       - 'products/video-game/drafts/prototypes/inquiry/**'
       - 'products/video-game/drafts/prototypes/cone/**'
       - 'products/video-game/drafts/prototypes/transitions/**'
+      - 'products/video-game/drafts/prototypes/identity/**'
       - '.github/workflows/world.yml'
 permissions:
   contents: read
@@ -53,6 +55,7 @@ jobs:
           "${node_bin:-node}" --test products/video-game/drafts/prototypes/inquiry/*test.js
           "${node_bin:-node}" --test products/video-game/drafts/prototypes/cone/*test.js
           "${node_bin:-node}" --test products/video-game/drafts/prototypes/transitions/*test.js
+          "${node_bin:-node}" --test products/video-game/drafts/prototypes/identity/*test.js
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: world-flow-map

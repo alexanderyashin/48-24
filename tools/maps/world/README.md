@@ -70,6 +70,14 @@ RU · Для своего смешанного расчёта добавьте �
 
 EN · Add a profile with unique id, name and a list of disjoint region or territory IDs in pools, e.g. `["volga"]`. Nodes outside pools stay detailed. Inventory, targets, rates and compatible capacities add up. External links retain dispatch order, kilometres, limits, lags, seasons and fuel rates. Internal transport becomes instantaneous and free. Pool markers are schematic. Incompatible recipes, overlaps and interventions on removed links fail explicitly. Compare B − A against the same shock on individual nodes when targets still exist. A pooled-only shock requires a separate allocation rule. Each profile has versioned saves. API run, save and history take `?profile=mixed` and default to nodes.
 
+### Идентичность и инвестиции / Identity and investment
+
+[Завод и переправа / Mill and crossing](../../../products/video-game/drafts/prototypes/identity/README.md) · `build/maps/world/identity-1911.html`
+
+RU · Отдельный условный район. Сравнение двух вариантов строительства моста и доступных вложений в производство. Объекты сохраняют свои номера при изменениях. К данным карты опыт ничего не добавляет.
+
+EN · A separate synthetic district. Compare scenarios with and without a bridge, then examine industrial investments. Objects retain their IDs across changes. This trial leaves the map data unchanged.
+
 ### Выделение груза / Shipment custody
 
 [Переходы между уровнями и расчёт 1911–1941 / Transitions and 1911–1941 run](../../../products/video-game/drafts/prototypes/transitions/README.md) · `build/maps/world/horizon-1911-1941.html`
