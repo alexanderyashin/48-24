@@ -2,14 +2,14 @@
 id: WORLD-PHILOSOPHY-001
 title: "SPOT · 48/24 — Эпиграфы и детерминизм истории / Epigraphs and historical determinism"
 status: draft
-version: "0.2.0"
+version: "0.2.1"
 owner: alexanderyashin
 reviewers: []
 updated: "2026-12-30"
 canon_refs: []
 supersedes: []
 source: "PROJECT-BRIEF-2026-12-20, VOL-MYATEZH-1923, STOLYPIN-VOLGA-1909, SRC-AY-PEACE-20261230, SPOT-0.1#section-2"
-ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-20 · редактура и рабочий перевод / editing and draft translation · 2026-12-30 · ChatGPT (Codex) · второй эпиграф и перевод / second epigraph and translation"
+ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-20 · редактура и рабочий перевод / editing and draft translation · 2026-12-30 · ChatGPT (Codex) · второй эпиграф, уточнение условий отсчёта и перевод / second epigraph, revised starting conditions and translation"
 ---
 
 # 48/24
@@ -34,7 +34,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-20 · редактура и р
 
 **Выбор соавторов со слов Александра Яшина, 20 декабря 2026 года.** Первый эпиграф 48/24 заканчивается на третьей строке, точкой после «мятежом». Четвёртая строка остаётся у Волошина. Именно здесь читатель впервые сталкивается с противоречием. Против кого восстать, если сам Бог был мятежом?
 
-**Второй эпиграф выбрал Александр Яшин 30 декабря 2026 года.** Столыпин получил свои двадцать лет. В 1911 году он выжил. Ему ещё предстояло добиться власти, собрать союзников и удержать страну от большой войны. Только тогда начались эти двадцать лет.
+**Второй эпиграф выбрал Александр Яшин 30 декабря 2026 года.** В 1911 году Столыпин выжил. Свои двадцать лет он получил позже, когда добился прочного мира и обрёл власть, достаточную для проведения реформ. В новом варианте Александра Столыпин опирается на банкиров и промышленников, чтобы быстро вывести Россию из войны. Добившись мира, он вместе с ними меняет устройство государства. Вариант неучастия сохранён для сравнения.
 
 К 1941 году выросло поколение, которому этот порядок дал профессию, достаток и повод защищать его. Что заставит такого человека поднять мятеж?
 
@@ -96,7 +96,7 @@ Working translation of the opening of Maximilian Voloshin’s “Rebellion” fr
 
 Pyotr Stolypin, interviewed by Nikolai Garvey, *Volga*, Saratov, 1 October 1909. Working translation.
 
-**Alexander Yashin chose the second epigraph on 30 December 2026.** Stolypin got his twenty years. In 1911 he survived. He still had to secure power, build alliances and keep the country out of a major war. Only then did those twenty years begin.
+**Alexander Yashin chose the second epigraph on 30 December 2026.** Stolypin survived in 1911. His twenty years began later, once he had secured lasting peace and the authority to carry out his reforms. In Alexander’s latest version, Stolypin enlists bankers and industrialists to secure Russia’s swift withdrawal from the war. Once peace is secured, they help him reshape the state. The alternative in which Russia stays out remains available for comparison.
 
 By 1941 a generation had grown up owing its skills, prosperity and reasons to defend the existing order to those years. What would bring someone from that generation to rebel?
 
