@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'world/economy/drafts/resources-and-supply/flow-example.json'
+      - 'world/economy/drafts/resources-and-supply/model-1911.json'
+      - 'tools/tests/test_material.py'
       - 'tools/maps/**'
       - 'art/maps/drafts/atlas/**'
       - '.github/workflows/world.yml'
@@ -12,6 +14,8 @@ on:
     branches: [main]
     paths:
       - 'world/economy/drafts/resources-and-supply/flow-example.json'
+      - 'world/economy/drafts/resources-and-supply/model-1911.json'
+      - 'tools/tests/test_material.py'
       - 'tools/maps/**'
       - 'art/maps/drafts/atlas/**'
       - '.github/workflows/world.yml'
@@ -28,6 +32,7 @@ jobs:
       - name: Build map and check offline engine, local API and SQLite
         run: |
           python3 -S -m tools.maps world
+          python3 -S -m unittest discover -s tools/tests -p test_material.py -v
           node_bin="$(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin/node' | sort -V | tail -n 1)"
           "${node_bin:-node}" --test tools/maps/world/test.js
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

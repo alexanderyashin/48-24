@@ -1,11 +1,13 @@
 """Assemble the portable map and the optional loopback service."""
 
-import hashlib
 import json
+import sqlite3
+from contextlib import closing
 from html import escape
 from pathlib import Path
 
 from ..core import DATA, ROOT, digest, load, safe_output, token
+from .model import compile_models
 
 SOURCE = Path(__file__).parent
 EXAMPLE = ROOT / "world/economy/drafts/resources-and-supply/flow-example.json"
@@ -54,22 +56,37 @@ def build():
         return (SOURCE / file).read_text(encoding="utf-8")
 
     engine = read("flow.js")
-    raw = json.dumps(s, sort_keys=True, ensure_ascii=False)
-    version = hashlib.sha256((expected + raw + engine).encode()).hexdigest()
+    spec = load(EXAMPLE.with_name("model-1911.json"))
+    with closing(sqlite3.connect(":memory:")) as db:
+        models = compile_models(db, spec, s, names, expected, engine)
+        snapshot = db.serialize()
+    version = models["nodes"]["version"]
+    s = models["nodes"].pop("s")
     info = json.dumps(
-        {"s": s, "names": names, "version": version},
+        {
+            "s": s,
+            "names": names,
+            "version": version,
+            "profiles": models,
+            "regions": spec["regions"],
+        },
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", r"\u003c")
     html = (
         read("screen.html")
         .replace("/*CORE*/", engine)
-        .replace("/*CLIENT*/", read("client.js"))
+        .replace("/*CLIENT*/", read("accounts.js") + "\n" + read("client.js"))
         .replace("__LAND__", "".join(map(draw, data["features"])))
         .replace("__SCENARIO__", info)
     )
+    target = folder / "material-1911.sqlite"
+    if target.is_symlink():
+        raise ValueError("Redirected snapshot")
+    target.write_bytes(snapshot)
     for name, value in [
         ("world.html", html),
+        ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),
         ("start.cmd", '@echo off\r\ncd /d "%~dp0"\r\nnode server.cjs\r\npause\r\n'),

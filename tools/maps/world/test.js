@@ -138,19 +138,38 @@ test("portable build and local API agree, stored balances survive restart", asyn
         body: JSON.stringify({ changes, label: "Example" }),
       });
     const raw = await (await send("run")).json();
+    const expected = compile(bundle.s).run([q], false);
     assert.deepEqual(
       raw,
       JSON.parse(
-        JSON.stringify(m.run([q], false), (_, v) =>
+        JSON.stringify(expected, (_, v) =>
           v instanceof Float64Array ? Array.from(v) : v,
         ),
       ),
     );
     assert.equal((await send("save", [{ ...q, id: "" }])).status, 400);
     assert.equal((await send("save")).status, 201);
+    const plan = bundle.profiles.mixed;
+    const saved = await send("save?profile=mixed");
+    assert.equal(saved.status, 201);
+    assert.equal((await send("run?profile=unknown")).status, 400);
+    assert.equal(
+      (
+        await send("run?profile=mixed", [
+          { ...q, kind: "route", id: "kzn-nng" },
+        ])
+      ).status,
+      400,
+    );
+    const result = await (await send("run?profile=mixed")).json();
+    same(sum(result.gaps), sum(compile(plan.s).run([q], false).gaps));
     await stop();
     url = await start();
     const entries = await (await fetch(url + "history")).json();
+    const other = await (await fetch(url + "history?profile=mixed")).json();
+    assert.equal(other.length, 1);
+    assert.equal(other[0].version, plan.version);
+    assert.notEqual(other[0].version, entries[0].version);
     assert.equal(entries.length, 1);
     assert.deepEqual(entries[0].changes, [q]);
     const db = new (require("node:sqlite").DatabaseSync)(file, {
@@ -158,15 +177,76 @@ test("portable build and local API agree, stored balances survive restart", asyn
     });
     try {
       const row = db
-        .prepare("SELECT count(*) AS n,sum(unmet_t) AS lost FROM balances")
+        .prepare(
+          "SELECT count(*) AS n,sum(unmet_t) AS lost FROM balances WHERE scenario=1",
+        )
         .get();
       assert.equal(row.n, m.K);
-      same(row.lost, sum(b.gaps));
+      same(row.lost, sum(expected.gaps));
     } finally {
       db.close();
     }
   } finally {
     if (server?.listening) await stop();
     fs.rmSync(dir, { recursive: true });
+  }
+});
+const accounts = require("./accounts");
+const bundle = JSON.parse(
+  fs
+    .readFileSync(
+      path.resolve(__dirname, "../../../build/maps/world/world.html"),
+      "utf8",
+    )
+    .split('<script type="application/json" id="source">')[1]
+    .split("</script>")[0],
+);
+test("annual perimeter uses arrivals and departures across its boundary only", () => {
+  assert.deepEqual(bundle, require("../../../build/maps/world/networks.json"));
+  for (const profile of Object.values(bundle.profiles)) {
+    const data = profile.s ?? bundle.s,
+      model = compile(data);
+    const result = model.run([q], false);
+    const world = accounts.balances(
+      data,
+      model,
+      result,
+      data.nodes.map((n, i) => i),
+    );
+    for (const [k, row] of world.entries()) {
+      same(row.imports, 0);
+      same(row.exports, 0);
+      same(row.error, 0);
+      same(
+        row.internalTransit,
+        sum(result.stats.transit.filter((v, j) => j % model.G === k)),
+      );
+    }
+    for (const indices of Object.values(model.groups)) {
+      const rows = accounts.balances(data, model, result, indices);
+      for (const row of rows) same(row.error, 0);
+    }
+    const months = accounts.monthly(data.start, model.run([], false), result);
+    assert.equal(months.length, 12);
+    same(sum(months.map((row) => row[2])), sum(result.gaps));
+    same(sum(months.map((row) => row[5])), sum(result.machines));
+  }
+});
+test("pooling is a new calculation and internal route closures cannot leak through", () => {
+  const mixed = compile(bundle.profiles.mixed.s),
+    coarse = compile(bundle.profiles.territories.s);
+  assert.throws(() =>
+    mixed.run([{ ...q, kind: "route", id: "kzn-nng" }], false),
+  );
+  assert.throws(() => coarse.run([{ ...q, id: "odessa" }], false));
+  const impact = (m) =>
+    sum(m.run([q], false).gaps) - sum(m.run([], false).gaps);
+  const detailed = compile(bundle.s);
+  if (JSON.stringify(bundle.s) === JSON.stringify(s)) {
+    same(impact(mixed), impact(detailed));
+    assert.ok(Math.abs(impact(coarse) - impact(detailed)) > 1);
+  } else {
+    for (const mode of [mixed, coarse, detailed])
+      assert.ok(Number.isFinite(impact(mode)));
   }
 });

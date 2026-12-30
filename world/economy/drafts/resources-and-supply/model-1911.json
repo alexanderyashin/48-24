@@ -1,0 +1,28 @@
+{
+  "edition": "material-1911-v1",
+  "from": "1911-01-01",
+  "until": "1912-01-01",
+  "fixture": "world-demo-01",
+  "goods": [
+    ["grain", "food", "Зерно"],
+    ["coal", "fuel", "Уголь"],
+    ["ore", "minerals", "Руда"],
+    ["steel", "materials", "Сталь"],
+    ["machinery", "equipment", "Машины"]
+  ],
+  "regions": [
+    {"id":"volga", "area":"RUS", "name":"Волга", "members":["nng","kzn"]}
+  ],
+  "profiles": [
+    {"id":"nodes","name":"По узлам","pools":[]},
+    {"id":"mixed","name":"Смешанный","pools":["volga"]},
+    {"id":"territories","name":"По территориям","pools":"territories"}
+  ],
+  "sources": [
+    ["demo","synthetic","flow-example.json · 48/24 #25"],
+    ["plan","assumption","model-1911.json · test grouping"],
+    ["atlas","geometry","ART-MAP-WORLD-1911 · 1911-01-01"]
+  ],
+  "controls": [],
+  "overrides": []
+}

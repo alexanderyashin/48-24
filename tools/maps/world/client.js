@@ -1,6 +1,10 @@
 "use strict";
 const $ = (k) => document.getElementById(k),
-  { s, names, version } = JSON.parse($("source").textContent),
+  bundle = JSON.parse($("source").textContent),
+  { names, profiles } = bundle;
+let active = "nodes",
+  s = bundle.s,
+  version = bundle.version,
   M = Flow.compile(s),
   G = M.G;
 const online =
@@ -8,11 +12,12 @@ const online =
   location.hostname === "127.0.0.1" &&
   window.localService === true;
 const num = (n, d = 1) =>
-    Number(n).toLocaleString("ru-RU", { maximumFractionDigits: d }),
+    Number(Math.abs(n) < 1e-8 ? 0 : n).toLocaleString("ru-RU", {
+      maximumFractionDigits: d,
+    }),
   diff = (n) =>
     (n > 0.00001 ? "+" : "") + num(Math.abs(n) < 0.00001 ? 0 : n, 2);
 const sum = (a) => a.reduce((x, v) => x + v, 0),
-  all = s.nodes.map((_, i) => i),
   subtotal = (a, ix = all, g = -1) =>
     ix.reduce(
       (v, i) => v + (g < 0 ? sum(a.slice(i * G, (i + 1) * G)) : a[i * G + g]),
@@ -38,7 +43,10 @@ const presets = [
   ["demand", "spb", 0, 1.5],
   ["plant", "ruhr", 4, 0],
 ];
-const base = M.run([], false);
+let base = M.run([], false),
+  all = s.nodes.map((_, i) => i);
+const reference = { model: M, base };
+
 const views = {
   world: [0, 0, 1200, 510],
   eu: [531, 35, 300, 127.5],
@@ -129,7 +137,7 @@ function describe(q) {
 }
 async function request(url, body) {
   const res = await fetch(
-    "/api/" + url,
+    "/api/" + url + "?profile=" + encodeURIComponent(active),
     body
       ? {
           method: "POST",
@@ -152,6 +160,9 @@ function run() {
   clearTimeout(wait);
   const id = ++seq;
   $("status").textContent = "";
+  $("bias").textContent = "";
+  $("compare").disabled = true;
+
   try {
     const q = draft(),
       changes = q.factor === 1 ? [...pinned] : [...pinned, q];
@@ -177,6 +188,7 @@ function run() {
       current = result;
       valid = changes;
       exporting(true);
+      $("compare").disabled = false;
       $("runtime").textContent =
         (online ? "Запрос и расчёт · " : "Расчёт · ") +
         num(performance.now() - start) +
@@ -321,7 +333,7 @@ function map() {
           { tyne: -6, spb: -9, kzn: 12, nng: 12, halifax: -6, lehavre: 13 }[
             n.id
           ] || -5;
-      return `<g transform="translate(${x} ${y}) scale(${scale})"><circle data-city="${n.id}" style="cursor:pointer" r="${bold ? 5.8 : 3.9}" fill="${bold ? "#152c32" : "#345464"}" stroke="white" stroke-width="1.5"><title>${esc(n.name)}</title></circle>${labels[view].includes(n.id) ? `<text x="${dx}" y="${dy}" font-size="14" text-anchor="${dx < 0 ? "end" : "start"}">${esc(n.name)}</text>` : ""}</g>`;
+      return `<g transform="translate(${x} ${y}) scale(${scale})"><circle data-city="${n.id}" style="cursor:pointer" r="${bold ? 5.8 : 3.9}" fill="${bold ? "#152c32" : "#345464"}" stroke="white" stroke-width="1.5"><title>${esc(n.name)}</title></circle>${labels[view].includes(n.id) || profiles[active].members[n.id].length > 1 ? `<text x="${dx}" y="${dy}" font-size="14" text-anchor="${dx < 0 ? "end" : "start"}">${esc(n.name)}</text>` : ""}</g>`;
     })
     .join("");
   const ix = M.groups[focus];
@@ -381,7 +393,50 @@ function chart() {
 function ledger() {
   const g = +$("filter").value;
   let header, rows;
-  if (sheet === "route") {
+  if (sheet === "balance") {
+    header = [
+      "Товар, т",
+      "Начало",
+      "Приток",
+      "Выпуск",
+      "Ввоз",
+      "В производство",
+      "Потреблено",
+      "Топливо",
+      "Вывоз",
+      "Конец",
+      "Внутри в пути",
+      "Невязка",
+    ];
+    const id = $("scope").value;
+    rows = Accounts.balances(s, M, current, perimeters.get(id)).map((r) => ({
+      v: [
+        r.name,
+        r.opening,
+        r.feed,
+        r.output,
+        r.imports,
+        r.inputs,
+        r.used,
+        r.burn,
+        r.exports,
+        r.stock,
+        r.internalTransit,
+        r.error,
+      ],
+    }));
+  } else if (sheet === "month") {
+    header = [
+      "Месяц",
+      "Дефицит А, т",
+      "Дефицит Б, т",
+      "Δ дефицита, т",
+      "Машины А, т",
+      "Машины Б, т",
+      "Δ выпуска машин, т",
+    ];
+    rows = Accounts.monthly(s.start, base, current).map((v) => ({ v }));
+  } else if (sheet === "route") {
     header = [
       "Маршрут",
       "Км",
@@ -439,7 +494,10 @@ function ledger() {
       };
     });
   }
-  rows.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+  $("scope").hidden = sheet !== "balance";
+  $("filter").hidden = ["good", "month", "balance"].includes(sheet);
+  if (!["month", "balance"].includes(sheet))
+    rows.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
   $("filter").disabled = sheet === "good";
   $("ledger").innerHTML =
     "<table><thead><tr>" +
@@ -479,6 +537,12 @@ function ledger() {
     " Фильтр товара действует на таблицу. Максимальная невязка баланса " +
     current.worst.toExponential(1) +
     " т.";
+  if (sheet === "balance")
+    $("comment").textContent =
+      "Баланс Б за год по моделируемым узлам. Ввоз учитывается при прибытии, вывоз при отправке. Грузы между узлами внутри границы учитываются отдельно до прибытия. Значения округлены после проверки.";
+  if (sheet === "month")
+    $("comment").textContent =
+      "Сеть целиком · суммы за календарный месяц по суточным расчётам. А — база, Б — гипотеза.";
   return [header, ...rows.map((r) => r.v)];
 }
 function paint() {
@@ -496,33 +560,38 @@ function save(name, bytes, mime = "application/json") {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 function pack() {
-  return { version, changes: valid };
+  return { version, profile: active, changes: valid };
 }
 function apply(input) {
-  if (input.version !== version)
+  const key = input.profile ?? "nodes";
+  if (!Object.hasOwn(profiles, key) || input.version !== profiles[key].version)
     throw Error("Версия исходных данных отличается");
-  M.run(input.changes, false);
+  if (!Array.isArray(input.changes)) throw Error("Не заданы изменения");
+
   if (
     !input.changes.every(
       (r) => typeof r.kind === "string" && typeof r.id === "string",
     )
   )
     throw Error("Неверные параметры");
-  pinned = input.changes;
-  neutral();
+  switchScale(key, input.changes);
 }
 function neutral() {
   $("factor").value = $("slider").value = 100;
   run();
 }
 async function historyList() {
+  const key = active;
+  let loaded;
   try {
-    records = online
+    loaded = online
       ? await request("history")
       : JSON.parse(localStorage.getItem("4824:" + version) || "[]");
   } catch {
-    records = [];
+    loaded = [];
   }
+  if (active !== key) return;
+  records = loaded.map((r) => ({ ...r, profile: key }));
   choices(
     $("saved"),
     [["", "Открыть вариант"], ...records.map((r, i) => [i, r.label])],
@@ -531,6 +600,7 @@ async function historyList() {
 }
 $("store").onclick = async () => {
   try {
+    const key = active;
     const label =
       "Вариант " +
       new Date().toLocaleTimeString("ru-RU") +
@@ -543,6 +613,7 @@ $("store").onclick = async () => {
         "4824:" + version,
         JSON.stringify([{ label, ...pack() }, ...records].slice(0, 40)),
       );
+    if (key !== active) return;
     await historyList();
     $("saved").value = "0";
     $("store").textContent = "Сохранено";
@@ -571,7 +642,12 @@ $("file").onchange = async (e) => {
 };
 $("csv").onclick = () =>
   save(
-    "48-24-" + sheet + ".csv",
+    "48-24-" +
+      active +
+      "-" +
+      sheet +
+      (sheet === "balance" ? "-" + ($("scope").value || "world") : "") +
+      ".csv",
     "\uFEFF" +
       ledger()
         .map((r) =>
@@ -679,5 +755,136 @@ choices(
   [[-1, "Все товары"], ...s.goods.map((g, i) => [i, g])],
   -1,
 );
+
+let perimeters;
+function scopes() {
+  const prev = $("scope").value;
+  perimeters = new Map([["", all], ...Object.entries(M.groups)]);
+  const labels = [
+    ["", "Вся сеть"],
+    ...Object.keys(M.groups).map((id) => [id, names[id]]),
+  ];
+  for (const area of bundle.regions) {
+    const members = new Set(area.members);
+    const covered = all.filter((i) =>
+      profiles[active].members[s.nodes[i].id].every((n) => members.has(n)),
+    );
+    if (covered.length) {
+      perimeters.set(area.id, covered);
+      labels.push([area.id, "Регион · " + area.name]);
+    }
+  }
+  for (const i of all) {
+    const n = s.nodes[i];
+    if (!perimeters.has(n.id)) {
+      perimeters.set(n.id, [i]);
+      labels.push([n.id, "Узел · " + n.name]);
+    }
+  }
+  choices($("scope"), labels, prev);
+}
+function badges() {
+  scopes();
+  const p = profiles[active];
+  $("coverage").textContent =
+    Object.keys(M.groups).length +
+    " из " +
+    Object.keys(names).length +
+    " территорий с данными";
+  $("network").textContent =
+    M.N +
+    " расчётных узлов · " +
+    M.E +
+    " линий · исключено внутренних линий " +
+    p.omitted.length;
+  const merged = Object.entries(p.members)
+    .filter(([, v]) => v.length > 1)
+    .map(([id, leaves]) =>
+      leaves
+        .map((x) => bundle.s.nodes[reference.model.ids.get(x)].name)
+        .join(" + "),
+    );
+  $("assumption").textContent = merged.length
+    ? "Общий склад без внутренних перевозок · " + merged.join(" / ")
+    : "Каждый узел хранит запасы отдельно. Сводка по территориям сохраняет внутренние перевозки.";
+  $("checkScale").hidden = active === "nodes";
+  for (const button of $("profiles").children) {
+    button.classList.toggle("on", button.dataset.scale === active);
+    button.setAttribute("aria-pressed", button.dataset.scale === active);
+  }
+  for (const button of document.querySelectorAll("[data-test]")) {
+    const [kind, id] = presets[+button.dataset.test];
+    button.disabled = !(kind === "route" ? M.edges : M.ids).has(id);
+    button.title = button.disabled ? "Нужна более подробная сеть" : "";
+  }
+}
+function switchScale(key, changes, preview = null) {
+  const next = profiles[key];
+  const data = next.s ?? bundle.s;
+  const model = key === "nodes" ? reference.model : Flow.compile(data);
+  // Never silently spread a local intervention to a larger area.
+  try {
+    model.run(preview ? [...changes, preview] : changes, false);
+  } catch {
+    throw Error(
+      "Параметры недоступны на этом уровне. Сохраните вариант и сбросьте изменения перед переходом.",
+    );
+  }
+  active = key;
+  s = data;
+  M = model;
+  version = next.version;
+  all = s.nodes.map((_, i) => i);
+  base = key === "nodes" ? reference.base : M.run([], false);
+  pinned = changes.slice();
+  $("kind").value = preview?.kind ?? "supply";
+  fields(preview?.id, preview?.item);
+  $("from").value = baselineDay(preview?.from ?? 0);
+  $("to").value = baselineDay(preview?.to ?? M.D - 1);
+  $("slider").value = $("factor").value = preview
+    ? Math.round(preview.factor * 100)
+    : 100;
+  badges();
+  records = [];
+  historyList();
+  run();
+}
+$("compare").onclick = () => {
+  try {
+    const detailed = reference.model.run(valid, false);
+    const gap = sum(current.gaps) - sum(base.gaps);
+    const exact = sum(detailed.gaps) - sum(reference.base.gaps);
+    $("bias").textContent =
+      "Изменение дефицита по узлам " +
+      diff(exact) +
+      " т · здесь " +
+      diff(gap) +
+      " т · расхождение " +
+      diff(gap - exact) +
+      " т. Разница исходных дефицитов " +
+      diff(sum(base.gaps) - sum(reference.base.gaps)) +
+      " т.";
+  } catch {
+    $("bias").textContent =
+      "Изменение относится к общей группе. Для сравнения задайте его по отдельным узлам.";
+  }
+};
+for (const [key, p] of Object.entries(profiles)) {
+  const b = document.createElement("button");
+  b.textContent = p.name;
+  b.dataset.scale = key;
+  b.onclick = () => {
+    if (key === active) return;
+    try {
+      const q = draft();
+      switchScale(key, pinned, q.factor === 1 ? null : q);
+    } catch (e) {
+      $("status").textContent = e.message;
+    }
+  };
+  $("profiles").append(b);
+}
+$("scope").onchange = ledger;
+badges();
 preset(0);
 historyList();
