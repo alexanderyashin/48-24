@@ -1,0 +1,419 @@
+kind,id,parent,ru,en,unit,inputs,outputs,context
+material,farm,,Сельское хозяйство,Agriculture,,,,agriculture
+material,grain,farm,Зерно,Grain,t,,,crops
+material,wheat,grain,Пшеница,Wheat,t,,,crops
+material,rye,grain,Рожь,Rye,t,,,crops
+material,barley,grain,Ячмень,Barley,t,,,crops
+material,oat,grain,Овёс,Oats,t,,,crops
+material,maize,grain,Кукуруза,Maize,t,,,crops
+material,rice,grain,Рис-сырец,Paddy rice,t,,,crops
+material,millet,grain,Просо,Millet,t,,,crops
+material,buckwheat,grain,Гречиха,Buckwheat,t,,,crops
+material,field,farm,Полевые и садовые культуры,Field and garden crops,t,,,crops
+material,potato,field,Картофель,Potatoes,t,,,crops
+material,beet,field,Сахарная свёкла,Sugar beet,t,,,crops
+material,cane,field,Сахарный тростник,Sugar cane,t,,,crops
+material,pea,field,Горох,Peas,t,,,crops
+material,beans,field,Фасоль,Beans,t,,,crops
+material,sunflower,field,Подсолнечник в семенах,Sunflower seed,t,,,crops
+material,linseed,field,Семена льна,Linseed,t,,,crops
+material,fruit,field,Свежие фрукты,Fresh fruit,t,,,crops
+material,grapes,field,Виноград,Grapes,t,,,crops
+material,hop,field,Хмель,Hops,t,,,crops
+material,tea-leaf,field,Чайный лист,Tea leaf,t,,,crops
+material,coffee,field,Зелёный кофе,Green coffee,t,,,crops
+material,cocoa,field,Какао-бобы,Cocoa beans,t,,,crops
+material,tobacco,field,Табачный лист,Tobacco leaf,t,,,crops
+material,fodder,farm,Корма,Fodder,t,,,crops
+material,hay,fodder,Сено,Hay,t,,,agriculture
+material,straw,fodder,Солома,Straw,t,,,agriculture
+material,cake,fodder,Жмых,Oilcake,t,,,agriculture
+material,bran,fodder,Отруби,Bran,t,,,agriculture
+material,livestock,farm,Скот и птица,Livestock and poultry,head,,,agriculture
+material,cattle,livestock,Крупный рогатый скот,Cattle,head,,,agriculture
+material,sheep,livestock,Овцы,Sheep,head,,,agriculture
+material,pigs,livestock,Свиньи,Pigs,head,,,agriculture
+material,horses,livestock,Лошади,Horses,head,,,agriculture
+material,poultry,livestock,Домашняя птица,Poultry,head,,,agriculture
+material,animal,farm,Животное сырьё и улов,Animal produce and catch,,,,agriculture
+material,milk,animal,Сырое молоко,Raw milk,t,,,agriculture
+material,egg,animal,Яйца,Eggs,pc,,,agriculture
+material,fish,animal,Свежая рыба,Fresh fish,t,,,industries
+material,hide,animal,Сырые шкуры,Raw hides,t,,,agriculture
+material,tallow,animal,Животный жир,Tallow,t,,,agriculture
+material,food,,Продовольствие,Food products,t,,,trade
+material,mill,food,Мука и крупа,Flour and groats,t,,,trade
+material,flour,mill,Пшеничная мука,Wheat flour,t,,,flour
+material,rye-flour,mill,Ржаная мука,Rye flour,t,,,trade
+material,groats,mill,Крупа,Groats,t,,,trade
+material,milled-rice,mill,Шлифованный рис,Milled rice,t,,,trade
+material,provisions,food,Продукты питания,Provisions,t,,,trade
+material,bread,provisions,Хлеб,Bread,t,,,trade
+material,biscuit,provisions,Сухари,Ship biscuits,t,,,trade
+material,meat,provisions,Мясо,Meat,t,,,trade
+material,canned,provisions,Мясные консервы,Canned meat,t,,,trade
+material,saltfish,provisions,Солёная рыба,Salted fish,t,,,trade
+material,butter,provisions,Масло сливочное,Butter,t,,,trade
+material,cheese,provisions,Сыр,Cheese,t,,,trade
+material,sugar,provisions,Сахар,Sugar,t,,,trade
+material,oilseed,provisions,Масло растительное,Vegetable oil,t,,,trade
+material,starch,provisions,Крахмал,Starch,t,,,trade
+material,salt,provisions,Поваренная соль,Salt,t,,,trade
+material,tea,provisions,Чай,Tea,t,,,trade
+material,forest,,Лес и древесные материалы,Forestry and wood,,,,industries
+material,log,forest,Лесоматериалы круглые,Roundwood,m3,,,industries
+material,pine,log,Сосновый круглый лес,Pine logs,m3,,,industries
+material,oak,log,Дубовый круглый лес,Oak logs,m3,,,industries
+material,pulpwood,log,Балансы для целлюлозы,Pulpwood,m3,,,industries
+material,timber,forest,Пиломатериалы,Sawn timber,,,,industries
+material,board,timber,Доски,Boards,m3,,,industries
+material,beam,timber,Брус,Beams,m3,,,industries
+material,sleeper,timber,Деревянные шпалы,Wooden sleepers,pc,,,industries
+material,ply,timber,Фанера,Plywood,m3,,,industries
+material,sawdust,timber,Опилки,Sawdust,t,,,industries
+material,paper,forest,Бумажная продукция,Paper products,t,,,industries
+material,pulp,paper,Древесная масса,Wood pulp,t,,,industries
+material,sheetpaper,paper,Бумага,Paper,t,,,industries
+material,cardboard,paper,Картон,Paperboard,t,,,industries
+material,energy,,Топливо и энергия,Fuels and energy,,,,mines
+material,coal,energy,Уголь,Coal,t,,,mines
+material,anthracite,coal,Антрацит,Anthracite,t,,,mines
+material,hardcoal,coal,Каменный уголь битуминозный,Bituminous coal,t,,,mines
+material,steamcoal,hardcoal,Энергетический уголь,Steam coal,t,,,mines
+material,cokingcoal,hardcoal,Коксующийся уголь,Coking coal,t,,,mines
+material,lignite,coal,Бурый уголь,Lignite,t,,,mines
+material,solid,energy,Прочее твёрдое топливо,Other solid fuels,,,,mines
+material,coke,solid,Кокс,Coke,t,,,coke
+material,metcoke,coke,Доменный кокс,Blast-furnace coke,t,,,coke
+material,gascoke,coke,Газовый кокс,Gas coke,t,,,mines
+material,peat,solid,Торф,Peat,t,,,mines
+material,firewood,solid,Дрова,Firewood,m3,,,mines
+material,charcoal,solid,Древесный уголь,Charcoal,t,,,mines
+material,briquette,solid,Топливные брикеты,Fuel briquettes,t,,,mines
+material,petroleum,energy,Нефть и нефтепродукты,Petroleum products,t,,,petroleum
+material,crude,petroleum,Сырая нефть,Crude oil,t,,,petroleum
+material,kerosene,petroleum,Керосин,Kerosene,t,,,petroleum
+material,petrol,petroleum,Бензин,Petrol,t,,,petroleum
+material,mazut,petroleum,Мазут,Residual fuel oil,t,,,petroleum
+material,lube,petroleum,Смазочные масла,Lubricants,t,,,petroleum
+material,paraffin,petroleum,Парафин,Paraffin wax,t,,,petroleum
+material,utility,energy,Энергоносители и вода,Utilities,,,,industries
+material,gas,utility,Природный газ,Natural gas,m3,,,mines
+material,towngas,utility,Светильный газ,Town gas,m3,,,mines
+material,power,utility,Электроэнергия,Electricity,kWh,,,industries
+material,steam,utility,Технологический пар,Process steam,t,,,industries
+material,water,utility,Техническая вода,Industrial water,m3,,,industries
+material,mineral,,Минеральное сырьё,Mineral resources,t,,,mines
+material,ore,mineral,Руда,Ore,t,,,mines
+material,ironore,ore,Железная руда,Iron ore,t,,,mines
+material,magnetite,ironore,Магнетитовая руда,Magnetite ore,t,,,mines
+material,hematite,ironore,Гематитовая руда,Hematite ore,t,,,mines
+material,manganese,ore,Марганцевая руда,Manganese ore,t,,,mines
+material,cuore,ore,Медная руда,Copper ore,t,,,mines
+material,pbore,ore,Свинцовая руда,Lead ore,t,,,mines
+material,znore,ore,Цинковая руда,Zinc ore,t,,,mines
+material,tinore,ore,Оловянная руда,Tin ore,t,,,mines
+material,bauxite,ore,Бокситы,Bauxite,t,,,mines
+material,goldore,ore,Золотосодержащая руда,Gold ore,t,,,mines
+material,stone,mineral,Камень и нерудное сырьё,Quarry materials,t,,,mines
+material,limestone,stone,Известняк,Limestone,t,,,mines
+material,dolomite,stone,Доломит,Dolomite,t,,,mines
+material,chalk,stone,Мел,Chalk,t,,,mines
+material,gypsum,stone,Гипс,Gypsum,t,,,mines
+material,sand,stone,Песок,Sand,t,,,mines
+material,gravel,stone,Гравий,Gravel,t,,,mines
+material,clay,stone,Глина,Clay,t,,,mines
+material,kaolin,stone,Каолин,Kaolin,t,,,mines
+material,granite,stone,Гранит,Granite,t,,,mines
+material,minsalts,mineral,Соли и удобрительные руды,Salts and fertilizer minerals,t,,,mines
+material,rocksalt,minsalts,Каменная соль,Rock salt,t,,,mines
+material,potash,minsalts,Калийные соли,Potash salts,t,,,mines
+material,phosphate,minsalts,Фосфориты,Phosphate rock,t,,,mines
+material,sulphur,minsalts,Сера,Sulphur,t,,,mines
+material,metal,,Металлы и металлопродукция,Metals and metal products,,,,iron
+material,iron,metal,Чугун и железо,Pig and wrought iron,t,,,iron
+material,pig,iron,Чугун,Pig iron,t,,,iron
+material,foundrypig,pig,Литейный чугун,Foundry pig iron,t,,,iron
+material,forgepig,pig,Передельный чугун,Steelmaking pig iron,t,,,iron
+material,wrought,iron,Сварочное железо,Wrought iron,t,,,iron
+material,scrap,iron,Черный лом,Ferrous scrap,t,,,iron
+material,steel,metal,Сталь,Steel,t,,,iron
+material,carbon,steel,Углеродистая сталь,Carbon steel,t,,,iron
+material,mild,carbon,Мягкая сталь,Mild steel,t,,,iron
+material,tool,carbon,Углеродистая инструментальная сталь,Carbon tool steel,t,,,iron
+material,alloy,steel,Легированная сталь,Alloy steel,t,,,iron
+material,nickelsteel,alloy,Никелевая сталь,Nickel steel,t,,,iron
+material,chromesteel,alloy,Хромистая сталь,Chromium steel,t,,,iron
+material,rolled,metal,Прокат и проволока,Rolled products and wire,t,,,iron
+material,rail,rolled,Рельсы,Rails,t,,,iron
+material,plate,rolled,Толстый лист,Plate,t,,,iron
+material,sheet,rolled,Тонкий лист,Sheet,t,,,iron
+material,bar,rolled,Сортовой прокат,Merchant bars,t,,,iron
+material,wire,rolled,Проволока стальная,Steel wire,t,,,iron
+material,pipe,rolled,Трубы стальные,Steel tubes,t,,,iron
+material,nonferrous,metal,Цветные и драгоценные металлы,Nonferrous and precious metals,,,,iron
+material,copper,nonferrous,Медь,Copper,t,,,iron
+material,zinc,nonferrous,Цинк,Zinc,t,,,iron
+material,lead,nonferrous,Свинец,Lead,t,,,iron
+material,tin,nonferrous,Олово,Tin,t,,,iron
+material,aluminium,nonferrous,Алюминий,Aluminium,t,,,iron
+material,brass,nonferrous,Латунь,Brass,t,,,iron
+material,bronze,nonferrous,Бронза,Bronze,t,,,iron
+material,gold,nonferrous,Золото,Gold,kg,,,iron
+material,silver,nonferrous,Серебро,Silver,kg,,,iron
+material,building,,Строительные материалы,Construction materials,,,,industries
+material,bind,building,Связующие и смеси,Binders and mixes,,,,industries
+material,lime,bind,Известь,Lime,t,,,industries
+material,cement,bind,Цемент,Cement,t,,,industries
+material,concrete,bind,Бетон,Concrete,m3,,,industries
+material,ceramic,building,Керамика и стекло,Ceramics and glass,,,,industries
+material,brick,ceramic,Кирпич,Bricks,pc,,,industries
+material,tile,ceramic,Черепица,Roof tiles,pc,,,industries
+material,firebrick,ceramic,Огнеупорный кирпич,Firebricks,pc,,,industries
+material,glass,ceramic,Стекло оконное,Window glass,m2,,,glazing
+material,bottle,ceramic,Стеклянные бутылки,Glass bottles,pc,,,industries
+material,chem,,Химическая продукция и каучук,Chemicals and rubber,,,,industries
+material,basic,chem,Промышленная химия,Industrial chemicals,t,,,industries
+material,soda,basic,Кальцинированная сода,Soda ash,t,,,industries
+material,soap,basic,Мыло,Soap,t,,,industries
+material,fert,basic,Удобрения минеральные,Mineral fertilizers,t,,,industries
+material,dye,basic,Красители,Dyes,t,,,industries
+material,paint,basic,Краски,Paints,t,,,industries
+material,tar,basic,Каменноугольная смола,Coal tar,t,,,industries
+material,elastic,chem,Каучук и резина,Rubber products,,,,industries
+material,latex,elastic,Латекс,Latex,t,,,industries
+material,rubber,elastic,Каучук натуральный,Natural rubber,t,,,industries
+material,rubbersheet,elastic,Листовая резина,Sheet rubber,t,,,industries
+material,tyre,elastic,Шины,Tyres,pc,,,industries
+material,textile,,Текстиль и кожа,Textiles and leather,,,,spinning
+material,fibre,textile,Волокно и сырьё,Fibres and raw materials,t,,,spinning
+material,seedcotton,fibre,Хлопок-сырец,Seed cotton,t,,,cotton
+material,cotton,fibre,Хлопковое волокно,Cotton lint,t,,,cotton
+material,flax,fibre,Льноволокно,Flax fibre,t,,,spinning
+material,jute,fibre,Джут,Jute,t,,,spinning
+material,hemp,fibre,Пенька,Hemp,t,,,spinning
+material,wool,fibre,Шерсть,Wool,t,,,spinning
+material,silk,fibre,Шёлк-сырец,Raw silk,t,,,spinning
+material,yarn,textile,Нити и пряжа,Yarns,t,,,spinning
+material,cottonyarn,yarn,Хлопчатобумажная пряжа,Cotton yarn,t,,,cotton
+material,woolyarn,yarn,Шерстяная пряжа,Wool yarn,t,,,spinning
+material,linenyarn,yarn,Льняная пряжа,Linen yarn,t,,,spinning
+material,rope,yarn,Канаты,Rope,t,,,spinning
+material,cloth,textile,Ткани,Fabrics,m2,,,spinning
+material,calico,cloth,Миткаль,Calico,m2,,,spinning
+material,woolcloth,cloth,Сукно,Wool cloth,m2,,,spinning
+material,linen,cloth,Полотно льняное,Linen cloth,m2,,,spinning
+material,canvas,cloth,Парусина,Canvas,m2,,,spinning
+material,bagging,cloth,Мешковина,Sacking,m2,,,spinning
+material,wear,textile,Одежда и кожа,Apparel and leather,,,,spinning
+material,leather,wear,Кожа выделанная,Leather,t,,,industries
+material,boots,wear,Сапоги,Boots,pair,,,spinning
+material,shirt,wear,Рубашки,Shirts,pc,,,spinning
+material,coat,wear,Пальто,Coats,pc,,,spinning
+material,machinery,,Машины и оборудование,Machinery,t,,,industries
+material,engine,machinery,Силовые машины,Prime movers,t,,,industries
+material,steamengine,engine,Паровые машины,Steam engines,t,,,industries
+material,turbine,engine,Паровые турбины,Steam turbines,t,,,turbine
+material,diesel,engine,Дизельные двигатели,Diesel engines,t,,,industries
+material,motor,engine,Электродвигатели,Electric motors,t,,,industries
+material,works,machinery,Заводское оборудование,Industrial equipment,t,,,industries
+material,lathe,works,Токарные станки,Lathes,t,,,industries
+material,press,works,Прессы,Presses,t,,,industries
+material,loom,works,Ткацкие станки,Looms,t,,,industries
+material,boiler,works,Котлы,Boilers,t,,,industries
+material,pump,works,Насосы,Pumps,t,,,industries
+material,generator,works,Генераторы,Generators,t,,,industries
+material,agtools,machinery,Сельхозорудия,Farm implements,t,,,industries
+material,plough,agtools,Плуги,Ploughs,t,,,industries
+material,thresher,agtools,Молотилки,Threshers,t,,,industries
+material,reaper,agtools,Жатки,Reapers,t,,,industries
+material,vehicle,,Транспортные средства,Transport equipment,pc,,,industries
+material,train,vehicle,Подвижной состав,Rolling stock,pc,,,industries
+material,locomotive,train,Паровозы,Steam locomotives,pc,,,industries
+material,wagon,train,Грузовые вагоны,Freight wagons,pc,,,industries
+material,coach,train,Пассажирские вагоны,Passenger coaches,pc,,,industries
+material,ship,vehicle,Суда,Vessels,pc,,,industries
+material,barge,ship,Баржи,Barges,pc,,,industries
+material,steamer,ship,Пароходы,Steamships,pc,,,industries
+material,tug,ship,Буксиры,Tugs,pc,,,industries
+material,road,vehicle,Сухопутный транспорт,Road vehicles,pc,,,industries
+material,cart,road,Повозки,Carts,pc,,,industries
+material,car,road,Автомобили,Motor cars,pc,,,industries
+material,lorry,road,Грузовики,Motor lorries,pc,,,industries
+material,bicycle,road,Велосипеды,Bicycles,pc,,,industries
+material,air,vehicle,Воздушный транспорт,Aircraft,pc,,,industries
+material,airship,air,Дирижабли,Airships,pc,,,air
+material,plane,air,Аэропланы,Aeroplanes,pc,,,industries
+material,recovery,,Побочные продукты и возвраты,Co-products and returns,t,,,industries
+material,secondary,recovery,Вторичное сырьё,Secondary resources,t,,,industries
+material,slag,secondary,Доменный шлак,Blast-furnace slag,t,,,industries
+material,rags,secondary,Ветошь,Rags,t,,,industries
+material,wastepaper,secondary,Макулатура,Waste paper,t,,,industries
+material,molasses,secondary,Патока свеклосахарная,Beet molasses,t,,,industries
+material,cottonseed,secondary,Семена хлопчатника,Cottonseed,t,,,cotton
+process,p.grow,,Сельское хозяйство и промыслы,Farming and harvesting,,,,agriculture
+process,p.grow.crop,p.grow,Земледелие,Crop production,,,,crops
+process,p.grow.crop.wheat,p.grow.crop,Выращивание пшеницы,Wheat farming,,,wheat straw,crops
+process,p.grow.crop.rye,p.grow.crop,Выращивание ржи,Rye farming,,,rye straw,crops
+process,p.grow.crop.barley,p.grow.crop,Выращивание ячменя,Barley farming,,,barley straw,crops
+process,p.grow.crop.oat,p.grow.crop,Выращивание овса,Oat farming,,,oat straw,crops
+process,p.grow.crop.maize,p.grow.crop,Выращивание кукурузы,Maize farming,,,maize,crops
+process,p.grow.crop.rice,p.grow.crop,Рисоводство,Rice farming,,,rice,crops
+process,p.grow.crop.roots,p.grow.crop,Выращивание сахарной свёклы,Sugar beet farming,,,beet,crops
+process,p.grow.crop.cane,p.grow.crop,Выращивание тростника,Cane growing,,,cane,crops
+process,p.grow.crop.cotton,p.grow.crop,Хлопководство,Cotton growing,,,seedcotton,cotton
+process,p.grow.crop.flax,p.grow.crop,Льноводство,Flax growing,,,flax linseed,crops
+process,p.grow.crop.tea,p.grow.crop,Сбор чайного листа,Tea harvesting,,,tea-leaf,crops
+process,p.grow.animal,p.grow,Животноводство и рыболовство,Husbandry and fishing,,,,agriculture
+process,p.grow.animal.dairy,p.grow.animal,Молочное скотоводство,Dairy farming,,hay,milk,agriculture
+process,p.grow.animal.shear,p.grow.animal,Стрижка овец,Sheep shearing,,,wool,agriculture
+process,p.grow.animal.poultry,p.grow.animal,Птицеводство,Poultry farming,,grain,egg,agriculture
+process,p.grow.animal.fish,p.grow.animal,Рыболовство,Fishing,,,fish,industries
+process,p.grow.wood,p.grow,Промыслы и лесозаготовки,Forestry and gathering,,,,industries
+process,p.grow.wood.pine,p.grow.wood,Заготовка сосны,Pine logging,,,pine,industries
+process,p.grow.wood.oak,p.grow.wood,Заготовка дуба,Oak logging,,,oak,industries
+process,p.grow.wood.fuel,p.grow.wood,Заготовка дров,Firewood cutting,,,firewood,industries
+process,p.grow.wood.latex,p.grow.wood,Сбор латекса,Latex tapping,,,latex,industries
+process,p.extract,,Добыча сырья,Extraction,,,,mines
+process,p.extract.fuels,p.extract,Добыча топлива,Fuel extraction,,,,mining
+process,p.extract.fuels.coal,p.extract.fuels,Угледобыча,Coal mining,,,coal,mining
+process,p.extract.fuels.coal.pit,p.extract.fuels.coal,Шахтная добыча каменного угля,Underground hard coal mining,,,hardcoal,mining
+process,p.extract.fuels.coal.surface,p.extract.fuels.coal,Карьерная добыча бурого угля,Open-pit lignite mining,,,lignite,mining
+process,p.extract.fuels.oil,p.extract.fuels,Добыча нефти,Oil extraction,,,crude,petroleum
+process,p.extract.fuels.gas,p.extract.fuels,Газодобыча,Gas extraction,,,gas,mining
+process,p.extract.fuels.peat,p.extract.fuels,Торфоразработки,Peat cutting,,,peat,mining
+process,p.extract.mines,p.extract,Рудники,Ore mining,,,,mining
+process,p.extract.mines.iron,p.extract.mines,Добыча железной руды,Iron ore mining,,,ironore,mining
+process,p.extract.mines.manganese,p.extract.mines,Добыча марганцевой руды,Manganese mining,,,manganese,mining
+process,p.extract.mines.copper,p.extract.mines,Добыча медной руды,Copper mining,,,cuore,mining
+process,p.extract.mines.lead,p.extract.mines,Добыча свинцовой руды,Lead mining,,,pbore,mining
+process,p.extract.mines.zinc,p.extract.mines,Добыча цинковой руды,Zinc mining,,,znore,mining
+process,p.extract.mines.tin,p.extract.mines,Добыча оловянной руды,Tin mining,,,tinore,mining
+process,p.extract.mines.gold,p.extract.mines,Золотодобыча,Gold mining,,,goldore,mining
+process,p.extract.quarry,p.extract,Карьеры и соляные промыслы,Quarrying and salt works,,,,mining
+process,p.extract.quarry.limestone,p.extract.quarry,Добыча известняка,Limestone quarrying,,,limestone,mining
+process,p.extract.quarry.stone,p.extract.quarry,Добыча гранита,Granite quarrying,,,granite,mining
+process,p.extract.quarry.clay,p.extract.quarry,Добыча глины,Clay extraction,,,clay,mining
+process,p.extract.quarry.sand,p.extract.quarry,Добыча песка,Sand extraction,,,sand,mining
+process,p.extract.quarry.salt,p.extract.quarry,Добыча каменной соли,Salt mining,,,rocksalt,mining
+process,p.power,,Энергетика и переработка топлива,Energy and fuel processing,,,,mines
+process,p.power.fuel,p.power,Топливная переработка,Fuel conversion,,,,mines
+process,p.power.fuel.coking,p.power.fuel,Коксование,Coking,,cokingcoal,coke,coke
+process,p.power.fuel.gasworks,p.power.fuel,Производство светильного газа,Coal gas manufacture,,coal,towngas gascoke tar,mines
+process,p.power.fuel.burn,p.power.fuel,Выжиг древесного угля,Charcoal making,,firewood,charcoal,mines
+process,p.power.fuel.press,p.power.fuel,Брикетирование,Briquetting,,lignite,briquette,mines
+process,p.power.fuel.distill,p.power.fuel,Переработка нефти,Oil refining,,crude,kerosene petrol mazut lube,petroleum
+process,p.power.energy,p.power,Получение энергии,Energy production,,,,industries
+process,p.power.energy.steam,p.power.energy,Производство пара,Steam raising,,steamcoal water,steam,industries
+process,p.power.energy.thermal,p.power.energy,Паровая электростанция,Steam power generation,,steam,power,industries
+process,p.power.energy.hydro,p.power.energy,Гидроэлектростанция,Hydroelectric generation,,,power,industries
+process,p.ferrous,,Чёрная металлургия,Iron and steel,,,,iron
+process,p.ferrous.iron,p.ferrous,Производство чугуна и железа,Ironmaking,,,,iron
+process,p.ferrous.iron.blast,p.ferrous.iron,Доменная плавка,Blast furnace smelting,,ironore coke limestone,pig slag,iron
+process,p.ferrous.iron.blast.cokeiron,p.ferrous.iron.blast,Коксовая домна,Coke blast furnace,,ironore metcoke limestone,pig slag,iron
+process,p.ferrous.iron.blast.woodiron,p.ferrous.iron.blast,Древесноугольная домна,Charcoal blast furnace,,ironore charcoal limestone,pig slag,iron
+process,p.ferrous.iron.puddle,p.ferrous.iron,Пудлингование,Puddling,,pig coal,wrought,iron
+process,p.ferrous.steel,p.ferrous,Выплавка стали,Steelmaking,,,,iron
+process,p.ferrous.steel.steelmaking,p.ferrous.steel,Сталеплавильный передел,Steel conversion,,pig,steel,iron
+process,p.ferrous.steel.steelmaking.openhearth,p.ferrous.steel.steelmaking,Мартеновская плавка,Open-hearth steelmaking,,pig scrap,steel,iron
+process,p.ferrous.steel.steelmaking.bessemer,p.ferrous.steel.steelmaking,Бессемеровский передел,Bessemer conversion,,pig,steel,iron
+process,p.ferrous.steel.steelmaking.basic,p.ferrous.steel.steelmaking,Томасовский передел,Basic Thomas conversion,,pig lime,steel,iron
+process,p.ferrous.mill,p.ferrous,Прокат и волочение,Rolling and drawing,,,,iron
+process,p.ferrous.mill.rails,p.ferrous.mill,Прокатка рельсов,Rail rolling,,steel,rail,rolling
+process,p.ferrous.mill.plate,p.ferrous.mill,Прокатка толстого листа,Plate rolling,,steel,plate,rolling
+process,p.ferrous.mill.sheet,p.ferrous.mill,Прокатка тонкого листа,Sheet rolling,,steel,sheet,rolling
+process,p.ferrous.mill.bar,p.ferrous.mill,Сортовая прокатка,Bar rolling,,steel,bar,rolling
+process,p.ferrous.mill.wire,p.ferrous.mill,Волочение проволоки,Wire drawing,,bar,wire,rolling
+process,p.ferrous.mill.tubes,p.ferrous.mill,Производство труб,Tube making,,steel,pipe,rolling
+process,p.nonferrous,,Цветная металлургия,Nonferrous metallurgy,,,,industries
+process,p.nonferrous.smelt,p.nonferrous,Получение металлов,Primary metals,,,,industries
+process,p.nonferrous.smelt.cu,p.nonferrous.smelt,Выплавка меди,Copper smelting,,cuore,copper,industries
+process,p.nonferrous.smelt.pb,p.nonferrous.smelt,Выплавка свинца,Lead smelting,,pbore,lead,industries
+process,p.nonferrous.smelt.zn,p.nonferrous.smelt,Получение цинка,Zinc production,,znore,zinc,industries
+process,p.nonferrous.smelt.sn,p.nonferrous.smelt,Выплавка олова,Tin smelting,,tinore,tin,industries
+process,p.nonferrous.smelt.al,p.nonferrous.smelt,Получение алюминия,Aluminium production,,bauxite power,aluminium,industries
+process,p.nonferrous.alloys,p.nonferrous,Литейные сплавы,Foundry alloys,,,,industries
+process,p.nonferrous.alloys.brass,p.nonferrous.alloys,Получение латуни,Brass making,,copper zinc,brass,industries
+process,p.nonferrous.alloys.bronze,p.nonferrous.alloys,Получение бронзы,Bronze making,,copper tin,bronze,industries
+process,p.food,,Пищевая промышленность,Food processing,,,,trade
+process,p.food.grist,p.food,Помол и выпечка,Milling and baking,,,,trade
+process,p.food.grist.mill,p.food.grist,Помол пшеницы,Wheat milling,,wheat,flour bran,flour
+process,p.food.grist.mill.roller,p.food.grist.mill,Вальцовый помол,Roller milling,,wheat,flour bran,flour
+process,p.food.grist.mill.stone,p.food.grist.mill,Жерновой помол,Stone milling,,wheat,flour bran,flour
+process,p.food.grist.rye,p.food.grist,Помол ржи,Rye milling,,rye,rye-flour bran,trade
+process,p.food.grist.rice,p.food.grist,Шлифовка риса,Rice milling,,rice,milled-rice,trade
+process,p.food.grist.bake,p.food.grist,Выпечка пшеничного хлеба,Wheat bread baking,,flour,bread,trade
+process,p.food.grist.biscuits,p.food.grist,Производство сухарей,Biscuit baking,,flour,biscuit,trade
+process,p.food.preserve,p.food,Животные продукты и консервы,Animal products and preservation,,,,trade
+process,p.food.preserve.meat,p.food.preserve,Убой и разделка скота,Cattle slaughter and dressing,,cattle,meat hide tallow,trade
+process,p.food.preserve.can,p.food.preserve,Консервирование мяса,Meat canning,,meat,canned,trade
+process,p.food.preserve.fish,p.food.preserve,Посол рыбы,Fish salting,,fish salt,saltfish,trade
+process,p.food.preserve.butter,p.food.preserve,Маслоделие,Butter making,,milk,butter,trade
+process,p.food.preserve.cheese,p.food.preserve,Сыроварение,Cheese making,,milk,cheese,trade
+process,p.food.refine,p.food,Переработка сельхозсырья,Crop processing,,,,trade
+process,p.food.refine.beet,p.food.refine,Сахар из свёклы,Beet sugar refining,,beet,sugar molasses,trade
+process,p.food.refine.cane,p.food.refine,Сахар из тростника,Cane sugar refining,,cane,sugar,trade
+process,p.food.refine.press,p.food.refine,Отжим подсолнечного масла,Sunflower oil pressing,,sunflower,oilseed cake,trade
+process,p.food.refine.starch,p.food.refine,Картофельный крахмал,Potato starch production,,potato,starch,trade
+process,p.food.refine.salt,p.food.refine,Очистка соли,Salt refining,,rocksalt,salt,trade
+process,p.food.refine.tea,p.food.refine,Обработка чая,Tea processing,,tea-leaf,tea,trade
+process,p.textile,,Текстильная и кожевенная промышленность,Textiles and leather,,,,spinning
+process,p.textile.spin,p.textile,Подготовка волокна и прядение,Fibre preparation and spinning,,,,spinning
+process,p.textile.spin.gin,p.textile.spin,Очистка хлопка,Cotton ginning,,seedcotton,cotton cottonseed,cotton
+process,p.textile.spin.cotton,p.textile.spin,Прядение хлопка,Cotton spinning,,cotton,cottonyarn,cotton
+process,p.textile.spin.wool,p.textile.spin,Прядение шерсти,Wool spinning,,wool,woolyarn,spinning
+process,p.textile.spin.flax,p.textile.spin,Прядение льна,Flax spinning,,flax,linenyarn,spinning
+process,p.textile.spin.rope,p.textile.spin,Канатное производство,Rope making,,hemp,rope,spinning
+process,p.textile.weave,p.textile,Ткачество,Weaving,,,,spinning
+process,p.textile.weave.calico,p.textile.weave,Ткачество миткаля,Calico weaving,,cottonyarn,calico,spinning
+process,p.textile.weave.linen,p.textile.weave,Ткачество полотна,Linen weaving,,linenyarn,linen,spinning
+process,p.textile.weave.wool,p.textile.weave,Суконное производство,Wool cloth making,,woolyarn,woolcloth,spinning
+process,p.textile.weave.jute,p.textile.weave,Производство мешковины,Sacking production,,jute,bagging,spinning
+process,p.textile.wear,p.textile,Выделка и пошив,Tanning and garment making,,,,industries
+process,p.textile.wear.tan,p.textile.wear,Дубление,Tanning,,hide,leather,industries
+process,p.textile.wear.boots,p.textile.wear,Пошив сапог,Boot making,,leather,boots,spinning
+process,p.textile.wear.shirt,p.textile.wear,Пошив рубашек,Shirt making,,calico,shirt,spinning
+process,p.textile.wear.coat,p.textile.wear,Пошив пальто,Coat making,,woolcloth,coat,spinning
+process,p.forest,,Лесопереработка,Wood processing,,,,industries
+process,p.forest.saw,p.forest,Лесопиление и обработка,Sawmilling and woodworking,,,,industries
+process,p.forest.saw.board,p.forest.saw,Распиловка на доски,Board sawing,,pine,board sawdust,industries
+process,p.forest.saw.beam,p.forest.saw,Производство бруса,Beam sawing,,pine,beam sawdust,industries
+process,p.forest.saw.sleeper,p.forest.saw,Изготовление шпал,Sleeper cutting,,oak,sleeper,industries
+process,p.forest.saw.ply,p.forest.saw,Производство фанеры,Plywood production,,log,ply,industries
+process,p.forest.paper,p.forest,Производство бумаги,Paper making,,,,industries
+process,p.forest.paper.pulp,p.forest.paper,Получение древесной массы,Pulping,,pulpwood,pulp,industries
+process,p.forest.paper.sheet,p.forest.paper,Бумагоделательное производство,Paper manufacture,,pulp,sheetpaper,industries
+process,p.forest.paper.card,p.forest.paper,Изготовление картона,Board making,,wastepaper,cardboard,industries
+process,p.build,,Строительная индустрия,Building products,,,,industries
+process,p.build.mineral,p.build,Строительные смеси,Construction mixes,,,,industries
+process,p.build.mineral.lime,p.build.mineral,Обжиг извести,Lime burning,,limestone,lime,industries
+process,p.build.mineral.cement,p.build.mineral,Производство цемента,Cement production,,limestone clay gypsum,cement,industries
+process,p.build.mineral.concrete,p.build.mineral,Замес бетона,Concrete mixing,,cement sand gravel water,concrete,industries
+process,p.build.kiln,p.build,Стекло и керамика,Glass and ceramics,,,,industries
+process,p.build.kiln.brick,p.build.kiln,Обжиг кирпича,Brick firing,,clay,brick,industries
+process,p.build.kiln.tile,p.build.kiln,Производство черепицы,Tile making,,clay,tile,industries
+process,p.build.kiln.window,p.build.kiln,Листовое стекло,Window glass making,,sand soda limestone,glass,glazing
+process,p.build.kiln.bottle,p.build.kiln,Производство бутылок,Bottle making,,sand soda limestone,bottle,industries
+process,p.chem,,Химическая промышленность,Chemical industries,,,,industries
+process,p.chem.materials,p.chem,Основная продукция,Industrial products,,,,industries
+process,p.chem.materials.soap,p.chem.materials,Мыловарение,Soap making,,tallow,soap,industries
+process,p.chem.materials.fert,p.chem.materials,Производство удобрений,Fertilizer manufacture,,phosphate,fert,industries
+process,p.chem.materials.rubber,p.chem.materials,Получение натурального каучука,Rubber production,,latex,rubber,industries
+process,p.chem.materials.tyre,p.chem.materials,Производство шин,Tyre manufacture,,rubber,tyre,industries
+process,p.engineering,,Машиностроение,Engineering,,,,industries
+process,p.engineering.equipment,p.engineering,Производство оборудования,Equipment manufacture,,,,industries
+process,p.engineering.equipment.machines,p.engineering.equipment,Выпуск машин,Machinery manufacture,,steel,machinery,industries
+process,p.engineering.equipment.machines.lathe,p.engineering.equipment.machines,Станкостроение,Lathe manufacture,,steel,lathe,industries
+process,p.engineering.equipment.machines.loom,p.engineering.equipment.machines,Сборка ткацких станков,Loom assembly,,steel,loom,industries
+process,p.engineering.equipment.machines.pump,p.engineering.equipment.machines,Сборка насосов,Pump assembly,,steel,pump,industries
+process,p.engineering.equipment.machines.boiler,p.engineering.equipment.machines,Котлостроение,Boilermaking,,plate pipe,boiler,industries
+process,p.engineering.equipment.machines.steam,p.engineering.equipment.machines,Сборка паровых машин,Steam engine assembly,,steel,steamengine,industries
+process,p.engineering.equipment.machines.generator,p.engineering.equipment.machines,Сборка генераторов,Generator assembly,,copper steel,generator,industries
+process,p.engineering.equipment.machines.motor,p.engineering.equipment.machines,Сборка электродвигателей,Electric motor assembly,,copper steel,motor,industries
+process,p.engineering.transport,p.engineering,Транспортное машиностроение,Transport engineering,,,,industries
+process,p.engineering.transport.loco,p.engineering.transport,Паровозостроение,Steam locomotive construction,,boiler steel,locomotive,industries
+process,p.engineering.transport.wagon,p.engineering.transport,Вагоностроение,Wagon building,,steel board,wagon,industries
+process,p.engineering.transport.steamer,p.engineering.transport,Пароходостроение,Steamship construction,,plate boiler,steamer,industries
+process,p.engineering.transport.barge,p.engineering.transport,Строительство барж,Barge construction,,plate,barge,industries
+process,p.engineering.transport.car,p.engineering.transport,Автомобилестроение,Car assembly,,steel tyre,car,industries
+process,p.engineering.transport.air,p.engineering.transport,Сборка дирижаблей с алюминиевым каркасом,Aluminium-frame airship construction,,aluminium,airship,air

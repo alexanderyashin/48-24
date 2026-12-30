@@ -35,6 +35,66 @@ RU · 1911 — дата картографической основы. Все х
 
 EN · The map dates to 1911. All economic inputs, links and assignments are synthetic. Areas outside the 19 nodes in 16 territories have unknown effects. This aggregate network is independent of the detailed Volga calculator. Zero-based days and items (grain, coal, ore, steel, machinery). Quantities in tonnes, rates in t/day. Daily order is arrival, exogenous supply, final demand with lost sales, input-limited recipes in file order, then priority dispatch in route and commodity order. Ship to target net of inventory and incoming cargo subject to a two-day local demand reserve. Charge transport separately in coal at origin (kg equivalent per tonne-km). Apply seasonal capacity on dispatch. Reserve base unloading slots on arrival. Handling edits affect outgoing capacity after reservations. Existing shipments stay on schedule. Check network commodity balances daily including transit and node balances at year end. Unmet tonnes are neither monetary losses nor a welfare metric. No fleet or price clearing.
 
+## Классификатор 1911 / 1911 classifier
+
+[Деревья материалов и процессов / Material and process trees](../../../world/economy/drafts/resources-and-supply/classifier-1911.csv) · [Режимы и источники / Plans and reading list](../../../world/economy/drafts/resources-and-supply/technology-1911.json) · [SQL](classifier.sql) · [Сборка / Compiler](classifier.py)
+
+RU · В карте откройте «Классификатор». Поиск по коду и названиям на обоих языках. Фильтры по разделу, глубине, участию в расчёте. Кнопки в карточке ведут от сырья к переделу и от передела к продукту. В режиме «С чугуном и коксом» выберите «Кокс Рура», затем «По процессам» и «Запасы по группам». Уточняйте территорию и глубину сводки независимо. CSV выгружает выбранную таблицу.
+
+EN · Open the map's «Классификатор» for ID and bilingual search. Filter by branch, depth or activation. Follow the links between materials, processes and products. Select «Кокс Рура» for the detailed test, then «По процессам» (gross output by process) or «Запасы по группам» (stocks by class). Set the perimeter and reporting depth separately. CSV exports the selected table.
+
+| Глубина / Depth | Материалы / Materials | Процессы / Processes |
+|---|---|---|
+| 1 | Энергия и топливо / Fuels and energy | Чёрная металлургия / Iron and steel |
+| 2 | Уголь / Coal | Производство чугуна и железа / Ironmaking |
+| 3 | Битуминозный уголь / Bituminous coal | Доменная плавка / Blast furnace smelting |
+| 4 | Коксующийся уголь / Coking coal | Коксовая домна / Coke blast furnace |
+
+RU · Это две независимые иерархии. В первой редакции 252 кода материалов (197 конечных) и 166 кодов процессов (124 конечных). Глубина ветвей различается. В CSV каждая строка имеет постоянный id, один parent или пустой корень, названия ru и en. Родитель идёт раньше детей. Для процесса inputs и outputs содержат разделённые пробелом коды материалов. Это выборочные связи. Пустой вход означает, что он не описан. Связь не разрешает взаимозаменяемость и не задаёт норму. Несколько выходов могут означать сопутствующую продукцию. Текущий решатель использует только рецепты с одним основным выходом.
+
+EN · Two independent trees. First edition includes 252 material codes (197 leaves) and 166 process codes (124 leaves). Branches vary in depth. Stable id, one earlier parent or blank for a root, ru and en names. Process inputs and outputs list space-separated material IDs. The links are partial, with blank inputs left unspecified. No automatic substitution or yields. Multiple outputs may include co-products. The current numerical solver uses one primary output per recipe.
+
+RU · У материала unit задаёт единицу. Поддержаны т, кг, м², м³, кВт·ч, штуки, головы и пары. У группы с разными единицами поле пустое. В численный баланс входят только тонны. Код группы в исходной статистике остаётся на известном уровне даже при запросе более глубокой детализации. Дочерние доли не генерируются. В одном расчёте запрещено учитывать родителя и потомка одновременно. В отчёте по операциям суммируется валовой выпуск переделов с промежуточной продукцией. Для оценки доступности готового продукта используйте его отдельный баланс.
+
+EN · Material unit codes cover t, kg, m2, m3, kWh, pc, head and pair. Mixed-unit groups have a blank unit. Only tonnes enter the current mass solver. Aggregate observations stay at the most detailed known level. No implied splits, no concurrent parent and child in the active set. Process totals are gross throughput including intermediates. Use a single product balance for availability.
+
+### Численные планы / Numerical plans
+
+RU · География и технология задаются отдельно. Для каждой сети nodes, mixed и territories существуют три варианта. Существующие идентификаторы профилей и сохранения #25 и #26 сохранены. Например, `mixed-iron` — смешанная география с отдельным чугуном, `nodes-full` — отдельные узлы с коксом и чугуном. Новые версии учитывают контрольную сумму классификатора. В API передавайте составной код в параметре profile. Инструментальная схема SQLite версии 2 расширяет исходное ядро commodity через active_material. Справочник, нормы и результаты экспериментов хранятся отдельно.
+
+EN · Each geography (nodes, mixed, territories) supports three technology plans. Original profile IDs and compatible #25 and #26 saves remain available. Pass a combined ID as the API profile, e.g. `mixed-iron` or `nodes-full`. New versions include the classifier digest. SQLite schema v2 extends the original commodity model through active_material. Vocabulary, numerical coefficients and experiment results are distinct.
+
+| Режим / Plan | Активные материалы / Active goods | Явные этапы / Explicit steps |
+|---|---:|---|
+| base | 5 | Сводный выпуск стали → машины / Aggregate steel → machinery |
+| iron | 6 | Чугун → сталь → машины / Pig iron → steel → machinery |
+| full | 7 | Кокс → чугун → сталь → машины / Coke → pig iron → steel → machinery |
+
+RU · Тестовые коэффициенты специально согласованы с #25. На 1 т стали требуется 1,05 т чугуна и 0,12 т угля, на 1 т чугуна — 1,3/1,05 т руды и 0,45 т кокса. Кокс требует 4/3 т угля на тонну. Исключение промежуточных стадий даёт те же 1,3 т руды и 0,75 т угля на тонну стали. Промежуточные мощности пропорциональны номинальной мощности выпуска стали. Выпуск одной стадии доступен следующей в те же сутки. При остановке последующей стадии сырьё может накапливаться. Начальные запасы кокса и чугуна равны нулю, перевозки между узлами для них не определены. Качество руды и угля считается подходящим. Флюсы, побочные продукты и специальные виды топлива требуют отдельных данных. Баланс проверяется по каждому товару, полного химического баланса здесь нет.
+
+EN · Synthetic coefficients match #25. One tonne of steel needs 1.05 t pig iron and 0.12 t coal. Each tonne of pig iron needs 1.3/1.05 t ore and 0.45 t coke. Coke requires 4/3 t coal per tonne. Collapsing the intermediate stages gives 1.3 t ore and 0.75 t coal per tonne of steel. Intermediate capacities scale with nominal steel capacity. Same-day production is available downstream. Upstream stock can accumulate during outages. Coke and pig iron start at zero and stay local. Suitable ore and coal grades are assumed. Fluxes, by-products and fuel distinctions require additional data. Conservation checks cover each inventory, with no full chemical balance.
+
+### Источники и границы / Evidence and scope
+
+RU · Это проектный справочник для среза 1911 года. Поле context ведёт к тематическому источнику в reading, включая тома X и XI американской переписи 1910 года за 1909 год, статистику торговли России и статьи Britannica 1911. Например, Iron and Steel описывает домну, Coke — коксование, Flour — помол. Деревья и связи предложены для проекта. Тематическая ссылка не удостоверяет каждый подвид, доступность технологии в конкретной стране или величину коэффициента. Иностранная статистика не перенесена на российские узлы. Подтверждённые региональные факты подключайте через источники и наблюдения модели.
+
+EN · This project vocabulary targets 1911. The context key resolves to topical reading, including US census volumes X and XI for 1909, Russian trade statistics and the 1911 Britannica entries Iron and Steel, Coke and Flour. Groupings and links are project choices. A topic reference cannot establish each subtype, local availability or a numerical coefficient. Foreign output figures are not assigned to Russian nodes. Attach sourced regional evidence through the observation model.
+
+```sql
+SELECT * FROM class WHERE parent='coal';
+SELECT * FROM process_link WHERE material='pig';
+SELECT * FROM process_input WHERE profile='nodes-full' AND node='ruhr';
+SELECT * FROM material_level WHERE profile='nodes-full' AND depth=2;
+SELECT * FROM process_level WHERE profile='mixed-iron' AND depth=3;
+```
+
+```sh
+python -m tools.maps world
+python -m unittest discover -s tools/tests -p 'test_material*.py'
+node --test tools/maps/world/test.js
+node tools/maps/world/bench.js 1 101 nodes-full
+```
+
 ## Единая модель 1911 / Common 1911 model
 
 [Состав модели / Configuration](../../../world/economy/drafts/resources-and-supply/model-1911.json) · [Схема / Schema](schema.sql) · [Сборка / Compiler](model.py) · [Сводки / Accounts](accounts.js) · [Проверки / Tests](../../tests/test_material.py)
@@ -137,6 +197,9 @@ Draft · 2026-12-30 · ChatGPT Codex · Проверка человеком ож
 - [__init__.py](__init__.py) — `__init__.py`.
 - [accounts.js](accounts.js) — `accounts.js`.
 - [bench.js](bench.js) — `bench.js`.
+- [catalog.js](catalog.js) — `catalog.js`.
+- [classifier.py](classifier.py) — `classifier.py`.
+- [classifier.sql](classifier.sql) — `classifier.sql`.
 - [client.js](client.js) — `client.js`.
 - [flow.js](flow.js) — `flow.js`.
 - [model.py](model.py) — `model.py`.

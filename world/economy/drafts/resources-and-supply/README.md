@@ -4,6 +4,8 @@
 
 [Модель 1911 / 1911 model](model-1911.json) · [Схема SQLite / SQLite schema](../../../../tools/maps/world/schema.sql) · [Детализация и правила ввода / Resolution and data entry](../../../../tools/maps/world/README.md)
 
+[Классификатор 1911 / Classifier](classifier-1911.csv) · [Технологические планы и литература / Technology plans and references](technology-1911.json) · [Схема классификатора / Classification schema](../../../../tools/maps/world/classifier.sql)
+
 ## Русский
 
 Топливо, металлы, продовольствие, склады, распределение и дефициты.
@@ -31,9 +33,11 @@ A draft area for ideas, models, sketches, and sources. Document entities and the
 
 ### Файлы рядом / Files here
 
+- [classifier-1911.csv](classifier-1911.csv) — `classifier-1911.csv`.
 - [flow-example.json](flow-example.json) — `flow-example.json`.
 - [model-1911.json](model-1911.json) — `model-1911.json`.
 - [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](regional-markets-1941.md) — `regional-markets-1941.md`.
+- [technology-1911.json](technology-1911.json) — `technology-1911.json`.
 
 ### Подходящие формы / Relevant forms
 

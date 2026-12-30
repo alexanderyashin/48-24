@@ -7,6 +7,7 @@ from html import escape
 from pathlib import Path
 
 from ..core import DATA, ROOT, digest, load, safe_output, token
+from .classifier import register_classification
 from .model import compile_models
 
 SOURCE = Path(__file__).parent
@@ -59,6 +60,7 @@ def build():
     spec = load(EXAMPLE.with_name("model-1911.json"))
     with closing(sqlite3.connect(":memory:")) as db:
         models = compile_models(db, spec, s, names, expected, engine)
+        catalog = register_classification(db, EXAMPLE.parent, models)
         snapshot = db.serialize()
     version = models["nodes"]["version"]
     s = models["nodes"].pop("s")
@@ -69,6 +71,7 @@ def build():
             "version": version,
             "profiles": models,
             "regions": spec["regions"],
+            "catalog": catalog,
         },
         ensure_ascii=False,
         separators=(",", ":"),
@@ -76,7 +79,10 @@ def build():
     html = (
         read("screen.html")
         .replace("/*CORE*/", engine)
-        .replace("/*CLIENT*/", read("accounts.js") + "\n" + read("client.js"))
+        .replace(
+            "/*CLIENT*/",
+            read("accounts.js") + "\n" + read("client.js") + "\n" + read("catalog.js"),
+        )
         .replace("__LAND__", "".join(map(draw, data["features"])))
         .replace("__SCENARIO__", info)
     )

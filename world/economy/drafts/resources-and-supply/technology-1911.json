@@ -1,0 +1,123 @@
+{
+  "edition": "classifier-1911-v1",
+  "year": 1911,
+  "context": {
+    "trade": [
+      "Торговля России · обзор товарных групп / Russian trade groups",
+      "https://www.istmat.org/node/213"
+    ],
+    "crops": [
+      "US Census 1910 · Bulletin 379 · Farm crops",
+      "https://www2.census.gov/library/publications/decennial/1910/bulletins/agriculture/379-agriculture-us-abstract-farm-crops-by-states.pdf"
+    ],
+    "mines": [
+      "US Census 1910 · XI · Mines and quarries, 1909",
+      "https://www.census.gov/library/publications/1913/dec/vol-11-mining.html"
+    ],
+    "industries": [
+      "US Census 1910 · X · Principal industries, 1909",
+      "https://www.census.gov/library/publications/1913/dec/vol-10-manufactures.html"
+    ],
+    "iron": [
+      "Britannica 1911 · Iron and Steel",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Iron_and_Steel"
+    ],
+    "coke": [
+      "Britannica 1911 · Coke",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Coke"
+    ],
+    "flour": [
+      "Britannica 1911 · Flour",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Flour"
+    ],
+    "rolling": [
+      "Britannica 1911 · Rolling-mill",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Rolling-mill"
+    ],
+    "spinning": [
+      "Britannica 1911 · Spinning",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Spinning"
+    ],
+    "air": [
+      "Britannica 1911 · Aeronautics",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Aeronautics"
+    ],
+    "turbine": [
+      "Britannica 1911 · Turbine",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Turbine"
+    ],
+    "agriculture": [
+      "Britannica 1911 · Agriculture",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Agriculture"
+    ],
+    "petroleum": [
+      "Britannica 1911 · Petroleum",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Petroleum"
+    ],
+    "cotton": [
+      "Britannica 1911 · Cotton",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Cotton"
+    ],
+    "mining": [
+      "Britannica 1911 · Mining",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Mining"
+    ],
+    "glazing": [
+      "Britannica 1911 · Glazing",
+      "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Glazing"
+    ]
+  },
+  "source": "demo",
+  "target": "steel",
+  "stages": [
+    {
+      "product": "coke",
+      "process": "p.power.fuel.coking",
+      "inputs": {
+        "coal": 1.3333333333333333
+      }
+    },
+    {
+      "product": "pig",
+      "process": "p.ferrous.iron.blast",
+      "inputs": {
+        "ore": 1.2380952380952381,
+        "coke": 0.45
+      }
+    },
+    {
+      "product": "steel",
+      "process": "p.ferrous.steel.steelmaking",
+      "inputs": {
+        "pig": 1.05,
+        "coal": 0.12
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "base",
+      "name": "Сводно",
+      "retain": []
+    },
+    {
+      "id": "iron",
+      "name": "С чугуном",
+      "retain": [
+        "pig"
+      ]
+    },
+    {
+      "id": "full",
+      "name": "С чугуном и коксом",
+      "retain": [
+        "pig",
+        "coke"
+      ]
+    }
+  ],
+  "existing": {
+    "steel": "p.ferrous",
+    "machinery": "p.engineering.equipment.machines"
+  }
+}

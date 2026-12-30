@@ -42,6 +42,7 @@ const presets = [
   ["route", "kzn-nng", 0, 0],
   ["demand", "spb", 0, 1.5],
   ["plant", "ruhr", 4, 0],
+  ["plant", "ruhr", profiles["nodes-full"].items.indexOf("coke"), 0],
 ];
 let base = M.run([], false),
   all = s.nodes.map((_, i) => i);
@@ -212,6 +213,9 @@ function fail(e) {
   $("add").disabled = true;
 }
 function preset(i) {
+  if (i === 5 && profiles[active].technology !== "full") {
+    switchScale(profileFor(profiles[active].geography, "full"), []);
+  }
   const [k, id, g, f] = presets[i];
   $("kind").value = k;
   fields(id, g);
@@ -393,7 +397,74 @@ function chart() {
 function ledger() {
   const g = +$("filter").value;
   let header, rows;
-  if (sheet === "balance") {
+  if (sheet === "process") {
+    const ix = perimeters.get($("scope").value);
+    const p = profiles[active],
+      { classes } = bundle.catalog;
+    const totals = new Map();
+    for (const i of ix)
+      for (const plant of s.nodes[i].plants) {
+        let id = p.processes[p.items[plant.out]];
+        while (classes[id].depth > +$("depth").value) id = classes[id].parent;
+        const x = totals.get(id) ?? [0, 0, 0, 0];
+        x[0]++;
+        x[1] += plant.rate;
+        x[2] += base.stats.output[i * G + plant.out];
+        x[3] += current.stats.output[i * G + plant.out];
+        totals.set(id, x);
+      }
+    header = [
+      "Процесс",
+      "Установок модели",
+      "Мощность А, т/сут.",
+      "Выпуск А, т",
+      "Выпуск Б, т",
+      "Δ выпуска, т",
+    ];
+    rows = [...totals].map(([key, v]) => ({
+      delta: v[3] - v[2],
+      v: [classes[key].ru, ...v, v[3] - v[2]],
+    }));
+  } else if (sheet === "classes") {
+    const ix = perimeters.get($("scope").value);
+    const groups = new Map();
+    const { classes } = bundle.catalog;
+    profiles[active].items.forEach((code, i) => {
+      let k = code;
+      while (classes[k].depth > +$("depth").value) k = classes[k].parent;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(i);
+    });
+    header = [
+      "Группа · т",
+      "Запас А",
+      "Запас Б",
+      "Δ запаса",
+      "Приток Б",
+      "Расход в производстве Б",
+      "Потреблено Б",
+      "Топливо Б",
+      "Дефицит Б",
+    ];
+    rows = [...groups].map(([key, items]) => {
+      const value = (r, field) =>
+        sum(items.map((i) => subtotal(r.stats[field], ix, i)));
+      const a = value(base, "stock"),
+        b = value(current, "stock");
+      return {
+        delta: b - a,
+        v: [
+          classes[key].ru,
+          a,
+          b,
+          b - a,
+          ...["feed", "inputs", "used", "burn", "lost"].map((field) =>
+            value(current, field),
+          ),
+        ],
+      };
+    });
+  } else if (sheet === "balance") {
     header = [
       "Товар, т",
       "Начало",
@@ -494,8 +565,15 @@ function ledger() {
       };
     });
   }
-  $("scope").hidden = sheet !== "balance";
-  $("filter").hidden = ["good", "month", "balance"].includes(sheet);
+  $("depth").hidden = !["process", "classes"].includes(sheet);
+  $("scope").hidden = !["balance", "classes", "process"].includes(sheet);
+  $("filter").hidden = [
+    "good",
+    "month",
+    "balance",
+    "classes",
+    "process",
+  ].includes(sheet);
   if (!["month", "balance"].includes(sheet))
     rows.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
   $("filter").disabled = sheet === "good";
@@ -543,6 +621,13 @@ function ledger() {
   if (sheet === "month")
     $("comment").textContent =
       "Сеть целиком · суммы за календарный месяц по суточным расчётам. А — база, Б — гипотеза.";
+  if (sheet === "classes")
+    $("comment").textContent =
+      "Запасы на конец года, потоки за год. Если точная разновидность неизвестна, сохраняется исходная группа. В сводке только активные позиции, каждая учитывается один раз.";
+  if (sheet === "process")
+    $("comment").textContent = rows.length
+      ? "Валовой выпуск по операциям включает промежуточную продукцию. Установка модели обозначает одну операцию в расчётном узле. Группировка не меняет расчёт."
+      : "В выбранной области нет производственных операций.";
   return [header, ...rows.map((r) => r.v)];
 }
 function paint() {
@@ -646,7 +731,10 @@ $("csv").onclick = () =>
       active +
       "-" +
       sheet +
-      (sheet === "balance" ? "-" + ($("scope").value || "world") : "") +
+      (["balance", "classes", "process"].includes(sheet)
+        ? "-" + ($("scope").value || "world")
+        : "") +
+      (["classes", "process"].includes(sheet) ? "-" + $("depth").value : "") +
       ".csv",
     "\uFEFF" +
       ledger()
@@ -807,16 +895,30 @@ function badges() {
   $("assumption").textContent = merged.length
     ? "Общий склад без внутренних перевозок · " + merged.join(" / ")
     : "Каждый узел хранит запасы отдельно. Сводка по территориям сохраняет внутренние перевозки.";
-  $("checkScale").hidden = active === "nodes";
+  $("technology").value = p.technology;
+  $("network").textContent += " · " + G + " товаров";
+  $("checkScale").hidden = p.geography === "nodes";
+  if (p.technology !== "base")
+    $("assumption").textContent +=
+      " " +
+      (p.technology === "full" ? "Кокс и чугун" : "Чугун") +
+      " учитываются на месте. Нормы условны.";
   for (const button of $("profiles").children) {
-    button.classList.toggle("on", button.dataset.scale === active);
-    button.setAttribute("aria-pressed", button.dataset.scale === active);
+    button.classList.toggle("on", button.dataset.scale === p.geography);
+    button.setAttribute("aria-pressed", button.dataset.scale === p.geography);
   }
   for (const button of document.querySelectorAll("[data-test]")) {
     const [kind, id] = presets[+button.dataset.test];
     button.disabled = !(kind === "route" ? M.edges : M.ids).has(id);
     button.title = button.disabled ? "Нужна более подробная сеть" : "";
   }
+}
+function profileFor(geography, technology) {
+  return Object.keys(profiles).find(
+    (k) =>
+      profiles[k].geography === geography &&
+      profiles[k].technology === technology,
+  );
 }
 function switchScale(key, changes, preview = null) {
   const next = profiles[key];
@@ -833,6 +935,12 @@ function switchScale(key, changes, preview = null) {
   active = key;
   s = data;
   M = model;
+  G = M.G;
+  choices(
+    $("filter"),
+    [[-1, "Все товары"], ...s.goods.map((g, i) => [i, g])],
+    $("filter").value,
+  );
   version = next.version;
   all = s.nodes.map((_, i) => i);
   base = key === "nodes" ? reference.base : M.run([], false);
@@ -851,9 +959,12 @@ function switchScale(key, changes, preview = null) {
 }
 $("compare").onclick = () => {
   try {
-    const detailed = reference.model.run(valid, false);
+    const fine = profiles[profileFor("nodes", profiles[active].technology)];
+    const model = fine.s ? Flow.compile(fine.s) : reference.model;
+    const detailed = model.run(valid, false);
+    const before = fine.s ? model.run([], false) : reference.base;
     const gap = sum(current.gaps) - sum(base.gaps);
-    const exact = sum(detailed.gaps) - sum(reference.base.gaps);
+    const exact = sum(detailed.gaps) - sum(before.gaps);
     $("bias").textContent =
       "Изменение дефицита по узлам " +
       diff(exact) +
@@ -862,22 +973,47 @@ $("compare").onclick = () => {
       " т · расхождение " +
       diff(gap - exact) +
       " т. Разница исходных дефицитов " +
-      diff(sum(base.gaps) - sum(reference.base.gaps)) +
+      diff(sum(base.gaps) - sum(before.gaps)) +
       " т.";
   } catch {
     $("bias").textContent =
       "Изменение относится к общей группе. Для сравнения задайте его по отдельным узлам.";
   }
 };
+choices(
+  $("technology"),
+  bundle.catalog.plans.map((p) => [p.id, p.name]),
+  "base",
+);
+$("depth").onchange = ledger;
+$("technology").onchange = () => {
+  const p = profiles[active];
+  try {
+    const q = draft();
+    switchScale(
+      profileFor(p.geography, $("technology").value),
+      pinned,
+      q.factor === 1 ? null : q,
+    );
+  } catch (e) {
+    $("technology").value = p.technology;
+    $("status").textContent = e.message;
+  }
+};
 for (const [key, p] of Object.entries(profiles)) {
+  if (p.technology !== "base") continue;
   const b = document.createElement("button");
   b.textContent = p.name;
   b.dataset.scale = key;
   b.onclick = () => {
-    if (key === active) return;
+    if (key === profiles[active].geography) return;
     try {
       const q = draft();
-      switchScale(key, pinned, q.factor === 1 ? null : q);
+      switchScale(
+        profileFor(key, profiles[active].technology),
+        pinned,
+        q.factor === 1 ? null : q,
+      );
     } catch (e) {
       $("status").textContent = e.message;
     }

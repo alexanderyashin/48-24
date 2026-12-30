@@ -250,3 +250,33 @@ test("pooling is a new calculation and internal route closures cannot leak throu
       assert.ok(Number.isFinite(impact(mode)));
   }
 });
+test("coke shortage propagates through local intermediate inventories", () => {
+  for (const profile of Object.values(bundle.profiles)) {
+    const data = profile.s ?? bundle.s,
+      solver = compile(data);
+    const coke = profile.items.indexOf("coke"),
+      i = solver.ids.get("ruhr");
+    const closed = {
+      ...q,
+      kind: "plant",
+      id: "ruhr",
+      from: 0,
+      to: 364,
+      item: 6,
+    };
+    if (coke === -1) {
+      assert.throws(() => solver.run([closed], false));
+      continue;
+    }
+    assert.equal(coke, closed.item);
+    const a = solver.run([], false),
+      b = solver.run([closed], false);
+    for (const code of ["coke", "pig", "steel"]) {
+      const offset = i * solver.G + profile.items.indexOf(code);
+      assert.ok(a.stats.output[offset] > 0);
+      same(b.stats.output[offset], 0);
+    }
+    assert.ok(sum(b.machines) < sum(a.machines));
+    same(b.worst, 0);
+  }
+});
