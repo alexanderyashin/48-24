@@ -44,21 +44,12 @@ const Voyage = (() => {
     return Object.freeze({ issued, report });
   }
 
-  function create({ blocked = true, stop = false } = {}) {
-    check(typeof blocked === "boolean" && typeof stop === "boolean", "Invalid scenario");
-    const events = [], messages = [], demands = new Set();
-    const location = Object.fromEntries(lots.map(l => [l.id, l.from]));
-    const stores = Object.fromEntries(calls.map(c => [c.port, c.bunker]));
-    let t = 0, index = 0, phase = "service", next = calls[0].service, steps = 0;
-    let meters = 0, fuel = 0, burned = 0;
-    let interrupt = stop ? 960 : Infinity;
+  function createHold(aboard, onSeal = () => {}) {
+    const demands = new Set();
     // Unmarked units of one lot are interchangeable under the declared operations.
     // Once inspected, an individual one-tonne unit has a persistent identity.
     const marks = new Map();
     let units = null;
-    const aboard = () => lots.filter(l => location[l.id] === vessel);
-    const cargoAt = place => lots.reduce((s, l) =>
-      s + (location[l.id] === place ? l.tonnes : 0), 0);
     function expand() {
       units = aboard().flatMap(l => Array.from({ length: l.tonnes }, (_, i) => {
         const id = l.id + "/" + (i + 1);
@@ -87,10 +78,65 @@ const Voyage = (() => {
         check(typeof mark === "string" && mark.length > 0 && unit.mark === null,
           "Invalid or duplicate seal");
         unit.mark = mark;
-        events.push({ time: t, kind: "seal", place: place(), id, mark });
+        onSeal(id, mark);
       }
       return unit.mark;
     }
+    function marked() {
+      const result = new Map(marks);
+      if (units) for (const u of units) if (u.mark !== null) result.set(u.id, u.mark);
+      return Object.fromEntries(result);
+    }
+    return { demand, inspect, expand, retain, marked, detailed: () => !!units,
+      requested: () => demands.size > 0, count: () => units?.length };
+  }
+
+  // A second profile for V1. A dispatch from the material solver fixes the
+  // endpoints, duration and fuel issue. No anonymous unit survives a fold.
+  function freight({ from, to, km, day: start, due, fuelKg, tonnes }, load) {
+    check(Number.isSafeInteger(load) && load > 0 && load <= tonnes, "Invalid load");
+    const duration = (due - start) * day;
+    const kg = fuelKg * (load / tonnes);
+    const hold = createHold(() => [{ id: vessel, tonnes: load }]);
+    const distance = km * 1000;
+    check(Number.isSafeInteger(distance * duration) && duration > 0 &&
+      distance > 0 && Number.isFinite(kg) && kg >= 0, "Invalid freight leg");
+    let minute = 0, steps = 0, position = 0;
+    function advanceTo(target) {
+      check(Number.isInteger(target) && target >= minute && target <= duration,
+        "Time outside freight leg");
+      while (minute < target) {
+        // Keep the numerator in metre-minutes, since 375000/5760 is fractional.
+        const dt = hold.detailed() ? 1 : target - minute;
+        position += distance * dt;
+        minute += dt;
+        steps++;
+      }
+    }
+    function read() {
+      // Evaluate against the original endpoints, even after repeated switches.
+      const fraction = position / (distance * duration);
+      return { vessel, from, to, minute, steps, meters: position / duration,
+        fuelKg: kg, spentKg: kg * fraction, tonnes: hold.count() ?? load,
+        separate: hold.count() ?? 0, marks: hold.marked() };
+    }
+    return { demand: hold.demand, inspect: hold.inspect, advanceTo, read };
+  }
+
+  function create({ blocked = true, stop = false } = {}) {
+    check(typeof blocked === "boolean" && typeof stop === "boolean", "Invalid scenario");
+    const events = [], messages = [];
+    const location = Object.fromEntries(lots.map(l => [l.id, l.from]));
+    const stores = Object.fromEntries(calls.map(c => [c.port, c.bunker]));
+    let t = 0, index = 0, phase = "service", next = calls[0].service, steps = 0;
+    let meters = 0, fuel = 0, burned = 0;
+    let interrupt = stop ? 960 : Infinity;
+    const aboard = () => lots.filter(l => location[l.id] === vessel);
+    const cargoAt = place => lots.reduce((s, l) =>
+      s + (location[l.id] === place ? l.tonnes : 0), 0);
+    const hold = createHold(aboard, (id, mark) =>
+      events.push({ time: t, kind: "seal", place: place(), id, mark }));
+    const { expand, retain, demand, inspect } = hold;
     const underway = () => phase === "sailing" || phase === "halted";
     const place = () => calls[index].port + (underway() ? calls[index + 1].port : "");
     function log(kind) {
@@ -117,7 +163,7 @@ const Voyage = (() => {
       }
       fuel += stores[p];
       stores[p] = 0;
-      if (demands.size) expand();
+      if (hold.requested()) expand();
       const last = index === calls.length - 1;
       const kind = last ? "finish" : "depart";
       log(kind);
@@ -155,7 +201,7 @@ const Voyage = (() => {
       while (t < target) {
         // A running micro solver takes one-minute steps. Background travel jumps
         // to the nearest physical event, intervening command or requested time.
-        const end = Math.min(target, next, interrupt, units ? t + 1 : Infinity);
+        const end = Math.min(target, next, interrupt, hold.detailed() ? t + 1 : Infinity);
         const dt = end - t;
         check(dt > 0, "Time stalled");
         if (phase === "sailing") {
@@ -176,18 +222,16 @@ const Voyage = (() => {
       }
     }
     function read() {
-      const marked = new Map(marks);
-      if (units) for (const u of units) if (u.mark !== null) marked.set(u.id, u.mark);
       const cargo = cargoAt(vessel);
       const grain = Object.fromEntries(calls.map(c => [c.port, cargoAt(c.port)]));
       check(cargo + Object.values(grain).reduce((a,b) => a+b, 0) === 120, "Grain balance");
       check(fuel >= 0 && fuel + burned + Object.values(stores).reduce((a,b) => a+b, 0)
         === 2580, "Fuel balance");
-      check(!units || units.length === cargo, "Hold mismatch");
+      check(!hold.detailed() || hold.count() === cargo, "Hold mismatch");
       const truth = { time: t, vessel, phase, meters, fuel, burned, cargo, grain,
         leg: underway() ? place() : null, port: underway() ? null : place(),
         location: { ...location }, bunkers: { ...stores },
-        marks: Object.fromEntries(marked), mode: units ? "micro" : "macro", steps,
+        marks: hold.marked(), mode: hold.detailed() ? "micro" : "macro", steps,
         events: events.map(e => ({ ...e })),
       };
       return { truth, office: edition(messages, t) };
@@ -222,7 +266,7 @@ const Voyage = (() => {
     return v.read();
   }
 
-  return Object.freeze({ run, create, edition });
+  return Object.freeze({ run, create, edition, freight });
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = Voyage;
 if (typeof window !== "undefined") window.Voyage = Voyage;

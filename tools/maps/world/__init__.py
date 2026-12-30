@@ -29,6 +29,20 @@ def draw(f):
     return f'<path data-id="{token(f["id"])}" d="{"".join(rings)}"><title>{escape(f["properties"]["name_ru"])}</title></path>'
 
 
+def voyage_report(s, engine, accounts):
+    """Bundle the author experiment using the compiled node-level network."""
+    source = ROOT / "products/video-game/drafts/prototypes/four-ports"
+    template = (source / "material.html").read_text(encoding="utf-8")
+    scripts = [engine, accounts]
+    for filename in ("engine.js", "registry.js", "material.js"):
+        scripts.append((source / filename).read_text(encoding="utf-8"))
+    scenario = json.dumps(s, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    scripts.append(f"window.runTrial = options => MaterialVoyage.trial({scenario}, options);")
+    if template.count("<!--MODEL-->") != 1 or any("</script" in x.lower() for x in scripts):
+        raise ValueError("Invalid voyage template or embedded script")
+    return template.replace("<!--MODEL-->", "<script>\n" + "\n".join(scripts) + "\n</script>")
+
+
 def build():
     layer = DATA / "world-1911.geojson"
     expected = next(
@@ -86,6 +100,7 @@ def build():
     target.write_bytes(snapshot)
     for name, value in [
         ("world.html", html),
+        ("voyage-1911.html", voyage_report(s, engine, read("accounts.js"))),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48/24 · Проверка грузопотока</title>
+  <style>
+    :root {
+      --ink: #203d3d;
+      --muted: #52635f;
+      --paper: #fffaeb;
+      --red: #993e2d;
+      --line: #bfb9a6;
+      background: #e9e9df;
+      color: var(--ink);
+      font: 16px/1.45 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, fieldset, ol { margin: 0 }
+    main { max-width: 720px; margin: auto; padding: 14px clamp(10px, 3vw, 24px) 28px }
+    header, .mast { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+    header { margin-bottom: 12px }
+    h1 { font: 600 clamp(20px, 5vw, 27px) Georgia, serif }
+    h1 b, .mast, #status.error { color: var(--red) }
+    h1 b { margin-right: .4em }
+    .small { text-transform: uppercase; font: 650 11px/1.45 system-ui, sans-serif; letter-spacing: .1em }
+    form { background: var(--ink); color: var(--paper); border-radius: 6px; padding: 14px }
+    fieldset { border: 0; padding: 0; min-width: 0 }
+    legend { padding: 0; margin-bottom: 8px; color: #e6dcbf }
+    .modes, .fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px }
+    .modes label, button, input[type=number] {
+      border: 1px solid #93a6a1;
+      border-radius: 4px;
+      min-height: 44px;
+      padding: 6px;
+    }
+    label, button, summary { cursor: pointer }
+    .modes label, .seal { display: flex; align-items: center; gap: 7px; min-height: 44px; font-size: 15px }
+    .modes label { justify-content: center; font-weight: 600 }
+    .modes label:has(:checked) { border-color: #f2e3bf; color: var(--ink); background: #f2e3bf }
+    input { accent-color: var(--red); margin: 0; flex: none; width: 18px; height: 18px }
+    #risk { margin-top: 12px; font-size: 14px }
+    .fields { grid-template-columns: 1fr 1fr; align-items: end }
+    input[type=number] { display: block; width: 100%; color: var(--ink); font: inherit; font-size: 16px; margin: 4px 0 }
+    #risk p { color: #e6dcbf }
+    button { width: 100%; color: var(--ink); background: var(--paper); font: 650 16px system-ui, sans-serif }
+    button:hover, summary:hover { text-decoration: underline }
+    :focus-visible { outline: 3px solid #c46c37; outline-offset: 3px }
+    article { margin-top: 12px; background: var(--paper); padding: clamp(14px, 4vw, 26px); border: 1px solid var(--line); box-shadow: 0 3px 7px #44392612 }
+    .mast { border-bottom: 3px double var(--ink); padding-bottom: 8px }
+    h2 { font: 400 clamp(18px, 5.3vw, 32px)/1.25 Georgia, serif; text-align: center; margin: 14px 0 4px }
+    .note, #detail { color: var(--muted); font-size: 14px }
+    .note { margin-top: 10px }
+    #status { font-weight: 650; margin: 12px 0 2px }
+    .outcome { text-align: center; font: 18px/1.4 Georgia, serif }
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 15px }
+    td, th { border-bottom: 1px solid #d5cebb; padding: 6px 0 }
+    th { text-align: left; font-weight: 400 }
+    td { text-align: right; white-space: nowrap; padding-left: 8px; font-weight: 600 }
+    th[colspan] { color: var(--red); padding-top: 10px }
+    summary { font-weight: 600; padding: 12px 0 }
+    ol { list-style: none; padding: 0; font-size: 14px }
+    li { padding: 5px 0; border-top: 1px solid #d5cebb }
+    @media (max-width: 480px) {
+      .modes { grid-template-columns: repeat(2, 1fr) }
+      .modes label { flex-direction: column; gap: 5px; font-size: 13px; padding-inline: 1px }
+      form { padding: 10px }
+      .modes { gap: 4px }
+      table { font-size: 14px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><b>48/24</b>Проверка грузопотока</h1>
+      <span class="small">Эксперимент автора</span>
+    </header>
+    <form id="trial">
+      <fieldset>
+        <legend class="small">Условия рейса</legend>
+        <div class="modes">
+          <label><input type="radio" name="mode" value="healthy" checked>Без аварии</label>
+          <label><input type="radio" name="mode" value="loss">Гибель V1</label>
+          <label><input type="radio" name="mode" value="other">Гибель V2</label>
+          <label><input type="radio" name="mode" value="risk">Статистика</label>
+        </div>
+      </fieldset>
+      <fieldset id="risk" hidden disabled>
+        <div class="fields">
+          <label>Риск гибели за рейс, %<input type="number" name="percent" value="10" min="0" max="100" step="any" inputmode="decimal" required></label>
+          <label>Начальное число (seed)<input type="number" name="seed" value="1911" min="0" max="1000000" step="1" inputmode="numeric" required></label>
+        </div>
+        <p>Риск условный, без исторической калибровки. Для повтора задайте тот же процент и то же целое число от 0 до 1 000 000.</p>
+      </fieldset>
+      <label class="seal"><input type="checkbox" name="seal">Опечатать 13-ю тонну на V1</label>
+      <button type="submit">Рассчитать рейс</button>
+    </form>
+    <article>
+      <div class="mast small"><span>1–5 мая 1911</span><span>4 суток · 2 баржи</span></div>
+      <h2>Казань — Нижний Новгород</h2>
+      <p class="outcome" id="outcome"></p>
+      <p role="status" id="status"></p>
+      <section id="report" hidden>
+        <p id="detail"></p>
+        <table aria-label="Ведомость рейса">
+          <tbody>
+            <tr><th colspan="2" class="small">1 мая · отгрузка зерна</th></tr>
+            <tr><th scope="row">Весь поток без выделения V1</th><td id="total"></td></tr>
+            <tr><th scope="row">Выделено на V1</th><td id="vessel"></td></tr>
+            <tr><th scope="row">Осталось в общем потоке</th><td id="rest"></td></tr>
+            <tr><th scope="row">2 мая после свёртки</th><td id="folded"></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" class="small">Топливо на рейс</th></tr>
+            <tr><th scope="row">Выдано при отправке</th><td id="fuelKg"></td></tr>
+            <tr><th scope="row">В том числе доля V1</th><td id="shareKg"></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" class="small">5 мая · Нижний Новгород</th></tr>
+            <tr><th scope="row">Запас зерна без аварий</th><td id="baseStock"></td></tr>
+            <tr><th scope="row">Запас зерна в этом опыте</th><td id="stock"></td></tr>
+          </tbody>
+          <tbody>
+            <tr><th colspan="2" class="small">Что изменилось дальше</th></tr>
+            <tr><th scope="row">7 мая · запас в Нижнем без аварий</th><td id="laterBase"></td></tr>
+            <tr><th scope="row">7 мая · запас в Нижнем в опыте</th><td id="laterStock"></td></tr>
+            <tr><th scope="row">За год · изменение неудовлетворённого спроса на зерно в Нижнем</th><td id="unmetDelta"></td></tr>
+            <tr><th scope="row">31 декабря · изменение запаса зерна в Казани</th><td id="originDelta"></td></tr>
+          </tbody>
+        </table>
+        <p id="claims"></p>
+        <details>
+          <summary>Реестр судов · в строю <span id="active"></span> · снято <span id="removed"></span></summary>
+          <ol id="entries"></ol>
+          <p class="note">Реестр хранит изменения баланса флота. Связи с судовым журналом нет.</p>
+        </details>
+      </section>
+    </article>
+    <p class="note">Данные условные. На следующих рейсах есть резервные суда. Изменения запасов и спроса даны относительно года без аварии. Бумажная карта игрока не обновляется.</p>
+    <noscript>Для расчёта включите JavaScript.</noscript>
+  </main>
+  <!--MODEL-->
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const form = byId("trial");
+      const fields = form.elements;
+      const status = byId("status");
+      const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 6 });
+      const tonnes = value => number.format(value) + " т";
+      const marks = {
+        none: "",
+        delivered: " Опечатанную тонну приняли в порту.",
+        lost: " Опечатанная тонна утрачена."
+      };
+
+      function clear(message, error = false) {
+        byId("report").hidden = true;
+        byId("outcome").textContent = "";
+        status.classList.toggle("error", error);
+        status.textContent = message;
+      }
+
+      function show(result) {
+        byId("outcome").textContent = `5 мая принято ${tonnes(result.received)} · утрачено ${tonnes(result.lost)}`;
+        status.classList.toggle("error", !result.same);
+        status.textContent = result.same
+          ? "При тех же условиях итог совпал на всех уровнях детализации."
+          : "Проверка выявила расхождение между уровнями детализации.";
+        byId("detail").textContent = "Груз V1 выделили из потока, затем вернули в общий учёт до возможной аварии. В контрольном расчёте обе баржи считали вместе." + marks[result.mark];
+        byId("claims").textContent = result.claims.length
+          ? "Открыты страховые требования по судам " + result.claims.map(c => c.id).join(", ") +
+            ". Выплаты не рассчитаны."
+          : "Страховых требований нет.";
+        for (const key of ["total", "vessel", "rest", "folded", "stock", "baseStock",
+                           "laterBase", "laterStock", "originDelta", "unmetDelta"]) {
+          byId(key).textContent = tonnes(result[key]);
+        }
+        for (const key of ["fuelKg", "shareKg"]) byId(key).textContent = number.format(result[key]) + " кг";
+        for (const key of ["active", "removed"]) byId(key).textContent = result[key];
+        byId("entries").replaceChildren(...result.entries.map(entry => {
+          const item = document.createElement("li");
+          const action = entry.action === "admit" ? "приняли на баланс" : "сняли с баланса";
+          item.textContent = `${entry.date.split("-").reverse().join(".")} · ${entry.id} · ${action}`;
+          return item;
+        }));
+        byId("report").hidden = false;
+      }
+
+      function calculate() {
+        const mode = fields.mode.value;
+        try {
+          show(window.runTrial({
+            mode,
+            probability: mode === "risk" ? fields.percent.valueAsNumber / 100 : 0,
+            seed: mode === "risk" ? fields.seed.valueAsNumber : 0,
+            seal: fields.seal.checked
+          }));
+        } catch (error) {
+          clear("Не удалось рассчитать рейс. Проверьте сборку модели.", true);
+          console.error(error);
+        }
+      }
+
+      function updateFields() {
+        byId("risk").hidden = byId("risk").disabled = fields.mode.value !== "risk";
+        clear("Для выбранных условий нажмите «Рассчитать рейс».");
+      }
+      form.addEventListener("input", updateFields);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        calculate();
+      });
+      updateFields();
+      if (form.checkValidity()) calculate();
+    })();
+  </script>
+</body>
+</html>

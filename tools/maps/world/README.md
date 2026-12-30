@@ -70,6 +70,14 @@ RU · Для своего смешанного расчёта добавьте �
 
 EN · Add a profile with unique id, name and a list of disjoint region or territory IDs in pools, e.g. `["volga"]`. Nodes outside pools stay detailed. Inventory, targets, rates and compatible capacities add up. External links retain dispatch order, kilometres, limits, lags, seasons and fuel rates. Internal transport becomes instantaneous and free. Pool markers are schematic. Incompatible recipes, overlaps and interventions on removed links fail explicitly. Compare B − A against the same shock on individual nodes when targets still exist. A pooled-only shock requires a separate allocation rule. Each profile has versioned saves. API run, save and history take `?profile=mixed` and default to nodes.
 
+### Выделение груза / Shipment custody
+
+[Баржа V1 / Barge V1](../../../products/video-game/drafts/prototypes/four-ports/README.md#material) · `build/maps/world/voyage-1911.html`
+
+RU · Третий параметр `run(changes, detail, legs)` задаёт исполнителей по линии, товару и суткам отправки. После выбора количества `open` получает условия перевозки и возвращает функцию суток. Она сообщает массу в отдельном расчёте и накопленную необратимую потерю. Обе доли в пути входят в единую бронь. К приёмке отдельная доля должна вернуться. Для внутренних линий в пути остаётся отправленное за вычетом принятого и потерь `cargoLoss`. На границе учитывается фактический ввоз или вывоз. Показатель `stats.lost` по-прежнему означает неудовлетворённый спрос.
+
+EN · The optional third parameter of `run(changes, detail, legs)` assigns executors by link, commodity and dispatch day. Once quantity is known, `open` receives the contract and returns a daily function reporting separate custody and cumulative irreversible loss. Both shares remain reserved together. The separate share must rejoin by receipt. On internal links, transit equals dispatches less receipts and `cargoLoss`. Boundary crossings use actual imports or exports. `stats.lost` still means unmet demand.
+
 ### Как добавлять данные / Data entry
 
 RU · В sources регистрируются код, тип и точная ссылка на издание, страницу или строку. Для новых данных доступны observed, estimate и assumption. Сначала добавьте запись в controls. Границы low и high необязательны, amount может быть null. Известный ноль хранится числом. Пример ниже синтетический. Период до 1 января 1912 года исключает эту дату. Полный итог территории никогда не прибавляется к дочерним данным. Разница в reconciliation может указывать на неполный охват. Она не распределяется автоматически.

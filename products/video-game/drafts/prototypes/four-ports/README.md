@@ -1,6 +1,6 @@
 # Четыре порта / Four ports
 
-**GAME-FOUR-PORTS-001 · v0.1.0 · draft · 2026-12-30**
+**GAME-FOUR-PORTS-001 · v0.1.1 · draft · 2026-12-30**
 
 [Архитектура / Architecture](../../technical-architecture/oc-simulator-v0-1.md) · [Интерфейс / Player UI](index.html) · [Персонаж / Journey](journey.js) · [Рейс / Voyage](engine.js) · [Проверки / Tests](test.js)
 
@@ -57,6 +57,50 @@ Tests cover 5,101 minute boundaries in four scenarios, event boundaries, a seal 
 
 **Происхождение / Provenance.** SRC-AY-OBSERVER · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-30 · сценарий, код, оформление, тесты и перевод / fixture, code, UI, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin. [Права проекта / Project rights](../../../../../LICENSE).
 
+<a id="material"></a>
+
+## Баржа в экономике 1911 года / A barge in the 1911 economy
+
+[Связь с потоками / Adapter](material.js) · [Реестр / Register](registry.js) · [Сеть / Network](../../../../../tools/maps/world/README.md) · [Проверки / Checks](material.test.js) · [Архив / Archive tests](registry.test.js)
+
+Из корня репозитория / From the repository root
+
+```sh
+python -S -m tools.maps world
+node --test tools/maps/world/test.js products/video-game/drafts/prototypes/four-ports/*test.js
+```
+
+Откройте **`build/maps/world/voyage-1911.html`** без сети. Файл material.html в исходниках служит шаблоном. Поставьте пломбу, выберите гибель V1, затем гибель V2 и сравните реестр, страховые требования и запасы. В режиме «Статистика» можно менять вероятность и начальное число. Ведомость и суточные массивы нужны авторам только на время сравнения. Они не поступают герою.
+
+Open **`build/maps/world/voyage-1911.html`** offline. The source material.html is a template. Seal a unit, lose V1 and then V2 in separate trials and compare the register, claims and stocks. Statistical mode accepts a probability and a seed. This Russian-language report and its daily arrays are temporary diagnostics for authors. They supply no information to the character.
+
+| Этап / Stage | Что проверяем / Check |
+| --- | --- |
+| 1 мая / May | Казань → Нижний Новгород, 375 км за 4 суток. 38 т зерна из рассчитанной отправки. Два судна по 19 т, на каждое приходится 71,25 из 142,5 кг топлива. / Kazan → Nizhny Novgorod, 375 km in four days. A computed dispatch of 38 t grain, two hulls with 19 t each and 71.25 kg apiece of the 142.5 kg fuel issue. |
+| 2 мая / May | После суток поминутного расчёта 19 т V1 возвращаются в общую поставку. Повторного списания нет. / After one day of minute steps, V1 returns 19 t to the shared shipment with no second debit. |
+| 3 мая / May | Одна проверка риска на середине пути. Списание погибшего груза освобождает бронь приёмки. / One risk check at midpoint. Lost cargo releases receiving capacity. |
+| 5 мая / May | При гибели одной баржи склад принимает 19 т вместо 38. Запас зерна к вечеру 270,45 т против 289,45 т. / With one casualty, 19 t arrive instead of 38. Closing stocks are 270.45 t versus 289.45 t. |
+| 7 мая / May | В двух вариантах гибели одного судна и в контроле запас равен 270 т. При потере обоих остаётся 259 т. / Both single-loss variants and the control have 270 t in stock. Losing both leaves 259 t. |
+| 31 декабря / December | При одной потере из Казани отправлено за год дополнительно 19 т зерна. Остаток там на 19 т меньше. Неудовлетворённый спрос на зерно в Нижнем не вырос. / One loss leads to 19 t of extra annual grain shipments from Kazan and 19 t less stock there. Unmet grain demand in Nizhny Novgorod did not increase. |
+
+### Условия проверки
+
+- У V1 общий с четырьмя портами механизм раскрытия трюма и сохранения исключений. Это отдельный опыт с одним участком и собственной шкалой времени. Данные берутся из профиля `nodes` после сборки модели. Расчёт требует двух равных целочисленных долей в тоннах. Закрытая линия, исчезнувший маршрут или недостаточный груз для пломбы приводят к отказу.
+- В контроле весь рейс ведёт суточный расчёт. В подробном варианте V1 ведётся отдельно до потери или приёмки. В третьем варианте она сворачивается 2 мая. Во всех трёх пломба по запросу требует краткого осмотра. Сверяем годовые расчёты со всеми суточными массивами, приёмку и следы. Без аварий результат дополнительно сверяется с исходной сетью без выделения.
+- Если вероятность гибели на проходе равна $p$, число потерь в группе из $n$ одинаково подверженных риску судов имеет биномиальное распределение при независимых исходах. Генератор пропускает серии уцелевших судов по геометрическому распределению. Порядок судов задан заранее. Район в пробе равен одному речному участку. Повторение исхода зависит от начального числа, участка и даты отправки. Историческая частота неизвестна.
+- Условная компания F1 принимает два судна на баланс в начале опыта. Будущая пропускная способность задана извне при допущении о резерве судов. Потеря открывает страховое требование по застрахованному грузу. Тариф, деньги и срок выплаты не моделируются. Выданное топливо уже списано. Сеть учитывает потерю сразу, задержка известия для хозяйственного планирования остаётся открытой задачей.
+- Книга на 1 000 записей закрывается по заполнении. Проверка охватывает 1914–1916 годы независимо от опыта 1911 года. При внешнем архивировании синхронный обработчик должен подтвердить сохранение тома или сообщить об ошибке. В памяти остаются статусы, открытая книга и данные для её восстановления. Без обработчика тома остаются в памяти. Повтор закрытого номера пропускается без чтения архива. Постоянное хранилище не подключено.
+
+### Trial conditions
+
+- V1 shares the hold expansion and exception mechanism with Four Ports. This is a separate single-leg experiment with its own clock. The compiled `nodes` profile supplies the data. Two equal whole-tonne shares are required. Closed or missing routes and loads too small for a requested seal fail explicitly.
+- The daily solver controls the entire reference shipment. The detailed run separates V1 until loss or receipt. The adaptive run rejoins it on 2 May. Requesting a seal requires a brief inspection in every mode. Compare annual results including daily arrays, receipt and surviving traces. Without casualties also check against the original network with no extraction.
+- With independent passage risk $p$ for each of $n$ equally exposed vessels, the loss count is binomial. The sampler skips geometric runs of survivors in fixed vessel order. One river leg represents the district here. Replay uses the seed, leg and departure date. The historical rate is unknown.
+- Synthetic owner F1 admits both vessels at the start. Future capacity is exogenous, assuming spare hulls. Loss opens an insurance claim for covered cargo. There is no pricing, cash or settlement model. Issued fuel stays debited. The network reacts to loss immediately. Modelling notification delay for supply planning remains open.
+- A volume closes after 1,000 entries. The 1914–1916 test is separate from the 1911 voyage. An external synchronous sink must persist the volume or signal failure. Keep statuses, the open volume and its recovery data in memory. Without a sink the archive stays in memory. Replaying a sealed position skips it without consulting the archive. No persistent store is connected.
+
+**Происхождение / Provenance.** SRC-AY-FLEET · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-30 · опыт, реализация, проверка и перевод / experiment, implementation, checks and translation. Проверяет Александр Яшин / Review owner Alexander Yashin. [Основа / Baseline #29](https://github.com/alexanderyashin/48-24/tree/ae504359c3291d63d48436e63eeca310fecf5c3c).
+
 <!-- NAVIGATION:START -->
 ## Навигация / Navigation
 
@@ -76,6 +120,11 @@ Tests cover 5,101 minute boundaries in four scenarios, event boundaries, a seal 
 - [engine.js](engine.js) — `engine.js`.
 - [index.html](index.html) — `index.html`.
 - [journey.js](journey.js) — `journey.js`.
+- [material.html](material.html) — `material.html`.
+- [material.js](material.js) — `material.js`.
+- [material.test.js](material.test.js) — `material.test.js`.
+- [registry.js](registry.js) — `registry.js`.
+- [registry.test.js](registry.test.js) — `registry.test.js`.
 - [test.js](test.js) — `test.js`.
 
 ### Подходящие формы / Relevant forms

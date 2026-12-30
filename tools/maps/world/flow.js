@@ -122,7 +122,7 @@ const Flow = (() => {
     });
     const groups = {};
     for (const n of s.nodes) (groups[n.area] ??= []).push(ids.get(n.id));
-    function run(changes = [], detail = true) {
+    function run(changes = [], detail = true, legs = []) {
       check(Array.isArray(changes) && changes.length <= 40, "До 40 изменений");
       const rules = changes.map((q) => {
         const route = q.kind === "route",
@@ -150,6 +150,19 @@ const Flow = (() => {
         const k = route || q.kind === "handling" ? i : i * G + q.item;
         return { ...q, k };
       });
+      // An optional executor can take custody of part of a real dispatch.
+      // The route, good and dispatch day identify one arrival cell uniquely.
+      const pending = new Map(), active = new Set(), receipts = new Map();
+      const key = (t, j, k) => (t * E + j) * G + k;
+      for (const leg of legs) {
+        const { day, route, item } = leg, j = edges.get(route);
+        check(Number.isInteger(day) && day >= 0 && day < D &&
+          routes[j]?.goods.includes(item) && typeof leg.open === "function",
+          "Unknown dispatch");
+        const id = key(day, j, item);
+        check(!pending.has(id), "Duplicate dispatch");
+        pending.set(id, leg);
+      }
       const stats = Object.fromEntries(fields.map((f) => [f, vec(K)]));
       const stock = init.slice(),
         incoming = vec(K),
@@ -182,11 +195,41 @@ const Flow = (() => {
           }
         : null;
       let tkm = 0,
-        worst = 0;
+        worst = 0, cargoLoss;
+      function settle(a, t) {
+        const { e, k, q, h, u, due } = a;
+        const { separate, lost } = a.step(t);
+        check(valid(separate) && valid(lost) && lost >= a.lost &&
+          separate + lost <= q && (t < due || separate === 0),
+          "Invalid custody or loss");
+        const delta = lost - a.lost;
+        if (delta) {
+          // Fuel was issued at departure. Lost cargo never reaches the quay.
+          (cargoLoss ??= vec(E * G))[e.j * G + k] += delta;
+          incoming[e.b + k] -= delta;
+          reserved[u] -= delta;
+          net[k] -= delta;
+          tkm -= delta * e.km * (due - t) / e.d;
+          a.lost = lost;
+        }
+        // Incoming and handling cover BOTH custodians. Folding changes only
+        // this cell, without another dispatch, fuel debit or reservation.
+        road[h] += a.separate - separate - delta;
+        check(Math.abs(road[h] + separate + lost - q) < 1e-7, "Dispatch balance");
+        // Remove round-off after transfers between custodians.
+        road[h] = q - (lost + separate);
+        a.separate = separate;
+        a.inspect?.(t, road[h], separate);
+        if (t === due) {
+          if (a.receive) receipts.set(h, a.receive);
+          active.delete(a);
+        }
+      }
       for (let x = 0; x < K; x++) net[x % G] += stock[x];
       for (let t = 0; t < D; t++) {
         const mo = months[t],
           slot = t % slots;
+        for (const a of active) settle(a, t);
         for (const r of rules) mods[r.kind][r.k] = 1;
         for (const r of rules)
           if (t >= r.from && t <= r.to) {
@@ -205,6 +248,10 @@ const Flow = (() => {
             const x = e.b + k,
               h = (slot * E + e.j) * G + k,
               q = road[h];
+            if (receipts.size && receipts.has(h)) {
+              receipts.get(h)(t, q);
+              receipts.delete(h);
+            }
             if (!q) continue;
             road[h] = 0;
             stock[x] += q;
@@ -275,13 +322,28 @@ const Flow = (() => {
             stats.sent[src] += q;
             out[e.j * G + k] += q;
             incoming[dst] += q;
-            road[(future * E + e.j) * G + k] += q;
+            const h = (future * E + e.j) * G + k;
+            road[h] += q;
             room[e.from] -= q;
             cap -= q;
             reserved[u] += q;
             tkm += q * e.km;
             freight[e.j] += q;
             fuel[e.j] += burn;
+            if (pending.size) {
+              const id = key(t, e.j, k), leg = pending.get(id);
+              if (leg) {
+                pending.delete(id);
+                const step = leg.open(Object.freeze({
+                  route: leg.route, from: s.nodes[e.from].id, to: s.nodes[e.to].id,
+                  day: t, due: t + e.d, item: k, tonnes: q, km: e.km, fuelKg: burn * 1000,
+                }));
+                const a = { step, receive: leg.receive, inspect: leg.inspect,
+                  e, k, q, h, u, due: t + e.d, lost: 0, separate: 0 };
+                active.add(a);
+                settle(a, t);
+              }
+            }
             if (detail) daily.sent[t * E + e.j] += q;
             if (cap <= 1e-10) break;
           }
@@ -301,6 +363,7 @@ const Flow = (() => {
           worst = Math.max(worst, err);
         }
       }
+      check(!pending.size, "No matching dispatch");
       stats.stock = stock;
       stats.transit = incoming;
       for (let x = 0; x < K; x++) {
@@ -323,6 +386,7 @@ const Flow = (() => {
         fuel,
         out,
         delivered,
+        ...(cargoLoss && { cargoLoss }),
         daily,
         gaps,
         machines: power,
