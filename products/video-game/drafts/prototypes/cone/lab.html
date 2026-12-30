@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48/24 · Частота проверок в порту</title>
+  <style>
+    :root {
+      --ink: #1d3b3b; --paper: #fffaeb; --red: #943d2b; --gold: #f7dda4;
+      --rule: #cec6b1; --dim: #506561;
+      color: var(--ink); background: #e9e9df;
+      font: 16px/1.45 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, dd, dl, ol { margin: 0 }
+    main { max-width: 930px; margin: auto; padding: clamp(10px, 3vw, 28px) }
+    header, .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px }
+    header { margin-bottom: 12px }
+    h1 { font: bold clamp(25px, 4vw, 36px)/1.13 Georgia, serif }
+    h1 b, .paper h2 { color: var(--red) }
+    h2, header span, label { font-size: 12px; font-weight: 720; text-transform: uppercase; letter-spacing: .07em }
+    .paper, .engine { padding: clamp(12px, 2.5vw, 23px); overflow-wrap: anywhere }
+    .paper { background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 3px 7px #44392612 }
+    .settings { display: grid; grid-template-columns: minmax(0, 3fr) minmax(130px, 1fr); gap: 12px; margin-bottom: 10px }
+    label { color: var(--dim) }
+    select, button, input { cursor: pointer; margin: 0; width: 100%; min-width: 0; min-height: 44px }
+    select, button { border-radius: 4px; border: 1px solid #879b94; background: transparent; color: var(--ink); font: 600 16px/1.2 system-ui, sans-serif }
+    select { display: block; padding: 6px; margin-top: 5px }
+    button:hover, select:hover { border-color: var(--red) }
+    button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+    :focus-visible { outline: 3px solid #bd6329; outline-offset: 3px }
+    input { accent-color: var(--red); display: block }
+    #time { font: bold 26px/1.1 Georgia, serif }
+    .shortcuts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
+    .answer { border-top: 3px double var(--rule); margin-top: 16px; padding-top: 12px }
+    #report { margin-top: 5px; font: 20px/1.35 Georgia, serif }
+    .engine { background: var(--ink); color: var(--paper); margin-block: 14px; border-radius: 5px }
+    .engine h2, dd { color: var(--gold) }
+    #cadence { margin: 5px 0; font: bold 23px/1.24 Georgia, serif }
+    dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-block: 14px; border-block: 1px solid #77938d; padding-block: 10px }
+    dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end }
+    dt, footer, #empty { font-size: 14px }
+    dd { font: bold 28px/1.22 Georgia, serif }
+    ol { display: flex; flex-wrap: wrap; list-style: none; gap: 7px; padding: 0 }
+    ol:not(:empty), #empty { margin-top: 8px }
+    li { font-size: 15px; border: 1px solid #94aba6; border-radius: 3px; padding: 4px 8px }
+    li.yes { color: var(--ink); background: var(--gold); border-color: var(--gold); font-weight: 650 }
+    footer { color: var(--dim) }
+    @media (max-width: 620px) {
+      .settings { grid-template-columns: minmax(0, 1fr); gap: 7px }
+      dl { grid-template-columns: 1fr 1fr }
+      .shortcuts { gap: 4px }
+      button { padding: 1px; font-size: 14px }
+      #report { font-size: 18px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><b>48/24</b> Баржа сейчас в порту Б?</h1>
+      <span>Авторская проба · 7 мая 1911</span>
+    </header>
+    <div class="paper">
+      <div class="settings">
+        <label>Поручение в порт
+          <select id="mode" autocomplete="off">
+            <option value="idle">Телефон есть, звонка нет</option>
+            <option value="blocked">Запрос не дошёл</option>
+            <option value="call" selected>Проверить один раз</option>
+            <option value="watch">Проверять каждые 5 минут</option>
+            <option value="cut">Обратный звонок сорвался</option>
+          </select>
+        </label>
+        <label>Условия
+          <select id="seed" autocomplete="off">
+            <option value="1">Мир 1</option><option value="3">Мир 2</option><option value="40">Мир 3</option>
+          </select>
+        </label>
+      </div>
+      <div class="row"><label for="at">Время опыта</label><output id="time" for="at"></output></div>
+      <input id="at" type="range" min="600" max="1080" value="627" step="1" autocomplete="off">
+      <div class="shortcuts">
+        <button data-at="600">10:00</button><button data-at="620">10:20</button><button data-at="627">10:27</button>
+        <button data-at="660">11:00</button><button data-at="1080">18:00</button>
+      </div>
+      <noscript>Для запуска включите JavaScript.</noscript>
+      <section class="answer">
+        <h2>Что знает герой</h2>
+        <p id="report" aria-live="polite"></p>
+      </section>
+    </div>
+    <section class="engine">
+      <h2>Только для автора · Частота расчёта</h2>
+      <p id="cadence"></p>
+      <p id="phase"></p>
+      <dl>
+        <div><dt>Проверок присутствия</dt><dd id="count"></dd></div>
+        <div><dt>Отдельных рейсов</dt><dd id="examined"></dd></div>
+        <div><dt>Следующая проверка</dt><dd id="next"></dd></div>
+        <div><dt>Суточных расчётов группы</dt><dd id="daily"></dd></div>
+      </dl>
+      <h2>Проверки в порту Б</h2>
+      <ol id="checks"></ol>
+      <p id="empty">Служащий ещё не проверял эту баржу.</p>
+    </section>
+    <footer>Выберите 18:00 и смените поручение, оставив тот же мир. Сравните число проверок одной баржи и число суточных расчётов всей группы из 1 000 рейсов.</footer>
+  </main>
+  <!--MODEL-->
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const stamp = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+      const shortcuts = document.querySelectorAll('button[data-at]');
+      function update() {
+        const at = byId('at').valueAsNumber;
+        const state = window.runCone({ at, mode: byId('mode').value, seed: Number(byId('seed').value) });
+        byId('time').textContent = stamp(at);
+        byId('at').setAttribute('aria-valuetext', stamp(at));
+        for (const button of shortcuts) button.setAttribute('aria-pressed', Number(button.dataset.at) === at);
+        for (const id of ['report', 'cadence', 'phase', 'examined', 'daily']) byId(id).textContent = state[id];
+        byId('count').textContent = state.checks.length;
+        byId('next').textContent = state.next === null ? '—' : stamp(state.next);
+        byId('empty').hidden = state.checks.length > 0;
+        byId('checks').replaceChildren(...state.checks.map(({ at, value }) => {
+          const item = document.createElement('li');
+          item.textContent = stamp(at) + (value ? ' · есть' : ' · нет');
+          if (value) item.className = 'yes';
+          return item;
+        }));
+      }
+      for (const button of shortcuts) button.addEventListener('click', () => {
+        byId('at').value = button.dataset.at;
+        update();
+      });
+      for (const id of ['mode', 'seed']) byId(id).addEventListener('change', update);
+      byId('at').addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

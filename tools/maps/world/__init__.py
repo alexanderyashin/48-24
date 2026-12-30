@@ -64,6 +64,15 @@ def inquiry_report():
     return bundle(source / "lab.html", [*scripts, "window.openLine = Inquiry.openLine;"])
 
 
+def cone_report():
+    source = ROOT / "products/video-game/drafts/prototypes/cone"
+    files = [source.parent / "clock" / "clock.js", source.parent / "information" / "information.js",
+             source.parent / "inquiry" / "slots.js", source / "index.js",
+             source / "observation.js", source / "lab.js"]
+    scripts = [p.read_text(encoding="utf-8") for p in files]
+    return bundle(source / "lab.html", [*scripts, "window.runCone = ConeLab.run;"])
+
+
 def bundle(page, scripts):
     template = page.read_text(encoding="utf-8")
     if template.count("<!--MODEL-->") != 1 or any("</script" in x.lower() for x in scripts):
@@ -132,6 +141,7 @@ def build():
         ("hearing-1911.html", voyage_report(s, engine, read("accounts.js"), hearing=True)),
         ("clock-1911.html", clock_report()),
         ("inquiry-1911.html", inquiry_report()),
+        ("cone-1911.html", cone_report()),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),

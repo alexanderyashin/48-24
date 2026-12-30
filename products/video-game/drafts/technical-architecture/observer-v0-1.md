@@ -1,0 +1,105 @@
+---
+id: "PRODUCT-VIDEO-GAME-008"
+title: "Световой конус героя и частота расчёта / The character’s light cone and calculation cadence"
+status: "draft"
+version: "0.1.0"
+owner: "alexanderyashin"
+reviewers: []
+updated: "2026-12-30"
+canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
+supersedes: []
+source: "SRC-AY-LIGHTCONE, SRC-AY-CONE, PRODUCT-VIDEO-GAME-004 v0.1.7, PRODUCT-VIDEO-GAME-006 v0.1.2, PRODUCT-VIDEO-GAME-007 v0.1.1, GAME-CONE-001 v0.1.0"
+ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
+---
+
+# Как часто считать, что баржа в порту? / How often do we check whether the barge is in port?
+
+[Русский](#ru) · [English](#en) · [Симулятор / Simulator](oc-simulator-v0-1.md) · [Такты / Cadence](clock-v0-1.md) · [Зависимости / Dependencies](inquiry-v0-1.md) · [Опыт / Experiment](../prototypes/cone/README.md)
+
+<a id="ru"></a>
+
+## Русский
+
+**Герой своим действием задаёт движку, на какой момент понадобится ответ.** Представим, что баржа зашла в порт в 10:17 и вышла в 10:47. Суточный расчёт учтёт один приход и один уход. Если за весь день никому не понадобилось устанавливать присутствие именно этой баржи, движок может ни разу не вычислить её индивидуальное состояние. В частности, ему не надо обнаруживать её вход в 10:17.
+
+Один звонок меняет дело. Служащий добрался до места в 10:20. Теперь движку нужно установить, была ли баржа в порту **в 10:20**. Для этого достаточно одного вычисления. За три минуты с момента входа, за двадцать минут с момента звонка и за шесть суток с момента отправления не требуется проигрывать пропущенные такты.
+
+Это смысл **обратной причинности расчёта**. Потребность в ответе определяет, какие различия в предшествующем процессе вообще придётся вычислить и с каким шагом. Передача поручения, действия людей и последствия в мире идут вперёд. Если исход уже следует из материального баланса, установленных событий или устойчивого выбора для этого рейса, частота запросов его не меняет.
+
+### Как найти баржу без координат на реке
+
+1. У группы есть адрес на сети перевозок. Известны направление А → Б, отправление, допустимые сроки и правило потерь. У отдельного рейса есть ключ внутри группы. Положение на реке, скорость и текущее состояние можно оставить неопределёнными. Адрес не доказывает, что судно до сих пор идёт или вообще уцелело.
+2. Запрос доходит до исполнителя по существующему каналу. Служащий создаёт задание на проверку конкретного признака в определённом месте и в срок, когда он сможет это сделать. Телефон в конторе, просмотр старой ведомости или потерянное поручение такой проверки не создают.
+3. По порту назначения, признаку и ключу отправки движок находит одну запись группы. Известное окно возможного присутствия позволяет отбросить невозможный вариант. Пересечение окон означает лишь необходимость проверки. Отсутствие самих данных о пути оставляет ответ открытым.
+4. В момент проверки движок определяет один согласованный с группой исход перехода. В этом опыте ответ положителен при `вход ≤ момент проверки < выход`. При гибели входа нет. Отсутствие в порту одинаково совместимо с задержкой, уходом и гибелью. Из него нельзя узнать причину.
+
+### Граница конуса
+
+Для планировщика единица работы — **место, объект, признак и требуемый момент**. Для склада можно так же проверять, остался ли свободный запас в определённой партии зерна. Конус вычисляется по уже действующим связям. Нет обхода всех объектов с проверкой расстояния до героя.
+
+| Основание | Что появляется в расписании |
+| --- | --- |
+| Есть суточный оборот порта | Одно задание на изменившуюся группу. Если местный регламент требует именной сверки раз в сутки, у неё есть собственный срок |
+| Есть возможность поинтересоваться | Дополнительных заданий нет |
+| Исполнитель принял поручение разово проверить присутствие | Один срок проверки. После него остаётся доставка результата |
+| Исполнитель действительно дежурит | Следующий срок по частоте дежурства. После отмены или последнего срока остаются только прочие действующие задания |
+| Два задания требуют один и тот же факт на одну минуту | Одно вычисление. Каждый исполнитель отдельно передаёт или удерживает своё сообщение |
+| Наступил срок выгрузки, оплаты или иного обязательства | Самостоятельная работа по правилам экономики, даже если герой ничего не спрашивал |
+
+Моменты расчёта образуют объединение сроков. Их нельзя заменять самым частым шагом на весь порт. При отмене одного задания ближайший срок определяется по оставшимся. При изменении маршрута или полномочий исполнителя нужно отменить устаревшие задания и заново определить затронутые сроки. В опыте маршрут постоянен.
+
+### Проверка на значимые различия OC
+
+Суточного итога достаточно для вопроса об обороте. Один и тот же итог допускает как присутствие, так и отсутствие конкретной баржи в 10:20. Поэтому сохраняем способ восстановить согласованный исход по ключу, пока это различие может понадобиться. Временное выделение рейса для чтения даёт вклад, **уже включённый** в группу. Оно не создаёт вторую поставку. После последней проверки можно забыть временный расчёт. Датированное сообщение остаётся у своего носителя.
+
+Проверяем три условия. При добавлении наблюдения не меняются прежние ответы на те же моменты и суточный баланс. До доставки различающего сообщения герой получает одинаковые сведения при разных скрытых исходах. При отсутствии адресных заданий нет индивидуальных тактов. Это проверяемые критерии конкретной модели, без общей гарантии для произвольной экономики.
+
+### Пределы опыта
+
+В [опыте](../prototypes/cone/README.md) взяты один день, однородная группа, один заход и фиксированная стоянка без очереди. Нахождение в порту отличается от занятия конкретного причала в [предыдущем опыте](inquiry-v0-1.md). Наблюдатель здесь может достоверно установить присутствие в границах порта. При иных правах и источниках проверяются только доступные ему признаки.
+
+На каждый активный ключ поставлен один ближайший сигнал. Для его выбора просматриваются действующие задания этого ключа. Адресный поиск в индексе читает одну запись группы. Запрос без ключа может потребовать весь раздел по месту и признаку. Масштабирование на крупные порты, изменение маршрутов, пропускную способность исполнителей и взаимодействие с очередями предстоит измерить. Игра и внешний движок OC здесь не соединены.
+
+<a id="en"></a>
+
+## English
+
+**The character’s action determines the time for which an answer is needed.** Suppose a barge enters port at 10:17 and leaves at 10:47. Daily accounting includes one entry and one exit. If nobody needs to establish the presence of that particular barge all day, the engine can avoid computing its individual state altogether. In particular it need not detect the entry at 10:17.
+
+A single call changes this. A clerk reaches the site at 10:20. The engine now needs to establish whether the barge was in port **at 10:20**. One evaluation suffices. There is no need to replay the three minutes since entry, the twenty minutes since the call or the six days since departure.
+
+This is **reverse causality in computation**. The requested answer determines which distinctions in the preceding process need to be evaluated and at what interval. Messages, actions and consequences in the world move forward. Changing request frequency preserves outcomes constrained by material accounts, established events or a stable choice for this voyage.
+
+### Locating a barge without a river position
+
+1. A group has a transport network address. The direction A → B, departure, possible durations and loss rule are available. Each voyage has a key within the group. Position, speed and current condition can remain unresolved. The address proves neither continued travel nor survival.
+2. An order reaches an executor along an existing channel. The clerk schedules a specific check at the place and time it can be performed. An available telephone, consulting an old register or an undelivered order creates no such check.
+3. Destination, property and dispatch key locate one group record. A known window of possible presence can rule out an impossible visit. Overlap only calls for a check. Missing route data leaves the answer open.
+4. At inspection the engine resolves one passage outcome consistent with the group. Here the answer is positive when `entry ≤ inspection < exit`. A loss has no entry. Delay, departure and loss can all produce absence. The reason remains unknown to the clerk.
+
+### Boundary of the cone
+
+The scheduler works with **place, object, property and required time**. For a warehouse the question might be whether a specific grain lot has any unreserved stock. Active connections determine the cone. The scheduler need not measure every object's distance to the character.
+
+| Reason | Scheduled work |
+| --- | --- |
+| The port handles traffic today | One job for the changed group. Any required daily roll call has its own deadline |
+| A question could be asked | No additional work |
+| A clerk accepts a one-time request | One inspection deadline. Only delivery remains afterwards |
+| A clerk is actually on watch | Next deadline at the agreed interval. Cancellation or expiry leaves only the remaining jobs |
+| Two tasks require the same fact at the same minute | One evaluation. Each executor independently relays or withholds the result |
+| Unloading, payment or another obligation is due | Independent economic work, even without an inquiry |
+
+Calculation times are the union of deadlines. Applying the shortest interval to the whole port would overschedule it. Cancelling one job recomputes the next deadline from those remaining. A change of route or authority requires stale jobs to be cancelled and affected deadlines to be reconsidered. The route in the fixture is fixed.
+
+### OC test for significant distinctions
+
+The daily total suffices for turnover. The same total permits both presence and absence at 10:20 for a particular barge. Retain the ability to recover a consistent outcome by key while this distinction may matter. A temporary read resolves a contribution **already included** in the group. There is no second delivery. After the last check the temporary calculation can be dropped. A dated message stays with its holder.
+
+We test three conditions. Adding an observation preserves answers at previously sampled times and the daily balance. Until a distinguishing message arrives, different hidden outcomes give the character identical information. Without addressed tasks there are no individual ticks. These are criteria for this model, with no general guarantee for arbitrary economies.
+
+### Scope
+
+The [experiment](../prototypes/cone/README.md) covers one day, a homogeneous group, a single visit and a fixed stay without queuing. Port presence differs from occupying a specific berth in the [preceding experiment](inquiry-v0-1.md). Here the observer can reliably determine presence within port limits. Other access rights or sources would restrict which properties can be checked.
+
+One next alarm is scheduled per active key. Selecting it scans the active jobs for that key. Named lookup examines one group record. A query without a key may require the whole place and property bucket. Scaling to busy ports, route changes, staffing limits and interactions with queues remain to be tested. No external OC runtime is integrated.

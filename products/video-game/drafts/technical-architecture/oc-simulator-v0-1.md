@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-004"
 title: "Единый симулятор 48/24 · Наблюдение и действие / Observation and action"
 status: "draft"
-version: "0.1.6"
+version: "0.1.7"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-CONE, SRC-AY-INQUIRY, SRC-AY-CLOCK, SRC-AY-TESTIMONY, SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
+source: "SRC-AY-LIGHTCONE, SRC-AY-CONE, SRC-AY-INQUIRY, SRC-AY-CLOCK, SRC-AY-TESTIMONY, SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, проба, проверки и перевод / architecture, experiment, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -64,14 +64,16 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 ### Переключение расчёта
 
-**Меняется сама математика.** У далёкой баржи между портами нет положения, скорости и физического состояния «в пути». Время мира при этом идёт. Порт X выдал партию, порт Y пока её не получил. В балансе груз исключён из обоих доступных запасов. Обязательство по доставке остаётся открытым. Движок учитывает переход X → Y без создания тела на реке.
+**Меняется сама математика.** У далёкой баржи есть адрес на сети перевозок — участок X → Y и отправление. Положение на реке, скорость и текущее состояние можно оставить неопределёнными. Время мира при этом идёт. Порт X выдал партию, порт Y пока её не получил. В балансе груз исключён из обоих доступных запасов. Обязательство по доставке остаётся открытым. Движок учитывает переход X → Y без создания тела на реке.
 
 «Световой конус» героя здесь обозначает область, в которой конкретные различия могут повлиять на его действия или стать доступны наблюдению в рассматриваемый срок. Важны уже действующие связи в обе стороны, время поездки, сообщения и исполнения. Потенциальная возможность когда-нибудь позвонить оставляет дальний порт в обычном режиме. Сюжет может заранее потребовать определённых различий, например встречи двух судов. Другие процессы мира сохраняют собственные обязательства и сроки независимо от героя.
+
+В [модели светового конуса](observer-v0-1.md#ru) у каждого признака своё расписание. Для суточного баланса достаточно оборота группы. Разовое поручение проверить присутствие баржи в порту добавляет одно вычисление на момент проверки. Соседние рейсы сохраняют свою частоту.
 
 | Какой вопрос стал существенным | Достаточная модель для участка |
 | --- | --- |
 | Сколько груза придёт в Y к каждой дате? | Группа однородных отправок. Распределение по срокам и потерям. Индивидуальных объектов на карте нет |
-| Пришла ли конкретная Б-17? | Идентификатор рейса и один исход участка. Приход через 5–7 суток либо потеря с вероятностью $p$. При осмотре возможна местная очередь. Между портами по-прежнему нет координаты |
+| Пришла ли конкретная Б-17? | Идентификатор рейса и один исход участка. Приход через 5–7 суток либо потеря с вероятностью $p$. При осмотре возможна местная очередь. Положение на реке не вычисляется |
 | Успеет ли судно с таким грузом пройти до шторма? | Для затронутого участка учесть массу, зависимость скорости от нагрузки, погоду и изменение риска. Когда достаточно времени и вероятности, геометрия не нужна |
 | Возможна ли встреча с пиратами или героем? | У затронутых участников нужны согласованные во времени траектории и условия видимости или контакта. Пересечение линий в разные часы встречи не даёт |
 
@@ -213,14 +215,16 @@ Communications and actions both take time.
 
 ### Changing computational resolution
 
-**The mathematical model changes.** A distant barge has no position, speed or physical travelling state between ports. World time still elapses. Port X has released a consignment and port Y has yet to receive it. Neither port can use the cargo, and the delivery obligation remains open. The engine accounts for X → Y without instantiating a body on the river.
+**The mathematical model changes.** A distant barge has a transport network address consisting of leg X → Y and a dispatch. River position, speed and current condition can remain unresolved. World time still elapses. Port X has released a consignment and port Y has yet to receive it. Neither port can use the cargo, and the delivery obligation remains open. The engine accounts for X → Y without instantiating a body on the river.
 
 The character's “light cone” denotes the region where distinctions can affect actions or be observed within the relevant horizon. Consider active links in either direction and the time needed for travel, communication and execution. Merely having a telephone leaves distant ports on their normal schedule. A story may require preserving a distinction in advance, such as a future encounter. Other processes retain their own deadlines and obligations independently of the character.
+
+In the [observer cone model](observer-v0-1.md#en) each property has its own schedule. Group turnover suffices for daily accounting. One order to check for a barge in port adds one evaluation at inspection time. Other voyages retain their own cadence.
 
 | Consequential question | Sufficient model for the leg |
 | --- | --- |
 | How much cargo reaches Y by each date? | Homogeneous dispatch grouped by delivery dates and losses. No individual map entities |
-| Has Б-17 arrived? | One voyage identity and leg outcome. Arrival after 5–7 days or loss with probability $p$. A local inspection may require a berth queue. There is still no coordinate between ports |
+| Has Б-17 arrived? | One voyage identity and leg outcome. Arrival after 5–7 days or loss with probability $p$. A local inspection may require a berth queue. No river position is computed |
 | Can a vessel with this load pass before a storm? | Include load, its effect on speed, weather and changed risk for the affected leg. Omit geometry if time and risk suffice |
 | Can pirates or the character encounter it? | Time-aligned trajectories and visibility or contact conditions for the participants. Lines crossing at different times do not produce an encounter |
 

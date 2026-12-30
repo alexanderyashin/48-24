@@ -28,6 +28,7 @@ This is a working implementation area, not an approved engine or technology choi
 ### Подразделы / Subfolders
 
 - [Такты порта / Port cadence](clock/README.md) — `clock/`.
+- [Баржа в порту? / Is the barge in port?](cone/README.md) — `cone/`.
 - [Четыре порта / Four ports](four-ports/README.md) — `four-ports/`.
 - [Цена показаний / The cost of testimony](information/README.md) — `information/`.
 - [Звонок в порт / Calling the port](inquiry/README.md) — `inquiry/`.
