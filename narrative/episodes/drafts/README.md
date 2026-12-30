@@ -27,10 +27,19 @@
 
 - [4824-ep002-davlenie.pdf](4824-ep002-davlenie.pdf) — `4824-ep002-davlenie.pdf`.
 - [4824-ep002-davlenie.pdf.asset.json](4824-ep002-davlenie.pdf.asset.json) — `4824-ep002-davlenie.pdf.asset.json`.
+- [4824-ep003-mezhdu-strok-01.pdf](4824-ep003-mezhdu-strok-01.pdf) — `4824-ep003-mezhdu-strok-01.pdf`.
+- [4824-ep003-mezhdu-strok-01.pdf.asset.json](4824-ep003-mezhdu-strok-01.pdf.asset.json) — `4824-ep003-mezhdu-strok-01.pdf.asset.json`.
+- [4824-ep003-mezhdu-strok-02.pdf](4824-ep003-mezhdu-strok-02.pdf) — `4824-ep003-mezhdu-strok-02.pdf`.
+- [4824-ep003-mezhdu-strok-02.pdf.asset.json](4824-ep003-mezhdu-strok-02.pdf.asset.json) — `4824-ep003-mezhdu-strok-02.pdf.asset.json`.
+- [4824-ep003-mezhdu-strok-03.pdf](4824-ep003-mezhdu-strok-03.pdf) — `4824-ep003-mezhdu-strok-03.pdf`.
+- [4824-ep003-mezhdu-strok-03.pdf.asset.json](4824-ep003-mezhdu-strok-03.pdf.asset.json) — `4824-ep003-mezhdu-strok-03.pdf.asset.json`.
 - [Молчание](ep001-silence-v0-1.md) — `ep001-silence-v0-1.md`.
 - [ep002-pressure-v1-1-en.txt](ep002-pressure-v1-1-en.txt) — `ep002-pressure-v1-1-en.txt`.
 - [ep002-pressure-v1-1-ru.txt](ep002-pressure-v1-1-ru.txt) — `ep002-pressure-v1-1-ru.txt`.
 - [Давление / Pressure](ep002-pressure-v1-1.md) — `ep002-pressure-v1-1.md`.
+- [ep003-between-the-lines-v1-0-en.txt](ep003-between-the-lines-v1-0-en.txt) — `ep003-between-the-lines-v1-0-en.txt`.
+- [ep003-between-the-lines-v1-0-ru.txt](ep003-between-the-lines-v1-0-ru.txt) — `ep003-between-the-lines-v1-0-ru.txt`.
+- [Между строк / Between the Lines](ep003-between-the-lines-v1-0.md) — `ep003-between-the-lines-v1-0.md`.
 - [ep005-wintering-v1-0-en.txt](ep005-wintering-v1-0-en.txt) — `ep005-wintering-v1-0-en.txt`.
 - [ep005-wintering-v1-0-ru.txt](ep005-wintering-v1-0-ru.txt) — `ep005-wintering-v1-0-ru.txt`.
 - [Зимовка / Wintering](ep005-wintering-v1-0.md) — `ep005-wintering-v1-0.md`.

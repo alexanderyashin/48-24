@@ -1,0 +1,70 @@
+{
+  "id": "ART-IVAN-EP003-STORYBOARD-P01",
+  "title": "EP003 «Между строк». Раскадровка 02, часть 1 / Between the Lines. Storyboard 02, part 1",
+  "status": "review",
+  "version": "1.0.0",
+  "owner": "ivan-konyushkov",
+  "reviewers": [
+    "alexanderyashin"
+  ],
+  "updated": "2026-12-30",
+  "source": "EP003-SB-02 · 4824_EP003_Mezhdu_strok.pdf · Иван Конюшков / Ivan Konyushkov · 2026-12-24",
+  "ai_assistance": "OpenAI ChatGPT · 2026-12-24 · текст, иллюстрации и вёрстка под руководством Ивана Конюшкова / text, illustrations and layout under the direction of Ivan Konyushkov. Codex · 2026-12-30 · разделение PDF и перевод текста / PDF split and text translation.",
+  "rights_holder": "Иван Конюшков и правообладатели проекта 48/24 в пределах их прав / Ivan Konyushkov and the 48/24 rights holders to the extent of their respective rights.",
+  "license": "Иван Конюшков разрешил размещение в репозитории 48/24 для согласования с соавтором. Применяется LICENSE проекта. / Ivan Konyushkov authorized posting in the 48/24 repository for coauthor review under the project LICENSE.",
+  "clearance": "project-authorized",
+  "sha256": "0f02ffe8738e3903eb6f5dee6122b4fe576d9741cd551b64cf379133343a3dcd",
+  "bytes": 8990933,
+  "derived_from": [
+    "EP003-SB-02"
+  ],
+  "canon_refs": [],
+  "generator": {
+    "tool": "OpenAI ChatGPT, ReportLab",
+    "model": null,
+    "seed": null
+  },
+  "human_contribution": "Иван Конюшков предложил историю подмастерья и переписку через библиотечные книги, поставил сцены в типографии и библиотеке и уточнил действия героев и вид реквизита. / Ivan Konyushkov devised the apprentice’s story and the correspondence through library books, directed the print shop and library scenes and specified character actions and props.",
+  "proof_reference": "Иван Конюшков утвердил сюжет и раскадровку 02 для размещения в репозитории 48/24 и подтвердил передачу EP003 30.12.2026. / Ivan Konyushkov approved the story and storyboard 02 for submission to the 48/24 repository and confirmed the transfer of EP003 on 30 December 2026.",
+  "provider_terms": [
+    "https://openai.com/policies/terms-of-use/",
+    "https://openai.com/policies/sharing-publication-policy/"
+  ],
+  "font_subsets": {
+    "license": "SIL Open Font License 1.1",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "families": [
+      "IBM Plex Sans",
+      "Liberation Mono",
+      "Liberation Serif",
+      "Lora",
+      "Oswald",
+      "Playfair Display"
+    ]
+  },
+  "original": {
+    "filename": "4824_EP003_Mezhdu_strok.pdf",
+    "sha256": "898492d764bbac43448807f948033f20aec4f838595a3166f76494a2a6358018",
+    "bytes": 29830244
+  },
+  "format": {
+    "mime": "application/pdf",
+    "language": "ru",
+    "english_text": "ep003-between-the-lines-v1-0-en.txt",
+    "source_text": "ep003-between-the-lines-v1-0-ru.txt",
+    "source_sha256": "7a4e91c6527ae07e00c368c8b9e4ec1f17739a56914b90bfd56e308337a77a16",
+    "pages": 19,
+    "frames": 54,
+    "original_page_range": [
+      1,
+      19
+    ],
+    "frame_range": [
+      1,
+      54
+    ],
+    "part": 1,
+    "parts": 3
+  },
+  "note": "Разделено на границах сцен. Порядок страниц, текст и изображения сохранены. / Split at scene boundaries. Page order, text and artwork are preserved."
+}
