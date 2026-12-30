@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=420mm,paperheight=297mm,margin=12mm,top=9mm,bottom=7mm]{geometry}
+\usepackage{fontspec,xcolor,graphicx}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\definecolor{ink}{HTML}{15343D}
+\definecolor{accent}{HTML}{975034}
+\definecolor{paper}{HTML}{F9F6EE}
+\pagecolor{paper}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\sheet}[5]{%
+  {\sffamily\bfseries\color{accent}48/24\quad /\quad ATLAS\quad #4\hfill #5}\par
+  \vspace{1.5mm}
+  {\fontsize{25}{29}\selectfont #1}\hfill{\sffamily\small #2}\par
+  \vspace{1.8mm}%
+  \includegraphics[width=\linewidth]{#3.pdf}\par\vspace{2mm}}
+\newcommand{\key}[2]{\makebox[.25\linewidth][l]{%
+  \textcolor[HTML]{#1}{\rule{6mm}{2.6mm}}\hspace{2mm}{\sffamily\small #2}}}
+\newcommand{\note}[2]{\begin{minipage}[t][25mm][t]{.316\linewidth}
+  \raggedright{\sffamily\bfseries\color{accent}#1}\par\vspace{1mm}
+  \fontsize{10.5}{13}\selectfont #2\end{minipage}}
+\newcommand{\credit}[1]{\par\vfill\hrule\vspace{2mm}
+  {\sffamily\footnotesize Natural Earth 1:50m \enspace / \enspace Shepherd (1911) \enspace / \enspace Ward, Prothero \& Leathes (1912)\hfill #1}\par}
+\begin{document}
+\color{ink}
+%PAGES%
+\end{document}

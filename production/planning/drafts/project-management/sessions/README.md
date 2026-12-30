@@ -21,6 +21,7 @@
 
 - [Сессия 2026-11-19 / Session 2026-11-19](2026-11-19.md) — `2026-11-19.md`.
 - [Навигация и инструкции / Navigation and instructions](2026-11-21-navigation.md) — `2026-11-21-navigation.md`.
+- [Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander](2026-12-28-life-and-culture.md) — `2026-12-28-life-and-culture.md`.
 
 Контекст для ИИ / AI reading list: `python tools/navigate.py context production/planning/drafts/project-management/sessions`
 

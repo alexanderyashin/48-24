@@ -1,0 +1,85 @@
+sheet,lon,lat,size,ru,en,kind
+world,-112,61,17,КАНАДА,CANADA,area
+world,-102,39,18,США,USA,area
+world,-103,24,12,Мексика,Mexico,area
+world,-42,73,11,Гренландия,Greenland,area
+world,-65,7,11,Венесуэла,Venezuela,area
+world,-74,3,11,Колумбия,Colombia,area
+world,-75,-9,11,Перу,Peru,area
+world,-54,-9,18,БРАЗИЛИЯ,BRAZIL,area
+world,-65,-17,10,Боливия,Bolivia,area
+world,-61,-36,12,Аргентина,Argentina,area
+world,-76,-33,11,Чили,Chile,area
+world,-9,55,11,Британия,Britain,area
+world,-4,40,11,Испания,Spain,area
+world,1,47,10,Франция,France,area
+world,14,52,10,Германия,Germany,area
+world,84,62,22,РОССИЙСКАЯ ИМПЕРИЯ,RUSSIAN EMPIRE,area
+world,101,39,19,ИМПЕРИЯ ЦИН,QING EMPIRE,area
+world,148,36,13,Япония,Japan,area
+world,35,39,10,Османская имп.,Ottoman Emp.,area
+world,54,32,12,Персия,Persia,area
+world,67,34,10,Афганистан,Afghanistan,area
+world,79,22,13,Индия,India,area
+world,101,15,10,Сиам,Siam,area
+world,130,13,11,Филиппины,Philippines,area
+world,114,-5,12,Нидерландская Индия,Dutch East Indies,area
+world,134,-25,17,АВСТРАЛИЯ,AUSTRALIA,area
+world,162,-47,11,Новая Зеландия,New Zealand,area
+world,1,28,11,Алжир,Algeria,area
+world,16,27,10,Триполитания,Tripolitania,area
+world,30,26,10,Египет,Egypt,area
+world,45,22,11,Аравия,Arabia,area
+world,28,14,11,Судан,Sudan,area
+world,40,8,11,Эфиопия,Ethiopia,area
+world,8,9,10,Нигерия,Nigeria,area
+world,23,-3,11,Бельг. Конго,Belgian Congo,area
+world,17,-12,11,Ангола,Angola,area
+world,25,-29,11,Южная Африка,South Africa,area
+world,55,-19,10,Мадагаскар,Madagascar,area
+world,-145,12,15,Тихий океан,Pacific Ocean,area
+world,-39,15,15,Атлантический океан,Atlantic Ocean,area
+world,79,-23,15,Индийский океан,Indian Ocean,area
+world,157,7,14,Тихий океан,Pacific Ocean,area
+europe,-4.7,54.6,17,Великобритания,United Kingdom,area
+europe,-8.7,39.4,12,Португалия,Portugal,area
+europe,-3.1,39.3,19,ИСПАНИЯ,SPAIN,area
+europe,2.1,46.5,20,ФРАНЦИЯ,FRANCE,area
+europe,12.7,51.1,17,ГЕРМАНСКАЯ ИМПЕРИЯ,GERMAN EMPIRE,area
+europe,4.4,50.65,11,Бельгия,Belgium,area
+europe,4.8,52.7,12,Нидерланды,Netherlands,area
+europe,9.7,56.2,13,Дания,Denmark,area
+europe,8,61.1,15,Норвегия,Norway,area
+europe,15.2,59.7,15,Швеция,Sweden,area
+europe,25,61.2,13,Финляндия,Finland,area
+europe,39,54.2,23,РОССИЙСКАЯ ИМПЕРИЯ,RUSSIAN EMPIRE,area
+europe,8.2,46.7,11,Швейцария,Switzerland,area
+europe,12.6,43.2,16,Италия,Italy,area
+europe,18.5,46.4,19,АВСТРО-ВЕНГРИЯ,AUSTRIA-HUNGARY,area
+europe,25.6,45,13,Румыния,Romania,area
+europe,20.9,43.85,11,Сербия,Serbia,area
+europe,17.8,42.4,10,Черногория,Montenegro,area
+europe,25.4,42.9,12,Болгария,Bulgaria,area
+europe,22.2,38.2,12,Греция,Greece,area
+europe,34.8,39.4,19,ОСМАНСКАЯ ИМПЕРИЯ,OTTOMAN EMPIRE,area
+europe,24.8,35.22,10,Крит,Crete,area
+europe,50,36.4,14,Персия,Persia,area
+europe,34.6,44.1,14,Чёрное море,Black Sea,area
+europe,7,38.5,14,Средиземное море,Mediterranean Sea,area
+europe,2.3,57,13,Северное море,North Sea,area
+europe,19.5,56.8,12,Балтийское море,Baltic Sea,area
+europe,-14,48,14,Атлантический океан,Atlantic Ocean,area
+europe,-0.13,51.51,13,Лондон,London,city
+europe,2.35,48.86,13,Париж,Paris,city
+europe,-3.7,40.42,12,Мадрид,Madrid,city
+europe,13.4,52.52,13,Берлин,Berlin,city
+europe,16.37,48.21,12,Вена,Vienna,city
+europe,19.04,47.5,12,Будапешт,Budapest,city
+europe,21.01,52.23,13,Варшава,Warsaw,city
+europe,12.5,41.9,13,Рим,Rome,city
+europe,30.52,50.45,13,Киев,Kyiv,city
+europe,37.62,55.75,13,Москва,Moscow,city
+europe,30.32,59.94,13,Санкт-Петербург,St Petersburg,city
+europe,28.98,41.01,13,Константинополь,Constantinople,city
+europe,24.03,49.84,12,Львов,Lemberg,city
+europe,14.42,50.08,12,Прага,Prague,city

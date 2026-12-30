@@ -25,6 +25,8 @@
 
 ### Файлы рядом / Files here
 
+- [Быт и культура · Задание на исследование / Everyday life and culture · Research brief](everyday-life-brief.md) — `everyday-life-brief.md`.
+- [Быт и культура · Итоги и пробелы / Everyday life and culture · Findings and gaps](everyday-life-findings.md) — `everyday-life-findings.md`.
 - [Максимилиан Волошин. Десять стихотворений для 48/24 / Maximilian Voloshin. Ten poems for 48/24](voloshin-poetry.md) — `voloshin-poetry.md`.
 
 ### Подходящие формы / Relevant forms

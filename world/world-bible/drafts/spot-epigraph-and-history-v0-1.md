@@ -1,15 +1,15 @@
 ---
 id: WORLD-PHILOSOPHY-001
-title: "SPOT · 48/24 — Эпиграф и детерминизм истории / Epigraph and historical determinism"
+title: "SPOT · 48/24 — Эпиграфы и детерминизм истории / Epigraphs and historical determinism"
 status: draft
-version: "0.1.1"
+version: "0.2.0"
 owner: alexanderyashin
 reviewers: []
-updated: "2026-12-20"
+updated: "2026-12-30"
 canon_refs: []
 supersedes: []
-source: "PROJECT-BRIEF-2026-12-20, VOL-MYATEZH-1923, SPOT-0.1#section-2"
-ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-20 · редактура и рабочий перевод / editing and draft translation"
+source: "PROJECT-BRIEF-2026-12-20, VOL-MYATEZH-1923, STOLYPIN-VOLGA-1909, SRC-AY-PEACE-20261230, SPOT-0.1#section-2"
+ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-20 · редактура и рабочий перевод / editing and draft translation · 2026-12-30 · ChatGPT (Codex) · второй эпиграф и перевод / second epigraph and translation"
 ---
 
 # 48/24
@@ -20,13 +20,23 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-20 · редактура и р
 
 Максимилиан Волошин. «Путями Каина. Трагедия материальной культуры». [I. «Мятеж», 1](https://imwerden.de/pdf/voloshin_sobranie_tom02_2004_text.pdf#page=8). Коктебель, 25 января 1923 года.
 
+<a id="stolypin"></a>
+
+> Дайте государству 20 лет покоя, внутреннего и внешнего, и вы не узнаете нынешней России!
+
+Пётр Аркадьевич Столыпин. [Беседа с Николаем Гарвеем](https://mirkultura.ru/dayte-gosudarstvu-20-let-pokoya-p-a-stolyipin/). [«Волга», Саратов, 1 октября 1909 года](https://docs.historyrussia.org/ru/nodes/6794-beseda-s-predsedatelem-soveta-ministrov-p-a-stolypinym).
+
 [Русский](#ru) · [English](#en) · [SPOT 0.1](spot-0-1-import.md#section-2) · [Премиса / Premise](../../../narrative/premise/drafts/premise-v0-1.md)
 
 <a id="ru"></a>
 
-## Эпиграф и философия мира
+## Эпиграфы и философия мира
 
-**Выбор соавторов со слов Александра Яшина, 20 декабря 2026 года.** Эпиграф общего мира 48/24 заканчивается на третьей строке, точкой после «мятежом». Четвёртая строка остаётся у Волошина. Именно здесь читатель впервые сталкивается с противоречием. Против кого восстать, если сам Бог был мятежом?
+**Выбор соавторов со слов Александра Яшина, 20 декабря 2026 года.** Первый эпиграф 48/24 заканчивается на третьей строке, точкой после «мятежом». Четвёртая строка остаётся у Волошина. Именно здесь читатель впервые сталкивается с противоречием. Против кого восстать, если сам Бог был мятежом?
+
+**Второй эпиграф выбрал Александр Яшин 30 декабря 2026 года.** Столыпин получил свои двадцать лет. В 1911 году он выжил. Ему ещё предстояло добиться власти, собрать союзников и удержать страну от большой войны. Только тогда начались эти двадцать лет.
+
+К 1941 году выросло поколение, которому этот порядок дал профессию, достаток и повод защищать его. Что заставит такого человека поднять мятеж?
 
 ### Волошин как певец эпохи
 
@@ -72,7 +82,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-20 · редактура и р
 
 <a id="en"></a>
 
-## The epigraph and the philosophy of 48/24
+## The epigraphs and the philosophy of 48/24
 
 **The coauthors’ choice as reported by Alexander Yashin on 20 December 2026.** The three Russian lines above end with a full stop after «мятежом». The fourth line stays with the poem. The reader encounters a paradox. Against whom can one rebel if God himself was rebellion?
 
@@ -81,6 +91,14 @@ Working translation of the opening of Maximilian Voloshin’s “Rebellion” fr
 > In the beginning was rebellion,<br>
 > Rebellion was against God,<br>
 > And God was rebellion.
+
+> Give the state 20 years of peace, at home and abroad, and you will not recognise the Russia of today!
+
+Pyotr Stolypin, interviewed by Nikolai Garvey, *Volga*, Saratov, 1 October 1909. Working translation.
+
+**Alexander Yashin chose the second epigraph on 30 December 2026.** Stolypin got his twenty years. In 1911 he survived. He still had to secure power, build alliances and keep the country out of a major war. Only then did those twenty years begin.
+
+By 1941 a generation had grown up owing its skills, prosperity and reasons to defend the existing order to those years. What would bring someone from that generation to rebel?
 
 ### Voloshin as the poet of the age
 
@@ -125,6 +143,9 @@ Stolypin saves an existing order. His opponent builds a new one and in turn beco
 Compare what people inherited, what they changed and what costs they passed on to the next generation. Similar circumstances leave room for different choices and different fates for the two states.
 
 ## Связи и проверка / Links and review
+
+- WLD-AY-PEACE · [Рабочая хронология / Working chronology](https://github.com/alexanderyashin/48-24/pull/21). Второй эпиграф и перевод ожидают рассмотрения Иваном. / Ivan’s review of the second epigraph and translation is pending.
+- STOLYPIN-VOLGA-1909 · Написание и пунктуация по последней реплике в электронной перепечатке беседы. Дата по каталогу ЭБИД. / Wording and punctuation follow the final remark in the online reprint. The date follows the historical document catalogue.
 
 - [CAN019](spot-0-1-import.md#can019) · [CAN021](spot-0-1-import.md#can021) · [CAN024](spot-0-1-import.md#can024) · [CAN027](spot-0-1-import.md#can027) — два цикла, роль героя, отсрочка перемен и экономика техники / two cycles, agency, deferred change and the economics of technology.
 - [Правила мира / World rules](world-rules-v0-1.md) · [Экономика / Economy](../../economy/drafts/economy-and-infrastructure-v0-1.md) · [DIV003, DIV015, DIV017, DIV021, GAP024–028](../../../studio/registers/open-questions.csv) — границы допущений, личные решения, институты и производство остаются открытыми / speculative limits, individual choices, institutions and production remain open.

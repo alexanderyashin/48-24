@@ -26,6 +26,7 @@
 ### Файлы рядом / Files here
 
 - [Варианты логлайна для авторского выбора](logline-options-v0-1.md) — `logline-options-v0-1.md`.
+- [Вдоль и поперёк · Как поступок связывает героев / How a choice connects protagonists](ordinary-life-and-the-hero.md) — `ordinary-life-and-the-hero.md`.
 - [Рабочая премиса эпоса 48/24](premise-v0-1.md) — `premise-v0-1.md`.
 
 Контекст для ИИ / AI reading list: `python tools/navigate.py context narrative/premise/drafts`

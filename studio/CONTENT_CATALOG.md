@@ -18,6 +18,7 @@ This generated corpus index does not replace source, decision or contribution re
 | ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |
 | --- | --- | --- | --- | --- |
 | ART-DIRECTION-001 | [Исходное художественное направление 48/24](../art/art-direction/drafts/art-direction-v0-1.md) | 0.1.0 | draft | unassigned |
+| ART-MAP-WORLD-1911 | [Политическая карта мира / Political map of the world · 1911](../art/maps/drafts/world-1911.md) | 0.1.0 | draft | alexanderyashin |
 | ART-PALETTE-001 | [Палитра для первых проб](../art/palettes/drafts/palette-experiments-v0-1.md) | 0.1.0 | draft | unassigned |
 | ART-TYPE-001 | [Требования к шрифтам и надписям](../art/typography/drafts/typography-brief-v0-1.md) | 0.1.0 | draft | unassigned |
 
@@ -47,9 +48,15 @@ This generated corpus index does not replace source, decision or contribution re
 | CHAR014 | [Представитель церкви](../narrative/characters/drafts/char014-church-representative-v0-1.md) | 0.1.0 | draft | unassigned |
 | CHAR015 | [Контрабандист и посредник](../narrative/characters/drafts/char015-smuggler-and-intermediary-v0-1.md) | 0.1.0 | draft | unassigned |
 | CHAR016 | [Казачий атаман или вольный предводитель](../narrative/characters/drafts/char016-cossack-or-free-leader-v0-1.md) | 0.1.0 | draft | unassigned |
+| EP002 | [Давление / Pressure · 1.0](../narrative/episodes/archive/ep002-pressure-v1-0.md) | 1.0.0 | superseded | ivan-konyushkov |
+| ART-IVAN-EP002-STORYBOARD | [EP002 «Давление». Раскадровка / Pressure storyboard (паспорт / sidecar)](../narrative/episodes/drafts/4824-ep002-davlenie.pdf.asset.json) | 1.1.0 | review | ivan-konyushkov |
+| EP001 | [Молчание](../narrative/episodes/drafts/ep001-silence-v0-1.md) | 0.2.0 | draft | ivankoniushkov |
+| EP002 | [Давление / Pressure](../narrative/episodes/drafts/ep002-pressure-v1-1.md) | 1.1.0 | review | ivan-konyushkov |
+| EP005 | [Зимовка / Wintering](../narrative/episodes/drafts/ep005-wintering-v1-0.md) | 1.0.0 | review | ivan-konyushkov |
 | NAR-EPISODE-DEVELOPMENT-001 | [Форматы произведений и разработка выпусков](../narrative/episodes/drafts/episode-development-v0-1.md) | 0.1.0 | draft | unassigned |
 | NAR-ARCHITECTURE-001 | [Архитектура повествования и рассказчик](../narrative/episodes/drafts/narrative-architecture-v0-1.md) | 0.1.0 | draft | unassigned |
 | NAR-LOGLINE-001 | [Варианты логлайна для авторского выбора](../narrative/premise/drafts/logline-options-v0-1.md) | 0.1.0 | draft | unassigned |
+| NAR-IVAN-PATHS | [Вдоль и поперёк · Как поступок связывает героев / How a choice connects protagonists](../narrative/premise/drafts/ordinary-life-and-the-hero.md) | 0.1.1 | draft | ivan-konyushkov |
 | NAR-PREMISE-001 | [Рабочая премиса эпоса 48/24](../narrative/premise/drafts/premise-v0-1.md) | 0.1.0 | draft | unassigned |
 | ARC001 | [Киевское покушение](../narrative/story-arcs/drafts/arc001-kyiv-assassination-attempt-v0-1.md) | 0.1.0 | draft | unassigned |
 | ARC002 | [Установление власти Канцлера](../narrative/story-arcs/drafts/arc002-chancellors-rise-to-power-v0-1.md) | 0.1.0 | draft | unassigned |
@@ -88,6 +95,7 @@ This generated corpus index does not replace source, decision or contribution re
 | PM-WORK-LOG-001 | [Выполненная работа / Work Log](../production/planning/drafts/project-management/WORK_LOG.md) | 0.1.0 | draft | alexanderyashin |
 | PM-SESSION-2026-11-19 | [Сессия 2026-11-19 / Session 2026-11-19](../production/planning/drafts/project-management/sessions/2026-11-19.md) | 0.1.0 | draft | alexanderyashin |
 | PM-SESSION-2026-11-21-NAVIGATION | [Навигация и инструкции / Navigation and instructions](../production/planning/drafts/project-management/sessions/2026-11-21-navigation.md) | 0.1.0 | draft | alexanderyashin |
+| PM-IVAN-LIFE-02 | [Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander](../production/planning/drafts/project-management/sessions/2026-12-28-life-and-culture.md) | 0.3.0 | draft | ivan-konyushkov |
 
 ## products
 
@@ -96,13 +104,29 @@ This generated corpus index does not replace source, decision or contribution re
 | PRODUCT-BOOKS-001 | [Стартовый пакет книги](../products/books/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 | PRODUCT-TABLETOP-001 | [Стартовый пакет настольной игры](../products/tabletop/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 | PRODUCT-VIDEO-GAME-001 | [Стартовый пакет компьютерной игры](../products/video-game/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
+| EP001-SB-01 | [EP001 «Молчание» — кадр 01, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-01.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-02 | [EP001 «Молчание» — кадр 02, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-02.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-03 | [EP001 «Молчание» — кадр 03, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-03.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-04 | [EP001 «Молчание» — кадр 04, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-04.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-05 | [EP001 «Молчание» — кадр 05, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-05.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-06 | [EP001 «Молчание» — кадр 06, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-06.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-07 | [EP001 «Молчание» — кадр 07, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-07.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-08 | [EP001 «Молчание» — кадр 08, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-08.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-09 | [EP001 «Молчание» — кадр 09, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-09.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-10 | [EP001 «Молчание» — кадр 10, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-10.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-PREVIEW | [EP001 «Молчание» — превью утверждённого визуального листа кадров 01–10 (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-storyboard-shots-01-10-preview.webp.asset.json) | 1.0.0 | draft | ivankoniushkov |
+| EP001-SB-01-10 | [EP001 Молчание — утверждённые кадры 01–10](../products/youtube/drafts/ep001-storyboard-shots-01-10-import.md) | 1.0.0 | draft | ivankoniushkov |
 | PRODUCT-YOUTUBE-001 | [Стартовый пакет видео](../products/youtube/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 
 ## research
 
 | ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |
 | --- | --- | --- | --- | --- |
+| RES-IVAN-EVERYDAY-BRIEF | [Быт и культура · Задание на исследование / Everyday life and culture · Research brief](../research/history/drafts/everyday-life-brief.md) | 0.1.0 | draft | ivan-konyushkov |
+| RES-IVAN-EVERYDAY-NOTES | [Быт и культура · Итоги и пробелы / Everyday life and culture · Findings and gaps](../research/history/drafts/everyday-life-findings.md) | 0.1.0 | draft | ivan-konyushkov |
 | RES-VOL-001 | [Максимилиан Волошин. Десять стихотворений для 48/24 / Maximilian Voloshin. Ten poems for 48/24](../research/history/drafts/voloshin-poetry.md) | 0.1.0 | draft | alexanderyashin |
+| REF-IVAN-PH-01 | [Фотоальбом 01 · Крестьянский быт / Peasant life](../research/visual-references/drafts/historical-collections/photo-01-peasant-life.md) | 0.1.0 | draft | ivan-konyushkov |
+| REF-IVAN-PH-02 | [Фотоальбом 02 · Город и деревня / City and country](../research/visual-references/drafts/historical-collections/photo-02-city-and-country.md) | 0.1.0 | draft | ivan-konyushkov |
 
 ## world
 
@@ -110,12 +134,15 @@ This generated corpus index does not replace source, decision or contribution re
 | --- | --- | --- | --- | --- |
 | WORLD-CHRONOLOGY-001 | [Исторические циклы и хронология](../world/chronology/drafts/historical-cycles-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-ECONOMY-001 | [Экономика и социальная инфраструктура](../world/economy/drafts/economy-and-infrastructure-v0-1.md) | 0.1.0 | draft | unassigned |
+| WLD-IVAN-REGIONS-1941 | [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](../world/economy/drafts/resources-and-supply/regional-markets-1941.md) | 0.5.0 | draft | ivan-konyushkov |
 | WORLD-FACTIONS-001 | [Фракции и матрица конфликтов](../world/factions/drafts/factions-and-conflicts-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-GEOGRAPHY-001 | [География и логистика](../world/geography/drafts/geography-and-logistics-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-INTERNATIONAL-001 | [Международная система](../world/institutions/drafts/international-system-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-INSTITUTIONS-001 | [Государство и институты](../world/institutions/drafts/state-and-institutions-v0-1.md) | 0.1.0 | draft | unassigned |
+| WLD-IVAN-WORKER-1941 | [Один день рабочей семьи · Зима 1941 года / A working family’s day · Winter 1941](../world/society/drafts/daily-life/worker-household-1941.md) | 0.3.0 | draft | ivan-konyushkov |
+| WLD-IVAN-MEDIA-1941 | [Кто видит и кто показывает · 1941 / Who sees and who screens · 1941](../world/society/drafts/media-and-public-opinion/news-and-private-film-1941.md) | 0.1.1 | draft | ivan-konyushkov |
 | WORLD-SOCIETY-001 | [Общество повседневность и религия](../world/society/drafts/society-and-daily-life-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-TECHNOLOGY-001 | [Технологии и военная материальная культура](../world/technology/drafts/technology-and-military-culture-v0-1.md) | 0.1.0 | draft | unassigned |
 | SRC-SPOT-001 | [SPOT 0.1 — импорт исходного состояния проекта](../world/world-bible/drafts/spot-0-1-import.md) | 0.1.0 | draft | unassigned |
-| WORLD-PHILOSOPHY-001 | [SPOT · 48/24 — Эпиграф и детерминизм истории / Epigraph and historical determinism](../world/world-bible/drafts/spot-epigraph-and-history-v0-1.md) | 0.1.1 | draft | alexanderyashin |
+| WORLD-PHILOSOPHY-001 | [SPOT · 48/24 — Эпиграфы и детерминизм истории / Epigraphs and historical determinism](../world/world-bible/drafts/spot-epigraph-and-history-v0-1.md) | 0.2.0 | draft | alexanderyashin |
 | WORLD-RULES-001 | [Правила мира и фантастические допущения](../world/world-bible/drafts/world-rules-v0-1.md) | 0.1.0 | draft | unassigned |
