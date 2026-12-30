@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48/24 · Такты порта</title>
+  <style>
+    :root {
+      --ink: #203d3d;
+      --muted: #506561;
+      --paper: #fffaeb;
+      --red: #993e2d;
+      --line: #c9c4af;
+      --gold: #f2e3bf;
+      background: #e9e9df;
+      color: var(--ink);
+      font: 16px/1.4 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, fieldset, dd, dl { margin: 0 }
+    main { max-width: 1032px; margin: auto; padding: clamp(10px, 3vw, 26px) }
+    header, .calendar, .scale { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+    header { flex-wrap: wrap; align-items: baseline; margin-bottom: 14px }
+    h1 { font: bold clamp(24px, 5vw, 38px)/1.1 Georgia, serif }
+    h1 b { color: var(--red); margin-right: .4em }
+    .small, legend { text-transform: uppercase; letter-spacing: .095em; font: 700 11px/1.45 system-ui, sans-serif }
+    .spread { display: grid; align-items: start; gap: 16px; grid-template-columns: minmax(316px, 36%) 1fr }
+    form { background: var(--ink); color: var(--paper); padding: 18px; border-radius: 6px }
+    fieldset { border: 0; min-width: 0; padding: 0 }
+    legend { color: var(--gold); padding: 0; margin-bottom: 8px }
+    .pick, .jumps { display: grid; gap: 6px }
+    .pick { grid-template-columns: 1fr 1fr; margin-bottom: 10px }
+    label, button, input { cursor: pointer }
+    label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; line-height: 1.25 }
+    input { accent-color: var(--red); margin: 0; width: 18px; height: 18px; flex: none }
+    .pick label { font-weight: 600; border: 1px solid #93a6a1; padding: 7px; border-radius: 4px }
+    .pick label:hover { border-color: var(--paper) }
+    .pick label:has(:checked) { color: var(--ink); background: var(--gold); border-color: var(--gold) }
+    :focus-visible { outline: 3px solid #bd6329; outline-offset: 3px }
+    form :focus-visible { outline-color: #ef9c5e }
+    .tip { font-size: 14px; margin-top: 10px; padding-top: 12px; color: var(--gold); border-top: 1px solid #76908b }
+    article { background: var(--paper); border: 1px solid var(--line); padding: clamp(12px, 2vw, 22px); min-width: 0; box-shadow: 0 3px 7px #44392612 }
+    .when { background: var(--paper); padding-block: 6px }
+    .calendar { font: bold clamp(20px, 4vw, 26px)/1.2 Georgia, serif }
+    button { border: 1px solid #93a6a1; background: transparent; color: var(--ink); border-radius: 4px; min-height: 44px; font: 600 14px/1 system-ui, sans-serif; padding: 2px }
+    .calendar button { min-width: 44px; font-size: 23px }
+    button:enabled:hover { background: var(--gold) }
+    button:disabled { opacity: .35; cursor: default }
+    .scale { font-size: 12px; font-weight: 600 }
+    #at { min-width: 0; flex: 1; height: 36px }
+    .jumps { grid-template-columns: repeat(4, 1fr) }
+    button[aria-pressed=true], button[aria-pressed=true]:hover { color: var(--paper); background: var(--red); border-color: var(--red) }
+    .author { border-left: 3px solid var(--red); background: #f5ead2; padding: 10px 12px; margin: 12px 0 }
+    #cadence { display: block; font: bold 19px/1.3 Georgia, serif; margin-bottom: 4px }
+    h2 { color: var(--red); font: bold 19px/1.25 Georgia, serif; border-bottom: 3px double var(--ink); margin-top: 15px; padding-bottom: 6px }
+    table { text-align: left; width: 100%; border-collapse: collapse; table-layout: fixed }
+    td, th { padding: 7px 4px; vertical-align: top }
+    th:first-child { padding-left: 0 }
+    thead th { color: var(--muted); font-size: 13px }
+    tr { border-bottom: 1px solid var(--line) }
+    .port thead th:first-child { width: 13% }
+    .port thead th:nth-child(2) { width: 20% }
+    .port thead th:last-child { width: 32% }
+    dl { display: grid; grid-template-columns: 31% 1fr }
+    dt, dd { border-bottom: 1px solid var(--line); padding: 7px 0 }
+    dt { font-weight: 650; padding-right: 10px }
+    article { overflow-wrap: anywhere; font-size: 15px }
+    .totals { display: flex; gap: 16px; padding-top: 10px }
+    .totals p { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px }
+    .totals strong { font: bold 28px/1.2 Georgia, serif; color: var(--red) }
+    .counts :is(td, th):not(:first-child) { text-align: right }
+    .counts th:first-child { width: 42% }
+    .explain, footer { font-size: 14px; color: var(--muted); margin-top: 10px }
+    .skip { display: none }
+    #error { color: var(--red); font-weight: bold }
+    @media (min-height: 580px) {
+      .when { position: sticky; top: 0; z-index: 1 }
+    }
+    @media (max-width: 780px) {
+      main { max-width: 610px }
+      .spread { grid-template-columns: 100%; gap: 12px }
+      form { padding: 12px }
+      .skip { display: flex; align-items: center; justify-content: center; min-height: 44px; color: inherit; margin-bottom: -6px }
+      .pick { margin-bottom: 4px }
+    }
+    @media (max-width: 485px) {
+      label, article { font-size: 14px }
+      .pick label { padding-inline: 5px; gap: 5px }
+      .jumps { gap: 4px }
+      .jumps button { font-size: 13px }
+      .port, .port tbody, .port tr { display: block }
+      .port thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+      .port tbody tr { display: grid; grid-template-columns: 1fr 2fr; padding: 6px 0 }
+      .port tbody th, .port td { width: auto; padding: 2px 0 }
+      .port td:nth-child(2) { text-align: right }
+      .port td:nth-child(n+3) { grid-column: 1 / -1 }
+      .port td::before { content: attr(data-title) " · "; color: var(--muted); font-size: 13px }
+      .counts th:first-child { width: 34% }
+      thead th { font-size: 12px }
+      .totals { gap: 10px }
+      .totals p { font-size: 13px }
+      dl { grid-template-columns: 100% }
+      dt { border-bottom: 0; padding-bottom: 0 }
+      dd { padding-top: 2px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><b>48/24</b>Такты порта</h1>
+      <span class="small">Авторская проба · май 1911</span>
+    </header>
+    <div class="spread">
+      <form id="options" autocomplete="off">
+        <fieldset>
+          <legend>Как часто порт регистрирует суда</legend>
+          <div class="pick">
+            <label><input type="radio" name="mode" value="remote" checked>Раз в сутки</label>
+            <label><input type="radio" name="mode" value="district">Раз в час</label>
+            <label><input type="radio" name="mode" value="local">Поминутно</label>
+            <label><input type="radio" name="mode" value="visit">Визит героя</label>
+          </div>
+        </fieldset>
+        <label><input type="checkbox" id="urgent">Срочная сводка заказана на 10:30</label>
+        <label><input type="checkbox" id="line" checked>Телеграф работает</label>
+        <p class="tip">При визите героя порт работает поминутно с 10:30 до 11:00. В остальное время действует суточный режим.</p>
+        <p class="tip">Ведомость закрывают в 18:00. Телеграмма идёт два часа. Если есть новые сведения, 6 мая в 08:00 контора выпускает карту.</p>
+        <a class="skip" href="#record">К ведомости ↓</a>
+      </form>
+      <article id="record">
+        <div class="when">
+          <div class="calendar">
+            <button type="button" id="prev" aria-label="На минуту назад">−</button>
+            <output id="time" for="at"></output>
+            <button type="button" id="nextMinute" aria-label="На минуту вперёд">+</button>
+          </div>
+          <div class="scale">
+            <span>5 мая</span>
+            <input id="at" aria-label="Время расчёта" type="range" min="480" max="1980" step="1" value="1080">
+            <span>6 мая</span>
+          </div>
+        </div>
+        <div class="jumps" role="group" aria-label="Ключевые моменты 5 и 6 мая">
+          <button type="button" data-at="617">10:17</button>
+          <button type="button" data-at="630">10:30</button>
+          <button type="button" data-at="643">10:43</button>
+          <button type="button" data-at="660">11:00</button>
+          <button type="button" data-at="965">16:05</button>
+          <button type="button" data-at="1080">18:00</button>
+          <button type="button" data-at="1200">20:00</button>
+          <button type="button" data-at="1920">6 мая<br>08:00</button>
+        </div>
+        <noscript>Для расчёта включите JavaScript.</noscript>
+        <p id="error" role="alert"></p>
+        <div class="author" aria-live="polite">
+          <strong id="cadence"></strong>
+          <p id="note"></p>
+        </div>
+        <h2 id="port">Прибытия 5 мая</h2>
+        <table class="port" aria-labelledby="port">
+          <thead><tr><th>Судно</th><th>Приход</th><th>В порту</th><th>Регистрация</th></tr></thead>
+          <tbody id="vessels"></tbody>
+        </table>
+        <h2>Порт и контора</h2>
+        <dl>
+          <dt>Архив</dt><dd id="archive"></dd>
+          <dt>Телеграммы</dt><dd>Отправлено <b id="sent"></b> · Доставлено <b id="delivered"></b></dd>
+          <dt>Карта конторы</dt><dd id="sheet"></dd>
+          <dt>Дальше</dt><dd id="next"></dd>
+        </dl>
+        <h2 id="work">Работа планировщика</h2>
+        <div class="totals">
+          <p>Обработки прибытий <strong id="batches"></strong></p>
+          <p>Всего срабатываний <strong id="operations"></strong></p>
+        </div>
+        <p class="explain">За одну обработку можно зарегистрировать сразу несколько судов. В общий счёт входят также визиты, доставка и выпуск карты. Сравнение дано к выбранной минуте при тех же условиях.</p>
+        <table class="counts" aria-labelledby="work">
+          <thead><tr><th>Режим</th><th>Обработки</th><th>Всего</th></tr></thead>
+          <tbody id="comparison"></tbody>
+        </table>
+        <a class="skip" href="#options">К условиям ↑</a>
+      </article>
+    </div>
+    <footer>Автор видит расчёт целиком. У героя нет удалённого доступа к порту. Сведения доходят до него только по доступным ему каналам.</footer>
+  </main>
+  <!--MODEL-->
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const at = byId('at');
+      const jumps = document.querySelectorAll('[data-at]');
+      const pad = n => String(n).padStart(2, '0');
+
+      function table(id, rows, keys) {
+        const body = byId(id);
+        const headers = body.closest('table').querySelectorAll('thead th');
+        body.replaceChildren(...rows.map(row => {
+          const tr = document.createElement('tr');
+          keys.forEach((key, index) => {
+            const cell = document.createElement(index ? 'td' : 'th');
+            if (index) cell.dataset.title = headers[index].textContent;
+            else cell.scope = 'row';
+            cell.textContent = row[key];
+            tr.append(cell);
+          });
+          return tr;
+        }));
+      }
+
+      function render() {
+        const minute = at.valueAsNumber;
+        const day = minute < 1440 ? 5 : 6;
+        const time = day + ' мая · ' + pad(Math.floor(minute / 60) % 24) + ':' + pad(minute % 60);
+        byId('time').textContent = time;
+        at.setAttribute('aria-valuetext', time);
+        byId('prev').disabled = minute <= Number(at.min);
+        byId('nextMinute').disabled = minute >= Number(at.max);
+        jumps.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.at) === minute));
+        try {
+          const state = window.runClock({
+            mode: byId('options').elements.mode.value,
+            urgent: byId('urgent').checked,
+            line: byId('line').checked,
+            at: minute
+          });
+          table('vessels', state.vessels, ['id', 'arrival', 'physical', 'registered']);
+          table('comparison', state.comparison, ['name', 'batches', 'operations']);
+          for (const id of ['cadence', 'note', 'archive', 'sent', 'delivered', 'sheet', 'next', 'batches', 'operations']) {
+            byId(id).textContent = state[id];
+          }
+          byId('error').textContent = '';
+        } catch (error) {
+          byId('error').textContent = 'Не удалось обновить расчёт. Проверьте сборку модели.';
+          console.error(error);
+        }
+      }
+
+      byId('options').addEventListener('change', render);
+      at.addEventListener('input', render);
+      byId('prev').addEventListener('click', () => { at.stepDown(); render(); });
+      byId('nextMinute').addEventListener('click', () => { at.stepUp(); render(); });
+      jumps.forEach(button => button.addEventListener('click', () => {
+        at.value = button.dataset.at;
+        render();
+      }));
+      render();
+    })();
+  </script>
+</body>
+</html>

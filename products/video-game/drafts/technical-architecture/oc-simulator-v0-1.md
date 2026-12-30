@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-004"
 title: "Единый симулятор 48/24 · Наблюдение и действие / Observation and action"
 status: "draft"
-version: "0.1.3"
+version: "0.1.4"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-TESTIMONY, SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
+source: "SRC-AY-CLOCK, SRC-AY-TESTIMONY, SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, проба, проверки и перевод / architecture, experiment, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -35,6 +35,10 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 | Когда он сможет изменить происходящее? | Полномочие, стоимость, исполнитель, время передачи и исполнения | Далёкий хозяин может успеть отменить погрузку. Человек за оградой причала может только смотреть |
 
 Удобная мера для каждого пути — время до первого достижимого события. При отсутствии пути оно бесконечно в пределах рассматриваемого сценария. Для задач с дедлайном важна достижимость **до срока**. Два соседних объекта могут быть недоступны друг другу, а два удалённых порта связаны телеграфом. Отсутствие зрителя позволяет убрать графику. Обязательства перед складом, заводом и другими людьми по-прежнему действуют.
+
+### Такты
+
+[Планировщик и архив](clock-v0-1.md#ru) разделяют время прихода, обработку рабочей записи, отправку сведений и выпуск карты. При отсутствии изменений и сроков у процесса нет следующего такта. Визит, поручение или конфликт за ресурс могут потребовать досрочной обработки в конкретном месте. Закрытая книга меняется только по адресованному сигналу.
 
 ### Границы компонентов
 
@@ -165,6 +169,10 @@ Each object and person require at least three separate answers.
 | When can the person change the outcome? | Authority, cost, agent, transmission and execution time | A distant owner may cancel loading in time. A bystander behind a fence can only watch |
 
 A useful measure for each path is the time to its first reachable event. If there is no path this is infinite within the scenario. For a deadline, reachability **before the deadline** matters. Adjacent objects may be inaccessible to each other while distant ports share a telegraph connection. An absent viewer allows rendering to stop. Obligations to a warehouse, factory or other people persist.
+
+### Cadence
+
+[Scheduling and archives](clock-v0-1.md#en) distinguish arrival, processing a working entry, dispatch and map publication. A process with no changes or deadlines has no next tick. A visit, order or resource conflict can require earlier local processing. Only an addressed signal can affect a closed volume.
 
 ### Component boundaries
 
