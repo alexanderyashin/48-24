@@ -6,12 +6,21 @@ const fs = require("node:fs"),
   path = require("node:path");
 const { compile } = require("./flow.js");
 function serve(file, port, html) {
-  const { s, version } = JSON.parse(
+  const bundle = JSON.parse(
     html
       .split('<script type="application/json" id="source">')[1]
       .split("</script>")[0],
   );
-  const model = compile(s);
+  const models = new Map();
+  function network(key) {
+    if (!Object.hasOwn(bundle.profiles, key)) throw Error("Invalid profile");
+    if (!models.has(key)) {
+      const profile = bundle.profiles[key],
+        s = profile.s ?? bundle.s;
+      models.set(key, { s, version: profile.version, model: compile(s) });
+    }
+    return models.get(key);
+  }
   const db = new DatabaseSync(file);
   db.exec(`CREATE TABLE IF NOT EXISTS hypothesis(
  id INTEGER PRIMARY KEY, version TEXT NOT NULL, label TEXT NOT NULL, parameters TEXT NOT NULL,
@@ -52,8 +61,12 @@ function serve(file, port, html) {
     )
       return reply(403, { error: "Local only" });
     try {
+      const [endpoint, params] = req.url.split("?");
+      const { s, model, version } = network(
+        new URLSearchParams(params).get("profile") ?? "nodes",
+      );
       if (req.method === "GET") {
-        if (req.url === "/")
+        if (endpoint === "/")
           return reply(
             200,
             html.replace(
@@ -62,19 +75,20 @@ function serve(file, port, html) {
             ),
             "text/html",
           );
-        if (req.url === "/api/history")
+        if (endpoint === "/api/history")
           return reply(
             200,
-            history
-              .all(version)
-              .map((x) => ({
-                version,
-                label: x.label,
-                changes: JSON.parse(x.parameters),
-              })),
+            history.all(version).map((x) => ({
+              version,
+              label: x.label,
+              changes: JSON.parse(x.parameters),
+            })),
           );
       }
-      if (req.method !== "POST" || !["/api/run", "/api/save"].includes(req.url))
+      if (
+        req.method !== "POST" ||
+        !["/api/run", "/api/save"].includes(endpoint)
+      )
         return reply(404, { error: "Unknown endpoint" });
       if (req.headers["content-type"] !== "application/json")
         return reply(415, { error: "Use JSON" });
@@ -87,7 +101,7 @@ function serve(file, port, html) {
       const { changes, label } = JSON.parse(data);
       if (!Array.isArray(changes)) throw Error();
       const r = model.run(changes, false);
-      if (req.url === "/api/run") return reply(200, r);
+      if (endpoint === "/api/run") return reply(200, r);
       if (typeof label !== "string" || label.length > 100) throw Error();
       db.exec("BEGIN IMMEDIATE");
       let id;

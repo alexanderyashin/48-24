@@ -25,6 +25,7 @@ python3 -m unittest discover -s tools/tests -p 'test_*.py' -v
 
 - [test_atlas.py](test_atlas.py) — `test_atlas.py`.
 - [test_maps.py](test_maps.py) — `test_maps.py`.
+- [test_material.py](test_material.py) — `test_material.py`.
 - [test_navigate.py](test_navigate.py) — `test_navigate.py`.
 - [test_validate_repo.py](test_validate_repo.py) — `test_validate_repo.py`.
 

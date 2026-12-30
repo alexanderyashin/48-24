@@ -2,6 +2,8 @@
 
 [Карта материальных потоков / Material flow map](../../../../tools/maps/world/README.md) · `python -m tools.maps world` · тестовые данные / synthetic data
 
+[Модель 1911 / 1911 model](model-1911.json) · [Схема SQLite / SQLite schema](../../../../tools/maps/world/schema.sql) · [Детализация и правила ввода / Resolution and data entry](../../../../tools/maps/world/README.md)
+
 ## Русский
 
 Топливо, металлы, продовольствие, склады, распределение и дефициты.
@@ -30,6 +32,7 @@ A draft area for ideas, models, sketches, and sources. Document entities and the
 ### Файлы рядом / Files here
 
 - [flow-example.json](flow-example.json) — `flow-example.json`.
+- [model-1911.json](model-1911.json) — `model-1911.json`.
 - [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](regional-markets-1941.md) — `regional-markets-1941.md`.
 
 ### Подходящие формы / Relevant forms

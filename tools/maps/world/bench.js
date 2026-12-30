@@ -1,6 +1,9 @@
 "use strict";
 const { compile } = require("./flow");
-const data = require("../../../world/economy/drafts/resources-and-supply/flow-example.json");
+const bundle = require("../../../build/maps/world/networks.json");
+const profile = process.argv[4] ?? "nodes";
+if (!Object.hasOwn(bundle.profiles, profile)) throw Error("Unknown profile");
+const data = bundle.profiles[profile].s ?? bundle.s;
 const copies = Number(process.argv[2] || 1),
   count = Number(process.argv[3] || 31);
 if (![copies, count].every((v) => Number.isSafeInteger(v) && v > 0))
@@ -36,6 +39,7 @@ for (let i = -4; i < count; i++) {
 times.sort((a, b) => a - b);
 const percentile = (p) => +times[Math.ceil(p * count) - 1].toFixed(2);
 console.log({
+  profile,
   node: process.version,
   nodes: m.N,
   routes: m.E,

@@ -35,6 +35,73 @@ RU · 1911 — дата картографической основы. Все х
 
 EN · The map dates to 1911. All economic inputs, links and assignments are synthetic. Areas outside the 19 nodes in 16 territories have unknown effects. This aggregate network is independent of the detailed Volga calculator. Zero-based days and items (grain, coal, ore, steel, machinery). Quantities in tonnes, rates in t/day. Daily order is arrival, exogenous supply, final demand with lost sales, input-limited recipes in file order, then priority dispatch in route and commodity order. Ship to target net of inventory and incoming cargo subject to a two-day local demand reserve. Charge transport separately in coal at origin (kg equivalent per tonne-km). Apply seasonal capacity on dispatch. Reserve base unloading slots on arrival. Handling edits affect outgoing capacity after reservations. Existing shipments stay on schedule. Check network commodity balances daily including transit and node balances at year end. Unmet tonnes are neither monetary losses nor a welfare metric. No fleet or price clearing.
 
+## Единая модель 1911 / Common 1911 model
+
+[Состав модели / Configuration](../../../world/economy/drafts/resources-and-supply/model-1911.json) · [Схема / Schema](schema.sql) · [Сборка / Compiler](model.py) · [Сводки / Accounts](accounts.js) · [Проверки / Tests](../../tests/test_material.py)
+
+RU · Команда сборки создаёт также `build/maps/world/material-1911.sqlite` (воспроизводимый снимок входов) и `networks.json` (входы решателя). Файлы сборки заменяются. Изменения вносите в отслеживаемые JSON. Собственный журнал экспериментов хранится отдельно. Базовые данные взяты из теста #25. Вся геометрия идёт из проверенного слоя атласа. Его идентификаторы обозначают территории на дату снимка. 16 из 171 территории содержат узлы, охват каждой частичный. Пример не задаёт реальные балансы стран.
+
+EN · The build also writes `build/maps/world/material-1911.sqlite` (a reproducible input snapshot) and `networks.json` (solver payload). Edit the tracked JSON, as rebuilds replace generated files. The experiment journal is separate. All economic quantities come from the #25 test case. The verified atlas defines the territory IDs for this edition. Only 16 of 171 territories have any nodes, with partial coverage in each. These are synthetic inputs.
+
+| Сущности / Entities | Содержание / Meaning |
+|---|---|
+| edition, source | Интервал [начало, конец), контрольные суммы геометрии и входов, источник и статус / Half-open validity, geometry and input digests, citation and evidence status |
+| place, descendants, coverage | Мир → территория → экономический район при наличии → узел. Координаты узла в градусах / World → territory → optional economic region → node. Node lon/lat in degrees |
+| commodity, metric | Стабильный код товара, семейство, единица показателя и правило времени / Stable item code, family, metric unit and time rule |
+| observation | Место × товар × показатель × интервал × источник × роль. Оценка с нижней и верхней границами / Place × item × metric × interval × source × role. Optional range |
+| terminal, plant, ingredient | Обработка, производственная мощность в т/сут., расход входа на т выпуска / Handling, capacity in t/day and tonnes per tonne of product |
+| route, cargo, season | Направление, приоритет, транспорт, топливо, срок, грузы, 12 коэффициентов / Directed link, priority, mode, fuel, delay, cargo and 12 factors |
+| profile, membership, pooled_inputs, projected_routes | Расчётное разбиение, состав групп, суммарные входы и внутренние линии / Solver partition, membership, summed inputs and internal edges |
+| reconciliation | Сверка контрольного итога с охваченными узлами / Compare full-period controls with covered nodes |
+
+### Детализация / Resolution
+
+RU · В «Балансе» меняется граница отчёта. Можно выбрать всю сеть, территорию, район и узел без изменения расчёта. Начальный запас + приток + выпуск + прибытия извне = конечный запас + потребление + затраты на выпуск + топливо + отправки наружу + внутренний груз в пути на конец года. Начальный груз в пути в этой редакции равен нулю. Ввоз учитывается на прибытии, вывоз при отправке. В таблице территорий «получено» и «отправлено» означают оборот всех плеч. Вкладка месяцев суммирует ежедневный дефицит и выпуск машин, запасы не суммируются.
+
+EN · The balance report changes the accounting boundary while keeping the calculation fixed. Select network, territory, available region or node. Opening stock + supply + production + external arrivals = closing stock + final use + recipe inputs + fuel + external dispatch + internal cargo in transit at close. Opening transit is zero in this edition. Territory throughput columns include all legs. The monthly tab sums daily shortages and machinery output, never snapshots.
+
+| Расчёт / Solver | Склад / Inventory | Узлы / Nodes | Линии / Links |
+|---|---|---:|---:|
+| nodes | Раздельные склады / Individual nodes | 19 | 41 |
+| mixed | Объединены Казань и Нижний Новгород / One shared Volga pool, other nodes separate | 18 | 38 |
+| territories | Один склад на охваченную территорию / One pool per covered territory | 16 | 36 |
+
+RU · Для своего смешанного расчёта добавьте в profiles запись с уникальным id, name и pools, например `["volga"]`. Указывайте непересекающиеся ID районов и территорий. Остальные узлы остаются подробными. При объединении склады, цели запасов, потоки и однотипные мощности складываются. Внешние линии сохраняют очерёдность, исходные километры, лимиты, сроки, сезон и топливо. Внутренние перевозки мгновенны и бесплатны. Положение общей точки схематично. Несовместимые рецепты, перекрытия и перенос шока исчезнувшей линии отклоняются. Интерфейс позволяет сравнить эффект Б − А с подробным вариантом по тому же вмешательству. Сравнение недоступно для шока, заданного только на общем складе. Сохранения различают версии расчётных сетей. API принимает `?profile=mixed` у run, save и history. Без параметра выбран nodes.
+
+EN · Add a profile with unique id, name and a list of disjoint region or territory IDs in pools, e.g. `["volga"]`. Nodes outside pools stay detailed. Inventory, targets, rates and compatible capacities add up. External links retain dispatch order, kilometres, limits, lags, seasons and fuel rates. Internal transport becomes instantaneous and free. Pool markers are schematic. Incompatible recipes, overlaps and interventions on removed links fail explicitly. Compare B − A against the same shock on individual nodes when targets still exist. A pooled-only shock requires a separate allocation rule. Each profile has versioned saves. API run, save and history take `?profile=mixed` and default to nodes.
+
+### Как добавлять данные / Data entry
+
+RU · В sources регистрируются код, тип и точная ссылка на издание, страницу или строку. Для новых данных доступны observed, estimate и assumption. Сначала добавьте запись в controls. Границы low и high необязательны, amount может быть null. Известный ноль хранится числом. Пример ниже синтетический. Период до 1 января 1912 года исключает эту дату. Полный итог территории никогда не прибавляется к дочерним данным. Разница в reconciliation может указывать на неполный охват. Она не распределяется автоматически.
+
+EN · Register a source code, type and exact citation including page or row in sources. Use observed, estimate or assumption. Enter a control first. Optional low and high bound an estimate. A null amount is unknown, zero is explicit. The synthetic example ends immediately before 1 January 1912. Parent controls never enter additive inputs. Reconciliation gaps may reflect partial coverage and remain unallocated.
+
+```json
+{"place":"RUS","item":"coal","metric":"supply","from":"1911-01-01","until":"1912-01-01","amount":70,"low":65,"high":75,"unit":"t/day","source":"plan"}
+```
+
+RU · Для принятого входа укажите в overrides одно значение на узел, товар и показатель за весь горизонт. Исходная цифра останется контрольной. initial и target задаются в тоннах, supply и demand в т/сут. Годовой объём, например feed в тоннах, требует явного профиля поставок перед применением. Короткие наблюдения, интервалы неопределённости и производственные итоги пока только хранятся. Шаг решателя — сутки. Цены, население, собственность предприятий, загрузка отдельных машин и научная калибровка остаются открытыми задачами.
+
+EN · Use overrides for one accepted, full-horizon leaf value per node, item and metric. The previous value becomes a control. initial and target are tonnes, supply and demand are t/day. Annual totals such as feed in tonnes require explicit timing assumptions before use. Short observations, uncertainty bounds and observed output totals are stored for later work. Solver step is one day. Prices, population, ownership, individual vehicles and historical validation remain open.
+
+```sql
+SELECT * FROM coverage WHERE level='territory' AND modelled_nodes=0;
+SELECT * FROM pooled_inputs WHERE profile='mixed' AND pool='volga' AND item='coal';
+SELECT * FROM projected_routes WHERE profile='territories' AND internal=1;
+SELECT * FROM reconciliation;
+```
+
+```sh
+python -m tools.maps world
+python -m unittest discover -s tools/tests -p test_material.py
+node --test tools/maps/world/test.js
+node tools/maps/world/bench.js 1 101 mixed
+```
+
+RU · Поменяйте mixed на nodes или territories для сопоставления. В одном прогоне из 101 повторения на профиль медианы равны 3,78 мс (nodes), 3,97 мс (mixed), 3,88 мс (territories). На этой сети устойчивое ускорение не установлено. Проверяйте и исходное значение, и эффект вмешательства.
+
+EN · Substitute nodes or territories for mixed. One run of 101 samples per profile yielded medians of 3.78 ms (nodes), 3.97 ms (mixed), 3.88 ms (territories). No clear speedup on this small network. Check both the baseline and intervention effect.
+
 ## Скорость и проверка / Performance and tests
 
 ```sh
@@ -68,9 +135,12 @@ Draft · 2026-12-30 · ChatGPT Codex · Проверка человеком ож
 ### Файлы рядом / Files here
 
 - [__init__.py](__init__.py) — `__init__.py`.
+- [accounts.js](accounts.js) — `accounts.js`.
 - [bench.js](bench.js) — `bench.js`.
 - [client.js](client.js) — `client.js`.
 - [flow.js](flow.js) — `flow.js`.
+- [model.py](model.py) — `model.py`.
+- [schema.sql](schema.sql) — `schema.sql`.
 - [screen.html](screen.html) — `screen.html`.
 - [server.cjs](server.cjs) — `server.cjs`.
 - [test.js](test.js) — `test.js`.
