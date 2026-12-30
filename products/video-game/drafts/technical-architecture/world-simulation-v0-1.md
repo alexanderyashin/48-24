@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-003"
 title: "Расчёт мира и макрорежим / World simulation and macro mode"
 status: "draft"
-version: "0.1.0"
+version: "0.1.1"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN029"]
 supersedes: []
-source: "SRC-AY-LIVING, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.0, material-1911-v1 · world-demo-01"
+source: "SRC-AY-OBSERVER, SRC-AY-LIVING, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1, material-1911-v1 · world-demo-01"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектурная гипотеза, численный пример и перевод / architecture proposal, numerical example and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -20,6 +20,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектурна
 
 ## Один расчёт для авторов и игроков
 
+[Следующий шаг · Архитектура единого симулятора](oc-simulator-v0-1.md). Авторское сравнение сценариев доступно в отдельном инструменте разработки. В игре один человек перемещается физически. Укрупнение расчёта и раскрытие деталей выполняет ядро.
+
 **Предложение Александра.** Исследовать применение научного движка на основе механик Ontology of Continua (OC), рассматриваемых также для Logion, к расчёту альтернативной истории и самой игре. Для 48/24 особенно важен переход к макромасштабу. Здесь описана проверяемая гипотеза интеграции. Состояние разработки внешнего движка, доступность интерфейса и условия его использования не установлены.
 
 **Практическое разделение.** Ядро моделирует мир и может работать без графики. Предметные модели 48/24 задают правила производства, перевозки, договоров, связи и поведения. Игровая часть отвечает за ввод, камеру, звук, визуализацию и локальное физическое взаимодействие. Если локальная физика определила повреждение судна, ядро принимает одно событие с последствиями для рейса. Второй расчёт того же повреждения в фоне исключается.
@@ -27,14 +29,14 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектурна
 | Кто действует | Что видит | Что может изменить |
 | --- | --- | --- |
 | Автор, исследующий развилку | Исходные данные, неопределённость, журнал причин и итогов | Ответвить сценарий от сохранённой даты, изменить одно условие, сравнить сроки, потери и распределение последствий |
-| Персонаж на месте | Свои наблюдения, полученные сообщения и документы | Лично договориться, передать письмо, проверить склад, подняться на борт |
+| Персонаж на месте | Свои наблюдения, полученные сообщения и документы | Лично договориться, передать письмо или осмотреть доступное место |
 | Тот же персонаж в макрорежиме | Сводки доступных организаций с датами и источниками | В пределах должности изменить приоритеты, выделить кредит или послать приказ. Исполнение занимает время и может сорваться |
 
 Возможный авторский опыт начинается с 1911 года. Когда пойдёт первая руда с нового рудника, если взять рельсы с другой стройки? Повторить расчёт без изъятия. Установить, где задержка возникла в каждом случае и кто о ней узнал. В игре тот же выбор проходит через смету, полномочия, согласие исполнителей и перевозку. Год начала партии остаётся открытым. Результат прогона описывает последствия допущений и сам по себе не меняет канон.
 
 ### Три разных операции над масштабом
 
-1. **Изменить вид.** Приблизить карту до причала или свернуть ведомость по городу. Результат расчёта от этого не меняется. Меняется доступная человеку информация, если он совершил действие, например лично проверил причал.
+1. **Изменить вид.** Рассмотреть уже нанесённую отметку на бумаге или свести строки доступной ведомости. Результат расчёта от этого не меняется. Меняется доступная человеку информация, если он совершил действие, например лично проверил причал.
 2. **Изменить полномочия.** Назначение, поручение или покупка предприятия дают дополнительные законные действия и источники сведений. Должность можно потерять, пока последствия старых приказов продолжаются.
 3. **Укрупнить вычисления.** Заменить группу объектов совокупным состоянием. Такое сокращение требует отдельного обоснования для конкретных вопросов, допустимых действий и интервала времени. Скорость обоих вариантов нужно измерить.
 
@@ -73,6 +75,8 @@ $$
 
 ## One simulation for authors and players
 
+[Next step · Unified simulator architecture](oc-simulator-v0-1.md#en). Authors compare scenarios in a separate development tool. In play one person travels physically. The core handles all changes of computational detail.
+
 **Alexander's proposal.** Explore using a scientific engine based on Ontology of Continua (OC) mechanics also under consideration for Logion to simulate alternative history and run the game. The move to macro scale is especially relevant to 48/24. This note proposes a testable integration hypothesis. The external engine's implementation status, interface availability and terms of use remain unverified.
 
 **Proposed responsibilities.** The core simulates the world and can run without graphics. The 48/24 domain models supply the rules for production, transport, contracts, communications and behaviour. The game handles input, camera, sound, rendering and local physical interaction. When local physics determines damage to a vessel, the core accepts one event with consequences for the voyage. Background processing must avoid calculating the same damage again.
@@ -80,14 +84,14 @@ $$
 | Actor | Available information | Power to intervene |
 | --- | --- | --- |
 | Author exploring a divergence | Inputs, uncertainty, records of causes and outcomes | Branch from a saved date, vary one condition and compare timing, losses and who bears them |
-| Character on the ground | Personal observations, received messages and documents | Negotiate in person, deliver a letter, check a warehouse or board a vessel |
+| Character on the ground | Personal observations, received messages and documents | Negotiate in person, deliver a letter or inspect an accessible location |
 | The same character in macro mode | Reports from accessible organisations, dated and sourced | Within a mandate, change priorities, extend credit or issue an order. Execution takes time and may fail |
 
 One author experiment could begin in 1911. When will the first ore leave a new mine if rails are diverted from another construction site? Run the comparison without diverting rails. Locate the delay in each case and find out who heard about it. In play, the same choice depends on budgets, authority, cooperation and freight. The start year for a playthrough is open. Simulation results describe the consequences of assumptions and carry no automatic canon authority.
 
 ### Three operations involving scale
 
-1. **Change the view.** Zoom into the wharf or summarise a city's accounts. The simulation result stays the same. A character can learn something by taking action, such as inspecting the wharf in person.
+1. **Change the view.** Examine an existing mark on paper or summarise entries in a ledger at hand. The simulation result stays the same. A character can learn something by taking action, such as inspecting the wharf in person.
 2. **Change authority.** Appointment, delegation or buying a business can open new actions and information sources. The character can lose office while old orders still take effect.
 3. **Reduce computational detail.** Replace a group of objects with aggregate state. Justify the reduction for particular questions, admissible actions and time intervals. Measure the performance of both approaches.
 

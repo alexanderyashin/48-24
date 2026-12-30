@@ -188,6 +188,7 @@ Every folder in the current working tree. Titles come from README files; this in
 | [products/video-game/drafts/gameplay-systems](../products/video-game/drafts/gameplay-systems/README.md) | Игровые системы / Gameplay systems | Разработка / Drafts |
 | [products/video-game/drafts/integrations](../products/video-game/drafts/integrations/README.md) | Интеграции и адаптеры / Integrations and adapters | Разработка / Drafts |
 | [products/video-game/drafts/prototypes](../products/video-game/drafts/prototypes/README.md) | Прототипы / Prototypes | Разработка / Drafts |
+| [products/video-game/drafts/prototypes/four-ports](../products/video-game/drafts/prototypes/four-ports/README.md) | Четыре порта / Four ports | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/logistics](../products/video-game/drafts/prototypes/logistics/README.md) | Калькулятор снабжения / Supply calculator | Разработка / Drafts |
 | [products/video-game/drafts/technical-architecture](../products/video-game/drafts/technical-architecture/README.md) | Техническая архитектура / Technical architecture | Разработка / Drafts |
 | [products/video-game/drafts/tests](../products/video-game/drafts/tests/README.md) | Тесты и приёмка / Tests and acceptance | Разработка / Drafts |

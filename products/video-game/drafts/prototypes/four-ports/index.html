@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48/24 · Четыре порта</title>
+  <style>
+    :root {
+      --ink: #1c3e3a;
+      --muted: #52635c;
+      --paper: #fffaeb;
+      --red: #943d2b;
+      --line: #bdbca9;
+      --book: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: #eaeae0;
+      font: 16px/1.45 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, dl, dd, ol, ul { margin: 0 }
+    main { max-width: 990px; padding: 14px clamp(12px, 4vw, 36px) 28px; margin: auto }
+    header { text-align: center; margin-bottom: 14px }
+    h1 { font: 600 clamp(23px, 5vw, 32px)/1.15 var(--book); display: flex; align-items: center; gap: .45em }
+    h1 b { color: var(--red) }
+    h1::before, h1::after { content: ""; flex: 1; border-top: 3px double #a5a897 }
+    header p { font: italic 17px/1.2 var(--book); text-wrap: balance; margin-top: 6px }
+    .small, dt { text-transform: uppercase; font: 650 11px/1.45 system-ui, sans-serif; letter-spacing: .12em }
+    .mono { font-family: ui-monospace, monospace; font-size: .94em; white-space: nowrap }
+    .status {
+      color: var(--paper);
+      background: var(--ink);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: clamp(8px, 3vw, 22px);
+      padding: 13px clamp(10px, 3vw, 22px);
+      border-radius: 4px;
+    }
+    .status div + div { border-left: 1px solid #ffffff40; padding-left: clamp(8px, 3vw, 22px) }
+    dt { color: #e9cd9b; margin-bottom: 4px }
+    dd { font: 600 clamp(17px, 4vw, 23px)/1.14 var(--book); overflow-wrap: anywhere }
+    dd.mono { font-size: clamp(15px, 3.8vw, 21px) }
+    .layout { display: grid; gap: 14px; margin-top: 14px; grid-template-areas: "scene" "sheet" "actions" "bag" }
+    .layout:has(#office[hidden]) { grid-template-areas: "scene" "actions" "bag" }
+    #scene { font: 19px/1.33 var(--book); text-wrap: pretty }
+    .scene { grid-area: scene }
+    #latest { margin-top: 8px; padding-left: 10px; border-left: 2px solid #ac7352; color: var(--muted); font-size: 14px }
+    #latest:empty { display: none }
+    .choices { grid-area: actions }
+    .choices h2 { margin: 0 0 7px; color: var(--muted) }
+    #actions { display: grid; gap: 6px }
+    button, summary { cursor: pointer; color: inherit; font: 600 15px/1.35 system-ui, sans-serif }
+    button { min-height: 45px; border: 1px solid #aeb5a6; border-radius: 4px; background: #fbfbf4; padding: 10px 12px }
+    #actions button { display: flex; align-items: center; gap: 8px; justify-content: space-between; text-align: left }
+    #actions button::after { content: ""; flex: none; width: 7px; height: 7px; border: solid var(--red); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); margin-right: 2px }
+    @media (hover: hover) {
+      button:hover { border-color: var(--ink); background: #fff7da }
+      summary:hover { text-decoration: underline }
+    }
+    button:active { background: #f3e5c4 }
+    :focus-visible { outline: 3px solid #b45c2f; outline-offset: 3px }
+    article {
+      padding: 15px 17px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      outline: 1px solid #d5cebb;
+      outline-offset: -6px;
+      box-shadow: 0 3px 7px #4439260d;
+      font-family: var(--book);
+    }
+    #office { grid-area: sheet }
+    .mast { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 6px; border-bottom: 3px double var(--ink); padding-bottom: 6px }
+    .mast .mono { font-size: 13px }
+    .route { position: relative; margin: 34px 15px 30px; height: 3px; border-block: 1px solid var(--ink) }
+    .port { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink) }
+    .port strong, .port span { position: absolute; left: 50%; transform: translateX(-50%) }
+    .port strong { bottom: 11px; font: bold 18px var(--book) }
+    .port span { top: 13px; color: var(--muted); font: 12px ui-monospace, monospace }
+    .marked { border-color: var(--red); background: var(--red); color: var(--red); outline: 1.5px solid var(--red); outline-offset: 3px }
+    article p { color: var(--muted); text-align: center; font-size: 14px; text-wrap: balance }
+    .report { border-top: 1px solid #d8d0bc; padding-top: 7px; margin-top: 6px }
+    .report b { display: block; color: var(--red); font-size: 17px; font-weight: 500; margin-bottom: 3px }
+    .bag { grid-area: bag; min-width: 0 }
+    .bag > * { border-top: 1px solid var(--line) }
+    .bag > section { padding: 13px 0 }
+    summary { padding: 13px 0 }
+    details[open] { padding-bottom: 12px }
+    .bag h2 { font: 600 15px system-ui, sans-serif; margin-bottom: 6px }
+    .help, .empty, footer { font-size: 14px; color: var(--muted) }
+    .help { margin-top: 9px }
+    ol, ul { padding: 0; list-style: none }
+    li { font-size: 14px; overflow-wrap: anywhere }
+    li + li { margin-top: 7px }
+    #items { display: flex; flex-wrap: wrap; gap: 6px }
+    #items li { border: 1px solid #c6bda8; background: #f7eed8; margin: 0; padding: 4px 9px; border-radius: 2px }
+    #known li + li { padding-top: 7px; border-top: 1px dotted var(--line) }
+    #known span { display: block; color: var(--muted); font-size: 13px }
+    footer { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-top: 15px }
+    #restart { background: transparent; font-size: 14px }
+    @media (max-width: 430px) {
+      main { padding: 10px 12px 20px }
+      header { margin-bottom: 10px }
+      .layout { gap: 10px; margin-top: 10px }
+      .status { padding: 10px }
+      #scene { font-size: 18px }
+      #latest { font-size: 13px }
+      #actions button { font-size: 14px; padding: 8px 10px }
+      article { padding: 13px 15px }
+      article p { line-height: 1.3 }
+    }
+    @media (min-width: 720px) {
+      main { padding-top: 32px }
+      header { margin-bottom: 22px }
+      header p { font-size: 20px }
+      .layout, .layout:has(#office[hidden]) {
+        grid-template-columns: 1.2fr 1fr;
+        grid-template-areas: "scene sheet" "actions sheet" "actions bag" ". bag";
+        column-gap: 32px;
+        margin-block: 22px;
+        align-items: start;
+      }
+      .layout:has(#office[hidden]) { grid-template-areas: "scene bag" "actions bag" ". bag" }
+      #scene { font-size: 22px }
+      #actions { gap: 9px }
+      #actions button { min-height: 49px; padding-inline: 16px }
+      article { padding: 20px }
+      .route { margin: 42px 18px 34px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><b>48/24</b> Четыре порта</h1>
+      <p>Из конторы в порт C. Успеете застать баржу?</p>
+    </header>
+    <dl class="status">
+      <div><dt>Место</dt><dd id="place"></dd></div>
+      <div><dt>Время</dt><dd class="mono" id="now"></dd></div>
+      <div><dt>Касса</dt><dd class="mono" id="cash"></dd></div>
+    </dl>
+    <div class="layout">
+      <section class="scene" aria-live="polite">
+        <p id="scene"></p>
+        <p id="latest"></p>
+      </section>
+      <article id="office" hidden></article>
+      <section class="choices">
+        <h2 class="small" id="choice-heading">Ваши действия</h2>
+        <div id="actions"></div>
+      </section>
+      <aside class="bag">
+        <details id="pocket">
+          <summary>Карманная карта</summary>
+          <article id="map"></article>
+          <p class="help">На бумаге остаётся ваша последняя отметка. Новые известия нужно переносить на карту вручную.</p>
+        </details>
+        <section>
+          <h2>При себе</h2>
+          <ul id="items"></ul>
+          <p id="empty-bag" class="empty">Ничего нет.</p>
+        </section>
+        <section>
+          <h2>Что вы узнали</h2>
+          <ol id="known"></ol>
+          <p id="no-news" class="empty">Известий о барже пока нет.</p>
+        </section>
+        <details id="history">
+          <summary>Журнал действий</summary>
+          <ol id="log"></ol>
+          <p id="no-log" class="empty">Записей пока нет.</p>
+        </details>
+      </aside>
+    </div>
+    <footer>
+      <span>D1 — первый день рейса</span>
+      <button id="restart">Начать заново</button>
+    </footer>
+  </main>
+  <script src="engine.js"></script>
+  <script src="journey.js"></script>
+  <script>
+    'use strict';
+    let game = window.Journey.start();
+    const get = id => document.getElementById(id);
+    const pad = x => String(x).padStart(2, '0');
+    const stamp = m => 'D' + (1 + Math.floor(m / 1440)) + ' ' + pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60);
+    const ports = {A: 0, B: 72, C: 216, D: 432};
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function paper(target, title, date, mark, note, lines) {
+      const mast = element('div', undefined, 'mast');
+      mast.append(element('span', title, 'small'), element('span', date, 'mono'));
+      const route = element('div', undefined, 'route');
+      for (const [port, km] of Object.entries(ports)) {
+        const node = element('div', undefined, port === mark ? 'port marked' : 'port');
+        node.style.left = km / ports.D * 100 + '%';
+        node.append(element('strong', port), element('span', km));
+        route.append(node);
+      }
+      const report = element('p', undefined, 'report');
+      report.append(element('b', note));
+      for (const line of lines) report.append(element('span', line), element('br'));
+      target.replaceChildren(mast, route, element('p', 'Расстояние от порта A, км'), report);
+    }
+
+    function showOffice(office) {
+      const target = get('office');
+      target.hidden = !office;
+      if (!office) {
+        target.replaceChildren();
+        return;
+      }
+      const {issued, report} = office;
+      const note = !report ? 'Донесений пока нет'
+        : report.kind === 'depart' ? 'Баржа вышла из порта ' + report.port
+        : 'Рейс завершён в порту ' + report.port;
+      paper(target, 'Карта конторы', stamp(issued), report?.port, note,
+        report ? ['Порт ' + report.port + ' · событие ' + stamp(report.observed),
+          'Получено в конторе ' + stamp(report.received), 'Сводка выходит ежедневно в 08:00']
+          : ['Сводка выходит ежедневно в 08:00']);
+    }
+
+    function showPocket(mark) {
+      paper(get('map'), 'Моя отметка', mark ? stamp(mark.marked) : '', mark?.port,
+        mark ? mark.note : 'Отметок пока нет',
+        mark ? [mark.source, 'Порт ' + mark.port + ' · событие ' + stamp(mark.observed)] : []);
+    }
+
+    function render() {
+      const v = game.view();
+      get('place').textContent = v.place;
+      get('now').textContent = stamp(v.at);
+      get('cash').textContent = v.cash + ' ед.';
+      get('scene').textContent = v.scene;
+      get('latest').textContent = v.log.at(-1) || '';
+      get('choice-heading').hidden = !v.actions.length;
+      get('actions').replaceChildren(...v.actions.map(action => {
+        const button = element('button', action.label);
+        button.dataset.action = action.id;
+        return button;
+      }));
+      showOffice(v.office);
+      showPocket(v.pocket);
+      get('items').replaceChildren(...v.items.map(item => element('li', item)));
+      get('empty-bag').hidden = v.items.length > 0;
+      get('known').replaceChildren(...v.known.slice().reverse().map(news => {
+        const line = element('li', news.note);
+        line.append(element('span', news.source + ' · ' + news.port + ' · ' + stamp(news.observed)));
+        return line;
+      }));
+      get('no-news').hidden = v.known.length > 0;
+      get('log').replaceChildren(...v.log.slice().reverse().map(entry => element('li', entry)));
+      get('no-log').hidden = v.log.length > 0;
+    }
+
+    get('actions').onclick = event => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      game.act(button.dataset.action);
+      render();
+      if (get('place').getBoundingClientRect().top < 0) {
+        document.querySelector('.status').scrollIntoView();
+      }
+    };
+    get('restart').onclick = () => {
+      game = window.Journey.start();
+      get('pocket').open = get('history').open = false;
+      render();
+      window.scrollTo(0, 0);
+    };
+    render();
+  </script>
+</body>
+</html>

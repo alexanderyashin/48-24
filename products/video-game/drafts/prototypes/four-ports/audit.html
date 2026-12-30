@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48/24 · Четыре порта</title>
+  <style>
+    :root {
+      --ink: #203d3d;
+      --muted: #52635f;
+      --paper: #fffaeb;
+      --red: #993e2d;
+      --line: #bfb9a6;
+      background: #e9e9df;
+      color: var(--ink);
+      font: 16px/1.45 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, dl, dd, ol { margin: 0 }
+    main { max-width: 760px; padding: 12px clamp(12px, 4vw, 32px) 28px; margin: auto }
+    header, .row, .mast { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+    header { margin-bottom: 12px }
+    h1 { font: 600 clamp(20px, 5vw, 27px) Georgia, serif }
+    h1 b { color: var(--red); margin-right: .55em }
+    button, select, summary, label { cursor: pointer }
+    button, select {
+      font: 600 14px/1.25 system-ui, sans-serif;
+      color: inherit;
+      border: 1px solid #aeb8af;
+      background: #ffffff65;
+      padding: 8px;
+      border-radius: 4px;
+      min-height: 43px;
+    }
+    select { background: #f7f8f2 }
+    button:hover:enabled, summary:hover { text-decoration: underline }
+    button:disabled { opacity: .46; cursor: default }
+    :focus-visible { outline: 3px solid #b45c2f; outline-offset: 3px }
+    .clock { color: #fffcef; background: var(--ink); padding: 12px; border-radius: 6px }
+    .clock button { background: transparent; border-color: #93a6a1 }
+    .clock .row { margin-bottom: 9px }
+    .clock .row button { min-height: 36px; border-color: transparent; font-weight: 400 }
+    #now { font: 600 20px/1.2 ui-monospace, monospace }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+    #next { grid-column: 1 / -1; color: var(--ink); background: #f2e3bf; border: 0 }
+    .tabs { display: flex; margin: 12px 0 }
+    .tabs button { flex: 1; background: none; border: 0; border-radius: 0; border-bottom: 1px solid #9fa99f; color: var(--muted) }
+    .tabs button[aria-pressed=true] { border-bottom: 3px solid var(--ink); color: var(--ink) }
+    article { padding: clamp(16px, 4vw, 32px); background: var(--paper); border: 1px solid var(--line); box-shadow: 0 3px 7px #44392612 }
+    .sheet { font-family: Georgia, "Times New Roman", serif; outline: 1px solid #d5cebb; outline-offset: -6px }
+    .mast { border-bottom: 3px double var(--ink); padding-bottom: 9px; font-size: 15px }
+    .small { text-transform: uppercase; font: 600 11px/1.45 system-ui, sans-serif; letter-spacing: .12em }
+    .mono { font-family: ui-monospace, monospace; white-space: nowrap; font-size: 14px }
+    h2 { font: 400 clamp(24px, 5.3vw, 37px)/1.2 Georgia, serif; text-align: center; margin: 18px 0 3px }
+    .subtitle { text-align: center; font-size: 16px; font-style: italic; color: var(--muted) }
+    .route { position: relative; margin: 40px 18px 38px; height: 3px; border-block: 1px solid var(--ink) }
+    .port, .position { position: absolute; top: 50%; transform: translate(-50%, -50%) }
+    .port { width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink) }
+    .port strong, .port span { position: absolute; left: 50%; transform: translateX(-50%) }
+    .port strong { bottom: 13px; font: bold 21px Georgia, serif }
+    .port span { top: 15px; color: var(--muted); font: 13px ui-monospace, monospace }
+    .marked { border-color: var(--red); background: var(--red); color: var(--red); outline: 1.5px solid var(--red); outline-offset: 4px }
+    .position { background: var(--red); width: 14px; height: 14px; transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 0 2px var(--paper) }
+    .caption { color: var(--muted); text-align: center; font-size: 14px; margin-bottom: 18px }
+    .message { border-block: 1px solid var(--line); padding: 14px 0; text-align: center }
+    .message .small { color: var(--red) }
+    .message h3 { font-weight: normal; font-size: clamp(20px, 4.7vw, 25px); margin-top: 5px }
+    .ledger { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 7px 10px; margin-top: 14px }
+    .ledger dd { text-align: right }
+    .audit { background: #f7f8f2; --paper: #f7f8f2 }
+    .manifest { margin-top: 16px; border-block: 1px solid var(--line); padding: 10px 0 14px }
+    .manifest button { width: 100%; color: var(--paper); background: var(--ink); margin-top: 10px }
+    .manifest strong { color: var(--red) }
+    .audit h3 { margin: 18px 0 8px; font-size: 16px }
+    .audit dl { font-size: 15px }
+    .audit p, .note, details { font-size: 14px; color: var(--muted) }
+    .audit p { margin-top: 8px }
+    ol { list-style: none; padding: 0 }
+    li { display: grid; grid-template-columns: 6em 1fr auto; gap: 8px; font-size: 14px; padding: 8px 0; border-top: 1px solid #ced3ca }
+    .note { margin: 15px 2px }
+    details { border-block: 1px solid #afb8af; padding: 0 2px }
+    summary { font-weight: 600; padding: 12px 0; color: var(--ink) }
+    details label { display: flex; gap: 10px; align-items: center; min-height: 44px; margin-bottom: 4px }
+    input { accent-color: var(--ink); width: 19px; height: 19px; flex: none; margin: 0 }
+    footer { margin-top: 14px; color: var(--muted); font-size: 12px }
+    @media (min-width: 540px) {
+      main { padding-top: 24px }
+      .clock { padding: 14px 20px 20px }
+      .steps { grid-template-columns: repeat(3, 1fr) 2.4fr }
+      #next { grid-column: auto }
+      .route { margin: 52px 25px 42px }
+      .ledger { grid-template-columns: 1fr auto; font-size: 18px }
+      .sheet .ledger { margin: 18px auto 0; max-width: 420px }
+      .mast .small { font-size: 12px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><b>48/24</b><span id="title"></span></h1>
+      <select id="language" aria-label="Язык / Language" autocomplete="off">
+        <option value="ru">RU</option>
+        <option value="en">EN</option>
+      </select>
+    </header>
+    <p class="note" id="lab"></p>
+    <section class="clock">
+      <div class="row">
+        <output id="now"></output>
+        <button id="restart"></button>
+      </div>
+      <div class="steps">
+        <button data-hours="1"></button>
+        <button data-hours="6"></button>
+        <button data-hours="24"></button>
+        <button id="next"></button>
+      </div>
+    </section>
+    <div class="tabs">
+      <button id="office" aria-controls="view"></button>
+      <button id="author" aria-controls="view"></button>
+    </div>
+    <div id="view" aria-live="polite"></div>
+    <p class="note" id="hint"></p>
+    <details>
+      <summary id="scenario"></summary>
+      <p id="replay"></p>
+      <label><input id="blocked" type="checkbox" checked autocomplete="off"><span id="delay"></span></label>
+      <label><input id="stop" type="checkbox" autocomplete="off"><span id="halt"></span></label>
+    </details>
+    <footer id="footer"></footer>
+  </main>
+  <script src="engine.js"></script>
+  <script>
+    'use strict';
+    const get = id => document.getElementById(id);
+    const end = 5100;
+    let at = 1920;
+    let author = false;
+    let mode = 'adaptive';
+    let sealAt = null;
+    const t = (ru, en) => get('language').value === 'ru' ? ru : en;
+    const day = minutes => 1 + Math.floor(minutes / 1440);
+    const pad = x => String(x).padStart(2, '0');
+    const hour = m => pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60);
+    const stamp = m => 'D' + day(m) + ' ' + hour(m);
+    const number = x => x.toLocaleString(get('language').value);
+    const pair = (key, value) => '<dt>' + key + '</dt><dd class="mono">' + value + '</dd>';
+    const ports = {A: 0, B: 72, C: 216, D: 432};
+
+    function route(marked, meters) {
+      const nodes = Object.entries(ports).map(([port, km]) =>
+        '<div class="port' + (port === marked ? ' marked' : '') + '" style="left:' + km / ports.D * 100 + '%">' +
+          '<strong>' + port + '</strong><span>' + km + '</span></div>');
+      if (meters !== undefined) {
+        nodes.push('<div class="position" style="left:' + meters / (ports.D * 1000) * 100 + '%"></div>');
+      }
+      return '<div class="route">' + nodes.join('') + '</div>';
+    }
+
+    // Only the issued sheet crosses this boundary. It has no access to the voyage record.
+    function sheet({issued, report}) {
+      const message = !report ? t('Местоположение неизвестно', 'Position unknown')
+        : report.kind === 'depart' ? t('Баржа вышла из порта ', 'Barge departed from port ') + report.port
+        : t('Рейс завершён в порту ', 'Voyage completed at port ') + report.port;
+      return `<article class="sheet">
+        <div class="mast">
+          <span class="small">${t('Речная контора', 'River office')}</span>
+          <span class="mono">${issued === null ? t('До выпуска', 'Pending') : stamp(issued)}</span>
+        </div>
+        <h2>${t('Суточная сводка', 'Daily bulletin')}</h2>
+        <p class="subtitle">${t('Рейс баржи · от порта A до порта D', 'Barge voyage · port A to port D')}</p>
+        ${route(report?.port)}
+        <p class="caption">${t('Расстояние от порта A в километрах', 'Distance from port A in kilometres')}</p>
+        <section class="message">
+          <div class="small">${report ? t('Последнее донесение', 'Latest report')
+            : issued === null ? t('Сводка ещё не вышла', 'Awaiting first bulletin')
+            : t('Донесений нет', 'No reports received')}</div>
+          <h3>${message}</h3>
+        </section>
+        ${report ? `<dl class="ledger">
+          ${pair(t('Источник', 'Source'), t('Порт ', 'Port ') + report.port)}
+          ${pair(t('Время события', 'Event time'), stamp(report.observed))}
+          ${pair(t('Получено в конторе', 'Received at office'), stamp(report.received))}
+        </dl>` : ''}
+      </article>`;
+    }
+
+    const place = code => code.length === 2 ? code[0] + '–' + code[1] : code;
+    function inspect(truth) {
+      const phases = {
+        service: t('В порту', 'Port service'), sailing: t('В пути', 'Under way'),
+        waiting: t('Ожидание причала', 'Waiting for berth'), halted: t('Остановка', 'Stopped'),
+        done: t('Рейс завершён', 'Voyage complete')
+      };
+      const kinds = {
+        seal: t('Пломба S7 · AD/13', 'Seal S7 · AD/13'),
+        arrive: t('Прибытие', 'Arrival'), depart: t('Отход', 'Departure'),
+        finish: t('Завершение рейса', 'Voyage complete'), stop: t('Остановка', 'Stop'),
+        resume: t('Ход возобновлён', 'Resumed'), berth: t('Швартовка', 'Berthed')
+      };
+      const modes = {adaptive: t('Авто', 'Auto'), macro: t('Макро', 'Macro'), micro: t('Микро', 'Micro')};
+      return `<article class="audit">
+        <div class="row">
+          <label class="small" for="mode">${t('Режим расчёта', 'Simulation mode')}</label>
+          <select id="mode">${Object.entries(modes).map(([id, name]) =>
+            '<option value="' + id + '"' + (mode === id ? ' selected' : '') + '>' + name + '</option>').join('')}</select>
+        </div>
+        <p>${t('Макро идёт от события к событию, микро считает каждую минуту. Авто включает детализацию на время наблюдений.',
+          'Macro advances between events, micro by the minute. Auto adds detail during observations.')}</p>
+        <h2>${phases[truth.phase]} · ${place(truth.port ?? truth.leg)}</h2>
+        ${route(null, truth.meters)}
+        <div class="caption">${t('Ромб показывает положение баржи на ', 'The diamond shows the barge at ')}${stamp(truth.time)}</div>
+        <dl class="ledger">
+          ${pair(t('Пройдено от A', 'Distance from A'), number(truth.meters / 1000) + t(' км', ' km'))}
+          ${pair(t('Груз на борту', 'Cargo aboard'), number(truth.cargo) + t(' т', ' t'))}
+          ${pair(t('Остаток топлива', 'Fuel left'), number(truth.fuel) + t(' кг', ' kg'))}
+          ${pair(t('Текущий режим', 'Active mode'), modes[truth.mode])}
+          ${pair(t('Шагов с начала', 'Steps since start'), number(truth.steps))}
+        </dl>
+        <section class="manifest">
+          <div class="small">${t('Партия AD · 60 т', 'Lot AD · 60 t')}</div>
+          <p>${t('Место', 'Location')} · ${truth.location.AD === 'V1'
+            ? t('на борту', 'aboard') : t('склад ', 'depot ') + truth.location.AD}</p>
+          ${truth.marks['AD/13']
+            ? '<p><strong>' + t('Пломба S7 сохранена на единице AD/13.', 'Seal S7 retained on unit AD/13.') + '</strong> ' + stamp(sealAt) + '</p>'
+            : truth.location.AD === 'V1'
+              ? '<p>' + t('Осмотр требует детализации. После него расчёт вернётся в выбранный режим.',
+                'Inspection needs unit detail. The selected mode resumes afterwards.') +
+                '</p><button id="seal">' + t('Опечатать единицу AD/13', 'Seal unit AD/13') + '</button>'
+              : ''}
+        </section>
+        <h3>${t('Журнал рейса', 'Voyage log')}</h3>
+        ${truth.events.length ? '<ol>' + truth.events.map(event =>
+          '<li><span class="mono">' + stamp(event.time) + '</span><span>' + kinds[event.kind] +
+          '</span><b>' + place(event.place) + '</b></li>').join('') + '</ol>'
+          : '<p>' + t('Событий пока нет.', 'No events yet.') + '</p>'}
+      </article>`;
+    }
+
+    function render() {
+      const language = get('language').value;
+      document.documentElement.lang = language;
+      const title = t('Сверка рейса', 'Voyage audit');
+      document.title = '48/24 · ' + title;
+      get('title').textContent = title;
+      get('lab').textContent = t('Инструмент разработчика. Сравнение архивных сведений и фактов вне партии.',
+        'Developer tool. Compare archived reports and world facts outside play.');
+      get('now').textContent = t('День ', 'Day ') + day(at) + ' · ' + hour(at);
+      get('restart').textContent = t('Заново', 'Restart');
+      document.querySelectorAll('[data-hours]').forEach(button => {
+        button.textContent = '+' + button.dataset.hours + t(' ч', ' h');
+        button.disabled = at + 60 * Number(button.dataset.hours) > end;
+      });
+      get('next').textContent = t('Следующая сводка', 'Next bulletin');
+      get('next').disabled = nextIssue() > end;
+      get('office').textContent = t('Архив сводок', 'Bulletin archive');
+      get('author').textContent = t('Расчёт мира', 'World state');
+      get('office').setAttribute('aria-pressed', String(!author));
+      get('author').setAttribute('aria-pressed', String(author));
+      get('scenario').textContent = t('Условия рейса', 'Voyage conditions');
+      get('replay').textContent = t('Изменение условий запускает рейс с начала.',
+        'Changing either condition restarts the voyage.');
+      get('delay').textContent = t('Задержка у причала в порту C', 'Berth delay at port C');
+      get('halt').textContent = t('Капитан останавливает баржу на 2 ч в D1 16:00',
+        'Captain stops the barge for 2 h at D1 16:00');
+      get('footer').textContent = t('D1 — первый день рейса. Условные данные. Для сравнения настроек рейс пересчитывается от начала до выбранного времени.',
+        'D1 is day one. Synthetic inputs. To compare settings, each calculation replays the voyage up to the selected time.');
+      get('hint').textContent = author
+        ? t('Смените режим и сравните остатки и журнал на тот же час.',
+          'Switch modes to compare the balances and log at the same time.')
+        : t('Карту выпускают раз в сутки в 08:00. Кружок отмечает порт последнего донесения, попавшего в сводку.',
+          'The map is issued daily at 08:00. The ring marks the port of the latest report included in the bulletin.');
+      const result = window.Voyage.run({at, blocked: get('blocked').checked, stop: get('stop').checked, mode, sealAt});
+      const html = author ? inspect(result.truth) : sheet(result.office);
+      if (html !== previous) {
+        get('view').innerHTML = html;
+        previous = html;
+      }
+    }
+
+    let previous = '';
+    const nextIssue = () => at < 480 ? 480 : 480 + (1 + Math.floor((at - 480) / 1440)) * 1440;
+    function seek(time) { at = time; render(); }
+    document.querySelectorAll('[data-hours]').forEach(button => {
+      button.onclick = () => seek(at + 60 * Number(button.dataset.hours));
+    });
+    get('next').onclick = () => seek(nextIssue());
+    get('restart').onclick = get('blocked').onchange = get('stop').onchange = () => { sealAt = null; seek(0); };
+    get('office').onclick = () => { author = false; render(); };
+    get('author').onclick = () => { author = true; render(); };
+    get('language').onchange = render;
+    get('view').onclick = event => {
+      if (event.target.id !== 'seal') return;
+      sealAt = at;
+      render();
+    };
+    get('view').onchange = event => {
+      if (event.target.id !== 'mode') return;
+      mode = event.target.value;
+      render();
+      get('mode').focus({preventScroll: true});
+    };
+    render();
+  </script>
+</body>
+</html>

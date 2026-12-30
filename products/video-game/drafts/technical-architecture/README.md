@@ -27,6 +27,7 @@ This is a working implementation area, not an approved engine or technology choi
 
 ### Файлы рядом / Files here
 
+- [Единый симулятор 48/24 · Наблюдение и действие / Observation and action](oc-simulator-v0-1.md) — `oc-simulator-v0-1.md`.
 - [Расчёт мира и макрорежим / World simulation and macro mode](world-simulation-v0-1.md) — `world-simulation-v0-1.md`.
 
 ### Подходящие формы / Relevant forms

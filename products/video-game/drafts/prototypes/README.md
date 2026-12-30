@@ -27,6 +27,7 @@ This is a working implementation area, not an approved engine or technology choi
 
 ### Подразделы / Subfolders
 
+- [Четыре порта / Four ports](four-ports/README.md) — `four-ports/`.
 - [Калькулятор снабжения / Supply calculator](logistics/README.md) — `logistics/`.
 
 ### Подходящие формы / Relevant forms
