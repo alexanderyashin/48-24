@@ -98,6 +98,13 @@ This generated corpus index does not replace source, decision or contribution re
 | PRODUCT-VIDEO-GAME-001 | [Стартовый пакет компьютерной игры](../products/video-game/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 | PRODUCT-YOUTUBE-001 | [Стартовый пакет видео](../products/youtube/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 
+## research
+
+| ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |
+| --- | --- | --- | --- | --- |
+| REF-IVAN-PH-01 | [Фотоальбом 01 · Крестьянский быт / Peasant life](../research/visual-references/drafts/historical-collections/photo-01-peasant-life.md) | 0.1.0 | draft | ivan-konyushkov |
+| REF-IVAN-PH-02 | [Фотоальбом 02 · Город и деревня / City and country](../research/visual-references/drafts/historical-collections/photo-02-city-and-country.md) | 0.1.0 | draft | ivan-konyushkov |
+
 ## world
 
 | ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |
