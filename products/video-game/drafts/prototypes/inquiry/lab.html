@@ -71,6 +71,9 @@
     dt { font-size: 14px }
     dd { font: bold 29px/1.2 Georgia, serif; color: var(--gold) }
     #summary { font-size: 14px }
+    #distribution { margin: 10px 0 0; color: var(--gold); border-top: 1px solid #76908b; padding-top: 10px; font-size: 15px }
+    #risk { background: var(--paper); color: var(--ink); font: inherit; border: 1px solid #879b94;
+      padding: 5px; min-height: 44px; border-radius: 4px }
     .conditions h2 { font-size: 19px }
     .options { margin-top: 6px; font-size: 15px }
     #seed { width: 74px; text-align: center; background: var(--paper); cursor: text; font-size: 16px }
@@ -99,7 +102,7 @@
   <main>
     <header>
       <h1><b>48/24</b>Звонок в порт</h1>
-      <span class="small">Авторская проба · 1911</span>
+      <span class="small">Авторская проба · 7 мая 1911</span>
     </header>
     <article class="paper">
       <div class="desk">
@@ -153,6 +156,7 @@
         <div><dt>Разных барж за опыт</dt><dd id="computed"></dd></div>
       </dl>
       <p id="summary"></p>
+      <p id="distribution"></p>
     </section>
     <div class="conditions">
       <h2>Условия опыта</h2>
@@ -160,9 +164,16 @@
     </div>
     <div class="options">
       <label>Вариант мира <input type="number" inputmode="numeric" id="seed" min="1" max="999" step="1" required value="1" autocomplete="off"></label>
+      <label>Риск гибели
+        <select id="risk" autocomplete="off">
+          <option value="0">0 %</option><option value="0.01" selected>1 %</option>
+          <option value="0.05">5 %</option><option value="0.10">10 %</option>
+        </select>
+      </label>
       <label><input type="checkbox" id="shared" autocomplete="off">Один причал на двоих</label>
       <label><input type="checkbox" id="cut" autocomplete="off">Обрыв обратной связи</label>
     </div>
+    <footer>При риске 1 % спросите о Б-17 в вариантах 3 и 40. Сравните слова служащего и то, что известно движку. Между портами координат нет.</footer>
     <footer>Изменение условий запускает опыт заново. Кнопка «Следующий сигнал» переносит автора к следующему событию. Для повторного звонка достаточно выбрать баржу и способ проверки.</footer>
   </main>
   <!--MODEL-->
@@ -177,7 +188,7 @@
         try {
           action();
           const state = line.view();
-          for (const id of ['time', 'stage', 'heard', 'previous', 'detail', 'active', 'pooled', 'total', 'computed', 'summary']) {
+          for (const id of ['time', 'stage', 'heard', 'previous', 'detail', 'active', 'pooled', 'total', 'computed', 'summary', 'distribution']) {
             byId(id).textContent = state[id];
           }
           byId('path').replaceChildren(...state.path.map(name => {
@@ -204,7 +215,7 @@
         variant = seed.valueAsNumber;
         update(() => {
           line = window.openLine({
-            seed: variant, shared: byId('shared').checked, cut: byId('cut').checked
+            seed: variant, risk: Number(byId('risk').value), shared: byId('shared').checked, cut: byId('cut').checked
           });
         });
       }
@@ -213,7 +224,7 @@
       });
       byId('step').addEventListener('click', () => update(() => line.step()));
       byId('reset').addEventListener('click', restart);
-      for (const id of ['seed', 'shared', 'cut']) byId(id).addEventListener('change', restart);
+      for (const id of ['seed', 'risk', 'shared', 'cut']) byId(id).addEventListener('change', restart);
       restart();
     })();
   </script>

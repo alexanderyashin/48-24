@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-003"
 title: "Расчёт мира и макрорежим / World simulation and macro mode"
 status: "draft"
-version: "0.1.2"
+version: "0.1.3"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN029"]
 supersedes: []
-source: "SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-AY-LIVING, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1, material-1911-v1 · world-demo-01"
+source: "SRC-AY-CONE, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-AY-LIVING, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1, material-1911-v1 · world-demo-01"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектурная гипотеза, численный пример и перевод / architecture proposal, numerical example and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -58,7 +58,7 @@ $$
 
 ### Как связать разные скорости
 
-Предлагается единое время событий при разной частоте расчёта. Материальный баланс можно подводить за сутки, дальнему рейсу назначить следующую контрольную точку, физику контакта считать малыми шагами. Если в 14:32 перекрывается путь, пересматриваются зависимые события до следующего суточного итога. Для одновременных приказов задать воспроизводимый порядок и исключить двойной расход одного запаса. Медленный ход часов сам по себе не гарантирует производительности.
+Предлагается единое время событий при разной частоте расчёта. Материальный баланс можно подводить за сутки, для дальнего участка [учитывать только срок прихода или потерю](oc-simulator-v0-1.md#ru) без координат, физику контакта считать малыми шагами. Если в 14:32 перекрывается путь, пересматриваются зависимые события до следующего суточного итога. Для одновременных приказов задать воспроизводимый порядок и исключить двойной расход одного запаса. Медленный ход часов сам по себе не гарантирует производительности.
 
 Временная диагностика для сопоставления двух прогонов ограничена выбранным интервалом. В мире сохраняются [последствия и свидетельства](oc-simulator-v0-1.md#ru). Диагностика включает версию правил и данных, начальное состояние, внешние события, приказы, время и порядок исполнения, ID объектов, основания изменений, отправку и получение сообщений. Сопоставлять нужно также события, которые были отменены или не состоялись. Расчёт от карты мира до региона, города, района, улицы и контакта сохраняет адресуемыми отдельные объекты, от которых зависят действующие обязательства, даже за пределами кадра.
 
@@ -113,7 +113,7 @@ A counterexample calls for retaining a missing distinction, continuing detailed 
 
 ### Coordinating different rates
 
-The proposed event clock supports several update rates. Material accounts may close daily, a distant voyage may have a next checkpoint and contact physics may use small steps. A route closure at 14:32 requires revisiting dependent events before the next daily close. Give simultaneous orders a reproducible order of execution and prevent double allocation. A slow clock alone offers no performance guarantee.
+The proposed event clock supports several update rates. Material accounts may close daily, a distant leg can [resolve to an arrival date or a loss](oc-simulator-v0-1.md#en) without coordinates and contact physics may use small steps. A route closure at 14:32 requires revisiting dependent events before the next daily close. Give simultaneous orders a reproducible order of execution and prevent double allocation. A slow clock alone offers no performance guarantee.
 
 Limit diagnostic traces to the comparison interval. The world retains [consequences and evidence](oc-simulator-v0-1.md#en). To compare runs, record the rule and data versions, starting state, external events, orders, timing and execution order, object IDs, reasons for changes, dispatch and receipt of messages. Also compare cancelled and failed events. When moving from world to region, city, district, street and physical contact, keep individual objects identifiable wherever outstanding obligations depend on them, even off screen.
 

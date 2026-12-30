@@ -40,7 +40,7 @@ test("inquiry, promise, observation, dispatch and receipt are separate signals",
   assert.equal(x.at(620).last, null);
   const s = x.inspect();
   assert.equal(s.local.value, true);
-  assert.equal(s.local.reason.arrived, 617);
+  assert.equal(s.local.reason.arrived, 6 * 1440 + 617);
   assert.equal(s.active, 0);
   assert.equal(s.computed, 1);
   assert.equal(x.at(625).last, null);
@@ -53,7 +53,7 @@ test("inquiry, promise, observation, dispatch and receipt are separate signals",
   assert.equal(x.at(647).last, answer);
   assert.equal(x.at(654).last.value, false); // the same 30-minute berth stay has ended
   assert.equal(answer.value, true);
-  assert.equal(x.inspect().local.reason.arrived, 617);
+  assert.equal(x.inspect().local.reason.arrived, 6 * 1440 + 617);
   assert.equal(x.inspect().computed, 1);
 });
 
@@ -65,9 +65,9 @@ test("the cost of a contested berth cannot leak its existence to a caller", () =
   assert.equal(shared.at(627).last.value, false);
   assert.equal(shared.inspect().computed, 2);
   assert.equal(shared.inspect().local.reason.occupying, "Б-18");
-  assert.equal(shared.inspect().local.reason.arrived, 617);
+  assert.equal(shared.inspect().local.reason.arrived, 6 * 1440 + 617);
   assert.equal(shared.inspect().pooled, 1000);
-  assert.deepEqual(shared.inspect().remaining, [500,300,200]);
+  assert.deepEqual(shared.inspect().remaining, [330,330,330,10]);
 });
 
 test("different physical causes can leave the same public report", () => {
@@ -75,7 +75,7 @@ test("different physical causes can leave the same public report", () => {
   for (const x of [queued, late]) x.phone.call("Б-17", "quay");
   assert.deepEqual(queued.at(627), late.at(627));
   assert.equal(queued.inspect().local.reason.state, "waiting");
-  assert.equal(late.inspect().local.reason.state, "enRoute");
+  assert.equal(late.inspect().local.reason.state, "noArrivalYet");
   assert.equal(late.inspect().computed, 1);
 });
 
@@ -86,7 +86,7 @@ test("a dated response survives a physical change on the return walk", () => {
   assert.equal(x.phone.player().last.asOf, 620); // the berth becomes free at 625
   x.phone.call("Б-17", "quay");
   assert.equal(x.at(654).last.value, true);
-  assert.equal(x.inspect().local.reason.arrived, 617);
+  assert.equal(x.inspect().local.reason.arrived, 6 * 1440 + 617);
 });
 
 test("the journal records what was written and never triggers a physical query", () => {
@@ -103,7 +103,7 @@ test("the journal records what was written and never triggers a physical query",
     assert.equal(x.inspect().computed, 0);
     x.phone.call("Б-17","quay");
     assert.equal(x.at(659).last.value, false);
-    assert.equal(x.inspect().local.reason.arrived, 617);
+    assert.equal(x.inspect().local.reason.arrived, 6 * 1440 + 617);
   }
 });
 
@@ -189,4 +189,20 @@ test("the live adapter processes the inquiry without an idle timer or time contr
   assert.equal(ms, 27 * 60000);
   assert.equal(x.phone.player().last.asOf, 620);
   assert.equal(clock.pending(), 0);
+});
+
+test("delayed, lost and waiting vessels produce the same dated reply without disclosing cause", () => {
+  const cases = [trial({ seed: 3 }), trial({ seed: 40 }), trial({ shared: true })];
+  for (const x of cases) x.phone.call("Б-17");
+  for (const t of [600,602,604,608,620,625,627]) {
+    const views = cases.map(x => x.at(t));
+    assert.deepEqual(views[1], views[0]);
+    assert.deepEqual(views[2], views[0]);
+  }
+  assert.deepEqual(cases.map(x => x.inspect().local.reason.state), ["noArrivalYet","lost","waiting"]);
+  assert.deepEqual(cases.map(x => x.inspect().computed), [1,1,2]);
+  const lost = cases[1];
+  lost.phone.call("Б-17");
+  assert.equal(lost.at(654).last.value, false);
+  assert.deepEqual(lost.inspect().local.reason, { state: "lost" });
 });

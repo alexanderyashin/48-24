@@ -2,23 +2,26 @@
    no access to the traffic index, the archive, or the scheduler queue. */
 "use strict";
 const Inquiry = ((Clock, Archive, Reports, Traffic) => {
-  const START = 600, LINK = 2;
+  const START = 600, LINK = 2, DAY = 1440;
+  // The phone clock starts on 7 May. Passage dates count from 1 May.
+  const shift = 6 * DAY;
+  const date = t => (1 + Math.floor(t / DAY)) + " мая в " + stamp(t % DAY);
   const stamp = t => (t >= 1440 ? "+" + Math.floor(t / 1440) + " дн. " : "") +
     String(Math.floor(t / 60) % 24).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
 
-  function create({ seed = 1, shared = false, cut = false, outbound = true,
+  function create({ seed = 1, risk = 0.01, shared = false, cut = false, outbound = true,
                     clock = Clock.create(START), fixed = [], rows = [{ id: "Б-18", arrived: 595 }] } = {}) {
     if (clock.now() !== START) throw new Error("Wrong shift");
     const archive = Archive.create("Y");
-    archive.apply({ to: "Y", id: "morning", kind: "seal", book: "05-05",
+    archive.apply({ to: "Y", id: "morning", kind: "seal", book: "07-05",
       at: START, rows });
     // These are the only two calls at Y from this 1,000-voyage cohort.
     const ids = ["Б-17", "Б-18"];
-    const routes = ids.map((id, i) => ({ id, rank: 16 + i, anchor: i ? 470 : 480,
-      minutes: 125, berth: shared ? "Y-1" : "Y-" + (i + 1), service: 30 }));
+    const routes = ids.map((id, i) => ({ id, rank: 16 + i, anchor: i ? 595 : 617,
+      berth: shared ? "Y-1" : "Y-" + (i + 1), service: 30 }));
     // Independent physical anchor for Б-18. Changing the text of the journal
     // must not change actual arrivals or implicitly constrain the allocator.
-    const traffic = Traffic.create({ routes, seed, fixed: [{ rank: 17, delay: 0 }, ...fixed] });
+    const traffic = Traffic.create({ routes, seed, risk, fixed: [{ rank: 17, days: 6 }, ...fixed] });
     const questions = { arrival: ["journal","quay"], journal: ["journal"], quay: ["quay"] };
 
     // The path terminates at the first adequate local source. Neither
@@ -30,7 +33,7 @@ const Inquiry = ((Clock, Archive, Reports, Traffic) => {
           return {
             path: ["Утренняя ведомость"],
             read() {
-              const book = archive.read("05-05");
+              const book = archive.read("07-05");
               return { asOf: book.sealedAt, value: book.rows.some(r => r.id === id) };
             },
             dependencies: () => [], close() {}
@@ -42,8 +45,12 @@ const Inquiry = ((Clock, Archive, Reports, Traffic) => {
         open(id) {
           const scope = traffic.open(id);
           const route = routes[ids.indexOf(id)];
-          return { path: ["Выход в " + stamp(route.anchor), "Подход к причалу"],
-            read: scope.observe, explain: scope.explain, dependencies: scope.dependencies, close: scope.close };
+          return { path: ["Отход " + date(route.anchor), "Проверка прихода"],
+            read(at) {
+              const { value } = scope.observe(shift + at);
+              return { value, asOf: at };
+            },
+            explain: scope.explain, dependencies: scope.dependencies, close: scope.close };
         }
       }
     };
@@ -144,15 +151,17 @@ const Inquiry = ((Clock, Archive, Reports, Traffic) => {
     return "В " + stamp(asOf) + (value ? " видел " : " не видел ") + id + " у причала.";
   }
   function explain(id, { checked, reason }) {
-    if (reason.state === "enRoute") return "К " + stamp(checked) + " " + id +
-      " ещё в пути. Раскрывать очередь за причал не пришлось.";
+    if (reason.state === "lost") return "Исход участка для " + id +
+      " — гибель. Прихода нет. Место и время крушения не вычисляются. У порта нет сведений о причине.";
+    if (reason.state === "noArrivalYet") return "К " + stamp(checked) + " приход " + id +
+      " ещё не наступил. Между портами положение судна не задано.";
     const position = {
       waiting: "ждёт на рейде. У причала стоит " + reason.occupying,
       berthed: "стоит у причала",
       departed: "уже освободила причал"
     }[reason.state];
-    return "Переход занял 125 мин плюс задержка " + reason.delay + " мин. " + id +
-      " подошла в " + stamp(reason.arrived) + ". В " + stamp(checked) + " она " + position +
+    return "Переход занял " + reason.days + " суток. " + id +
+      " подошла " + date(reason.arrived) + ". При осмотре в " + stamp(checked) + " она " + position +
       ". После проверки рейсы возвращены в общий поток.";
   }
   function openLine(options = {}) {
@@ -164,7 +173,7 @@ const Inquiry = ((Clock, Archive, Reports, Traffic) => {
     }
     function view() {
       const { at, current, last, status, canCall } = trial.phone.player();
-      const { path, next, task, active, pooled, total, computed, local } = trial.inspect();
+      const { path, next, task, active, pooled, total, computed, counts, local } = trial.inspect();
       const promise = {
         arrival: "«Сперва гляну в журнал. Если записи нет, схожу на причал. Перезвоню»",
         journal: "«Подниму утреннюю ведомость и перезвоню»",
@@ -181,20 +190,22 @@ const Inquiry = ((Clock, Archive, Reports, Traffic) => {
         idle: "Телефон доступен. Нет поручения, нет расчёта рейсов.",
         connecting: "Запрос передаётся. Порт ещё не приступил к работе.",
         unreachable: "Запрос не дошёл до порта.",
-        journal: "Служащий идёт за ведомостью. Расчёт движения не требуется.",
-        quay: "Служащий идёт к причалу. Выделен только запрошенный рейс.",
+        journal: "Служащий идёт за ведомостью. Считать переход не требуется.",
+        quay: "Служащий идёт к причалу. Уточняется исход одного перехода.",
         returning: "Служащий возвращается к телефону. Результат проверки уже зафиксирован.",
         sent: last?.heardAt === at ? "Ответ получен в конторе." : "Ответ передаётся в контору.",
         lost: "Обратный звонок сорвался. Сведения остались в порту."
       }[task];
       const summary = local ? (local.source === "journal" ?
         "В " + stamp(local.checked) + " проверена ведомость на " + stamp(local.asOf) +
-          ". " + (local.value ? "Запись найдена." : "Записи нет.") + " Движение не уточнялось." :
+          ". " + (local.value ? "Запись найдена." : "Записи нет.") + " Переход не уточнялся." :
         explain(current.id, local)) :
         "В группе 1 000 рейсов. Только два из них ведут в этот порт.";
       const previous = last ? stamp(last.heardAt) + " · " + words(last) : "Сообщений пока нет.";
       return { time: stamp(at), canCall, canStep: !!next, stage, heard, previous, detail, path,
-        active, pooled, total, computed, summary };
+        active, pooled, total, computed, summary,
+        distribution: "За 5 суток — " + counts[0] + " · за 6 — " + counts[1] +
+          " · за 7 — " + counts[2] + " · потери — " + counts[3] };
     }
     return Object.freeze({ call: trial.phone.call, step, view });
   }

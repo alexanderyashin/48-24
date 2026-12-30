@@ -4,19 +4,19 @@
 const BerthTraffic = (Slots => {
   const valid = n => Number.isSafeInteger(n) && n >= 0;
   const name = s => typeof s === "string" && s.trim().length > 0;
-  const delays = [0, 12, 30];
+  const DAY = 1440;
 
-  function create({ routes, seed = 1, fixed = [] }) {
-    const slots = Slots.create({ seed, fixed });
+  function create({ routes, seed = 1, fixed = [], risk = 0.01 }) {
+    const slots = Slots.create({ seed, fixed, risk });
     const remaining = [...slots.counts()];
     const total = remaining.reduce((a,b) => a + b, 0);
     const index = new Map(), byBerth = new Map(), ranks = new Set();
-    for (const { id, rank, anchor, minutes, berth, service } of routes) {
+    for (const { id, rank, anchor, berth, service } of routes) {
       if (!name(id) || index.has(id) || !valid(rank) || rank >= total || ranks.has(rank) ||
-          !valid(anchor) || !valid(minutes) || !name(berth) || !valid(service) || !service)
+          !valid(anchor) || !name(berth) || !valid(service) || !service)
         throw new Error("Invalid or ambiguous voyage");
       ranks.add(rank);
-      const route = { id, rank, berth, earliest: anchor + minutes, service };
+      const route = { id, rank, berth, anchor, earliest: anchor + 5 * DAY, service };
       index.set(id, route);
       if (!byBerth.has(berth)) byBerth.set(berth, []);
       byBerth.get(berth).push(route);
@@ -32,7 +32,7 @@ const BerthTraffic = (Slots => {
         if (route.earliest >= until) group = [];
         group.push(route);
         route.group = group;
-        until = Math.max(until, route.earliest + delays.at(-1)) + route.service;
+        until = Math.max(until, route.anchor + 7 * DAY) + route.service;
         if (!valid(until)) throw new Error("Unsafe time bound");
       }
     }
@@ -49,11 +49,13 @@ const BerthTraffic = (Slots => {
         if (held.has(route.id)) return held.get(route.id);
         let member = active.get(route.id);
         if (!member) {
-          const delay = slots.delay(route.rank);
-          const bin = delays.indexOf(delay);
-          if (!(remaining[bin] > 0)) throw new Error("Exhausted delay class");
+          const days = slots.days(route.rank);
+          const bin = days === null ? 3 : days - 5;
+          if (!(remaining[bin] > 0)) throw new Error("Exhausted outcome class");
           remaining[bin]--;
-          member = { route, bin, arrival: route.earliest + delay, references: 0 };
+          // This is an endpoint, with no object in the space between ports.
+          const arrival = days === null ? null : route.anchor + days * DAY;
+          member = { route, bin, arrival, references: 0 };
           active.set(route.id, member);
           computed.add(route.id);
         }
@@ -70,14 +72,15 @@ const BerthTraffic = (Slots => {
           throw new Error("Observation is closed or already dated");
         if (sample) return sample;
         let present = false;
-        reason = { state: "enRoute" };
-        if (ship.arrival <= at) {
+        reason = { state: ship.arrival === null ? "lost" : "noArrivalYet" };
+        if (ship.arrival !== null && ship.arrival <= at) {
           const prior = [];
           for (const other of target.group) {
             if (other.earliest > ship.arrival) break;
             if (other === target ||
                 (other.earliest === ship.arrival && other.rank > target.rank)) continue;
             const candidate = hold(other);
+            if (candidate.arrival === null) continue;
             if (candidate.arrival < ship.arrival ||
                 (candidate.arrival === ship.arrival && other.rank < target.rank))
               prior.push(candidate);
@@ -92,7 +95,7 @@ const BerthTraffic = (Slots => {
           }
           const start = Math.max(free, ship.arrival);
           present = start <= at && at < start + target.service;
-          reason = { arrived: ship.arrival, delay: ship.arrival - target.earliest,
+          reason = { arrived: ship.arrival, days: (ship.arrival - target.anchor) / DAY,
             state: present ? "berthed" : at < start ? "waiting" : "departed", occupying };
         }
         sample = Object.freeze({ asOf: at, value: present });
@@ -116,10 +119,10 @@ const BerthTraffic = (Slots => {
 
     function stats() {
       return { total, remaining: [...remaining], active: active.size, pooled: total - active.size,
-        computed: computed.size, ids: [...active.keys()] };
+        counts: slots.counts(), computed: computed.size, ids: [...active.keys()] };
     }
     return Object.freeze({ open, stats });
   }
   return Object.freeze({ create });
-})(typeof module !== "undefined" && module.exports ? require("./slots") : DelaySlots);
+})(typeof module !== "undefined" && module.exports ? require("./slots") : PassageSlots);
 if (typeof module !== "undefined" && module.exports) module.exports = BerthTraffic;
