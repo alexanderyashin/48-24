@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-004"
 title: "Единый симулятор 48/24 · Наблюдение и действие / Observation and action"
 status: "draft"
-version: "0.1.4"
+version: "0.1.5"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-CLOCK, SRC-AY-TESTIMONY, SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
+source: "SRC-AY-INQUIRY, SRC-AY-CLOCK, SRC-AY-TESTIMONY, SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, проба, проверки и перевод / architecture, experiment, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -35,6 +35,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 | Когда он сможет изменить происходящее? | Полномочие, стоимость, исполнитель, время передачи и исполнения | Далёкий хозяин может успеть отменить погрузку. Человек за оградой причала может только смотреть |
 
 Удобная мера для каждого пути — время до первого достижимого события. При отсутствии пути оно бесконечно в пределах рассматриваемого сценария. Для задач с дедлайном важна достижимость **до срока**. Два соседних объекта могут быть недоступны друг другу, а два удалённых порта связаны телеграфом. Отсутствие зрителя позволяет убрать графику. Обязательства перед складом, заводом и другими людьми по-прежнему действуют.
+
+Наличие пути связи означает, что герой вправе им воспользоваться при соответствующих условиях. Доступный телефон сам по себе не повышает детализацию ни одного порта. При [адресном запросе](inquiry-v0-1.md#ru) исполнитель сначала проверяет местный источник. Если для ответа требуется осмотр, выделяются конкретный рейс и возможные препятствия на его пути.
 
 ### Такты
 
@@ -169,6 +171,8 @@ Each object and person require at least three separate answers.
 | When can the person change the outcome? | Authority, cost, agent, transmission and execution time | A distant owner may cancel loading in time. A bystander behind a fence can only watch |
 
 A useful measure for each path is the time to its first reachable event. If there is no path this is infinite within the scenario. For a deadline, reachability **before the deadline** matters. Adjacent objects may be inaccessible to each other while distant ports share a telegraph connection. An absent viewer allows rendering to stop. Obligations to a warehouse, factory or other people persist.
+
+An available link permits a character to act under the right conditions. A working phone alone raises no port's resolution. An [addressed inquiry](inquiry-v0-1.md#en) starts with the clerk checking a local source. When inspection is required the calculation isolates the specific voyage and possible obstacles along its path.
 
 ### Cadence
 

@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-006"
 title: "Такты единого симулятора / Simulation cadence"
 status: "draft"
-version: "0.1.0"
+version: "0.1.1"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-CLOCK, PRODUCT-VIDEO-GAME-004 v0.1.4, PRODUCT-VIDEO-GAME-005 v0.1.0, GAME-CLOCK-001 v0.1.0"
+source: "SRC-AY-INQUIRY, SRC-AY-CLOCK, PRODUCT-VIDEO-GAME-004 v0.1.4, PRODUCT-VIDEO-GAME-005 v0.1.0, GAME-CLOCK-001 v0.1.0"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -39,7 +39,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 ### Как выбрать ближайший такт
 
-1. Определить обычную точность по достижимости человека, его средств и исполнителей. Удалённый пост без интереса для сюжета может вести суточную ведомость. Связанный с делом участок требует более частых решений. Доступный причал требует расчёта до ближайшего действия. Один посетитель не повышает частоту расчёта всей губернии.
+1. Определить обычную точность по текущим действиям, действующим обязательствам и взаимодействиям. Одна лишь доступность канала связи не меняет частоту. [Звонок в порт](inquiry-v0-1.md#ru) уточняет только зависимости поручения, которое дошло до исполнителя. Удалённый пост без интереса для сюжета может вести суточную ведомость. Связанный с делом участок требует более частых решений. Доступный причал требует расчёта до ближайшего действия. Один посетитель не повышает частоту расчёта всей губернии.
 2. У каждого действующего основания свой срок или требуемый шаг. Брать самый ранний из непустой обработки, конца применимости расчёта, возможного взаимодействия и обязательного действия. При отсутствии оснований оставить процесс без назначенного такта. Входящий сигнал может прервать ожидание.
 3. В срок обработать только наступившие изменения. На дальнем плане обычный приход, запись, закрытие ведомости и отправка могут быть одной автоматической процедурой. При детализации разделить её **перед первым выбором**, который может изменить исход. Писарь может ошибиться, задержать бумагу или получить запрет на отправку. Там, где эти различия важны, их требуется сохранить и вдали.
 4. На повышении детализации довести состояние до текущего момента. Не менять прошлые решения, даты и уже отправленные документы. При снижении снять только завершившееся основание. Сохранить вещество, обязательства, очередь, доступные действия, носители сведений и ещё не исполненные сигналы.
@@ -76,7 +76,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 Пусть у двух барж один причал. Первая занимает его до полудня. У второй в 11:00 истекает срок разгрузки. Вечером обе разгружены. Сумма тонн совпадает даже при потере очереди и штрафа. Поэтому занятость причала и срок разбивают интервал заранее. Если затронуто одно судно, выделяем его и связанные с ним ресурсы. Остальные независимые подходы можно оставить в суточной группе.
 
-Проба проверяет независимые подходы, пересмотр ещё не наступившего прихода, визит, поручение, регистрацию, архив и передачу сведений. Время и задержки условны. Конкуренция за причал, ручной выбор писаря, непрерывная физика сцены, автоматический вывод связей по всей экономике и восстановление после остановки процесса остаются открытыми. Сравнение числа вызовов не измеряет ускорение процессора. Формального доказательства или интеграции с исполняемым ядром OC и Logion нет.
+Проба проверяет независимые подходы, пересмотр ещё не наступившего прихода, визит, поручение, регистрацию, архив и передачу сведений. Время и задержки условны. Конкуренция за один причал проверяется в [отдельной пробе](../prototypes/inquiry/README.md). Ручной выбор писаря, непрерывная физика сцены, автоматический вывод связей по всей экономике и восстановление после остановки процесса остаются открытыми. Сравнение числа вызовов не измеряет ускорение процессора. Формального доказательства или интеграции с исполняемым ядром OC и Logion нет.
 
 <a id="en"></a>
 
@@ -101,7 +101,7 @@ Deadlines can change the world. If a contract permits a claim after three days o
 
 ### Choosing the next tick
 
-1. Set ordinary resolution from the reach of the character, available means and agents. A distant post with no plot involvement can file daily. A shipment implicated in a decision can require more frequent attention. A reachable berth needs resolution down to the next action. One visitor need not change the rate of the entire province.
+1. Set ordinary resolution from current actions, obligations and interactions. Mere link availability leaves the rate unchanged. [Calling the port](inquiry-v0-1.md#en) refines only dependencies of an order that reached the clerk. A distant post with no plot involvement can file daily. A shipment implicated in a decision can require more frequent attention. A reachable berth needs resolution down to the next action. One visitor need not change the rate of the entire province.
 2. Each active reason has its own deadline or required step. Take the earliest nonempty routine operation, limit of the current model, possible interaction or required action. Leave a process unscheduled when none exists. An incoming signal can interrupt the wait.
 3. At the deadline handle only elapsed changes. In the background, ordinary arrival, entry, closing and dispatch can run automatically together. Split the procedure **before the first consequential choice**. A clerk could make a mistake, hold a document or receive an order stopping dispatch. Preserve such distinctions at a distance whenever they matter.
 4. On refinement bring the process up to the present. Preserve past decisions, dates and dispatched documents. On reduction release only the expired demand. Retain material balances, obligations, queues, enabled actions, carriers and outstanding signals.
@@ -138,4 +138,4 @@ For declared observations, admissible interventions and deadlines, compare fine 
 
 Consider two barges sharing one berth. The first occupies it until noon. The second has an unloading deadline of 11:00. Both finish by evening. Daily tonnage can match after losing the queue and the penalty. Berth occupancy and the deadline therefore split the interval in advance. Isolate the affected vessel and the resources it shares. Independent approaches can stay in the daily group.
 
-The trial covers independent approaches, revisions to future arrivals, a visit, a standing order, registration, archiving and communication. Dates and delays are synthetic. Berth contention, manual clerk decisions, continuous scene physics, automatic economy-wide dependency discovery and recovery after shutdown remain open. Callback counts do not measure processor speedup. There is no formal proof or OC or Logion runtime integration.
+The trial covers independent approaches, revisions to future arrivals, a visit, a standing order, registration, archiving and communication. Dates and delays are synthetic. A [separate experiment](../prototypes/inquiry/README.md) tests contention at one berth. Manual clerk decisions, continuous scene physics, automatic economy-wide dependency discovery and recovery after shutdown remain open. Callback counts do not measure processor speedup. There is no formal proof or OC or Logion runtime integration.

@@ -72,6 +72,8 @@ EN · Add a profile with unique id, name and a list of disjoint region or territ
 
 ### Выделение груза / Shipment custody
 
+[Звонок в порт / Calling the port](../../../products/video-game/drafts/prototypes/inquiry/README.md) · `build/maps/world/inquiry-1911.html`
+
 [Такты порта / Port cadence](../../../products/video-game/drafts/prototypes/clock/README.md) · `build/maps/world/clock-1911.html`
 
 [Цена показаний / The cost of testimony](../../../products/video-game/drafts/prototypes/information/README.md) · `build/maps/world/hearing-1911.html`

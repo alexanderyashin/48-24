@@ -29,6 +29,7 @@ This is a working implementation area, not an approved engine or technology choi
 
 - [Такты единого симулятора / Simulation cadence](clock-v0-1.md) — `clock-v0-1.md`.
 - [Распространение информации, доверие и действие / Information, trust and action](information-v0-1.md) — `information-v0-1.md`.
+- [Адресный запрос и зависимости рейса / Addressed inquiry and voyage dependencies](inquiry-v0-1.md) — `inquiry-v0-1.md`.
 - [Единый симулятор 48/24 · Наблюдение и действие / Observation and action](oc-simulator-v0-1.md) — `oc-simulator-v0-1.md`.
 - [Расчёт мира и макрорежим / World simulation and macro mode](world-simulation-v0-1.md) — `world-simulation-v0-1.md`.
 
