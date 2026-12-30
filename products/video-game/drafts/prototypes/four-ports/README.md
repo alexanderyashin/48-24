@@ -1,6 +1,6 @@
 # Четыре порта / Four ports
 
-**GAME-FOUR-PORTS-001 · v0.1.2 · draft · 2026-12-30**
+**GAME-FOUR-PORTS-001 · v0.1.3 · draft · 2026-12-30**
 
 [Архитектура / Architecture](../../technical-architecture/oc-simulator-v0-1.md) · [Интерфейс / Player UI](index.html) · [Персонаж / Journey](journey.js) · [Рейс / Voyage](engine.js) · [Проверки / Tests](test.js)
 
@@ -87,6 +87,10 @@ Open **`build/maps/world/voyage-1911.html`** offline. The source material.html i
 
 ### Как доходит известие / How news travels
 
+Здесь сохраняется исходное правило принятия показаний. [Цена показаний](../information/README.md) использует тот же рейс с отдельной проверкой лжи, ошибки, молчания, доверия и последующих возражений.
+
+This report retains the original rule for accepting testimony. [The cost of testimony](../information/README.md) uses the same voyage to test lies, error, silence, trust and later challenges.
+
 [Носители / Carriers](signals.js) · [Заказы / Orders](../../../../../tools/maps/world/flow.js) · [Проверки / Checks](material.test.js)
 
 Таблица относится к условному майскому рейсу. График согласован заранее. Суда на одном направлении идут вне видимости друг друга. Для каждой потерянной баржи в опыте с выжившими есть свой очевидец. Устное свидетельство может остановиться на любом участке.
@@ -123,7 +127,7 @@ In the other walking case first contact is 240 km away. The carrier dies at kilo
 - Synthetic owner F1 admits both vessels at the start. Future capacity is exogenous, assuming spare hulls. The insurer opens a claim upon receiving a filing for covered cargo. There is no pricing, cash or settlement model. Issued fuel stays debited.
 - A volume closes after 1,000 entries. The 1914–1916 test is separate from the 1911 voyage. An external synchronous sink must persist the volume or signal failure. Keep statuses, the open volume and its recovery data in memory. Without a sink the archive stays in memory. Replaying a sealed position skips it without consulting the archive. No persistent store is connected.
 
-**Происхождение / Provenance.** SRC-AY-FLEET · SRC-AY-CARRIERS · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-30 · опыт, реализация, проверка и перевод / experiment, implementation, checks and translation. Проверяет Александр Яшин / Review owner Alexander Yashin. [Основа / Baseline #29](https://github.com/alexanderyashin/48-24/tree/ae504359c3291d63d48436e63eeca310fecf5c3c).
+**Происхождение / Provenance.** SRC-AY-FLEET · SRC-AY-CARRIERS · SRC-AY-TESTIMONY · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-30 · опыт, реализация, проверка и перевод / experiment, implementation, checks and translation. Проверяет Александр Яшин / Review owner Alexander Yashin. [Основа / Baseline #29](https://github.com/alexanderyashin/48-24/tree/ae504359c3291d63d48436e63eeca310fecf5c3c).
 
 <!-- NAVIGATION:START -->
 ## Навигация / Navigation

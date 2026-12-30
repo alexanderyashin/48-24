@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48/24 · Цена показаний</title>
+  <style>
+    :root {
+      --ink: #203d3d;
+      --muted: #506561;
+      --paper: #fffaeb;
+      --red: #993e2d;
+      --line: #c9c4af;
+      --gold: #f2e3bf;
+      background: #e9e9df;
+      color: var(--ink);
+      font: 16px/1.45 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, fieldset, dd, dl { margin: 0 }
+    main { max-width: 1032px; margin: auto; padding: clamp(12px, 3vw, 36px) clamp(10px, 3vw, 26px) }
+    header, .calendar, .mast, .scale { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+    header { flex-wrap: wrap; margin-bottom: 14px; align-items: baseline }
+    h1 { font: bold clamp(24px, 5vw, 38px)/1.1 Georgia, serif }
+    h1 b { color: var(--red); margin-right: .4em }
+    .small, legend { text-transform: uppercase; letter-spacing: .095em; font: 700 11px/1.45 system-ui, sans-serif }
+    .spread { display: grid; align-items: start; gap: 16px; grid-template-columns: minmax(316px, 36%) 1fr }
+    form { background: var(--ink); color: var(--paper); padding: 18px; border-radius: 6px }
+    fieldset { border: 0; padding: 0; min-width: 0 }
+    fieldset + fieldset { margin-top: 20px }
+    legend { color: var(--gold); padding: 0; margin-bottom: 8px }
+    label, button, input { cursor: pointer }
+    label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; line-height: 1.25 }
+    input { accent-color: var(--red); margin: 0; width: 18px; height: 18px; flex: none }
+    .pick { display: grid; gap: 6px }
+    .speech { grid-template-columns: 1fr 1fr }
+    .pick label { font-weight: 600; border: 1px solid #93a6a1; padding: 7px 9px; border-radius: 4px }
+    .pick label:hover { border-color: var(--paper) }
+    .pick label:has(:checked) { color: var(--ink); background: var(--gold); border-color: var(--gold) }
+    :focus-visible { outline: 3px solid #bd6329; outline-offset: 3px }
+    form :focus-visible { outline-color: #ef9c5e }
+    .tip { font-size: 14px; margin-top: 14px; padding-top: 12px; color: var(--gold); border-top: 1px solid #76908b }
+    article { background: var(--paper); border: 1px solid var(--line); padding: clamp(14px, 3vw, 26px); box-shadow: 0 3px 7px #44392612; min-width: 0 }
+    .mast { color: var(--red); border-bottom: 3px double var(--ink); padding-bottom: 8px; flex-wrap: wrap }
+    .when { background: var(--paper); padding-top: 12px }
+    .calendar { margin-bottom: 4px }
+    time { font: bold clamp(20px, 4vw, 26px)/1.2 Georgia, serif }
+    button { border: 1px solid #93a6a1; background: transparent; color: var(--ink); width: 44px; height: 44px; font-size: 24px; border-radius: 4px }
+    button:hover:enabled { background: var(--gold) }
+    button:disabled { opacity: .35; cursor: default }
+    .scale { font-size: 13px; font-weight: 600 }
+    #day { min-width: 0; flex: 1; height: 36px }
+    .author { border-left: 3px solid var(--red); background: #f5ead2; padding: 12px 14px; margin: 8px 0 18px }
+    h2, h3 { color: var(--red) }
+    dl { display: grid; grid-template-columns: 29% 1fr; font-size: 15px }
+    dt, dd { border-top: 1px solid #d5cebb; padding: 9px 0 }
+    dt { font-weight: 650; padding-right: 10px }
+    dd, p { overflow-wrap: anywhere }
+    .author dt, .author dd { border: 0; padding-bottom: 0 }
+    .evidence { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid #d5cebb }
+    .evidence p { flex: 1; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; line-height: 1.25 }
+    .evidence strong { font: bold 28px/1.2 Georgia, serif; color: var(--red) }
+    .decision { padding: 12px 0; border-top: 3px double var(--ink) }
+    #decision { font: bold 21px/1.28 Georgia, serif; margin: 5px 0 }
+    #grounds, footer { font-size: 14px; color: var(--muted) }
+    footer { margin-top: 14px }
+    #error { color: var(--red); font-weight: 650 }
+    .skip { display: none }
+    @media (min-height: 580px) {
+      .when { position: sticky; top: 0; z-index: 1 }
+    }
+    @media (max-width: 780px) {
+      .skip { display: flex; min-height: 44px; align-items: center; justify-content: center; color: inherit; font-size: 15px }
+      form .skip { margin-bottom: -6px }
+      article .skip { margin-top: 8px; border-top: 1px solid var(--line) }
+      main { max-width: 610px }
+      .spread { grid-template-columns: 100%; gap: 12px }
+      form { padding: 14px }
+      fieldset + fieldset { margin-top: 12px }
+      .policy { grid-template-columns: 1fr 1.7fr 1fr }
+      .policy label { flex-direction: column; justify-content: center; gap: 4px; padding-inline: 3px; text-align: center; font-size: 14px }
+      .tip { margin-top: 6px; padding-top: 8px }
+    }
+    @media (max-width: 485px) {
+      form { padding: 10px }
+      .policy { grid-template-columns: 100% }
+      .policy label { flex-direction: row; justify-content: start; gap: 8px; padding-inline: 9px; font-size: 15px }
+      dl { grid-template-columns: 100% }
+      dt { padding-bottom: 0 }
+      dd { padding-top: 2px; border-top: 0 }
+      .author dd { padding-top: 2px }
+      .evidence p { font-size: 13px }
+      .evidence { flex-wrap: wrap }
+      .evidence p { min-width: 122px }
+      .speech label { font-size: 14px; gap: 6px; padding-inline: 6px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><b>48/24</b>Цена показаний</h1>
+      <span class="small">Опыт автора · май 1911</span>
+    </header>
+    <div class="spread">
+      <form id="options" autocomplete="off">
+        <fieldset>
+          <legend>Показания выжившего</legend>
+          <div class="pick speech">
+            <label><input type="radio" name="speech" value="truth">Правда о V1</label>
+            <label><input type="radio" name="speech" value="lie" checked>Ложь о V2</label>
+            <label><input type="radio" name="speech" value="mistake">Ошибка о V2</label>
+            <label><input type="radio" name="speech" value="silent">Молчание</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Как владелец относится к свидетелю</legend>
+          <div class="pick policy">
+            <label><input type="radio" name="policy" value="accept" checked>Доверяет</label>
+            <label><input type="radio" name="policy" value="verify">Требует подтверждения</label>
+            <label><input type="radio" name="policy" value="reject">Не верит</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Источники и связь</legend>
+          <label><input type="checkbox" name="copies" checked>Две перепечатки показаний</label>
+          <label><input type="checkbox" name="evidence" checked>Независимое свидетельство с маяка</label>
+          <label><input type="checkbox" name="mail" checked>Обратная почта</label>
+        </fieldset>
+        <p class="tip">Сравните ложь и ошибку на одной дате. Затем проверьте, как изменится решение, если владелец потребует подтверждения.</p>
+        <a class="skip" href="#record">Перейти к результату ↓</a>
+      </form>
+      <article id="record">
+        <div class="mast small"><span>Дело о двух баржах</span><span>V1 · V2</span></div>
+        <noscript>Для расчёта включите JavaScript.</noscript>
+        <p id="error" role="alert" hidden>Не удалось загрузить расчёт. Откройте собранную версию опыта.</p>
+        <div id="report" hidden>
+          <div class="when">
+            <div class="calendar">
+              <button type="button" id="prev" aria-label="Предыдущий день">−</button>
+              <time id="date"></time>
+              <button type="button" id="next" aria-label="Следующий день">+</button>
+            </div>
+            <div class="scale">
+              <span>1 мая</span>
+              <input id="day" type="range" min="1" max="16" value="12" aria-label="День наблюдения">
+              <span>16 мая</span>
+            </div>
+          </div>
+          <section class="author">
+            <h2 class="small">Что видно автору</h2>
+            <dl>
+              <dt>События</dt><dd id="truth"></dd>
+              <dt>Свидетель</dt><dd id="spoken"></dd>
+            </dl>
+          </section>
+          <section>
+            <h2 class="small">Сведения на выбранную дату</h2>
+            <dl>
+              <dt>Нижний Новгород</dt><dd id="port"></dd>
+              <dt>Владелец в Казани</dt><dd id="owner"></dd>
+            </dl>
+            <div class="evidence">
+              <p><strong id="copies"></strong>Прочитано сообщений</p>
+              <p><strong id="sources"></strong>Различимых источников</p>
+            </div>
+            <div class="decision" role="status" aria-atomic="true">
+              <h3 class="small">Решение судовладельца</h3>
+              <p id="decision"></p>
+              <p id="grounds"></p>
+            </div>
+            <dl>
+              <dt>Реестр</dt><dd id="registry"></dd>
+              <dt>Страховщик</dt><dd id="insurer"></dd>
+            </dl>
+          </section>
+        </div>
+        <a class="skip" href="#options">Изменить условия ↑</a>
+      </article>
+    </div>
+    <footer>Условная модель. Каждый участник видит только доступные ему сведения. Перемотка времени доступна автору опыта.</footer>
+  </main>
+  <!--MODEL-->
+  <script>
+    (() => {
+      "use strict";
+      const byId = id => document.getElementById(id);
+      const fields = byId("options").elements;
+      const day = byId("day");
+      let timeline = [];
+
+      function showDay() {
+        const index = day.valueAsNumber - 1;
+        const row = timeline[index];
+        const date = byId("date");
+        date.dateTime = row.date;
+        date.textContent = (index + 1) + " мая 1911";
+        day.setAttribute("aria-valuetext", date.textContent);
+        byId("prev").disabled = index === 0;
+        byId("next").disabled = index === timeline.length - 1;
+        for (const key of ["truth", "spoken", "port", "owner", "insurer", "registry",
+                           "grounds", "copies", "sources", "decision"]) {
+          byId(key).textContent = row[key];
+        }
+      }
+
+      function calculate() {
+        try {
+          timeline = window.runHearing({
+            speech: fields.speech.value,
+            policy: fields.policy.value,
+            copies: fields.copies.checked,
+            evidence: fields.evidence.checked,
+            mail: fields.mail.checked,
+          });
+          showDay();
+          byId("report").hidden = false;
+          byId("error").hidden = true;
+        } catch (error) {
+          byId("report").hidden = true;
+          byId("error").hidden = false;
+          console.error(error);
+        }
+      }
+
+      day.addEventListener("input", showDay);
+      byId("prev").addEventListener("click", () => { day.stepDown(); showDay(); });
+      byId("next").addEventListener("click", () => { day.stepUp(); showDay(); });
+      byId("options").addEventListener("change", calculate);
+      calculate();
+    })();
+  </script>
+</body>
+</html>
