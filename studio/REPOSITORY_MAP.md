@@ -240,6 +240,7 @@ Every folder in the current working tree. Titles come from README files; this in
 | --- | --- | --- |
 | [tools](../tools/README.md) | Инструменты репозитория / Repository tools | Раздел / Section |
 | [tools/maps](../tools/maps/README.md) | Инструменты карт / Map tools | Раздел / Section |
+| [tools/maps/world](../tools/maps/world/README.md) | Карта материальных потоков / Material flow map | Раздел / Section |
 | [tools/tests](../tools/tests/README.md) | Проверки предохранителей | Раздел / Section |
 
 ## world

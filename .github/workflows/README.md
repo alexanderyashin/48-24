@@ -40,6 +40,7 @@ Branch protection, required checks and bypass restrictions are configured separa
 - [atlas.yml](atlas.yml) — `atlas.yml`.
 - [logistics.yml](logistics.yml) — `logistics.yml`.
 - [repository-checks.yml](repository-checks.yml) — `repository-checks.yml`.
+- [world.yml](world.yml) — `world.yml`.
 
 Контекст для ИИ / AI reading list: `python tools/navigate.py context .github/workflows`
 

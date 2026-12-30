@@ -1,0 +1,38 @@
+name: World flow map
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'world/economy/drafts/resources-and-supply/flow-example.json'
+      - 'tools/maps/**'
+      - 'art/maps/drafts/atlas/**'
+      - '.github/workflows/world.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'world/economy/drafts/resources-and-supply/flow-example.json'
+      - 'tools/maps/**'
+      - 'art/maps/drafts/atlas/**'
+      - '.github/workflows/world.yml'
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build map and check offline engine, local API and SQLite
+        run: |
+          python3 -S -m tools.maps world
+          node_bin="$(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin/node' | sort -V | tail -n 1)"
+          "${node_bin:-node}" --test tools/maps/world/test.js
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: world-flow-map
+          if-no-files-found: error
+          retention-days: 14
+          path: build/maps/world/

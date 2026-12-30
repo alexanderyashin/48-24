@@ -1,5 +1,7 @@
 # Инструменты карт / Map tools
 
+[Карта материальных потоков / Material flow map](world/README.md) · `python -m tools.maps world` · тестовые данные / synthetic data
+
 [Калькулятор снабжения / Supply calculator](../../products/video-game/drafts/prototypes/logistics/README.md) · `python -m tools.maps logistics`
 
 [Данные и просмотр / Data and preview](../../art/maps/drafts/atlas/README.md) · [Каталог / Catalogue](../../art/maps/drafts/atlas/catalog.json) · [Печать / Print](../publications.md) · [CI](../../.github/workflows/atlas.yml)
@@ -128,6 +130,10 @@ OpenAI Codex · 2026-12-30 · ART-MAP-WORLD-1911 · Ответственный �
 [Главная / Home](../../README.md) › [tools](../README.md) › [maps](README.md)
 
 [По задаче / By task](../../studio/NAVIGATION.md) · [Карта / Map](../../studio/REPOSITORY_MAP.md) · [Материалы / Content](../../studio/CONTENT_CATALOG.md) · [Шаблоны / Templates](../../templates/README.md)
+
+### Подразделы / Subfolders
+
+- [Карта материальных потоков / Material flow map](world/README.md) — `world/`.
 
 ### Файлы рядом / Files here
 

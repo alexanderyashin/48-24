@@ -1,5 +1,7 @@
 # Ресурсы и снабжение / Resources and supply
 
+[Карта материальных потоков / Material flow map](../../../../tools/maps/world/README.md) · `python -m tools.maps world` · тестовые данные / synthetic data
+
 ## Русский
 
 Топливо, металлы, продовольствие, склады, распределение и дефициты.
@@ -27,6 +29,7 @@ A draft area for ideas, models, sketches, and sources. Document entities and the
 
 ### Файлы рядом / Files here
 
+- [flow-example.json](flow-example.json) — `flow-example.json`.
 - [Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941](regional-markets-1941.md) — `regional-markets-1941.md`.
 
 ### Подходящие формы / Relevant forms
