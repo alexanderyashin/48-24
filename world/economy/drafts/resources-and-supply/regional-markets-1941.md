@@ -2,14 +2,14 @@
 id: WLD-IVAN-REGIONS-1941
 title: "Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941"
 status: draft
-version: "0.4.0"
+version: "0.5.0"
 owner: ivan-konyushkov
 reviewers: []
-updated: "2026-12-29"
+updated: "2026-12-30"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-TALK, SRC-IVAN-LIFE-CALL2, SRC-AY-RIVERS-1941, SRC-IVAN-RAIL-1941, SRC-RIVERS-REF-A, SRC-RIVERS-REF-B, WORLD-ECONOMY-001, WORLD-GEOGRAPHY-001, WORLD-RULES-001, SRC-IVAN-LIFE-CALL3"
-ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка разговора, проверочные вопросы и перевод / discussion synthesis, review questions and translation · 2026-12-29 · сводка, схема перевалки и перевод / synthesis, transfer diagram and translation · OpenAI ChatGPT (GPT-6.2) · 2026-12-29 · тематическая сводка и рабочий перевод / thematic synthesis and draft translation"
+source: "SRC-IVAN-LIFE-TALK, SRC-IVAN-LIFE-CALL2, SRC-AY-RIVERS-1941, SRC-IVAN-RAIL-1941, SRC-RIVERS-REF-A, SRC-RIVERS-REF-B, WORLD-ECONOMY-001, WORLD-GEOGRAPHY-001, WORLD-RULES-001, SRC-IVAN-LIFE-CALL3, SRC-IVAN-LIFE-CALL4"
+ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка разговора, проверочные вопросы и перевод / discussion synthesis, review questions and translation · 2026-12-29 · сводка, схема перевалки и перевод / synthesis, transfer diagram and translation · OpenAI ChatGPT (GPT-6.2) · 2026-12-29 · тематическая сводка и рабочий перевод / thematic synthesis and draft translation · 2026-12-30 · OpenAI ChatGPT (GPT-6.2) · thematic synthesis and draft translation"
 ---
 
 # Завод, регион и Империя · 1911–1941 / Factory, region and Empire · 1911–1941
@@ -126,6 +126,23 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка р
 ### Указатель к первому обсуждению
 
 Номера относятся к фрагментам внутреннего источника SRC-IVAN-LIFE-TALK, начиная с единицы. В нём нет разметки говорящих. За рассмотрение отвечает Иван Конюшков. Устные исторические и зарубежные аналогии требуют сверки. Все модели, вопросы и редакторские проверки остаются на обсуждении.
+
+<a id="transport-call4"></a>
+
+### Авиация, автомобильные дороги и пределы механизации · 30.12.2026
+
+**Статус:** рабочие договорённости и предложения из разговора, не утверждённый канон. Источник SRC-IVAN-LIFE-CALL4 — предоставленная Иваном расшифровка; говорящие не размечены. Этот раздел уточняет прежние положения о воздушном транспорте, не отменяя речную сезонность и железнодорожную разобщённость.
+
+| Тема | Итог разговора | Что ещё не установлено |
+| --- | --- | --- |
+| Самолёты | Самолёты существуют наряду с дирижаблями; обсуждались лёгкие аппараты, в том числе бипланы, с двигателями внутреннего сгорания. Быстрая, дорогая перевозка отдельного пассажира или срочного небольшого груза вне сезона возможна с промежуточными посадками и дозаправкой. | Дальность, расход, аэродромы, состав парка, гражданские и военные задачи, доступ и стоимость; соответствие уровню реального 1941 года предложено, но не принято как точная спецификация. |
+| Дирижабли | В разговоре согласовано отказаться от угольного силового привода дирижаблей; федеральный оператор способен закупать жидкое топливо. Сохраняется их существенная роль в логистике центра. | Конкретный двигатель, горючее (керосин обсуждался как возможность), подъёмный газ, снабжение, число операторов и границы федерального контроля. Не переносить автоматически модель контроля дирижаблей на частные самолёты. |
+| Ограниченный стимпанк | Нет сверхэффективного фантастического угля; пар применяется там, где технически и экономически оправдан. Дорогой единичный механический заказ возможен, но не означает массовую доступность технологии. | Каждый механизм проверяется на энергию, массу, надёжность, материалы, обслуживание и цену. |
+| Наземный транспорт | Межрегиональная автомобильная логистика ограничена прежде всего отсутствием развитой связной дорожной сети и экономикой перевозок, а не отсутствием двигателей. Внутри региона допустимы автомобили и паровые тягачи; образ городских улиц — прежде всего брусчатка, не современный асфальт. | Состояние дорог по регионам и сезонам, мосты, допустимая масса и скорость, содержание дороги, правовые полномочия центра. |
+| Спорт и меценатство | Варианты для обсуждения: богатые покровители финансируют изобретателей, индивидуальные автомобили, раллийные состязания и авиационные гонки; обеспеченный человек потенциально может владеть частным самолётом. | Масштаб, стоимость, доступ к топливу и разрешениям, соотношение частной авиации и государственного контроля; гонки дирижаблей не решены. |
+| Сельская авиация | Вопрос о применении самолётов в сельском хозяйстве поднят, но не решён. | Проверить реальные гражданские применения авиации к 1941 году (включая сельхозработы, почту, связь, санитарные перевозки), различить исторические примеры и альтернативную гипотезу; не записывать орошение с самолётов как установленную практику. |
+
+**Проверка модели.** Для каждого маршрута сравнить доступность, сезонность, полезную нагрузку, полную цену и время доставки по реке, железной дороге, региональным дорогам и воздуху. Не закреплять прозвучавшие в разговоре оценки мощности, скорости самодельной машины или исторический анекдот о Форде без проверки. Самолёты дополняют логистическую систему, а не устраняют её разобщённость. Технические параметры остаются открытыми.
 
 <a id="en"></a>
 
@@ -248,6 +265,23 @@ Numbers refer to one-based fragments of internal source SRC-IVAN-LIFE-TALK. Spea
 | 1241–1316, 1317–1530 | Деревня, жильё, миграция и речь / Villages, housing, migration and speech |
 | 1531–2075 | Образование и специализация / Education and specialisation |
 | 2076–2532 | Производство дирижаблей и паровозов / Airship and locomotive production |
+
+<a id="transport-call4-en"></a>
+
+### Aviation, roads and the limits of mechanisation · 30 December 2026
+
+**Status:** working agreements and proposals from the discussion, not approved canon. Source SRC-IVAN-LIFE-CALL4 is a transcript supplied by Ivan; individual speakers are unlabelled. This section refines the earlier air transport model without removing seasonal river transport or railway fragmentation.
+
+| Topic | Discussion outcome | Still unresolved |
+| --- | --- | --- |
+| Aeroplanes | Aeroplanes coexist with airships. Light aircraft, including biplanes with internal combustion engines, were discussed. Expensive rapid transport of one passenger or small urgent freight outside the shipping season is possible with intermediate landings and refuelling. | Range, consumption, airfields, fleet, civilian and military roles, access and cost; a real-world 1941 technological baseline was suggested, not adopted as an exact specification. |
+| Airships | The discussion agreed to abandon coal-powered airship propulsion; a federal operator can procure liquid fuel. Airships retain an important role in central logistics. | Engine, fuel (kerosene was suggested), lifting gas, supply, operators and limits of federal control. Do not automatically extend the airship control model to private aircraft. |
+| Restrained steampunk | No fictional ultra-efficient coal. Steam is used where technically and economically justified. Expensive one-off mechanisms may exist without implying mass availability. | Verify each mechanism's energy, mass, reliability, materials, maintenance and cost. |
+| Road transport | Interregional road freight is constrained mainly by the lack of a developed connected road network and transport economics, not by the absence of engines. Regional cars and steam tractors are possible; cobblestones rather than modern asphalt define the proposed urban streetscape. | Regional and seasonal road conditions, bridges, mass and speed limits, maintenance and central powers. |
+| Sport and patronage | Proposals: wealthy patrons fund inventors, bespoke vehicles, rally-like competitions and aeroplane races; a wealthy individual might own a private aircraft. | Scale, cost, fuel, permissions, and the relationship between private aviation and state control; airship racing remains unresolved. |
+| Agricultural aviation | Agricultural use of aircraft was raised but not decided. | Investigate actual civilian aviation applications by 1941, including agricultural work, mail, communications and medical transport; distinguish historical examples from alternate hypotheses. Aircraft irrigation is not an established practice. |
+
+**Model test.** Compare availability, seasonality, payload, total cost and transit time for each route by river, rail, regional roads and air. Do not adopt the discussion's informal horsepower or prototype speed estimates, or the Ford anecdote, without verification. Aircraft supplement the logistics system rather than eliminating fragmentation. Technical specifications remain open.
 
 <a id="river-refs"></a>
 
