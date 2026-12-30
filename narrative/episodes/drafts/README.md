@@ -25,6 +25,12 @@
 
 ### Файлы рядом / Files here
 
+- [4824-ep002-davlenie.pdf](4824-ep002-davlenie.pdf) — `4824-ep002-davlenie.pdf`.
+- [4824-ep002-davlenie.pdf.asset.json](4824-ep002-davlenie.pdf.asset.json) — `4824-ep002-davlenie.pdf.asset.json`.
+- [Молчание](ep001-silence-v0-1.md) — `ep001-silence-v0-1.md`.
+- [ep002-pressure-v1-1-en.txt](ep002-pressure-v1-1-en.txt) — `ep002-pressure-v1-1-en.txt`.
+- [ep002-pressure-v1-1-ru.txt](ep002-pressure-v1-1-ru.txt) — `ep002-pressure-v1-1-ru.txt`.
+- [Давление / Pressure](ep002-pressure-v1-1.md) — `ep002-pressure-v1-1.md`.
 - [ep005-wintering-v1-0-en.txt](ep005-wintering-v1-0-en.txt) — `ep005-wintering-v1-0-en.txt`.
 - [ep005-wintering-v1-0-ru.txt](ep005-wintering-v1-0-ru.txt) — `ep005-wintering-v1-0-ru.txt`.
 - [Зимовка / Wintering](ep005-wintering-v1-0.md) — `ep005-wintering-v1-0.md`.
