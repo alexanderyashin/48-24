@@ -2,23 +2,45 @@
 id: "PRODUCT-VIDEO-GAME-008"
 title: "Световой конус героя и частота расчёта / The character’s light cone and calculation cadence"
 status: "draft"
-version: "0.1.1"
+version: "0.1.2"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-PORT-GROUPS, SRC-AY-LIGHTCONE, SRC-AY-CONE, PRODUCT-VIDEO-GAME-004 v0.1.7, PRODUCT-VIDEO-GAME-006 v0.1.3, PRODUCT-VIDEO-GAME-007 v0.1.1, GAME-CONE-001 v0.1.1"
+source: "SRC-AY-LOD, SRC-AY-PORT-GROUPS, SRC-AY-LIGHTCONE, SRC-AY-CONE, PRODUCT-VIDEO-GAME-004 v0.1.8, PRODUCT-VIDEO-GAME-006 v0.1.4, PRODUCT-VIDEO-GAME-007 v0.1.1, GAME-CONE-001 v0.1.2"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
-# Как часто считать, что баржа в порту? / How often do we check whether the barge is in port?
+# Световой конус героя и пять механик расчёта / The character’s light cone and five simulation models
 
 [Русский](#ru) · [English](#en) · [Симулятор / Simulator](oc-simulator-v0-1.md) · [Такты / Cadence](clock-v0-1.md) · [Зависимости / Dependencies](inquiry-v0-1.md) · [Опыт / Experiment](../prototypes/cone/README.md)
 
 <a id="ru"></a>
 
 ## Русский
+
+**Положение героя и его действия выбирают механику расчёта.** Единые часы позволяют совместить результаты разных моделей. Там, где связь с героем слабая или проходит через много посредников, мир живёт по статистике. Усложнение начинается только на участке, который герой действительно наблюдает или на который влияет.
+
+### Пять ступеней детализации
+
+| Ступень | Что поддерживает движок | Когда считать |
+| --- | --- | --- |
+| 0 · Статистика | Распределение сроков и потерь, суммарный поток товаров и судов. Отдельных судов нет | Редкими группами в разное время для разных портов. В опыте раз в сутки |
+| 1 · Переход | Участок А → Б, срок, простой исход и груз. Траектории нет | На границе этапа, при пробуждении или другом внешнем сигнале |
+| 2 · Проверка | Один факт об одном рейсе, например присутствие в порту | На момент реальной проверки. Повтор только по новому основанию |
+| 3 · Работа участка | Текущее задание, очередь работ, начало и конец операции без отдельных движений | При смене операции или действия героя |
+| 4 · Непосредственное наблюдение | Локальные участники, их движения и отдельные действия | Частыми шагами, пока герой наблюдает или действует. В пробе шаг равен минуте |
+
+Ступени можно перескакивать. Движок реагирует на изменение связи с героем. Он снимает прежний такт, оставляет значимые последствия и получает нужное состояние на текущий момент. Подробные правила низшим ступеням не передаются. При переходе наверх пропущенные такты не воспроизводятся.
+
+**Рабочий в Самаре.** Рейсы из Англии в Америку остаются на ступени 0. До Самары со временем может дойти изменение цены. Для этого достаточно сводного изменения поставок. Весь путь отдельных кораблей от такой связи в расчёте не возникает.
+
+**Докер.** В своей смене у причала он работает на ступени 4. Здесь есть конкретное судно, регистрация, причал, лоцман, погрузка и выгрузка. Отвернулся к другой работе — для прежнего причала достаточно текущей операции на ступени 3. Смена закончилась, связь оборвалась — остаётся общий поток. Уже переданный груз и сделанные записи сохраняются. Соседние порты всё это время могут работать на ступени 0.
+
+**Пассажир.** Взгляд в окно раскрывает на ступени 4 собственный состав и встречные поезда только на наблюдаемом участке. У них есть длина, голова и хвост. Во сне у пассажира остаётся поездка на ступени 1. Встречные существуют в расписании дальних переходов, в локальной сцене поездов нет. При новом взгляде из окна движок сразу создаёт положение на текущий момент по доступным опорным данным. Мировое время за время сна шло обычным ходом.
+
+### Разовая проверка
 
 **Герой своим действием задаёт движку, на какой момент понадобится ответ.** Представим, что баржа зашла в порт в 10:17 и вышла в 10:47. Суточный расчёт учтёт один приход и один уход. Если за весь день никому не понадобилось устанавливать присутствие именно этой баржи, движок может ни разу не вычислить её индивидуальное состояние. В частности, ему не надо обнаруживать её вход в 10:17.
 
@@ -47,7 +69,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 Отход плюс X даёт вход, вход плюс Z — начало обслуживания, ещё Y — выход. Если портовые данные уже содержат полную стоянку, второй раз добавлять Z нельзя. Удалённая модель не заводит отдельных процессов назначения причала, вызова лоцмана и работы грузчиков. Их совокупное влияние входит в Z и Y. Потери или разные сроки пути могут разделить отправку на несколько групп по [правилу перехода](inquiry-v0-1.md).
 
-На выходе одной операцией на группу передаём Б со всех судов на склад, А из выделенного запаса на суда. Следующий участок получает время выхода и новый груз. Между границами нет промежуточных движений товара. В опыте запас закреплён за группой заранее. Если две группы претендуют на один запас или герою нужна частичная выгрузка, такой записи недостаточно. Потребуется разрешить именно эту зависимость до первого решения, на которое она влияет.
+На выходе одной операцией на группу передаём Б со всех судов на склад, А из выделенного запаса на суда. Следующий участок получает время выхода и новый груз. Между границами нет промежуточных движений товара. В опыте запас закреплён за группой заранее. Дефицит на дальнем уровне можно выразить общим сокращением отгрузки. Порядок выдачи отдельных партий возникает только в местной модели.
 
 Присутствие проверяется сравнением времени с границами даже тогда, когда судно ждёт. Вопрос о присутствии сам по себе не запускает подробную работу порта. При выделении одного судна для самостоятельного действия его долю надо исключить из группового расчёта до раздельной проводки. Простое чтение этого не требует. Сравнение группы со ста отдельными судами в тесте даёт одинаковые массы и число присутствующих до и после каждой границы.
 
@@ -57,12 +79,12 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 | Основание | Что появляется в расписании |
 | --- | --- |
-| Есть суточный оборот порта | Одно задание на изменившуюся группу. Если местный регламент требует именной сверки раз в сутки, у неё есть собственный срок |
+| Есть суточный оборот порта | Один статистический расчёт по изменившейся группе |
 | Есть возможность поинтересоваться | Дополнительных заданий нет |
 | Исполнитель принял поручение разово проверить присутствие | Один срок проверки. После него остаётся доставка результата |
 | Исполнитель действительно дежурит | Следующий срок по частоте дежурства. После отмены или последнего срока остаются только прочие действующие задания |
 | Два задания требуют один и тот же факт на одну минуту | Одно вычисление. Каждый исполнитель отдельно передаёт или удерживает своё сообщение |
-| Наступил срок выгрузки, оплаты или иного обязательства | Самостоятельная работа по правилам экономики, даже если герой ничего не спрашивал |
+| Наступил срок выгрузки, оплаты или иного обязательства | Фоновая сводка учитывает результат по простой модели |
 
 Моменты расчёта образуют объединение сроков. Их нельзя заменять самым частым шагом на весь порт. При отмене одного задания ближайший срок определяется по оставшимся. При изменении маршрута или полномочий исполнителя нужно отменить устаревшие задания и заново определить затронутые сроки. В опыте маршрут постоянен.
 
@@ -81,6 +103,28 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 <a id="en"></a>
 
 ## English
+
+**The character’s situation and actions select the computational model.** One clock keeps results from different models in sync. Where the connection to the character is weak or highly indirect, statistics suffice. More complex mechanics begin only in the area the character actually observes or affects.
+
+### Five levels of detail
+
+| Level | State maintained | When to compute |
+| --- | --- | --- |
+| 0 · Statistics | Duration and loss distributions, aggregate cargo and vessel flows. No individual ships | Infrequent batches staggered by port, daily in this trial |
+| 1 · Passage | Leg A → B, deadline, simple outcome and cargo. No trajectory | Stage boundary, waking or another external signal |
+| 2 · Check | One fact about a particular voyage, such as port presence | At inspection time. Repetition requires another active reason |
+| 3 · Local work | Current assignment, sequence of jobs and operation boundaries without individual motions | When the operation or character activity changes |
+| 4 · Direct observation | Local participants, their movements and individual actions | Frequent steps while observing or acting. One minute in this trial |
+
+Levels can be skipped. When the connection changes, the engine cancels the previous tick, retains significant consequences and obtains the required state at the current time. Lower levels do not inherit detailed rules. Refinement never replays missed ticks.
+
+**Factory worker in Samara.** Shipping from England to America stays at level 0. An eventual price change can reach Samara through aggregate supply. That connection alone creates no individual ocean voyages.
+
+**Dockworker.** Work at the quay during the character’s shift uses level 4. There is a specific ship, registration, berth, pilot, loading and unloading. Turning to another task reduces the previous quay to its current operation at level 3. Once the shift and connection end, the port returns to aggregate traffic. Transferred goods and existing entries survive. Other ports can remain at level 0 throughout.
+
+**Passenger.** Looking through the window brings the passenger’s own train and passing trains on that section to level 4. Each has a length, front and rear. During sleep only the journey remains at level 1. Other services retain their coarse timetable connections, with no trains in the local scene. A new look creates current positions directly from available anchors. World time has continued at its usual pace.
+
+### One-time check
 
 **The character’s action determines the time for which an answer is needed.** Suppose a barge enters port at 10:17 and leaves at 10:47. Daily accounting includes one entry and one exit. If nobody needs to establish the presence of that particular barge all day, the engine can avoid computing its individual state altogether. In particular it need not detect the entry at 10:17.
 
@@ -109,7 +153,7 @@ This is **reverse causality in computation**. The requested answer determines wh
 
 Departure plus X gives entry. Entry plus Z gives the start of handling, with exit Y later. If an input already includes the full stay, avoid adding Z twice. The distant model folds berth assignment, pilotage and dock labour into Z and Y. Losses and different durations may split a dispatch into groups under the [passage rule](inquiry-v0-1.md).
 
-At exit one group operation hands B over to the warehouse and moves A from the group's dedicated stock onto the vessels. Exit time and the new cargo feed the next leg. There are no intermediate goods movements between boundaries. The fixture assumes stock allocated in advance. Competing claims or an action requiring partial unloading would need that specific dependency resolved before the first affected decision.
+At exit one group operation hands B over to the warehouse and moves A from the group's dedicated stock onto the vessels. Exit time and the new cargo feed the next leg. There are no intermediate goods movements between boundaries. The fixture assumes stock allocated in advance. A distant shortage can reduce aggregate shipments. Only the local model needs a dispatch order for individual lots.
 
 A time comparison establishes port presence including the wait. A presence inquiry alone requires no detailed port operations. An independent action on one vessel requires removing its share before posting a separate transaction. Reading does not. The test compares one group against a hundred individual vessels for equal masses and presence counts across the boundaries.
 
@@ -119,12 +163,12 @@ The scheduler works with **place, object, property and required time**. For a wa
 
 | Reason | Scheduled work |
 | --- | --- |
-| The port handles traffic today | One job for the changed group. Any required daily roll call has its own deadline |
+| The port handles traffic today | One statistical calculation for the changed group |
 | A question could be asked | No additional work |
 | A clerk accepts a one-time request | One inspection deadline. Only delivery remains afterwards |
 | A clerk is actually on watch | Next deadline at the agreed interval. Cancellation or expiry leaves only the remaining jobs |
 | Two tasks require the same fact at the same minute | One evaluation. Each executor independently relays or withholds the result |
-| Unloading, payment or another obligation is due | Independent economic work, even without an inquiry |
+| Unloading, payment or another obligation is due | The background summary accounts for the result under the simple model |
 
 Calculation times are the union of deadlines. Applying the shortest interval to the whole port would overschedule it. Cancelling one job recomputes the next deadline from those remaining. A change of route or authority requires stale jobs to be cancelled and affected deadlines to be reconsidered. The route in the fixture is fixed.
 

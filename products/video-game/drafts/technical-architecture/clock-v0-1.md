@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-006"
 title: "Такты единого симулятора / Simulation cadence"
 status: "draft"
-version: "0.1.3"
+version: "0.1.4"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-PORT-GROUPS, SRC-AY-CONE, SRC-AY-INQUIRY, SRC-AY-CLOCK, PRODUCT-VIDEO-GAME-004 v0.1.7, PRODUCT-VIDEO-GAME-005 v0.1.0, GAME-CLOCK-001 v0.1.1"
+source: "SRC-AY-LOD, SRC-AY-PORT-GROUPS, SRC-AY-CONE, SRC-AY-INQUIRY, SRC-AY-CLOCK, PRODUCT-VIDEO-GAME-004 v0.1.8, PRODUCT-VIDEO-GAME-005 v0.1.0, GAME-CLOCK-001 v0.1.1"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -40,10 +40,10 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 ### Как выбрать ближайший такт
 
-1. Определить обычную точность по текущим действиям, действующим обязательствам и взаимодействиям. Одна лишь доступность канала связи не меняет частоту. [Звонок в порт](inquiry-v0-1.md#ru) уточняет только зависимости поручения, которое дошло до исполнителя. Удалённый пост без интереса для сюжета может вести суточную ведомость. Связанный с делом участок требует более частых решений. Доступный причал требует расчёта до ближайшего действия. Один посетитель не повышает частоту расчёта всей губернии.
+1. По фактической связи с героем выбрать одну из [пяти механик](observer-v0-1.md#ru) для затронутого участка. Только её правила порождают такты. Для дальних потоков достаточно редких сводок. В рамках [звонка в порт](inquiry-v0-1.md#ru) местная проверка касается только предмета поручения.
 2. У каждого действующего основания свой срок или требуемый шаг. Брать самый ранний из непустой обработки, конца применимости расчёта, возможного взаимодействия и обязательного действия. При отсутствии оснований оставить процесс без назначенного такта. Входящий сигнал может прервать ожидание.
 3. В срок обработать только наступившие изменения. На дальнем плане обычный приход, запись, закрытие ведомости и отправка могут быть одной автоматической процедурой. При детализации разделить её **перед первым выбором**, который может изменить исход. Писарь может ошибиться, задержать бумагу или получить запрет на отправку. Там, где эти различия важны, их требуется сохранить и вдали.
-4. На повышении детализации довести состояние до текущего момента. Не менять прошлые решения, даты и уже отправленные документы. При снижении снять только завершившееся основание. Сохранить вещество, обязательства, очередь, доступные действия, носители сведений и ещё не исполненные сигналы.
+4. При повышении детализации получить текущее состояние одним переходом из сводки. При снижении отменить частые такты и освободить подробную модель. Сохранить только значимые последствия, включая уже совершённые действия и отправленные сообщения.
 5. Если условия изменились, заменить прежний срок. Отмена ожидаемого прихода в физическом расчёте не сообщает о гибели судна конторе. У неё может оставаться собственный срок ожидания.
 
 Эти правила задают архитектуру. В пробе основания переданы явно. Визит означает, что герой уже добрался до порта и имеет доступ к регистрации. Срочная сводка заказана заранее и поручение уже находится у писаря. Выбор режима на авторском экране не посылает команду из поезда.
@@ -54,7 +54,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 В [опыте с портами](../prototypes/cone/README.md#ports) делим сутки на S равных частей и распределяем P портов между ними. Для порядкового номера i от нуля минута равна `floor(i × S / P) × (1440 / S)`. S делит 1440. Распределение рассчитываем при настройке и сохраняем. Новый порт можно поместить в наименее загруженную допустимую минуту без переноса чужих сроков.
 
-Если регистрацию можно отложить, а груз нужен в 06:00, движение груза всё равно относится к 06:00. Вход, выход, регистрация и доставка выписки имеют собственные времена. Если по правилам конкретного порта до регистрации разгрузка запрещена, этот срок уже влияет на экономику. Его нельзя подбирать произвольно ради выравнивания нагрузки. В таком случае разносить можно только независимую вычислительную работу с соблюдением сроков.
+На дальнем уровне порт получает статистический итог. Разнесение регистраций распределяет вычисления по суткам. В формуле обмена грузом есть только время перехода, ожидания и обслуживания. Местный порядок допуска к разгрузке здесь вообще не вычисляется. Его можно ввести в [модели смены докера](observer-v0-1.md#ru) на время непосредственного участия героя.
 
 При равной работе на порт пик не выше `ceil(P / S)` обработок за минуту. Число обработок за полные сутки сохраняется. В большой гавани тысячи неоднородных групп могут оказаться дороже целой сети пристаней. Для такого случая потребуется балансировка по оценке стоимости, например по числу изменившихся групп.
 
@@ -113,10 +113,10 @@ Deadlines can change the world. If a contract permits a claim after three days o
 
 ### Choosing the next tick
 
-1. Set ordinary resolution from current actions, obligations and interactions. Mere link availability leaves the rate unchanged. [Calling the port](inquiry-v0-1.md#en) refines only dependencies of an order that reached the clerk. A distant post with no plot involvement can file daily. A shipment implicated in a decision can require more frequent attention. A reachable berth needs resolution down to the next action. One visitor need not change the rate of the entire province.
+1. Use the actual connection to the character to select one of [five models](observer-v0-1.md#en) for the affected section. Only that model’s rules generate ticks. Infrequent summaries suffice for distant flows. A [call to port](inquiry-v0-1.md#en) requires only the specific check in the order.
 2. Each active reason has its own deadline or required step. Take the earliest nonempty routine operation, limit of the current model, possible interaction or required action. Leave a process unscheduled when none exists. An incoming signal can interrupt the wait.
 3. At the deadline handle only elapsed changes. In the background, ordinary arrival, entry, closing and dispatch can run automatically together. Split the procedure **before the first consequential choice**. A clerk could make a mistake, hold a document or receive an order stopping dispatch. Preserve such distinctions at a distance whenever they matter.
-4. On refinement bring the process up to the present. Preserve past decisions, dates and dispatched documents. On reduction release only the expired demand. Retain material balances, obligations, queues, enabled actions, carriers and outstanding signals.
+4. On refinement, obtain the current state from the summary in one transition. On reduction, cancel frequent ticks and release the detailed model. Preserve significant consequences including completed actions and dispatched messages.
 5. Replace the forecast when conditions change. Cancelling a projected arrival in the physical model tells the office nothing about a loss. Its own deadline may remain in force.
 
 These are design rules. The experiment supplies explicit triggers. A visit assumes the character has travelled to the port and has access to registration. The urgent request is already in the clerk's hands. Changing author settings sends no orders from a train.
@@ -127,7 +127,7 @@ Daily registration permits different hours. Each port gets a fixed minute of the
 
 The [port experiment](../prototypes/cone/README.md#ports) divides a day into S equal slots for P ports. For zero-based ordinal i the minute is `floor(i × S / P) × (1440 / S)` with S dividing 1440. Allocate once and retain the assignment. A new port can take the least loaded eligible minute without shifting existing deadlines.
 
-If reporting can wait and cargo is due at 06:00, its transfer still takes effect at 06:00. Entry, exit, registration and delivery of a return have distinct times. Where unloading legally or operationally requires prior registration, the cutoff affects the economy. It cannot be changed arbitrarily for load balancing. Only independent work within its deadlines can be spread in that case.
+At the distant level the port gets a statistical total. Staggering registration spreads the work over the day. Cargo exchange uses only travel, waiting and handling times. The distant model never evaluates local unloading permissions. Those rules can enter the [docker’s shift](observer-v0-1.md#en) during the character’s direct involvement.
 
 For equal work per port the peak is at most `ceil(P / S)` registrations per minute. Total daily registrations remain unchanged. A harbour handling thousands of diverse groups may cost more than an entire network of small ports. Such cases call for balancing by estimated cost, for example the number of changed groups.
 

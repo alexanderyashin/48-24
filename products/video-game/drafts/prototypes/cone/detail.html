@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48/24 · Световой конус героя</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(12px,4vw,36px);max-width:920px;background:#eeeae0;color:#1b3836;font:17px/1.45 system-ui,sans-serif}
+header,nav,#steps,.scale,dl{display:flex;gap:8px;flex-wrap:wrap}
+header{align-items:center;justify-content:space-between;margin-bottom:16px}
+strong{font-size:28px;color:#963e25}
+h1,h2,p,dl,dd{margin:0}
+h1{font: bold clamp(24px,4vw,34px)/1.2 Georgia,serif}
+main,article{padding:clamp(14px,3vw,26px);border:1px solid #d5c7ac}
+main{background:#fffbef;margin-top:12px}
+h2{font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+button{border:1px solid #aeb8ac;border-radius:4px;padding:8px;min-height:44px;background:transparent;color:inherit;cursor:pointer;font:600 16px system-ui;flex:1}
+button[aria-pressed=true]{background:#1b3836;color:#fffbef}
+button:hover{border-color:#a24724}
+#steps button[aria-pressed=true]{background:#953c24;border-color:#953c24}
+#state{margin-top:20px;font:21px/1.4 Georgia,serif}
+article{background:#183c3b;color:#fffbef;border:none}
+article h2,dd{color:#f5d894}
+.scale{gap:4px;margin-bottom:18px}
+.scale span{flex:1;border-top:4px solid #7d9690;text-align:center;padding:6px 0;font-size:14px}
+.scale b{display:block;font: bold 23px Georgia,serif}
+.scale [aria-current=true]{border-color:#ffd685;color:#ffdd97;background:#315450}
+dl{border-top:1px solid #718a81;padding-top:12px;margin-top:18px;gap:12px}
+dl div{flex:1 0 165px}
+dt,footer{font-size:14px}
+dd{font:bold 23px/1.45 Georgia,serif}
+footer{padding-top:12px;color:#4f625c}
+@media(max-width:590px){nav{display:grid;grid-template-columns:repeat(2,1fr)}#steps{display:grid}.scale span{font-size:0}.scale b{font-size:21px}dl div{flex-basis:120px}}
+</style>
+<header><strong>48/24</strong><h1>Световой конус героя</h1></header>
+<nav aria-label="Примеры"></nav>
+<main><h2 id="subject"></h2><div id="steps"></div><p id="state"></p></main>
+<article aria-live="polite">
+<h2 id="level"></h2>
+<div class="scale"></div>
+<p id="info"></p>
+<dl><div><dt>Время опыта</dt><dd id="at"></dd></div><div><dt>Подробных расчётов</dt><dd id="count"></dd></div><div><dt>Ближайший такт</dt><dd id="next"></dd></div></dl>
+</article>
+<footer>Авторский стенд. Каждый пример запускается отдельно. Часы и расстояния условны. Один шаг подробной модели равен минуте. Счётчик показывает число её вызовов с начала примера.</footer>
+<!--MODEL-->
+<script>
+const el = id => document.getElementById(id);
+const stamp = t => t===1440 ? "Завтра в 00:00" :
+  String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+const titles = ["Статистика","Переход","Проверка","Операции","Наблюдение"];
+const examples = [
+  ["Пассажир","Поезд из А в Б",["Смотрит в окно","Спит 8 часов","Снова смотрит"]],
+  ["Докер","Свой порт и своя смена",["У причала","Отвернулся","Вернулся","Смена окончена"]],
+  ["Самара","Рабочий завода в Самаре · рейсы из Англии в Америку",["Утро","Вечерняя сводка"]],
+  ["Запрос","Поручение в порт",["Рейс выделен","Местная проверка","Проверка окончена"]]
+];
+titles.forEach((name,i)=>{
+  const mark=document.createElement("span");
+  mark.innerHTML="<b>"+i+"</b>"+name;
+  document.querySelector(".scale").append(mark);
+});
+function buttons(node,names,chosen,action) {
+  node.replaceChildren(...names.map((name,i)=>{
+    const b=document.createElement("button");
+    b.textContent=name;
+    b.setAttribute("aria-pressed",i===chosen);
+    b.onclick=()=>action(i);
+    return b;
+  }));
+}
+function show(scene,step){
+  const [,subject,labels]=examples[scene];
+  buttons(document.querySelector("nav"),examples.map(x=>x[0]),scene,i=>show(i,0));
+  el("subject").textContent=subject;
+  buttons(el("steps"),labels,step,i=>show(scene,i));
+  const clock=SimulationClock.create(0);
+  let result, state, info;
+  if(scene===0){
+    const train=Detail.railway(clock);
+    const look={awake:true,atWindow:true};
+    train.passenger(look);
+    clock.advanceTo(2);
+    if(step>0){train.passenger({awake:false});clock.advanceTo(482)}
+    if(step===2)train.passenger(look);
+    result=train.read();
+    const {own,nearby}=result.value;
+    state=["За окном встречный поезд. Движок считает оба состава.",
+      "Прошло восемь часов. За всё время сна не понадобилось ни одного расчёта движения.",
+      "Новый взгляд сразу даёт положение поездов на 08:02. Ночные встречи не разыгрываются."][step];
+    const ends=x=>"голова "+x.head.toLocaleString("ru-RU")+" м, хвост "+x.tail.toLocaleString("ru-RU")+" м";
+    info=own ? "Наш состав · "+ends(own)+". Встречный · "+ends(nearby[0])+"." :
+      "Сохранён перегон из А в Б и срок прибытия. На участке нет тел поездов.";
+  }else{
+    const port=Detail.harbour(clock);
+    if(scene===1){
+      const dock={inPort:true,onShift:true,facingQuay:true};
+      port.worker(dock);
+      clock.advanceTo(75);
+      if(step>0){port.worker({...dock,facingQuay:false});clock.advanceTo(100)}
+      if(step>1){port.worker(dock);clock.advanceTo(105)}
+      if(step===3)port.worker({...dock,onShift:false});
+      state=["Докер встречает судно. Лоцман ведёт его к причалу.",
+        "Докер занят другой работой. У прежнего причала учитывается только текущая операция.",
+        "Докер снова у судна. Видна уже выполненная часть разгрузки.",
+        "Докер ушёл. Порт вернулся к суточному учёту. Сделанная запись сохранилась."][step];
+    }else if(scene===2){
+      port.worker({inPort:false,onShift:true});
+      clock.advanceTo(step?1080:480);
+      state="Рабочий не связан с океанскими перевозками. На тысячу рейсов достаточно одной группы.";
+    }else{
+      port.worker({namedLeg:true});
+      clock.advanceTo(step?62:55);
+      if(step>0)port.worker({checking:true});
+      if(step===2)port.worker({});
+      state=["Из общего потока выделен один рейс. Достаточно времени входа и выхода.",
+        "Служащий проверил присутствие судна. Герой ещё не получил ответ.",
+        "Адресная проверка закончилась. Частых тактов в порту не появилось."][step];
+    }
+    result=port.read();
+    const x=result.value;
+    info=[x.arrivals===undefined?"Одна обработка группы в 18:00.":"Суточный итог · "+x.arrivals+" прибытий. Индивидуальных проверок не было.",
+      x.arrival===undefined?"":"Вход в "+stamp(x.arrival)+", выход в "+stamp(x.departure)+".",
+      x.present?"Судно в порту на момент проверки.":"Судна нет.","Работа участка · "+x.job+".",
+      "Сейчас · "+x.task+(x.transferred?" · передано "+x.transferred+" т.":".")][result.level];
+  }
+  el("state").textContent=state;
+  el("level").textContent="Ступень "+result.level+" · "+titles[result.level];
+  document.querySelectorAll(".scale span").forEach((x,i)=>x.setAttribute("aria-current",i===result.level));
+  el("info").textContent=info;
+  el("at").textContent=stamp(clock.now());
+  el("count").textContent=result.steps??result.localSteps;
+  el("next").textContent=clock.peek()?stamp(clock.peek().at):"Нет";
+}
+show(0,0);
+</script>
+</html>

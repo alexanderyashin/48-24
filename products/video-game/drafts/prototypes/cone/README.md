@@ -1,6 +1,6 @@
 # Баржа в порту? / Is the barge in port?
 
-**GAME-CONE-001 · v0.1.1 · draft · 2026-12-30**
+**GAME-CONE-001 · v0.1.2 · draft · 2026-12-30**
 
 [Архитектура / Design](../../technical-architecture/observer-v0-1.md) · [Часы / Clock](../clock/README.md) · [Поручения / Tasks](observation.js) · [Индекс / Index](index.js) · [Опыт / Trial](lab.js) · [Исходы / Outcomes](../inquiry/slots.js) · [Связь / Communication](../information/README.md)
 
@@ -12,6 +12,27 @@
 python -S -m tools.maps world
 node --test products/video-game/drafts/prototypes/cone/*test.js
 ```
+
+<a id="detail"></a>
+
+## Пять ступеней / Five levels
+
+RU · Откройте `build/maps/world/detail-1911.html`. В [модели](detail.js) нет ручного выбора уровня. Действия героя меняют расчёт текущего участка. Для простоты подробный шаг в примерах равен минуте. Панель доступна автору, её показания не передаются игроку.
+
+EN · Open `build/maps/world/detail-1911.html`. The [model](detail.js) has no manual level switch. Character actions change the computation on the current section. Detailed steps last one minute in these examples. The panel is an author diagnostic and does not transmit its readings to the player.
+
+| Пример / Example | Ступени / Levels | Что проверить / Acceptance |
+| --- | --- | --- |
+| Самара / Samara | 0 | Один суточный итог для океанской линии, ноль местных операций / One daily ocean shipping total, zero local operations |
+| Запрос / Inquiry | 1 → 2 → 0 | Один факт, без расчёта дока / One fact, no dock procedure |
+| Докер / Dockworker | 4 → 3 → 4 → 0 | Счётчик подробных шагов останавливается, сделанная запись сохраняется / Detailed steps stop, an existing entry survives |
+| Пассажир / Passenger | 4 → 1 → 4 | За восемь часов сна нет траекторий. На 08:02 позиции обоих поездов совпадают с непрерывным расчётом / No trajectories during eight hours of sleep. At 08:02 the positions of both trains match the continuous run |
+
+RU · [Тесты](detail.test.js) сравнивают 4 вызова подробной модели с 483 при непрерывном наблюдении. Это счётчики для прямого перегона с заданным расписанием и двумя возможными встречами. Портовая смена использует фиксированные этапы одной операции. Общая сеть железных дорог и свободное управление погрузкой в этот опыт не входят.
+
+EN · [Tests](detail.test.js) compare 4 detailed calls against 483 under continuous observation. These counts apply to a straight section with a fixed timetable and two potential encounters. The port shift uses fixed stages of one operation. A full railway network and interactive cargo handling are outside this trial.
+
+## Частота проверок / Check frequency
 
 RU · Откройте `build/maps/world/cone-1911.html` без сети. Русская панель для авторов показывает сведения героя отдельно от расчётов движка. Выберите 18:00 и меняйте поручение в одном и том же мире. Каждый сдвиг ползунка повторяет опыт до нужной минуты. Счётчики относятся к одному прогону. В симуляторе часы идут только вперёд.
 
@@ -62,7 +83,7 @@ RU · Для каждого порта остаётся одна регистр�
 
 EN · Each port still registers once a day when work is due. Two schedules run against the same records. The cargo audit is a separate end-of-day projection. This measures the distribution of jobs over time. CPU cost and world trade performance remain unmeasured. Synthetic inputs cover a single visit without failures and dedicated stock per group. Grouping historical inputs remains separate work.
 
-**Происхождение / Provenance.** SRC-AY-LIGHTCONE, SRC-AY-PORT-GROUPS · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin. [Основа / Baseline #33](https://github.com/alexanderyashin/48-24/tree/3a3b40a766b8fc76a264d42e2d3d56bfd9cfa91f) · [Права проекта / Project rights](../../../../../LICENSE).
+**Происхождение / Provenance.** SRC-AY-LOD, SRC-AY-LIGHTCONE, SRC-AY-PORT-GROUPS · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin. [Основа / Baseline #33](https://github.com/alexanderyashin/48-24/tree/3a3b40a766b8fc76a264d42e2d3d56bfd9cfa91f) · [Права проекта / Project rights](../../../../../LICENSE).
 
 <!-- NAVIGATION:START -->
 ## Навигация / Navigation
@@ -79,6 +100,9 @@ EN · Each port still registers once a day when work is due. Two schedules run a
 
 ### Файлы рядом / Files here
 
+- [detail.html](detail.html) — `detail.html`.
+- [detail.js](detail.js) — `detail.js`.
+- [detail.test.js](detail.test.js) — `detail.test.js`.
 - [index.js](index.js) — `index.js`.
 - [index.test.js](index.test.js) — `index.test.js`.
 - [lab.html](lab.html) — `lab.html`.

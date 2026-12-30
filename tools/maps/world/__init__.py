@@ -80,6 +80,13 @@ def ports_report():
     return bundle(source / "ports.html", [*scripts, "window.runPorts = PortGroups.run;"])
 
 
+def detail_report():
+    source = ROOT / "products/video-game/drafts/prototypes/cone"
+    files = [source.parent / "clock" / "clock.js", source.parent / "inquiry" / "slots.js",
+             source / "ports.js", source / "detail.js"]
+    return bundle(source / "detail.html", [p.read_text(encoding="utf-8") for p in files])
+
+
 def bundle(page, scripts):
     template = page.read_text(encoding="utf-8")
     if template.count("<!--MODEL-->") != 1 or any("</script" in x.lower() for x in scripts):
@@ -150,6 +157,7 @@ def build():
         ("inquiry-1911.html", inquiry_report()),
         ("cone-1911.html", cone_report()),
         ("ports-1911.html", ports_report()),
+        ("detail-1911.html", detail_report()),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),
