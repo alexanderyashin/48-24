@@ -2,14 +2,14 @@
 id: PM-IVAN-LIFE-02
 title: "Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander"
 status: draft
-version: "0.2.0"
+version: "0.3.0"
 owner: ivan-konyushkov
 reviewers: []
-updated: "2026-12-29"
+updated: "2026-12-30"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, SRC-IVAN-LIFE-TALK, WLD-IVAN-WORKER-1941, WLD-IVAN-REGIONS-1941, SRC-IVAN-LIFE-CALL3"
-ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, редакторские предложения и перевод / synthesis, editorial proposals and translation · OpenAI ChatGPT (GPT-6.2) · 2026-12-29 · тематическая сводка и рабочий перевод / thematic synthesis and draft translation"
+source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, SRC-IVAN-LIFE-TALK, WLD-IVAN-WORKER-1941, WLD-IVAN-REGIONS-1941, SRC-IVAN-LIFE-CALL3, SRC-IVAN-LIFE-CALL4"
+ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, редакторские предложения и перевод / synthesis, editorial proposals and translation · OpenAI ChatGPT (GPT-6.2) · 2026-12-29 · тематическая сводка и рабочий перевод / thematic synthesis and draft translation · 2026-12-30 · OpenAI ChatGPT (GPT-6.2) · thematic synthesis and draft translation"
 ---
 
 # Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander
@@ -72,6 +72,12 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 Редакторские вопросы для последующего уточнения: кто помогает семье при болезни ребёнка; как оплачиваются ясли и училище; какова демографическая модель с учётом смертности и миграции; как соотносятся нормы морали и право; где проходят пределы контроля центра. Отдельно проверить исторические аналогии, техническую осуществимость досмотра и хронологию интернатов. Исходная расшифровка не публикуется. SRC-IVAN-LIFE-CALL3 — предоставленный Иваном материал, говорящие не размечены, отдельные фразы искажены распознаванием. Итоги не являются каноном.
 
+<a id="call4"></a>
+
+### Разговор о транспорте · 30.12.2026
+
+[Итоги по самолётам, дирижаблям, дорогам и механизации](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#transport-call4). В рабочую модель добавлены самолёты для дорогих срочных перевозок; дирижабли не используют угольный силовой привод; межрегиональные автомобильные перевозки ограничены дорожной сетью, а региональный транспорт существует. Сохранены сезонность речной логистики и ограниченный стимпанк. Частные самолёты, автогонки, авиационные соревнования и сельскохозяйственные применения остаются предложениями или открытыми вопросами. Следующий исследовательский вопрос: реальные гражданские применения авиации к 1941 году, требования к двигателям, топливу, инфраструктуре и обслуживанию. Историческая и инженерная проверка не проводилась. SRC-IVAN-LIFE-CALL4 — расшифровка предоставлена Иваном; личные реплики и оригинал не публикуются, говорящие не размечены. Канон не изменён.
+
 <a id="en"></a>
 
 ## English
@@ -127,6 +133,12 @@ Based on the second discussion, especially fragments 3167–3200, 3201–3698 an
 **Next discussion:** church, religion and public morality. The speakers proposed continuing brief conversations of about 20 minutes daily where possible. This is an intention, not a guaranteed schedule.
 
 Editorial follow-up questions: who helps when a child is ill; who pays for nursery care and vocational schooling; what demographic model accounts for mortality and migration; how moral norms relate to law; where central control ends. Separately verify historical analogies, inspection feasibility and boarding-school chronology. The original transcript is not published. SRC-IVAN-LIFE-CALL3 was supplied by Ivan; speakers are unlabelled and some phrases are distorted by speech recognition. Outcomes are not canon.
+
+<a id="call4-en"></a>
+
+### Transport discussion · 30 December 2026
+
+[Outcomes on aircraft, airships, roads and mechanisation](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#transport-call4-en). Aircraft for expensive urgent transport join the working model; airships do not use coal-powered propulsion; interregional road freight is constrained by roads while regional vehicles exist. Seasonal river logistics and restrained steampunk remain. Private aircraft, motor racing, air races and agricultural uses remain proposals or open questions. Next research question: actual civilian aviation applications by 1941 and the requirements for engines, fuel, infrastructure and maintenance. Historical and engineering verification has not been performed. SRC-IVAN-LIFE-CALL4 is a transcript supplied by Ivan; no personal remarks or original transcript are published, speakers are unlabelled. Canon is unchanged.
 
 [DIV008, DIV010–011, DIV014, DIV022 · GAP013–014, GAP018–023, GAP026–030, GAP038, GAP042–046, GAP049](../../../../../studio/registers/open-questions.csv) · [Источники / Sources](../../../../../studio/registers/source-register.csv) · [Вклад / Contributions](../../../../../studio/registers/contribution-register.csv)
 
