@@ -32,6 +32,7 @@ This is a working implementation area, not an approved engine or technology choi
 - [Адресный запрос и зависимости рейса / Addressed inquiry and voyage dependencies](inquiry-v0-1.md) — `inquiry-v0-1.md`.
 - [Световой конус героя и частота расчёта / The character’s light cone and calculation cadence](observer-v0-1.md) — `observer-v0-1.md`.
 - [Единый симулятор 48/24 · Наблюдение и действие / Observation and action](oc-simulator-v0-1.md) — `oc-simulator-v0-1.md`.
+- [Переходы между уровнями и расчёт 1911–1941 / Transitions between levels and the 1911–1941 run](transitions-v0-1.md) — `transitions-v0-1.md`.
 - [Расчёт мира и макрорежим / World simulation and macro mode](world-simulation-v0-1.md) — `world-simulation-v0-1.md`.
 
 ### Подходящие формы / Relevant forms

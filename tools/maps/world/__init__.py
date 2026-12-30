@@ -87,6 +87,14 @@ def detail_report():
     return bundle(source / "detail.html", [p.read_text(encoding="utf-8") for p in files])
 
 
+def horizon_report(s):
+    source = ROOT / "products/video-game/drafts/prototypes/transitions"
+    files = [source.parent / "cone" / "index.js", source / "transition.js", source / "horizon.js"]
+    scripts = [p.read_text(encoding="utf-8") for p in files]
+    scenario = json.dumps(s, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return bundle(source / "lab.html", [*scripts, f"window.runWorld = options => Horizon.run({scenario}, options);"])
+
+
 def bundle(page, scripts):
     template = page.read_text(encoding="utf-8")
     if template.count("<!--MODEL-->") != 1 or any("</script" in x.lower() for x in scripts):
@@ -158,6 +166,7 @@ def build():
         ("cone-1911.html", cone_report()),
         ("ports-1911.html", ports_report()),
         ("detail-1911.html", detail_report()),
+        ("horizon-1911-1941.html", horizon_report(s)),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),
