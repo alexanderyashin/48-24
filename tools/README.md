@@ -2,7 +2,7 @@
 
 ## Русский
 
-Для работы нужны Python 3.11+ и Git; дополнительные библиотеки не требуются. Команды выполняются из корня. Если интерпретатор называется `python3`, используйте это имя вместо `python`.
+Для навигации и проверки репозитория достаточно Python 3.11+ и Git. У [сборки атласа](publications.md) есть дополнительные зависимости. Команды выполняются из корня. Если интерпретатор называется `python3`, используйте это имя вместо `python`.
 
 | Инструмент | Назначение |
 | --- | --- |
@@ -82,7 +82,7 @@ python tools/validate_repo.py --root .
 
 ## English
 
-Use Python 3.11+ and Git; no third-party packages are required. Run commands from the root. If your interpreter is called `python3`, use that instead of `python`.
+Navigation and repository checks need only Python 3.11+ and Git. The [atlas build](publications.md) has additional dependencies. Run commands from the root. If your interpreter is called `python3`, use that instead of `python`.
 
 | Tool | Purpose |
 | --- | --- |
@@ -176,7 +176,11 @@ Navigation tests verify manual-text preservation, repeatable builds, stale index
 ### Файлы рядом / Files here
 
 - [Инструменты: контекст для помощника / Tooling assistant context](AGENTS.md) — `AGENTS.md`.
+- [atlas-requirements.txt](atlas-requirements.txt) — `atlas-requirements.txt`.
+- [atlas.tex](atlas.tex) — `atlas.tex`.
+- [build.py](build.py) — `build.py`.
 - [navigate.py](navigate.py) — `navigate.py`.
+- [Издательская сборка 48/24 / Publishing pipeline](publications.md) — `publications.md`.
 - [validate_repo.py](validate_repo.py) — `validate_repo.py`.
 
 Контекст для ИИ / AI reading list: `python tools/navigate.py context tools`
