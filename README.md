@@ -44,6 +44,7 @@
 
 ## Основа проекта / Project foundation
 
+- [Кто обеспечивает исполнение имперского закона / Who enforces imperial law](world/world-bible/drafts/mechanics/imperial-enforcement.md) — общий принцип власти, права, экономики и социальных отношений, рабочая версия / working principle of power, law, economics and social relations.
 - [SPOT 0.1](world/world-bible/drafts/spot-0-1-import.md) — исторический снимок исходного корпуса / historical source snapshot.
 - [Как работать с импортом](studio/source-import-guide.md) и [редакционный индекс](studio/registers/content-index.csv) / import guide and editorial index.
 - [Премиса](narrative/premise/drafts/premise-v0-1.md), [логлайны](narrative/premise/drafts/logline-options-v0-1.md), [визуальные принципы](art/art-direction/drafts/art-direction-v0-1.md) / premise, loglines, visual direction.

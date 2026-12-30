@@ -25,7 +25,9 @@ This is a draft workspace. Keep separate records and sketches with IDs, provenan
 
 [drafts](../README.md) · [canon](../../canon/README.md) · [archive](../../archive/README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Файлы рядом / Files here
+
+- [Кто обеспечивает исполнение имперского закона / Who enforces imperial law](imperial-enforcement.md) — `imperial-enforcement.md`.
 
 ### Подходящие формы / Relevant forms
 

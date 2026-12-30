@@ -142,5 +142,6 @@ This generated corpus index does not replace source, decision or contribution re
 | WLD-IVAN-MEDIA-1941 | [Кто видит и кто показывает · 1941 / Who sees and who screens · 1941](../world/society/drafts/media-and-public-opinion/news-and-private-film-1941.md) | 0.1.1 | draft | ivan-konyushkov |
 | WORLD-SOCIETY-001 | [Общество повседневность и религия](../world/society/drafts/society-and-daily-life-v0-1.md) | 0.1.0 | draft | unassigned |
 | WORLD-TECHNOLOGY-001 | [Технологии и военная материальная культура](../world/technology/drafts/technology-and-military-culture-v0-1.md) | 0.1.0 | draft | unassigned |
+| WLD-AY-ENFORCEMENT | [Кто обеспечивает исполнение имперского закона / Who enforces imperial law](../world/world-bible/drafts/mechanics/imperial-enforcement.md) | 0.1.0 | draft | alexanderyashin |
 | SRC-SPOT-001 | [SPOT 0.1 — импорт исходного состояния проекта](../world/world-bible/drafts/spot-0-1-import.md) | 0.1.0 | draft | unassigned |
 | WORLD-RULES-001 | [Правила мира и фантастические допущения](../world/world-bible/drafts/world-rules-v0-1.md) | 0.1.0 | draft | unassigned |
