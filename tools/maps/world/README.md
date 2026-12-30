@@ -72,6 +72,8 @@ EN · Add a profile with unique id, name and a list of disjoint region or territ
 
 ### Выделение груза / Shipment custody
 
+[Цена показаний / The cost of testimony](../../../products/video-game/drafts/prototypes/information/README.md) · `build/maps/world/hearing-1911.html`
+
 [Баржа V1 / Barge V1](../../../products/video-game/drafts/prototypes/four-ports/README.md#material) · `build/maps/world/voyage-1911.html`
 
 RU · Третий параметр `run(changes, detail, legs)` задаёт исполнителей по линии, товару и суткам отправки. После выбора количества `open` получает условия перевозки и возвращает функцию суток. Она сообщает массу в отдельном расчёте и накопленную необратимую потерю. Обе доли в пути входят в единую бронь. К приёмке отдельная доля должна вернуться. Для внутренних линий в пути остаётся отправленное за вычетом принятого и потерь `cargoLoss`. На границе учитывается фактический ввоз или вывоз. Показатель `stats.lost` по-прежнему означает неудовлетворённый спрос.

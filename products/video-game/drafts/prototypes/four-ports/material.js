@@ -30,7 +30,7 @@ const MaterialVoyage = ((flow, accounts, voyage, registry, reports) => {
 
   function run(s, { mode = "healthy", probability = 0, seed = 1911, seal = false,
                     resolution = "adaptive", changes = [], insured = true,
-                    carrier = "none", mail = true } = {}) {
+                    carrier = "none", mail = true, hearing } = {}) {
     const route = "kzn-nng", date = "1911-05-01", item = s.goods.indexOf("Зерно");
     const day = (Date.parse(date) - Date.parse(s.start)) / 86400000;
     const model = flow.compile(s);
@@ -113,7 +113,7 @@ const MaterialVoyage = ((flow, accounts, voyage, registry, reports) => {
     check(docked.length * split.total / 2 === receipt.delivered, "Unreconciled quay");
     const { timeline, traces } = reports.run({
       registry, dateAt: t => flow.date(s.start, t), day, due: receipt.due, end: s.days - 1,
-      load: split.total / 2, carrier, insured, wrecks: [...wrecks], docked, order,
+      load: split.total / 2, carrier, insured, hearing, wrecks: [...wrecks], docked, order,
       post: t => orderVia ? flow.mailArrival(s, changes, orderVia, t) : null,
     });
     return { result, balances, traces, timeline, sealTrace, receipt, split, folded };
@@ -142,7 +142,7 @@ const MaterialVoyage = ((flow, accounts, voyage, registry, reports) => {
     const src = model.ids.get("kzn") * model.G + grain;
     const index = due * model.K + dest;
     const later = index + 2 * model.K;
-    return { ...a.split, folded: a.folded, timeline: a.timeline,
+    return { ...a.split, folded: a.folded, timeline: a.timeline.slice(0,14),
       received: delivered, lost, stock: a.result.daily.stock[index],
       laterStock: a.result.daily.stock[later], laterBase: base.daily.stock[later],
       originDelta: a.result.stats.stock[src] - base.stats.stock[src],

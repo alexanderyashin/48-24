@@ -10,6 +10,7 @@ on:
       - 'tools/maps/**'
       - 'art/maps/drafts/atlas/**'
       - 'products/video-game/drafts/prototypes/four-ports/**'
+      - 'products/video-game/drafts/prototypes/information/**'
       - '.github/workflows/world.yml'
   push:
     branches: [main]
@@ -20,6 +21,7 @@ on:
       - 'tools/maps/**'
       - 'art/maps/drafts/atlas/**'
       - 'products/video-game/drafts/prototypes/four-ports/**'
+      - 'products/video-game/drafts/prototypes/information/**'
       - '.github/workflows/world.yml'
 permissions:
   contents: read
@@ -38,6 +40,7 @@ jobs:
           node_bin="$(find "$RUNNER_TOOL_CACHE/node" -path '*/24.*/x64/bin/node' | sort -V | tail -n 1)"
           "${node_bin:-node}" --test tools/maps/world/test.js
           "${node_bin:-node}" --test products/video-game/drafts/prototypes/four-ports/*test.js
+          "${node_bin:-node}" --test products/video-game/drafts/prototypes/information/*test.js
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: world-flow-map

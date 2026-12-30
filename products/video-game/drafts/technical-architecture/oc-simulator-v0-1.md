@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-004"
 title: "Единый симулятор 48/24 · Наблюдение и действие / Observation and action"
 status: "draft"
-version: "0.1.2"
+version: "0.1.3"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
+source: "SRC-AY-TESTIMONY, SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, проба, проверки и перевод / architecture, experiment, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -123,7 +123,7 @@ $$
 
 **Критерий для OC.** Сравниваем два прогона для конкретного адресата до первого различающего местного наблюдения или сообщения. При одинаковых исходных сведениях, правилах, локальной случайности и входящих сигналах его записи и решения должны совпадать, даже когда физические исходы уже различны. Проверяем также косвенные каналы. Скрытая потеря не может заранее освободить бронь причала, изменить заказ поставщику, подсветить карту или открыть страховое дело. Реальное отсутствие груза меняет местный запас при приёмке, даже если причина так и осталась неизвестной.
 
-[Опыт с носителями](../prototypes/four-ports/README.md#signals) проверяет этот критерий для двух портов, владельца и страховщика. Сроки и принятие показаний служат параметрами пробы. Для общего случая остаются встречные показания, проверка надёжности, поиск пропавших и административное списание по сроку. Последнее создало бы запись о решении учреждения с собственной датой и основанием.
+[Опыт с носителями](../prototypes/four-ports/README.md#signals) проверяет этот критерий для двух портов, владельца и страховщика. Сроки и принятие показаний служат параметрами пробы. В [модели распространения сведений](information-v0-1.md#ru) проверяются ложь, ошибка, недоверие, копии и конфликт показаний. Открыты обучение доверию, поиск пропавших и административное списание по сроку. Последнее создало бы запись о решении учреждения с собственной датой и основанием.
 
 ### Когда хватает статистики
 
@@ -253,7 +253,7 @@ Distinguish four moments. An event alters physical state. Observation creates ev
 
 **OC criterion.** Compare two runs for a given recipient up to the first distinguishing local observation or delivered message. Given identical initial knowledge, rules, local random inputs and incoming signals, their records and decisions must match even when physical outcomes already differ. Test indirect channels too. A hidden loss cannot pre-emptively free a berth, change a supplier order, highlight a map or open an insurance case. Actual missing cargo affects local stock at receipt even if the cause never becomes known.
 
-The [carrier experiment](../prototypes/four-ports/README.md#signals) checks this criterion for two ports, the owner and the insurer. Timing and testimony acceptance are fixture assumptions. Conflicting testimony, verification, search and administrative write-off after a deadline remain open. Such a write-off would record an institutional decision with its own date and grounds.
+The [carrier experiment](../prototypes/four-ports/README.md#signals) checks this criterion for two ports, the owner and the insurer. Timing and testimony acceptance are fixture assumptions. The [information model](information-v0-1.md#en) tests lies, mistakes, distrust, copies and conflicting testimony. Trust learning, search and administrative write-off after a deadline remain open. Such a write-off would record an institutional decision with its own date and grounds.
 
 ### When statistics suffice
 
