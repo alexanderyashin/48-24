@@ -1,0 +1,743 @@
+{
+  "id": "volga",
+  "version": 1,
+  "fixture": true,
+  "name": "Волга · Казань и Нижний Новгород",
+  "start": "1941-01-01",
+  "days": 365,
+  "goods": {
+    "grain": "Зерно",
+    "coal": "Уголь",
+    "ore": "Руда",
+    "parts": "Детали",
+    "goods": "Изделия",
+    "oil": "Жидкое топливо",
+    "fodder": "Фураж"
+  },
+  "modes": {
+    "river": "Река",
+    "rail": "Железная дорога",
+    "horse": "Гужевой путь",
+    "road": "Автотракт",
+    "air": "Дирижабль"
+  },
+  "nodes": [
+    {
+      "id": "kzn",
+      "name": "Казань",
+      "xy": [
+        49.1,
+        55.78
+      ],
+      "stock": {
+        "grain": 950,
+        "ore": 500,
+        "coal": 490,
+        "parts": 3,
+        "oil": 18
+      },
+      "supply": {
+        "grain": 21,
+        "ore": 12,
+        "coal": 11,
+        "parts": 0.17,
+        "oil": 0.22
+      },
+      "target": {
+        "goods": 40
+      },
+      "demand": {
+        "goods": 3
+      },
+      "handling": 350,
+      "recipes": []
+    },
+    {
+      "id": "che",
+      "name": "Чебоксары",
+      "xy": [
+        47.25,
+        56.14
+      ],
+      "stock": {
+        "grain": 40,
+        "coal": 27,
+        "oil": 6
+      },
+      "supply": {
+        "oil": 0.044
+      },
+      "target": {
+        "grain": 130,
+        "coal": 90
+      },
+      "demand": {
+        "grain": 1.6
+      },
+      "handling": 60,
+      "recipes": []
+    },
+    {
+      "id": "east",
+      "name": "Восточная станция",
+      "xy": [
+        46.08,
+        55.38
+      ],
+      "stock": {
+        "grain": 75,
+        "coal": 65,
+        "ore": 40,
+        "parts": 0.45,
+        "fodder": 7
+      },
+      "supply": {
+        "fodder": 0.16
+      },
+      "target": {
+        "grain": 120,
+        "coal": 70,
+        "ore": 65,
+        "parts": 1,
+        "goods": 33
+      },
+      "demand": {},
+      "handling": 120,
+      "recipes": []
+    },
+    {
+      "id": "west",
+      "name": "Западная станция",
+      "xy": [
+        45.35,
+        55.46
+      ],
+      "stock": {
+        "grain": 44,
+        "coal": 35,
+        "ore": 24,
+        "parts": 0.3,
+        "fodder": 5
+      },
+      "supply": {
+        "fodder": 0.05
+      },
+      "target": {
+        "grain": 98,
+        "coal": 75,
+        "ore": 57,
+        "parts": 1,
+        "goods": 32
+      },
+      "demand": {},
+      "handling": 96,
+      "recipes": []
+    },
+    {
+      "id": "nng",
+      "name": "Нижний Новгород",
+      "xy": [
+        44.04696,
+        56.33692
+      ],
+      "stock": {
+        "grain": 550,
+        "coal": 260,
+        "ore": 250,
+        "parts": 2,
+        "goods": 5
+      },
+      "supply": {},
+      "target": {
+        "grain": 920,
+        "coal": 440,
+        "ore": 440,
+        "parts": 1.5
+      },
+      "demand": {
+        "grain": 17,
+        "coal": 3.5
+      },
+      "handling": 260,
+      "recipes": [
+        {
+          "id": "works",
+          "rate": 5,
+          "inputs": {
+            "ore": 1.45,
+            "coal": 0.56,
+            "parts": 0.024
+          },
+          "outputs": {
+            "goods": 1
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "volga",
+      "name": "Волга · караван",
+      "mode": "river",
+      "start": "kzn",
+      "end": "nng",
+      "via": [
+        [
+          48.80904,
+          55.78383
+        ],
+        [
+          48.45971,
+          55.82527
+        ],
+        [
+          48.21233,
+          55.87246
+        ],
+        [
+          48.06692,
+          55.92532
+        ],
+        [
+          47.97194,
+          55.99227
+        ],
+        [
+          47.8861,
+          56.12177
+        ],
+        [
+          47.82895,
+          56.14541
+        ],
+        [
+          47.16594,
+          56.15078
+        ],
+        [
+          46.85655,
+          56.20468
+        ],
+        [
+          46.67971,
+          56.30891
+        ],
+        [
+          46.49218,
+          56.33628
+        ],
+        [
+          46.1383,
+          56.23192
+        ],
+        [
+          46.02503,
+          56.17156
+        ],
+        [
+          45.93635,
+          56.1605
+        ],
+        [
+          45.87227,
+          56.19884
+        ],
+        [
+          45.80571,
+          56.20083
+        ],
+        [
+          45.73677,
+          56.16649
+        ],
+        [
+          45.65492,
+          56.15275
+        ],
+        [
+          45.56014,
+          56.15957
+        ],
+        [
+          45.48945,
+          56.14329
+        ],
+        [
+          45.44284,
+          56.10391
+        ],
+        [
+          45.37328,
+          56.10185
+        ],
+        [
+          45.28089,
+          56.13704
+        ],
+        [
+          45.08183,
+          56.13061
+        ],
+        [
+          44.77611,
+          56.08247
+        ],
+        [
+          44.56579,
+          56.08575
+        ],
+        [
+          44.45086,
+          56.14037
+        ],
+        [
+          44.34833,
+          56.17166
+        ],
+        [
+          44.25811,
+          56.17967
+        ],
+        [
+          44.1978,
+          56.21362
+        ],
+        [
+          44.16731,
+          56.27362
+        ]
+      ],
+      "goods": [
+        "coal",
+        "grain",
+        "ore"
+      ],
+      "vehicles": 4,
+      "payload": 125,
+      "kmDay": 94,
+      "fuel": "coal",
+      "emptyKgKm": 1.8,
+      "loadKgTkm": 0.013,
+      "tariff": 0.012,
+      "terminalDays": 1,
+      "operator": "Союз пристаней"
+    },
+    {
+      "id": "pier",
+      "name": "Пристань · местная линия",
+      "mode": "river",
+      "start": "kzn",
+      "end": "che",
+      "via": [
+        [
+          48.80904,
+          55.78383
+        ],
+        [
+          48.45971,
+          55.82527
+        ],
+        [
+          48.21233,
+          55.87246
+        ],
+        [
+          48.06692,
+          55.92532
+        ],
+        [
+          47.97194,
+          55.99227
+        ],
+        [
+          47.8861,
+          56.12177
+        ],
+        [
+          47.82895,
+          56.14541
+        ]
+      ],
+      "goods": [
+        "grain",
+        "coal"
+      ],
+      "vehicles": 1,
+      "payload": 34,
+      "kmDay": 72,
+      "fuel": "coal",
+      "emptyKgKm": 0.64,
+      "loadKgTkm": 0.018,
+      "tariff": 0.02,
+      "terminalDays": 1,
+      "operator": "Союз пристаней"
+    },
+    {
+      "id": "road",
+      "name": "Казанский тракт",
+      "mode": "road",
+      "start": "kzn",
+      "end": "che",
+      "via": [
+        [
+          48.61,
+          55.96
+        ],
+        [
+          47.93,
+          56.23
+        ]
+      ],
+      "goods": [
+        "grain",
+        "coal"
+      ],
+      "vehicles": 8,
+      "payload": 1.8,
+      "kmDay": 100,
+      "fuel": "oil",
+      "emptyKgKm": 0.083,
+      "loadKgTkm": 0.022,
+      "tariff": 0.13,
+      "terminalDays": 1,
+      "operator": "Трактовое общество"
+    },
+    {
+      "id": "aux",
+      "name": "Запасной тракт",
+      "mode": "road",
+      "start": "che",
+      "end": "nng",
+      "via": [
+        [
+          46.87,
+          55.95
+        ],
+        [
+          46.37,
+          55.97
+        ],
+        [
+          45.89,
+          55.82
+        ],
+        [
+          45.14,
+          55.77
+        ],
+        [
+          44.58,
+          55.91
+        ]
+      ],
+      "goods": [
+        "grain",
+        "coal"
+      ],
+      "vehicles": 13,
+      "payload": 2.2,
+      "kmDay": 98,
+      "fuel": "oil",
+      "emptyKgKm": 0.105,
+      "loadKgTkm": 0.023,
+      "tariff": 0.14,
+      "terminalDays": 1,
+      "operator": "Трактовое общество"
+    },
+    {
+      "id": "railE",
+      "name": "Казань · восточный тупик",
+      "mode": "rail",
+      "start": "kzn",
+      "end": "east",
+      "via": [
+        [
+          48.73,
+          55.57
+        ],
+        [
+          47.47,
+          55.49
+        ],
+        [
+          46.84,
+          55.26
+        ]
+      ],
+      "goods": [
+        "coal",
+        "grain",
+        "ore",
+        "parts"
+      ],
+      "vehicles": 3,
+      "payload": 44,
+      "kmDay": 150,
+      "fuel": "coal",
+      "emptyKgKm": 1.65,
+      "loadKgTkm": 0.022,
+      "tariff": 0.029,
+      "terminalDays": 1,
+      "operator": "Восточная дорога"
+    },
+    {
+      "id": "horse",
+      "name": "Станции · гужевой перегон",
+      "mode": "horse",
+      "start": "east",
+      "end": "west",
+      "via": [
+        [
+          45.73,
+          55.31
+        ]
+      ],
+      "goods": [
+        "coal",
+        "grain",
+        "ore",
+        "parts"
+      ],
+      "vehicles": 95,
+      "payload": 1.1,
+      "kmDay": 41,
+      "fuel": "fodder",
+      "emptyKgKm": 0.081,
+      "loadKgTkm": 0.032,
+      "tariff": 0.16,
+      "terminalDays": 1,
+      "operator": "Артель извозчиков"
+    },
+    {
+      "id": "railW",
+      "name": "Западная линия",
+      "mode": "rail",
+      "start": "west",
+      "end": "nng",
+      "via": [
+        [
+          44.83,
+          55.4
+        ],
+        [
+          44.24,
+          55.54
+        ],
+        [
+          43.99,
+          55.91
+        ]
+      ],
+      "goods": [
+        "coal",
+        "grain",
+        "ore",
+        "parts"
+      ],
+      "vehicles": 2,
+      "payload": 43,
+      "kmDay": 145,
+      "fuel": "coal",
+      "emptyKgKm": 1.7,
+      "loadKgTkm": 0.018,
+      "tariff": 0.032,
+      "terminalDays": 1,
+      "operator": "Западная дорога"
+    },
+    {
+      "id": "air",
+      "name": "Казённый рейс",
+      "mode": "air",
+      "start": "kzn",
+      "end": "nng",
+      "via": [
+        [
+          48.67,
+          56.34
+        ],
+        [
+          47.61,
+          56.65
+        ],
+        [
+          46.16,
+          56.77
+        ],
+        [
+          45,
+          56.68
+        ]
+      ],
+      "goods": [
+        "parts"
+      ],
+      "vehicles": 1,
+      "payload": 0.52,
+      "kmDay": 515,
+      "fuel": "oil",
+      "emptyKgKm": 0.125,
+      "loadKgTkm": 0.045,
+      "tariff": 1.5,
+      "terminalDays": 1,
+      "operator": "Воздушная служба"
+    },
+    {
+      "id": "return",
+      "name": "Обратный сбыт",
+      "mode": "rail",
+      "start": "nng",
+      "end": "west",
+      "via": [
+        [
+          43.78,
+          55.84
+        ],
+        [
+          44.06,
+          55.45
+        ],
+        [
+          44.79,
+          55.31
+        ]
+      ],
+      "goods": [
+        "goods"
+      ],
+      "vehicles": 1,
+      "payload": 22,
+      "kmDay": 146,
+      "fuel": "coal",
+      "emptyKgKm": 0.82,
+      "loadKgTkm": 0.017,
+      "tariff": 0.05,
+      "terminalDays": 1,
+      "operator": "Западная дорога"
+    },
+    {
+      "id": "return2",
+      "name": "Обратная перевалка",
+      "mode": "horse",
+      "start": "west",
+      "end": "east",
+      "via": [
+        [
+          45.64,
+          55.52
+        ]
+      ],
+      "goods": [
+        "goods"
+      ],
+      "vehicles": 27,
+      "payload": 1.1,
+      "kmDay": 41,
+      "fuel": "fodder",
+      "emptyKgKm": 0.081,
+      "loadKgTkm": 0.032,
+      "tariff": 0.16,
+      "terminalDays": 1,
+      "operator": "Артель извозчиков"
+    },
+    {
+      "id": "return3",
+      "name": "Товарный поезд",
+      "mode": "rail",
+      "start": "east",
+      "end": "kzn",
+      "via": [
+        [
+          46.78,
+          55.19
+        ],
+        [
+          47.51,
+          55.4
+        ],
+        [
+          48.71,
+          55.5
+        ]
+      ],
+      "goods": [
+        "goods"
+      ],
+      "vehicles": 1,
+      "payload": 28,
+      "kmDay": 150,
+      "fuel": "coal",
+      "emptyKgKm": 1.1,
+      "loadKgTkm": 0.02,
+      "tariff": 0.034,
+      "terminalDays": 1,
+      "operator": "Восточная дорога"
+    }
+  ],
+  "calendar": [
+    {
+      "mode": "river",
+      "start": "11-15",
+      "end": "04-16",
+      "factor": 0,
+      "name": "Ледостав"
+    },
+    {
+      "mode": "river",
+      "start": "07-18",
+      "end": "08-25",
+      "factor": 0.62,
+      "name": "Межень"
+    },
+    {
+      "mode": "road",
+      "start": "03-20",
+      "end": "05-06",
+      "factor": 0.29,
+      "name": "Распутица"
+    },
+    {
+      "mode": "road",
+      "start": "10-01",
+      "end": "11-12",
+      "factor": 0.42,
+      "name": "Распутица"
+    },
+    {
+      "mode": "horse",
+      "start": "03-20",
+      "end": "05-06",
+      "factor": 0.46,
+      "name": "Распутица"
+    },
+    {
+      "mode": "horse",
+      "start": "10-01",
+      "end": "11-12",
+      "factor": 0.55,
+      "name": "Распутица"
+    },
+    {
+      "mode": "rail",
+      "start": "01-03",
+      "end": "01-18",
+      "factor": 0.68,
+      "name": "Снегопад"
+    },
+    {
+      "mode": "air",
+      "start": "02-05",
+      "end": "02-12",
+      "factor": 0,
+      "name": "Ветер"
+    },
+    {
+      "mode": "air",
+      "start": "11-08",
+      "end": "11-15",
+      "factor": 0,
+      "name": "Ветер"
+    }
+  ],
+  "events": []
+}

@@ -25,7 +25,9 @@ This is a working implementation area, not an approved engine or technology choi
 
 [drafts](../README.md) · [canon](../../canon/README.md) · [archive](../../archive/README.md)
 
-Пока здесь только инструкция. / This folder currently contains instructions only.
+### Подразделы / Subfolders
+
+- [Калькулятор снабжения / Supply calculator](logistics/README.md) — `logistics/`.
 
 ### Подходящие формы / Relevant forms
 

@@ -1,0 +1,48 @@
+name: Logistics calculator
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main, 'work/sasha/map-studio']
+    paths:
+      - 'products/video-game/drafts/prototypes/logistics/**'
+      - 'tools/maps/**'
+      - 'art/maps/drafts/atlas/**'
+      - '.github/workflows/logistics.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'products/video-game/drafts/prototypes/logistics/**'
+      - 'tools/maps/**'
+      - 'art/maps/drafts/atlas/**'
+      - '.github/workflows/logistics.yml'
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check stock, dispatch, seasonal windows and inverse calculations
+        run: |
+          node --test products/video-game/drafts/prototypes/logistics/test.js
+          python3 -m tools.maps logistics --snapshot 1941-06-09
+          cd build/maps/logistics/1941-06-09
+          python3 - <<'PY'
+          import json, pathlib
+          report = json.loads(pathlib.Path("report.json").read_text())
+          assert len(report["daily"]) == 365 and report["summary"]["residual"] < 1e-6
+          for name, count in (("places", 5), ("transport", 11)):
+              data = json.loads(pathlib.Path(name+".geojson").read_text())
+              assert data["fixture"] and data["date"] == "1941-06-09" and len(data["features"]) == count
+          html = pathlib.Path("calculator.html").read_text()
+          assert all(marker not in html for marker in ("__DATA__", "/*ENGINE*/", "/*APP*/"))
+          PY
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: logistics-volga-demo
+          if-no-files-found: error
+          retention-days: 14
+          path: build/maps/logistics/1941-06-09/

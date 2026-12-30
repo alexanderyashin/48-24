@@ -1,5 +1,7 @@
 # Инструменты карт / Map tools
 
+[Калькулятор снабжения / Supply calculator](../../products/video-game/drafts/prototypes/logistics/README.md) · `python -m tools.maps logistics`
+
 [Данные и просмотр / Data and preview](../../art/maps/drafts/atlas/README.md) · [Каталог / Catalogue](../../art/maps/drafts/atlas/catalog.json) · [Печать / Print](../publications.md) · [CI](../../.github/workflows/atlas.yml)
 
 ## Быстрый старт / Quick start
@@ -135,6 +137,7 @@ OpenAI Codex · 2026-12-30 · ART-MAP-WORLD-1911 · Ответственный �
 - [environment.yml](environment.yml) — `environment.yml`.
 - [export.py](export.py) — `export.py`.
 - [ingest.py](ingest.py) — `ingest.py`.
+- [logistics.py](logistics.py) — `logistics.py`.
 - [qgis_project.py](qgis_project.py) — `qgis_project.py`.
 - [reconstruct.py](reconstruct.py) — `reconstruct.py`.
 - [requirements.txt](requirements.txt) — `requirements.txt`.
