@@ -1,12 +1,12 @@
 /* Author experiment. No player, messages or map access here. */
 "use strict";
-const MaterialVoyage = ((flow, accounts, voyage, registry) => {
+const MaterialVoyage = ((flow, accounts, voyage, registry, reports) => {
   function check(ok, message) {
     if (!ok) throw new Error(message);
   }
 
   // Independent exposure per passage. Geometric gaps skip whole runs of
-  // survivors. Only losses need names for the register. Stable fleet order,
+  // survivors. Only casualties need physical identities. Stable fleet order,
   // unaffected by which hold happens to be open. Synthetic PRNG for replay.
   function casualties(n, probability, seed, district, date) {
     check(Number.isSafeInteger(n) && n > 0 && Number.isFinite(probability) &&
@@ -29,19 +29,18 @@ const MaterialVoyage = ((flow, accounts, voyage, registry) => {
   }
 
   function run(s, { mode = "healthy", probability = 0, seed = 1911, seal = false,
-                    resolution = "adaptive", changes = [], insured = true } = {}) {
+                    resolution = "adaptive", changes = [], insured = true,
+                    carrier = "none", mail = true } = {}) {
     const route = "kzn-nng", date = "1911-05-01", item = s.goods.indexOf("Зерно");
     const day = (Date.parse(date) - Date.parse(s.start)) / 86400000;
     const model = flow.compile(s);
     check(["healthy", "loss", "other", "risk"].includes(mode) &&
       ["macro", "micro", "adaptive"].includes(resolution) &&
+      ["none", "road", "forest"].includes(carrier) && typeof mail === "boolean" &&
       typeof seal === "boolean" && typeof insured === "boolean", "Invalid experiment");
-    const book = registry.create(), claims = [];
-    let seq = 0, receipt, witness = null, split, folded;
-    function record(id, t, action) {
-      book.record({ seq: ++seq, id, action, date: flow.date(s.start, t),
-        ...(action === "remove" && { reason: "loss" }) });
-    }
+    const orderVia = mail && model.edges.has("nng-kzn") ? "nng-kzn" : undefined;
+    let receipt, sealTrace = null, split, folded, order = null;
+    const hulls = ["V1", "V2"], wrecks = new Set();
 
     function open(contract) {
       const { from, to, due, tonnes, fuelKg } = contract;
@@ -50,13 +49,11 @@ const MaterialVoyage = ((flow, accounts, voyage, registry) => {
       // This fixture has two equal loads and a 1 t indivisible inspection unit.
       const load = tonnes / 2;
       check(Number.isSafeInteger(load) && load >= (seal ? 13 : 1), "Incompatible cargo");
-      record("V1", day, "admit");
-      record("V2", day, "admit");
       let v = resolution === "macro" && !seal ? null : voyage.freight(contract, load);
       let lost = 0;
       return function step(t) {
         const elapsed = t - day;
-        if (v && book.status("V1") === "active") {
+        if (v && !wrecks.has("V1")) {
           v.advanceTo(elapsed * 1440);
           v.demand("study", resolution === "micro" ? t < due :
             resolution === "adaptive" && elapsed === 0);
@@ -72,12 +69,11 @@ const MaterialVoyage = ((flow, accounts, voyage, registry) => {
           const losses = mode === "loss" ? ["V1"] : mode === "other" ? ["V2"] :
             mode === "risk" ? casualties(2, probability, seed, route, date) : [];
           for (const id of losses) {
-            record(id, t, "remove");
+            wrecks.add(id);
             lost += load;
-            if (insured) claims.push({ id, owner: "F1", tonnes: load, status: "open" });
           }
         }
-        const state = v?.read(), afloat = book.status("V1") === "active";
+        const state = v?.read(), afloat = !wrecks.has("V1");
         const separate = afloat && state ? state.separate : 0;
         if (state) {
           check(state.tonnes === load && state.meters === contract.km * 1000 * (elapsed / 4)
@@ -86,9 +82,9 @@ const MaterialVoyage = ((flow, accounts, voyage, registry) => {
         if (elapsed === 0) {
           split = { total: tonnes, fuelKg, shareKg: state?.fuelKg ?? 0 };
         }
-        if (seal && !witness && (!afloat || t === due)) {
+        if (seal && !sealTrace && (!afloat || t === due)) {
           check(state.marks["V1/13"] === "S7", "Missing seal");
-          witness = { unit: "V1/13", seal: "S7", outcome: afloat ? "delivered" : "lost" };
+          sealTrace = { unit: "V1/13", seal: "S7", outcome: afloat ? "delivered" : "lost" };
         }
         if (!afloat || t === due) v = null;
         return { separate, lost };
@@ -103,14 +99,24 @@ const MaterialVoyage = ((flow, accounts, voyage, registry) => {
       check(!receipt, "Duplicate receipt");
       receipt = { due, delivered, lost: split.total - delivered };
     }
-    const result = model.run(changes, true, [{ day, route, item, open, inspect, receive }]);
+    function onOrder(day, tonnes) {
+      order = { day, tonnes };
+    }
+    const result = model.run(changes, true, [{ day, route, item, open, inspect, receive,
+      orderVia, onOrder }]);
     // The test route can also carry other goods. Reconcile this dispatch
     // using the good-specific ledger rather than the sum over that route.
     const j = model.edges.get(route), x = j * model.G + item;
     check((result.cargoLoss?.[x] ?? 0) === receipt.lost, "Unreconciled loss");
     const balances = accounts.balances(s, model, result, model.ids.values());
-    const traces = { entries: book.current().entries, ...book.counts(), claims, witness };
-    return { result, balances, traces, receipt, split, folded };
+    const docked = hulls.filter(id => !wrecks.has(id));
+    check(docked.length * split.total / 2 === receipt.delivered, "Unreconciled quay");
+    const { timeline, traces } = reports.run({
+      registry, dateAt: t => flow.date(s.start, t), day, due: receipt.due, end: s.days - 1,
+      load: split.total / 2, carrier, insured, wrecks: [...wrecks], docked, order,
+      post: t => orderVia ? flow.mailArrival(s, changes, orderVia, t) : null,
+    });
+    return { result, balances, traces, timeline, sealTrace, receipt, split, folded };
   }
 
   function same(a, b) {
@@ -127,7 +133,8 @@ const MaterialVoyage = ((flow, accounts, voyage, registry) => {
     const matched = ["macro", "micro"].every(resolution => {
       const other = run(s, { ...options, resolution });
       return same(a.result, other.result) && same(a.traces, other.traces) &&
-        same(a.receipt, other.receipt);
+        same(a.receipt, other.receipt) && same(a.timeline, other.timeline) &&
+        same(a.sealTrace, other.sealTrace);
     });
     const { due, lost, delivered } = a.receipt;
     const grain = s.goods.indexOf("Зерно");
@@ -135,18 +142,18 @@ const MaterialVoyage = ((flow, accounts, voyage, registry) => {
     const src = model.ids.get("kzn") * model.G + grain;
     const index = due * model.K + dest;
     const later = index + 2 * model.K;
-    return { ...a.split, folded: a.folded, ...a.traces,
+    return { ...a.split, folded: a.folded, timeline: a.timeline,
       received: delivered, lost, stock: a.result.daily.stock[index],
       laterStock: a.result.daily.stock[later], laterBase: base.daily.stock[later],
       originDelta: a.result.stats.stock[src] - base.stats.stock[src],
       unmetDelta: a.result.stats.lost[dest] - base.stats.lost[dest],
-      baseStock: base.daily.stock[index], mark: a.traces.witness?.outcome ?? "none",
+      baseStock: base.daily.stock[index], mark: a.sealTrace?.outcome ?? "none",
       same: matched && (lost > 0 || same(base, a.result)) };
   }
   return Object.freeze({ run, trial, casualties });
 })(...(typeof module !== "undefined" && module.exports ? [
   require("../../../../../tools/maps/world/flow"),
   require("../../../../../tools/maps/world/accounts"),
-  require("./engine"), require("./registry")
-] : [Flow, Accounts, Voyage, VesselRegistry]));
+  require("./engine"), require("./registry"), require("./signals")
+] : [Flow, Accounts, Voyage, VesselRegistry, PassageReports]));
 if (typeof module !== "undefined" && module.exports) module.exports = MaterialVoyage;

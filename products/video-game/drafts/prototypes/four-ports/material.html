@@ -17,7 +17,7 @@
       font-variant-numeric: tabular-nums;
     }
     * { box-sizing: border-box }
-    body, h1, h2, p, fieldset, ol { margin: 0 }
+    body, h1, h2, p, fieldset, ol, dl, dd { margin: 0 }
     main { max-width: 720px; margin: auto; padding: 14px clamp(10px, 3vw, 24px) 28px }
     header, .mast { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap }
     header { margin-bottom: 12px }
@@ -40,7 +40,9 @@
     .modes label { justify-content: center; font-weight: 600 }
     .modes label:has(:checked) { border-color: #f2e3bf; color: var(--ink); background: #f2e3bf }
     input { accent-color: var(--red); margin: 0; flex: none; width: 18px; height: 18px }
-    #risk { margin-top: 12px; font-size: 14px }
+    #risk, #witness { margin-top: 12px; font-size: 14px }
+    #witness .modes { grid-template-columns: 1fr 1fr 1.4fr; text-align: center; margin-bottom: 6px }
+    #mail-note { font-size: 14px; color: #e6dcbf; margin-bottom: 6px }
     .fields { grid-template-columns: 1fr 1fr; align-items: end }
     input[type=number] { display: block; width: 100%; color: var(--ink); font: inherit; font-size: 16px; margin: 4px 0 }
     #risk p { color: #e6dcbf }
@@ -52,6 +54,21 @@
     h2 { font: 400 clamp(18px, 5.3vw, 32px)/1.25 Georgia, serif; text-align: center; margin: 14px 0 4px }
     .note, #detail { color: var(--muted); font-size: 14px }
     .note { margin-top: 10px }
+    .calendar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin: 12px 0 6px }
+    .calendar button { font-size: 22px; background: transparent }
+    .calendar button:disabled { opacity: .35; cursor: default; text-decoration: none }
+    .calendar time { text-align: center; font: bold 20px/1.3 Georgia, serif }
+    .scale { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600 }
+    #day { width: 100%; min-width: 0; height: 36px; flex: 1; cursor: pointer }
+    .physical { background: #f5ead2; padding: 10px 12px; border-left: 3px solid var(--red); margin: 6px 0 18px }
+    h3 { margin: 0 0 6px }
+    .physical h3 { color: var(--red) }
+    dl { display: grid; grid-template-columns: 30% 1fr; font-size: 15px }
+    dt, dd { padding: 8px 0; border-top: 1px solid #d5cebb }
+    dt { font-weight: 600; padding-right: 8px }
+    dd { overflow-wrap: anywhere }
+    #claims { margin-top: 4px; font-size: 14px; color: var(--muted) }
+    details { border-top: 1px solid #d5cebb }
     #status { font-weight: 650; margin: 12px 0 2px }
     .outcome { text-align: center; font: 18px/1.4 Georgia, serif }
     table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 15px }
@@ -68,6 +85,9 @@
       form { padding: 10px }
       .modes { gap: 4px }
       table { font-size: 14px }
+      dl { grid-template-columns: 1fr }
+      dt { padding-bottom: 0 }
+      dd { padding-top: 2px; border-top: 0 }
     }
   </style>
 </head>
@@ -94,15 +114,56 @@
         </div>
         <p>Риск условный, без исторической калибровки. Для повтора задайте тот же процент и то же целое число от 0 до 1 000 000.</p>
       </fieldset>
+      <fieldset id="witness">
+        <legend class="small">Свидетель при аварии</legend>
+        <div class="modes">
+          <label><input type="radio" name="carrier" value="none" checked>Свидетелей нет</label>
+          <label><input type="radio" name="carrier" value="road">Дошёл до людей</label>
+          <label><input type="radio" name="carrier" value="forest">Погиб на 200-м км</label>
+        </div>
+      </fieldset>
+      <label class="seal"><input type="checkbox" name="mail" checked aria-describedby="mail-note">Обратная почта из Нижнего в Казань</label>
+      <p id="mail-note">Без почты в Казань не дойдут ни заявка о недостаче, ни показания свидетеля.</p>
       <label class="seal"><input type="checkbox" name="seal">Опечатать 13-ю тонну на V1</label>
       <button type="submit">Рассчитать рейс</button>
     </form>
     <article>
-      <div class="mast small"><span>1–5 мая 1911</span><span>4 суток · 2 баржи</span></div>
+      <div class="mast small"><span>Известия · 1–14 мая 1911</span><span>Рейс · 4 суток · 2 баржи</span></div>
       <h2>Казань — Нижний Новгород</h2>
-      <p class="outcome" id="outcome"></p>
       <p role="status" id="status"></p>
-      <section id="report" hidden>
+      <section id="timeline" hidden>
+        <div class="calendar">
+          <button type="button" id="prev" aria-label="Предыдущий день">−</button>
+          <time id="date" aria-live="polite"></time>
+          <button type="button" id="next" aria-label="Следующий день">+</button>
+        </div>
+        <div class="scale">
+          <span>1 мая</span>
+          <input id="day" type="range" min="1" max="14" value="5" aria-label="День наблюдения">
+          <span>14 мая</span>
+        </div>
+        <div class="physical">
+          <h3 class="small">Что произошло · видно автору</h3>
+          <p id="truth"></p>
+        </div>
+        <h3 class="small">Кто что знает</h3>
+        <dl>
+          <dt>Порт Казани</dt><dd id="origin"></dd>
+          <dt>Порт Нижнего Новгорода</dt><dd id="destination"></dd>
+          <dt>Судовладелец</dt><dd id="owner"></dd>
+          <dt>Страховщик</dt><dd><p id="insurer"></p><p id="claims"></p></dd>
+        </dl>
+        <details>
+          <summary>Реестр судов · на балансе <span id="active"></span> · снято <span id="removed"></span></summary>
+          <ol id="entries"></ol>
+          <p class="note">Здесь только изменения баланса флота. Связи с судовым журналом нет.</p>
+        </details>
+      </section>
+    </article>
+    <article id="report" hidden>
+      <div class="mast small"><span>Итоги расчёта · только автору</span><span>Весь 1911 год</span></div>
+      <p class="outcome" id="outcome"></p>
+      <section>
         <p id="detail"></p>
         <table aria-label="Ведомость рейса">
           <tbody>
@@ -130,12 +191,6 @@
             <tr><th scope="row">31 декабря · изменение запаса зерна в Казани</th><td id="originDelta"></td></tr>
           </tbody>
         </table>
-        <p id="claims"></p>
-        <details>
-          <summary>Реестр судов · в строю <span id="active"></span> · снято <span id="removed"></span></summary>
-          <ol id="entries"></ol>
-          <p class="note">Реестр хранит изменения баланса флота. Связи с судовым журналом нет.</p>
-        </details>
       </section>
     </article>
     <p class="note">Данные условные. На следующих рейсах есть резервные суда. Изменения запасов и спроса даны относительно года без аварии. Бумажная карта игрока не обновляется.</p>
@@ -148,6 +203,8 @@
       const form = byId("trial");
       const fields = form.elements;
       const status = byId("status");
+      const day = byId("day");
+      let timeline = [];
       const number = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 6 });
       const tonnes = value => number.format(value) + " т";
       const marks = {
@@ -157,35 +214,53 @@
       };
 
       function clear(message, error = false) {
+        timeline = [];
+        byId("timeline").hidden = true;
         byId("report").hidden = true;
         byId("outcome").textContent = "";
         status.classList.toggle("error", error);
         status.textContent = message;
       }
 
+      function showDay() {
+        const index = day.valueAsNumber - 1;
+        const row = timeline[index];
+        const date = byId("date");
+        date.dateTime = row.date;
+        date.textContent = Number(row.date.slice(8)) + " мая 1911";
+        day.setAttribute("aria-valuetext", date.textContent);
+        byId("prev").disabled = index === 0;
+        byId("next").disabled = index === timeline.length - 1;
+        for (const key of ["truth", "origin", "destination", "owner", "insurer", "active", "removed"]) {
+          byId(key).textContent = row[key];
+        }
+        byId("claims").textContent = row.claims.length
+          ? (row.claims.length === 1 ? "Получено требование по " : "Получены требования по ") +
+            row.claims.map(c => c.id).join(", ") + ". Выплаты не рассчитаны."
+          : "Страховые требования не поступали.";
+        byId("entries").replaceChildren(...row.entries.map(entry => {
+          const item = document.createElement("li");
+          const action = entry.action === "admit" ? "приняли на баланс" : "сняли с баланса";
+          item.textContent = `${entry.date.split("-").reverse().join(".")} · ${entry.id} · ${action}`;
+          return item;
+        }));
+      }
+
       function show(result) {
+        timeline = result.timeline;
+        showDay();
+        byId("timeline").hidden = false;
         byId("outcome").textContent = `5 мая принято ${tonnes(result.received)} · утрачено ${tonnes(result.lost)}`;
         status.classList.toggle("error", !result.same);
         status.textContent = result.same
           ? "При тех же условиях итог совпал на всех уровнях детализации."
           : "Проверка выявила расхождение между уровнями детализации.";
         byId("detail").textContent = "Груз V1 выделили из потока, затем вернули в общий учёт до возможной аварии. В контрольном расчёте обе баржи считали вместе." + marks[result.mark];
-        byId("claims").textContent = result.claims.length
-          ? "Открыты страховые требования по судам " + result.claims.map(c => c.id).join(", ") +
-            ". Выплаты не рассчитаны."
-          : "Страховых требований нет.";
         for (const key of ["total", "vessel", "rest", "folded", "stock", "baseStock",
                            "laterBase", "laterStock", "originDelta", "unmetDelta"]) {
           byId(key).textContent = tonnes(result[key]);
         }
         for (const key of ["fuelKg", "shareKg"]) byId(key).textContent = number.format(result[key]) + " кг";
-        for (const key of ["active", "removed"]) byId(key).textContent = result[key];
-        byId("entries").replaceChildren(...result.entries.map(entry => {
-          const item = document.createElement("li");
-          const action = entry.action === "admit" ? "приняли на баланс" : "сняли с баланса";
-          item.textContent = `${entry.date.split("-").reverse().join(".")} · ${entry.id} · ${action}`;
-          return item;
-        }));
         byId("report").hidden = false;
       }
 
@@ -194,6 +269,8 @@
         try {
           show(window.runTrial({
             mode,
+            carrier: fields.carrier.value,
+            mail: fields.mail.checked,
             probability: mode === "risk" ? fields.percent.valueAsNumber / 100 : 0,
             seed: mode === "risk" ? fields.seed.valueAsNumber : 0,
             seal: fields.seal.checked
@@ -208,6 +285,9 @@
         byId("risk").hidden = byId("risk").disabled = fields.mode.value !== "risk";
         clear("Для выбранных условий нажмите «Рассчитать рейс».");
       }
+      day.addEventListener("input", showDay);
+      byId("prev").addEventListener("click", () => { day.stepDown(); showDay(); });
+      byId("next").addEventListener("click", () => { day.stepUp(); showDay(); });
       form.addEventListener("input", updateFields);
       form.addEventListener("submit", event => {
         event.preventDefault();

@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-004"
 title: "Единый симулятор 48/24 · Наблюдение и действие / Observation and action"
 status: "draft"
-version: "0.1.1"
+version: "0.1.2"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
+source: "SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, проба, проверки и перевод / architecture, experiment, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -103,11 +103,27 @@ $$
 | Кто задаёт вопрос | Погибла V1 | Погибла V2 |
 | --- | --- | --- |
 | Склад в Нижнем Новгороде, приёмка 5 мая | 19 т | 19 т |
-| Снабжение города, остаток 7 мая | 270 т | 270 т |
-| Реестр владельца и открытое требование к страховщику | V1 | V2 |
-| Получатель груза с пломбой S7 | Утрачен | Принят |
+| Снабжение города, остаток 7 мая | 251 т | 251 т |
+| Судовладелец без показаний | Обе на балансе | Обе на балансе |
+| Страховщик без заявления | Нет требования | Нет требования |
+| Владелец после доставки и принятия показаний | Снял V1 | Снял V2 |
+| Физическая судьба единицы S7 в расчёте автора | Утрачена | Доставлена |
 
 **Взаимозаменяемость задаётся отдельно для каждого расчёта.** Склад ведёт одну величину. Для страховщика и получателя сохраняем адресуемое исключение. Если погибло последнее доступное судно, груз уникален, задет свидетель, возникло препятствие в фарватере или запас упал ниже порога остановки завода, пересчитываем зависимые процессы. Расстояние до игрока само по себе не даёт разрешения погасить последствия.
+
+### Кто может знать о событии
+
+**Правило действует для всех участников мира.** Только движку доступно полное физическое состояние. Порт, министерство, страховая компания, редакция, NPC и герой действуют на основании своих наблюдений и полученных сообщений. Даже внутри одного учреждения у каждого служащего должен быть доступ к нужному документу. В первом опыте каждый адресат представлен одной канцелярией.
+
+19 января в порту X записали выход судна. На середине пути оно затонуло. На складе Y может быть заранее согласованный срок поставки. К этому сроку кладовщик видит пустой причал и вправе заказать недостающее. Причину отсутствия судна он установить по пустому причалу не может. Если графика у него нет, даже просрочка требует другого основания. В X остаётся строка об отправлении.
+
+Устное свидетельство движется вместе с человеком. Пока тот идёт через зимний лес, предел его пути, запас сил и возможность встречи существенны для расчёта даже в тысячах километров от игрока. Если он погиб на двухсотом километре до первого контакта и ничего не оставил, его сведения исчезли. Если раньше он успел рассказать о крушении или оставить записку, у сведений появился новый носитель. Находка обломков позднее стала бы новым наблюдением со своей датой и пределами достоверности.
+
+Разделяем четыре момента. Событие меняет физику. Наблюдение создаёт свидетельство у конкретного носителя. Доставка создаёт доступ к свидетельству у адресата. Решение адресата меняет документ, обязательство или действие. Каждый переход может не состояться. Судно физически непригодно к следующему рейсу с момента гибели. Владелец по-прежнему может отдать ему неисполнимый приказ. Мгновенный отказ интерфейса со ссылкой на крушение выдал бы скрытый факт.
+
+**Критерий для OC.** Сравниваем два прогона для конкретного адресата до первого различающего местного наблюдения или сообщения. При одинаковых исходных сведениях, правилах, локальной случайности и входящих сигналах его записи и решения должны совпадать, даже когда физические исходы уже различны. Проверяем также косвенные каналы. Скрытая потеря не может заранее освободить бронь причала, изменить заказ поставщику, подсветить карту или открыть страховое дело. Реальное отсутствие груза меняет местный запас при приёмке, даже если причина так и осталась неизвестной.
+
+[Опыт с носителями](../prototypes/four-ports/README.md#signals) проверяет этот критерий для двух портов, владельца и страховщика. Сроки и принятие показаний служат параметрами пробы. Для общего случая остаются встречные показания, проверка надёжности, поиск пропавших и административное списание по сроку. Последнее создало бы запись о решении учреждения с собственной датой и основанием.
 
 ### Когда хватает статистики
 
@@ -217,11 +233,27 @@ In two branches either V1 or V2 sinks on 3 May. The vessels share an owner, dead
 | Recipient | V1 lost | V2 lost |
 | --- | --- | --- |
 | Nizhny Novgorod warehouse, 5 May delivery | 19 t | 19 t |
-| City supply, 7 May closing stock | 270 t | 270 t |
-| Owner's register and pending insurance claim | V1 | V2 |
-| Recipient of the unit bearing seal S7 | Lost | Received |
+| City supply, 7 May closing stock | 251 t | 251 t |
+| Owner without testimony | Both on the books | Both on the books |
+| Insurer without a filing | No claim | No claim |
+| Owner after delivery and acceptance of testimony | V1 removed | V2 removed |
+| Physical outcome for unit S7 in the author report | Lost | Delivered |
 
 **Interchangeability depends on the calculation.** The warehouse needs one quantity. The insurer and consignee need an identifiable exception. Recompute dependencies if the last available hull is lost, the cargo is unique, a witness is affected, the wreck blocks navigation or stocks fall below a plant shutdown threshold. Distance from the player alone cannot suppress consequences.
+
+### Who can know an event occurred
+
+**This rule applies to everyone in the world.** Only the engine has full physical state. A port, ministry, insurer, newsroom, NPC or player character acts on local observations and received messages. Even within an institution, a clerk needs access to the relevant document. The first experiment models each recipient as one office.
+
+On 19 January port X records departure. The vessel sinks halfway. Warehouse Y may have an agreed delivery date. At that deadline a clerk sees an empty berth and can order the shortfall. The empty berth cannot establish a cause. Without a timetable, even declaring a delay requires other grounds. The departure entry remains in X.
+
+Spoken testimony travels with its witness. While a survivor walks through a winter forest, range, endurance and possible encounters matter even thousands of kilometres from the player. If the person dies at kilometre 200 before any contact and leaves no evidence, the information dies too. An earlier conversation or written note would give it a new carrier. Finding wreckage later would be a new observation with its own date and evidential limits.
+
+Distinguish four moments. An event alters physical state. Observation creates evidence on a specific carrier. Delivery gives a recipient access. The recipient's decision changes a document, obligation or action. Any link can fail. The vessel is physically unavailable from the instant it sinks. An unaware owner can still issue an impossible order. An immediate interface rejection citing the wreck would leak a hidden fact.
+
+**OC criterion.** Compare two runs for a given recipient up to the first distinguishing local observation or delivered message. Given identical initial knowledge, rules, local random inputs and incoming signals, their records and decisions must match even when physical outcomes already differ. Test indirect channels too. A hidden loss cannot pre-emptively free a berth, change a supplier order, highlight a map or open an insurance case. Actual missing cargo affects local stock at receipt even if the cause never becomes known.
+
+The [carrier experiment](../prototypes/four-ports/README.md#signals) checks this criterion for two ports, the owner and the insurer. Timing and testimony acceptance are fixture assumptions. Conflicting testimony, verification, search and administrative write-off after a deadline remain open. Such a write-off would record an institutional decision with its own date and grounds.
 
 ### When statistics suffice
 

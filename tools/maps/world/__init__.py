@@ -34,7 +34,7 @@ def voyage_report(s, engine, accounts):
     source = ROOT / "products/video-game/drafts/prototypes/four-ports"
     template = (source / "material.html").read_text(encoding="utf-8")
     scripts = [engine, accounts]
-    for filename in ("engine.js", "registry.js", "material.js"):
+    for filename in ("engine.js", "registry.js", "signals.js", "material.js"):
         scripts.append((source / filename).read_text(encoding="utf-8"))
     scenario = json.dumps(s, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     scripts.append(f"window.runTrial = options => MaterialVoyage.trial({scenario}, options);")
