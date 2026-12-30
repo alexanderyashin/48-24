@@ -16,6 +16,14 @@ ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, �
 
 [Русский](#ru) · [English](#en) · [PR №14](https://github.com/alexanderyashin/48-24/pull/14) · [Рабочий / Worker](../../../../../world/society/drafts/daily-life/worker-household-1941.md#vasya) · [Власть / Power](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#centre) · [Медиа / Media](../../../../../world/society/drafts/media-and-public-opinion/news-and-private-film-1941.md) · [Герой / Protagonist](../../../../../narrative/premise/drafts/ordinary-life-and-the-hero.md)
 
+**Рабочая версия · 30.12.2026**
+
+Александр Яшин согласовал материалы [PR №14](https://github.com/alexanderyashin/48-24/pull/14) как основу для дальнейшего обсуждения. Гипотезы, альтернативы и открытые вопросы сохраняют свой статус. Канон утверждается отдельно.
+
+**Working version · 30 December 2026**
+
+Alexander Yashin approved the materials in [PR #14](https://github.com/alexanderyashin/48-24/pull/14) as a basis for further discussion. Hypotheses, alternatives and open questions retain their status. Canon requires a separate decision.
+
 <a id="ru"></a>
 
 ## Русский
