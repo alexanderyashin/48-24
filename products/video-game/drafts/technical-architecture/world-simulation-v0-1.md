@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-003"
 title: "Расчёт мира и макрорежим / World simulation and macro mode"
 status: "draft"
-version: "0.1.1"
+version: "0.1.2"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN029"]
 supersedes: []
-source: "SRC-AY-OBSERVER, SRC-AY-LIVING, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1, material-1911-v1 · world-demo-01"
+source: "SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-AY-LIVING, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1, material-1911-v1 · world-demo-01"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектурная гипотеза, численный пример и перевод / architecture proposal, numerical example and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -54,13 +54,13 @@ $$
 
 **Баланс открытой системы.** Для выбранной величины отдельно записываем внутреннее изменение и обмен с окружением. По одному конечному остатку причины не восстановить. Модели 48/24 должны задать единицы, законы, приоритеты, границы и данные. Ни одна из этих формальных проверок не предсказывает исторические цены или поведение людей без предметной модели.
 
-При контрпримере следует сохранить недостающее различие, продолжить подробный расчёт или явно объявить приближение с измеренной ошибкой и областью применения. Для уже заключённых договоров, отправленных писем и грузов нужна непрерывная история. Из общего тоннажа нельзя восстановить подлинную биографию отдельной баржи.
+При контрпримере следует сохранить недостающее различие, продолжить подробный расчёт или явно объявить приближение с измеренной ошибкой и областью применения. До исполнения договора, доставки письма или приёмки груза сохраняются их идентичность, состояние и существенные условия. Из общего тоннажа нельзя восстановить подлинную биографию отдельной баржи.
 
 ### Как связать разные скорости
 
 Предлагается единое время событий при разной частоте расчёта. Материальный баланс можно подводить за сутки, дальнему рейсу назначить следующую контрольную точку, физику контакта считать малыми шагами. Если в 14:32 перекрывается путь, пересматриваются зависимые события до следующего суточного итога. Для одновременных приказов задать воспроизводимый порядок и исключить двойной расход одного запаса. Медленный ход часов сам по себе не гарантирует производительности.
 
-Минимальная запись для сопоставления прогонов включает версию правил и данных, начальное состояние, внешние события, приказы, время и порядок исполнения, ID объектов, основания изменений, отправку и получение сообщений. Сопоставлять нужно также события, которые были отменены или не состоялись. Расчёт от карты мира до региона, города, района, улицы и контакта сохраняет адресуемыми отдельные объекты, от которых зависят действующие обязательства, даже за пределами кадра.
+Временная диагностика для сопоставления двух прогонов ограничена выбранным интервалом. В мире сохраняются [последствия и свидетельства](oc-simulator-v0-1.md#ru). Диагностика включает версию правил и данных, начальное состояние, внешние события, приказы, время и порядок исполнения, ID объектов, основания изменений, отправку и получение сообщений. Сопоставлять нужно также события, которые были отменены или не состоялись. Расчёт от карты мира до региона, города, района, улицы и контакта сохраняет адресуемыми отдельные объекты, от которых зависят действующие обязательства, даже за пределами кадра.
 
 ### Что ещё предстоит проверить
 
@@ -109,13 +109,13 @@ For a fixed step this condition is necessary and sufficient on the image of the 
 
 **Open-system balance.** Record internal change and exchanges with the environment separately for the quantity under study. A closing stock alone cannot identify its causes. The 48/24 models must supply units, laws, priorities, boundaries and data. Formal checks alone cannot predict historical prices or human behaviour.
 
-A counterexample calls for retaining a missing distinction, continuing detailed simulation or explicitly specifying an approximation with measured error and a domain of use. Existing contracts, dispatched letters and cargo need continuous histories. Aggregate tonnage cannot reconstruct the actual history of a particular barge.
+A counterexample calls for retaining a missing distinction, continuing detailed simulation or explicitly specifying an approximation with measured error and a domain of use. Keep the identities, states and relevant terms of contracts, dispatched letters and cargo until fulfilment or receipt. Aggregate tonnage cannot reconstruct the actual history of a particular barge.
 
 ### Coordinating different rates
 
 The proposed event clock supports several update rates. Material accounts may close daily, a distant voyage may have a next checkpoint and contact physics may use small steps. A route closure at 14:32 requires revisiting dependent events before the next daily close. Give simultaneous orders a reproducible order of execution and prevent double allocation. A slow clock alone offers no performance guarantee.
 
-To compare runs, record the rule and data versions, starting state, external events, orders, timing and execution order, object IDs, reasons for changes, dispatch and receipt of messages. Also compare cancelled and failed events. When moving from world to region, city, district, street and physical contact, keep individual objects identifiable wherever outstanding obligations depend on them, even off screen.
+Limit diagnostic traces to the comparison interval. The world retains [consequences and evidence](oc-simulator-v0-1.md#en). To compare runs, record the rule and data versions, starting state, external events, orders, timing and execution order, object IDs, reasons for changes, dispatch and receipt of messages. Also compare cancelled and failed events. When moving from world to region, city, district, street and physical contact, keep individual objects identifiable wherever outstanding obligations depend on them, even off screen.
 
 ### Further tests
 

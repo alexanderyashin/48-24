@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-004"
 title: "Единый симулятор 48/24 · Наблюдение и действие / Observation and action"
 status: "draft"
-version: "0.1.0"
+version: "0.1.2"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 and PRODUCT-VIDEO-GAME-003 v0.1.1"
+source: "SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, проба, проверки и перевод / architecture, experiment, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -40,7 +40,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 | Компонент | Состояние и ответственность |
 | --- | --- |
-| Сценарий и календарь | Версии правил и исходных данных, дата, ветвь, внешние воздействия, порядок одновременных событий. Один журнал состоявшихся изменений на ветвь |
+| Сценарий и календарь | Версии правил и исходных данных, дата, ветвь, внешние воздействия, порядок одновременных событий. В ветви один текущий мир. Прошлое доступно по сохранившимся следам |
 | Объекты и предметные модели | ID человека, судна, партии и документа, расположение и вложенность, права, запасы, процессы, очереди, договоры. Каждую величину изменяет один ответственный расчёт |
 | Планировщик | Ближайшая граница применимости текущего закона движения, следующая заявка или наблюдение. Новое воздействие прерывает расчёт соответствующего объекта |
 | Выбор детализации | Собирает требования активных наблюдателей, обязательств и возможных взаимодействий. Для каждой задачи выбирает достаточное представление, хранит различимые исключения |
@@ -94,7 +94,55 @@ $$
 
 ### Граница с общей экономикой
 
-Следующая проверка — выделить из [суточной модели](../../../../tools/maps/world/README.md) одну конкретную перевозку. В начале выделения снять её массу, топливо и бронь мощностей с агрегированного учёта и передать единственному исполнителю рейса. В суточном отчёте учитывать её как груз в пути, при приёмке вернуть на склад ровно один раз. Идентификатор события нужен для защиты от повторного зачисления. Общий склад из [опыта на Волге](world-simulation-v0-1.md#experiment) допустим лишь при доказанной для задачи взаимозаменяемости мест хранения.
+[Рейс 1–5 мая](../prototypes/four-ports/README.md#material) использует фактическую отгрузку из [условной сети](../../../../tools/maps/world/README.md) на уровне узлов. Казань отправляет 38 т зерна. За V1 закреплено 19 т, другие 19 т ведёт общий расчёт. При свёртке обе доли вновь занимают одну ячейку ожидаемой поставки. Срок, очередь, груз в пути и уже выданное топливо сохраняются. Открытие трюма ничего не добавляет на склад. Если укрупнение территории убрало путь между складами, выделить рейс из такого представления нельзя. Причина показана в [опыте на Волге](world-simulation-v0-1.md#experiment).
+
+### Для кого существенна разница
+
+Сравним две ветви. В одной 3 мая затонула V1, в другой V2. У судов один владелец, по 19 т одинакового зерна, одинаковый срок и условия страхования. На V1 опечатана тринадцатая тонна.
+
+| Кто задаёт вопрос | Погибла V1 | Погибла V2 |
+| --- | --- | --- |
+| Склад в Нижнем Новгороде, приёмка 5 мая | 19 т | 19 т |
+| Снабжение города, остаток 7 мая | 251 т | 251 т |
+| Судовладелец без показаний | Обе на балансе | Обе на балансе |
+| Страховщик без заявления | Нет требования | Нет требования |
+| Владелец после доставки и принятия показаний | Снял V1 | Снял V2 |
+| Физическая судьба единицы S7 в расчёте автора | Утрачена | Доставлена |
+
+**Взаимозаменяемость задаётся отдельно для каждого расчёта.** Склад ведёт одну величину. Для страховщика и получателя сохраняем адресуемое исключение. Если погибло последнее доступное судно, груз уникален, задет свидетель, возникло препятствие в фарватере или запас упал ниже порога остановки завода, пересчитываем зависимые процессы. Расстояние до игрока само по себе не даёт разрешения погасить последствия.
+
+### Кто может знать о событии
+
+**Правило действует для всех участников мира.** Только движку доступно полное физическое состояние. Порт, министерство, страховая компания, редакция, NPC и герой действуют на основании своих наблюдений и полученных сообщений. Даже внутри одного учреждения у каждого служащего должен быть доступ к нужному документу. В первом опыте каждый адресат представлен одной канцелярией.
+
+19 января в порту X записали выход судна. На середине пути оно затонуло. На складе Y может быть заранее согласованный срок поставки. К этому сроку кладовщик видит пустой причал и вправе заказать недостающее. Причину отсутствия судна он установить по пустому причалу не может. Если графика у него нет, даже просрочка требует другого основания. В X остаётся строка об отправлении.
+
+Устное свидетельство движется вместе с человеком. Пока тот идёт через зимний лес, предел его пути, запас сил и возможность встречи существенны для расчёта даже в тысячах километров от игрока. Если он погиб на двухсотом километре до первого контакта и ничего не оставил, его сведения исчезли. Если раньше он успел рассказать о крушении или оставить записку, у сведений появился новый носитель. Находка обломков позднее стала бы новым наблюдением со своей датой и пределами достоверности.
+
+Разделяем четыре момента. Событие меняет физику. Наблюдение создаёт свидетельство у конкретного носителя. Доставка создаёт доступ к свидетельству у адресата. Решение адресата меняет документ, обязательство или действие. Каждый переход может не состояться. Судно физически непригодно к следующему рейсу с момента гибели. Владелец по-прежнему может отдать ему неисполнимый приказ. Мгновенный отказ интерфейса со ссылкой на крушение выдал бы скрытый факт.
+
+**Критерий для OC.** Сравниваем два прогона для конкретного адресата до первого различающего местного наблюдения или сообщения. При одинаковых исходных сведениях, правилах, локальной случайности и входящих сигналах его записи и решения должны совпадать, даже когда физические исходы уже различны. Проверяем также косвенные каналы. Скрытая потеря не может заранее освободить бронь причала, изменить заказ поставщику, подсветить карту или открыть страховое дело. Реальное отсутствие груза меняет местный запас при приёмке, даже если причина так и осталась неизвестной.
+
+[Опыт с носителями](../prototypes/four-ports/README.md#signals) проверяет этот критерий для двух портов, владельца и страховщика. Сроки и принятие показаний служат параметрами пробы. Для общего случая остаются встречные показания, проверка надёжности, поиск пропавших и административное списание по сроку. Последнее создало бы запись о решении учреждения с собственной датой и основанием.
+
+### Когда хватает статистики
+
+Для удалённой группы проверяем, успевает ли кто-либо из действующих наблюдателей различить суда или повлиять на исход до следующего события. Объединяем только совместимые рейсы с учётом района, срока, загрузки, пригодности судов и обязательств. При появлении нового приказа или наблюдения выделяем затронутую долю до исполнения. Случившаяся авария остаётся в силе при любом изменении детализации.
+
+Для случайного шага с одной и той же доступной командой $u$ и любым различимым множеством исходов $B$ требуем
+
+$$
+C(x)=C(y) \quad\Longrightarrow\quad
+\Pr[C(F_u(x))\in B]=\Pr[C(F_u(y))\in B].
+$$
+
+В исход включаем существенные события внутри шага. Если совместный шторм топит несколько судов, равенства средних потерь недостаточно. Понадобится общий фактор риска. В пробе риск независим для каждого прохода, а выбор конкретных погибших воспроизводим. Сравнение при одинаковом начальном числе проверяет реализацию на выбранных входах. Общую эквивалентность распределений оно не доказывает.
+
+### Как долго существует прошлое
+
+После события остаются изменённые запасы и мощности, незавершённые обязательства, материальные последствия и реально возникшие свидетельства. У каждого есть носитель и условие прекращения. Открытое требование живёт до урегулирования, затонувший корпус на фарватере влияет на проход до расчистки, запись в закрытой книге существует, пока сохранилась книга. Когда исход больше ничего не меняет и ни у кого нет свидетельства, подробности можно удалить. При последующем обращении ответ «неизвестно» допустим. Генерировать задним числом содержание отсутствующего документа нельзя.
+
+Судовладелец ведёт отдельный реестр. На тысячной записи том закрывается по фактическим датам и передаётся в архив. Новый том продолжает учёт с текущими статусами. Приём, снятие с баланса, уход в ремонт и возврат из него исчерпывают действия этой пробы. Ни рейсов, ни ссылок на судовые журналы там нет. Даже существование архивного тома не даёт пассажиру доступа к нему.
 
 Для общей реализации ещё предстоит проверить произвольные маршруты, конкуренцию за причал, ошибки и противоречия источников, сохранение и загрузку, синхронизацию случайных событий, масштаб сети и предел ожидания при раскрытии. Действия в пробе продвигают единое время дискретно. Выбор темпа реальной игры и режима при выходе открыт.
 
@@ -122,7 +170,7 @@ A useful measure for each path is the time to its first reachable event. If ther
 
 | Component | State and responsibility |
 | --- | --- |
-| Scenario and clock | Rule and data versions, date, branch, external inputs and ordering of simultaneous events. One history of committed changes per branch |
+| Scenario and clock | Rule and data versions, date, branch, external inputs and ordering of simultaneous events. One current world per branch. Surviving traces determine what can be recovered |
 | Entities and domain models | Person, vessel, lot and document IDs, location and containment, rights, stocks, processes, queues and contracts. One calculation owns each quantity |
 | Scheduler | Next limit of validity of a motion law, request or observation. A new intervention interrupts the affected object's calculation |
 | Resolution selection | Combines active observers' needs, obligations and possible interactions. Chooses a sufficient representation per task and retains distinct exceptions |
@@ -164,7 +212,7 @@ Here $F_u$ is the detailed transition and $G_u$ the aggregate transition. Check 
 | Expansion | Reuse IDs, consignments, commitments, marks and outstanding deadlines. Expand only what is needed. Never invent missing evidence |
 | Detailed operation | One state shared by all observers. Record new distinctions, such as a seal on unit AD/13. Suppress duplicate background processing |
 | Reduction | Release only completed requests. After the last one, reconcile balances, identities, available actions and pending events. Keep exceptions with their carriers and continue at the same time |
-| Changed conditions | A revised order or route closure invalidates obsolete future events by version. Preserve committed history and recompute the affected portion |
+| Changed conditions | A revised order or route closure invalidates obsolete future events by version. Preserve committed effects and recompute the affected portion |
 
 A projection can be irreversible. Tonnage alone cannot identify a sealed unit. In the experiment the lot ID and the individual seal survive disposal of the detailed array. Interchangeable units expand using stable numbers. Loss or sale of part of a lot would require more records.
 
@@ -176,7 +224,55 @@ The [experiment and tests](../prototypes/four-ports/README.md) implement a limit
 
 ### Boundary with the shared economy
 
-The next test is to extract one shipment from the [daily model](../../../../tools/maps/world/README.md). Transfer its mass, fuel and capacity reservations from aggregate control to a single voyage executor. The daily report should include it in transit and credit it to the receiving warehouse exactly once on acceptance. Use an event ID to prevent duplicate credits. The shared warehouse in the [Volga experiment](world-simulation-v0-1.md#experiment) requires demonstrated interchangeability of storage locations for the task.
+The [1–5 May voyage](../prototypes/four-ports/README.md#material) uses an actual dispatch from the synthetic [node network](../../../../tools/maps/world/README.md). Kazan ships 38 t of grain. V1 takes custody of 19 t and the general calculation handles the other 19 t. Folding returns both shares to the same arrival cell. Time, priority, cargo in transit and fuel already issued stay accounted for. Opening a hold adds nothing to inventory. A spatial projection that drops the route cannot supply this dispatch. See the [Volga experiment](world-simulation-v0-1.md#experiment).
+
+### Who can tell the difference
+
+In two branches either V1 or V2 sinks on 3 May. The vessels share an owner, deadline and insurance terms and each carries 19 t of equivalent grain. The thirteenth tonne on V1 has a seal.
+
+| Recipient | V1 lost | V2 lost |
+| --- | --- | --- |
+| Nizhny Novgorod warehouse, 5 May delivery | 19 t | 19 t |
+| City supply, 7 May closing stock | 251 t | 251 t |
+| Owner without testimony | Both on the books | Both on the books |
+| Insurer without a filing | No claim | No claim |
+| Owner after delivery and acceptance of testimony | V1 removed | V2 removed |
+| Physical outcome for unit S7 in the author report | Lost | Delivered |
+
+**Interchangeability depends on the calculation.** The warehouse needs one quantity. The insurer and consignee need an identifiable exception. Recompute dependencies if the last available hull is lost, the cargo is unique, a witness is affected, the wreck blocks navigation or stocks fall below a plant shutdown threshold. Distance from the player alone cannot suppress consequences.
+
+### Who can know an event occurred
+
+**This rule applies to everyone in the world.** Only the engine has full physical state. A port, ministry, insurer, newsroom, NPC or player character acts on local observations and received messages. Even within an institution, a clerk needs access to the relevant document. The first experiment models each recipient as one office.
+
+On 19 January port X records departure. The vessel sinks halfway. Warehouse Y may have an agreed delivery date. At that deadline a clerk sees an empty berth and can order the shortfall. The empty berth cannot establish a cause. Without a timetable, even declaring a delay requires other grounds. The departure entry remains in X.
+
+Spoken testimony travels with its witness. While a survivor walks through a winter forest, range, endurance and possible encounters matter even thousands of kilometres from the player. If the person dies at kilometre 200 before any contact and leaves no evidence, the information dies too. An earlier conversation or written note would give it a new carrier. Finding wreckage later would be a new observation with its own date and evidential limits.
+
+Distinguish four moments. An event alters physical state. Observation creates evidence on a specific carrier. Delivery gives a recipient access. The recipient's decision changes a document, obligation or action. Any link can fail. The vessel is physically unavailable from the instant it sinks. An unaware owner can still issue an impossible order. An immediate interface rejection citing the wreck would leak a hidden fact.
+
+**OC criterion.** Compare two runs for a given recipient up to the first distinguishing local observation or delivered message. Given identical initial knowledge, rules, local random inputs and incoming signals, their records and decisions must match even when physical outcomes already differ. Test indirect channels too. A hidden loss cannot pre-emptively free a berth, change a supplier order, highlight a map or open an insurance case. Actual missing cargo affects local stock at receipt even if the cause never becomes known.
+
+The [carrier experiment](../prototypes/four-ports/README.md#signals) checks this criterion for two ports, the owner and the insurer. Timing and testimony acceptance are fixture assumptions. Conflicting testimony, verification, search and administrative write-off after a deadline remain open. Such a write-off would record an institutional decision with its own date and grounds.
+
+### When statistics suffice
+
+Check whether an active observer can distinguish or affect the vessels before the next event. Group compatible passages by district, timing, load, fitness and obligations. Extract the affected share before acting on a new order or observation. Resolution changes cannot undo a casualty.
+
+For a random step, the same enabled command $u$ and every distinguishable outcome set $B$, require
+
+$$
+C(x)=C(y) \quad\Longrightarrow\quad
+\Pr[C(F_u(x))\in B]=\Pr[C(F_u(y))\in B].
+$$
+
+Include relevant events within the step. Equal mean losses are insufficient when one storm can sink several vessels. A common risk factor would be needed. The experiment assumes independent passage risk with reproducible casualty identities. Matching seeded runs checks selected inputs. It cannot prove general distributional equivalence.
+
+### How long the past survives
+
+Keep the resulting balances and capacities, open obligations, physical effects and evidence actually created. Each has a carrier and a lifetime. A claim stays open until settlement, a wreck obstructs traffic until clearance, and an archived entry survives as long as its volume does. Discard details when they have no remaining consequences or evidence. A subsequent query may return “unknown”. Never fabricate a missing document retrospectively.
+
+The owner's separate register closes each volume on its thousandth entry with the actual date range. Current statuses carry over. The experiment supports admission, removal, dispatch for repair and return to service. The register contains no voyages or links to ship logs. The existence of an archive gives a passenger no automatic access.
 
 Further work covers arbitrary routes, competition for berths, conflicting or erroneous reports, save and restore, random event synchronisation, network scale and expansion latency. Actions in the experiment advance a shared clock in discrete steps. The live game's pace and offline policy remain open.
 

@@ -35,7 +35,11 @@ const Accounts = (() => {
         const x = j * model.G + k,
           sent = result.out[x],
           received = result.delivered[x];
-        if (from && to) rows[k].internalTransit += sent - received;
+        if (from && to) {
+          const loss = result.cargoLoss?.[x] ?? 0;
+          rows[k].internalTransit += sent - received - loss;
+          if (loss) rows[k].cargoLoss = (rows[k].cargoLoss ?? 0) + loss;
+        }
         else if (from) rows[k].exports += sent;
         else rows[k].imports += received;
       }
@@ -50,6 +54,7 @@ const Accounts = (() => {
         r.used -
         r.burn -
         r.exports -
+        (r.cargoLoss ?? 0) -
         r.stock -
         r.internalTransit;
       if (
