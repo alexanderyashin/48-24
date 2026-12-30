@@ -34,7 +34,6 @@ def voyage_report(s, engine, accounts, *, hearing=False):
     source = ROOT / "products/video-game/drafts/prototypes/four-ports"
     information = source.parent / "information"
     page = information / "lab.html" if hearing else source / "material.html"
-    template = page.read_text(encoding="utf-8")
     scripts = [engine, accounts, (information / "information.js").read_text(encoding="utf-8")]
     for filename in ("engine.js", "registry.js", "signals.js", "material.js"):
         scripts.append((source / filename).read_text(encoding="utf-8"))
@@ -44,8 +43,21 @@ def voyage_report(s, engine, accounts, *, hearing=False):
         scripts.append(f"window.runHearing = options => Hearing.run({scenario}, options);")
     else:
         scripts.append(f"window.runTrial = options => MaterialVoyage.trial({scenario}, options);")
+    return bundle(page, scripts)
+
+
+def clock_report():
+    source = ROOT / "products/video-game/drafts/prototypes/clock"
+    files = [source.parent / "information" / "information.js",
+             source / "clock.js", source / "archive.js", source / "port.js"]
+    scripts = [p.read_text(encoding="utf-8") for p in files]
+    return bundle(source / "lab.html", [*scripts, "window.runClock = PortTrial.run;"])
+
+
+def bundle(page, scripts):
+    template = page.read_text(encoding="utf-8")
     if template.count("<!--MODEL-->") != 1 or any("</script" in x.lower() for x in scripts):
-        raise ValueError("Invalid voyage template or embedded script")
+        raise ValueError("Invalid experiment template or embedded script")
     return template.replace("<!--MODEL-->", "<script>\n" + "\n".join(scripts) + "\n</script>")
 
 
@@ -108,6 +120,7 @@ def build():
         ("world.html", html),
         ("voyage-1911.html", voyage_report(s, engine, read("accounts.js"))),
         ("hearing-1911.html", voyage_report(s, engine, read("accounts.js"), hearing=True)),
+        ("clock-1911.html", clock_report()),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),
