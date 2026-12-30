@@ -23,6 +23,10 @@
 
 [drafts](README.md) · [canon](../canon/README.md) · [archive](../archive/README.md)
 
+### Подразделы / Subfolders
+
+- [Картографическая мастерская / Map studio](atlas/README.md) — `atlas/`.
+
 ### Файлы рядом / Files here
 
 - [world-1911-labels.csv](world-1911-labels.csv) — `world-1911-labels.csv`.

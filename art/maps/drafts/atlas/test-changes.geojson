@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "LAB",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -41,
+              28
+            ],
+            [
+              -37,
+              28
+            ],
+            [
+              -37,
+              31
+            ],
+            [
+              -41,
+              31
+            ],
+            [
+              -41,
+              28
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "scenario": "sandbox",
+        "op": "upsert",
+        "from": "1912-01-01",
+        "until": "1913-01-01",
+        "name_ru": "Тестовый остров",
+        "name_en": "Test island",
+        "status": "fixture",
+        "affiliation": "-",
+        "fill": "#7453ae",
+        "reason": "Тест интервала / interval test",
+        "reference": "QA-01"
+      }
+    }
+  ]
+}

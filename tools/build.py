@@ -224,12 +224,32 @@ def publish(lang, layer, labels, groups, folder):
         raise ValueError(f"Missing PDF: {lang}")
 
 
+def reference_layer(groups):
+    """Reuse the approved-for-editing draft, with the print palette."""
+    if __package__:
+        from .maps.core import read_layers, compose
+    else:
+        import sys
+        sys.path.insert(0, str(ROOT))
+        from tools.maps.core import read_layers, compose
+    scene = compose(read_layers("baseline"), "1911-01-01")
+    layer = scene["politics"]
+    for feature in layer["features"]:
+        props = feature["properties"]
+        group = props["affiliation"]
+        key = "MIX" if group in {"XX", "DU"} else group
+        props["color"] = groups[key]["color"] if key in groups else props["fill"][1:]
+    layer.update(status="draft", source="ART-MAP-WORLD-1911 / v0.2")
+    return layer
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", choices=["atlas", "all"])
     parser.add_argument("--year", choices=["1911"], default="1911")
     parser.add_argument("--lang", choices=[*LANGS, "all"], default="all")
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--legacy", action="store_true", help="Rebuild the PR 19 comparison proof")
     args = parser.parse_args()
     groups, owners = catalogue(rows(SOURCE.with_suffix(".csv")))
     config = json.loads(SOURCE.with_suffix(".json").read_text(encoding="utf-8"))
@@ -238,9 +258,10 @@ def main():
     keys = config["legend"]
     if len(set(keys)) != 16 or len(keys) != 16 or not set(keys) <= groups.keys():
         raise ValueError("Expected 16 unique legend entries")
-    layer = territories(basemap(CACHE, args.offline), config, groups, owners)
+    layer = (territories(basemap(CACHE, args.offline), config, groups, owners)
+             if args.legacy else reference_layer(groups))
     labels = rows(SOURCE.with_name("world-1911-labels.csv"))
-    out = ROOT / "build/atlas-1911"
+    out = ROOT / "build" / ("atlas-1911-legacy" if args.legacy else "atlas-1911")
     if out.resolve() != out:
         raise ValueError("Refusing redirected output directory")
     out.mkdir(parents=True, exist_ok=True)

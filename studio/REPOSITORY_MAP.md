@@ -49,6 +49,7 @@ Every folder in the current working tree. Titles come from README files; this in
 | [art/maps/archive](../art/maps/archive/README.md) | Карты — отвергнутые и заменённые версии | История и отвергнутые версии / History and rejected versions |
 | [art/maps/canon](../art/maps/canon/README.md) | Карты — канон и утверждённые материалы | Утверждённые версии / Approved versions |
 | [art/maps/drafts](../art/maps/drafts/README.md) | Карты — черновики и разработка | Разработка / Drafts |
+| [art/maps/drafts/atlas](../art/maps/drafts/atlas/README.md) | Картографическая мастерская / Map studio | Разработка / Drafts |
 | [art/palettes](../art/palettes/README.md) | Палитры | Раздел / Section |
 | [art/palettes/archive](../art/palettes/archive/README.md) | Палитры — отвергнутые и заменённые версии | История и отвергнутые версии / History and rejected versions |
 | [art/palettes/canon](../art/palettes/canon/README.md) | Палитры — канон и утверждённые материалы | Утверждённые версии / Approved versions |
@@ -237,6 +238,7 @@ Every folder in the current working tree. Titles come from README files; this in
 | Папка / Folder | Назначение по README / README title | Статус папки / Folder state |
 | --- | --- | --- |
 | [tools](../tools/README.md) | Инструменты репозитория / Repository tools | Раздел / Section |
+| [tools/maps](../tools/maps/README.md) | Инструменты карт / Map tools | Раздел / Section |
 | [tools/tests](../tools/tests/README.md) | Проверки предохранителей | Раздел / Section |
 
 ## world

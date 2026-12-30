@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "g1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13,
+              47
+            ],
+            [
+              23,
+              47
+            ],
+            [
+              24,
+              49
+            ],
+            [
+              15,
+              51
+            ],
+            [
+              13,
+              47
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "scenario": "sandbox",
+        "name_ru": "Условный пласт",
+        "name_en": "Synthetic bed",
+        "class": "test"
+      }
+    }
+  ]
+}

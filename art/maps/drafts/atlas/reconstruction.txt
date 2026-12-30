@@ -1,0 +1,176 @@
+# key|affiliation|status|modern units|name|comment
+# Europe
+RUS|RU|state|RUS BLR UKR MDA EST LVA LTU ARM AZE GEG KAZ KGZ TJK TKM UZB POL|Российская империя|Санкт-Петербург. Земли Царства Польского показаны внутри основного контура.
+FIN|RU|autonomy|FIN ALD|Великое княжество Финляндское|Автономия в составе Российской империи. Граница на Карельском перешейке приблизительна.
+BUK|RU|protected|-|Бухарский эмират|Внутреннее управление сохраняет эмир. Показаны примерные пределы.
+KHI|RU|protected|-|Хивинское ханство|Нижнее течение Амударьи. Линия вокруг оазиса схематична.
+GER|DE|state|DEU|Германская империя|Включая Восточную Пруссию, Позен, Эльзас и часть Лотарингии.
+HAB|AH|state|AUT HUN SVK CZE SVN HRV SRV BHF BIS|Австро-Венгрия|Включая Боснию и Герцеговину, Галицию, Буковину и Трансильванию.
+GBR|GB|state|SCT WLS ENG NIR IRL|Соединённое Королевство Великобритании и Ирландии|Ирландия целиком в составе королевства.
+FRA|FR|state|FXX|Французская Республика
+OTT|OT|state|TUR MKD ALB KOS SYR LBN IRQ JOR ISR WEB GAZ|Османская империя|До Балканских войн. Сирия и Месопотамия показаны без внутренних границ вилайетов.
+ESP|ES|state|ESP|Испания
+PRT|PT|state|PRX PAZ PMD|Португалия
+ITA|IT|state|ITA VAT|Королевство Италия|Рим входит в Италию. Государство Ватикан ещё не образовано.
+NLD|NL|state|NLD|Нидерланды
+BEL|BE|state|BFR BWR BCR|Бельгия
+DEN|DK|state|DNK|Дания
+SWI|-|state|CHE|Швейцария
+SWE|-|state|SWE|Швеция
+NOR|-|state|NOR|Норвегия
+BUL|-|state|BGR|Болгария
+SER|-|state|SRS|Сербия
+MON|-|state|MNE|Черногория
+GRE|-|state|GRC|Греция
+ROM|-|state|ROU|Румыния
+CRE|OT|special|-|Крит|Формальный османский сюзеренитет. Фактически остров имеет собственное управление.
+CYP|GB|special|CYP CYN|Кипр|Великобритания управляет островом по соглашению с Османской империей.
+MAL|GB|colony|MLT|Мальта
+ICE|DK|autonomy|ISL|Исландия
+FAR|DK|dependency|FRO|Фарерские острова
+SVA|XX|uncertain|NSV NJM|Шпицберген и Ян-Майен|Условная группа островов без обозначения современного суверенитета.
+AND|-|state|AND|Андорра
+LUX|-|state|LUX|Люксембург
+LIE|-|state|LIE|Лихтенштейн
+SMR|-|state|SMR|Сан-Марино
+MCO|-|state|MCO|Монако
+MAN|GB|dependency|IMN|Остров Мэн
+CHANNEL|GB|dependency|JEY GGY|Нормандские острова
+# America
+USA|US|state|USA|Соединённые Штаты Америки
+ALA|US|territory|-|Аляска
+HAW|US|territory|-|Гавайи
+CAN|GB|dominion|CAN|Канада
+NFL|GB|dominion|-|Ньюфаундленд|Включая Лабрадор. Граница с Квебеком спорная, использован позднейший контур.
+GRL|DK|special|GRL|Гренландия|Датские поселения на западе. Отнесение всего острова к Дании условно.
+MEX|-|state|MEX|Мексика
+GUA|-|state|GTM|Гватемала
+HON|-|state|HND|Гондурас
+NIC|-|state|NIC|Никарагуа
+SAL|-|state|SLV|Сальвадор
+COS|-|state|CRI|Коста-Рика
+PAN|-|state|PAN|Панама|Зона канала под управлением США в данном масштабе опущена.
+BHO|GB|colony|BLZ|Британский Гондурас
+CUB|-|state|CUB|Куба
+DOM|-|state|DOM|Доминиканская Республика
+HAI|-|state|HTI|Гаити
+PTR|US|territory|PRI|Пуэрто-Рико
+BWI|GB|group|TTO BRB VGB KNA LCA MSR AIA VCT GRD ACA ACB DMA|Британские владения на Малых Антильских островах
+BAH|GB|colony|BHS|Багамские острова
+BER|GB|colony|BMU|Бермудские острова
+JAM|GB|group|JAM CYM TCA|Ямайка и зависимые острова
+DWI|DK|colony|VIR|Датская Вест-Индия
+FWI|FR|group|BLM MAF MTQ GLP|Французские Антильские острова
+NWI|NL|group|CUW ABW NLY SXM|Кюрасао и зависимые острова
+SPM|FR|colony|SPM|Сен-Пьер и Микелон
+COL|-|state|COL|Колумбия|Территориальные претензии в Амазонии не разграничены.
+VEN|-|state|VEN|Венесуэла
+BGU|GB|colony|GUY|Британская Гвиана
+FGU|FR|colony|GUF|Французская Гвиана
+SUR|NL|colony|SUR|Суринам
+BRA|-|state|BRA|Бразилия
+BOL|-|state|BOL|Боливия
+PAR|-|state|PRY|Парагвай
+CHA|XX|uncertain|-|Спорная часть Гран-Чако|Схематическое выделение района между Боливией и Парагваем, без выбора стороны.
+PER|-|state|PER|Перу
+ECU|-|state|ECU|Эквадор
+AMZ|XX|uncertain|-|Спорные земли верхней Амазонки|Спорные притязания Перу, Колумбии и Эквадора показаны общим контуром.
+ARG|-|state|ARG|Аргентина
+CHI|-|state|CHL|Чили
+URU|-|state|URY|Уругвай
+FLK|GB|dependency|FLK SGS|Фолклендские острова и зависимости|Администрация британская. Суверенитет над Фолклендами оспаривает Аргентина.
+# Africa
+MAR|-|state|MAR|Марокко|Султанат до установления протекторатов 1912 года.
+SAH|ES|territory|SAH|Испанская Сахара|Рио-де-Оро и Сегиет-эль-Хамра. Разграничение и глубина контроля условны.
+ALG|FR|territory|DZA|Алжир|Управление на севере и в Сахаре различалось.
+TUN|FR|protected|TUN|Тунис
+TRI|OT|territory|LBY|Триполитания, Киренаика и Феццан|До итальянского вторжения. Внешний контур в пустыне условный.
+EGY|GB|special|EGY|Египет|Османский сюзеренитет и британская военная оккупация. Хедиват сохраняется.
+SUD|GB|special|SDN SDS|Англо-Египетский Судан|Совместное управление по соглашению Великобритании и Египта.
+DAR|XX|special|-|Дарфур|Султан Али Динар. Власть Хартума ограничена, контур ориентировочный.
+FWA|FR|group|SEN MRT MLI BFA NER BEN CIV GIN|Французская Западная Африка
+FEA|FR|group|GAB CAF TCD COG|Французская Экваториальная Африка
+GAM|GB|colony|GMB|Гамбия
+SLE|GB|colony|SLE|Сьерра-Леоне
+PGU|PT|colony|GNB|Португальская Гвинея
+CPV|PT|colony|CPV|Острова Зелёного Мыса
+LIB|-|state|LBR|Либерия
+GLD|GB|group|GHA|Золотой Берег и северные территории
+TOG|DE|colony|TGO|Тоголенд
+NIG|GB|group|NGA|Северная и Южная Нигерия|Две администрации до объединения 1914 года. На карте один контур.
+KAM|DE|colony|CMR|Камерун|До франко-германского соглашения ноября 1911 года. Восточный рубеж обобщён.
+SGU|ES|colony|GNQ|Испанская Гвинея
+STP|PT|colony|STP|Сан-Томе и Принсипи
+BCO|BE|colony|COD|Бельгийское Конго
+ANG|PT|colony|AGO|Ангола
+GSA|DE|colony|NAM|Германская Юго-Западная Африка
+GEA|DE|colony|TZA BDI RWA|Германская Восточная Африка
+ZAN|GB|protected|TZZ|Занзибар
+UGA|GB|protected|UGA|Уганда
+BEA|GB|protected|KEN|Британская Восточная Африка
+ETH|-|state|ETH|Эфиопия
+BSO|GB|protected|SOL|Британское Сомали
+ISO|IT|colony|SOM|Итальянское Сомали|Побережье под итальянским управлением. Внутренние районы контролируются неравномерно.
+FSO|FR|colony|DJI|Французский Берег Сомали
+ERI|IT|colony|ERI|Эритрея
+MOZ|PT|colony|MOZ|Португальская Восточная Африка
+NYA|GB|protected|MWI|Ньясаленд
+NRO|GB|group|ZMB|Родезии к северу от Замбези|Северо-Западная и Северо-Восточная Родезия показаны совместно.
+SRO|GB|territory|ZWE|Южная Родезия
+BEC|GB|protected|BWA|Бечуаналенд
+BAS|GB|protected|LSO|Басутоленд
+SWA|GB|protected|SWZ|Свазиленд
+SAF|GB|dominion|ZAF|Южно-Африканский Союз
+MDG|FR|colony|MDG|Мадагаскар
+COM|FR|group|COM MYT|Коморские острова
+REU|FR|colony|REU|Реюньон
+MAU|GB|group|MUS IOT|Маврикий и зависимые острова
+SEY|GB|colony|SYC|Сейшелы
+STH|GB|group|SHN|Остров Святой Елены и соседние острова
+# Asia and Oceania
+QIN|CN|state|CHN MNG|Империя Цин|Показана также Внешняя Монголия. Фактическая степень контроля в Тибете и на окраинах неодинакова. Арендованные районы отражены выборочно.
+JPN|JP|state|JPN|Японская империя|Включены Курильские острова.
+KOR|JP|territory|KOR PRK|Корея|Аннексия Японией в 1910 году.
+KAR|JP|territory|-|Карафуто|Южная часть Сахалина до 50-й параллели.
+TAI|JP|colony|TWN|Тайвань
+HKG|GB|colony|HKG|Гонконг
+MAC|PT|territory|MAC|Макао
+PES|-|state|IRN|Персия|Российская и британская сферы влияния не меняют государственной границы.
+AFG|-|state|AFG|Афганистан|Внешние связи эмирата ограничены соглашениями с Великобританией.
+IND|GB|group|IND PAK BGD MMR KAS|Индия, княжества и Бирма|Включены территории разного статуса. В Гималаях линия условна. Португальские и французские анклавы показаны выборочно.
+GOA|PT|territory|-|Гоа|Обобщённый контур главного владения Португальской Индии.
+BHU|-|state|BTN|Бутан
+NEP|-|state|NPL|Непал
+CEY|GB|colony|LKA|Цейлон
+MLD|GB|protected|MDV|Мальдивы
+SIA|-|state|THA|Сиам
+FIC|FR|group|KHM LAO VNM|Французский Индокитай
+MLY|GB|group|MYS SGP|Малайские государства и Стрейтс-Сетлментс|Проливные поселения и малайские султанаты различались по статусу.
+BOR|GB|group|-|Саравак и Северное Борнео
+BRU|GB|protected|BRN|Бруней
+PHI|US|territory|PHL|Филиппины
+INS|NL|colony|IDN|Нидерландская Ост-Индия
+TIM|PT|colony|TLS|Португальский Тимор
+ARA|XX|uncertain|SAU YEM|Внутренняя Аравия|Различные эмираты, включая Неджд и Джебель-Шаммар, и племенные земли. Единая заливка не обозначает единого государства.
+ADN|GB|group|-|Аден и протекторат|Британское владение и договорные земли. Северная граница схематична.
+KUW|GB|special|KWT|Кувейт|Отношения с Британией по соглашению 1899 года при османских притязаниях.
+OMN|-|state|OMN|Маскат и Оман
+TRU|GB|protected|ARE|Шейхства Договорного берега
+BHR|GB|protected|BHR|Бахрейн
+QAT|OT|special|QAT|Катар|Местное правление и османский гарнизон.
+AUS|GB|dominion|AUS|Австралийский Союз
+NZL|GB|dominion|NZL|Новая Зеландия
+PAP|GB|territory|PNX|Папуа|Управление Австралийского Союза.
+NGU|DE|colony|PNB|Германская Новая Гвинея
+MIK|DE|group|FSM PLW MNP MHL NRU|Германские владения в Микронезии
+GUAIS|US|territory|GUM|Гуам
+SAM|DE|colony|WSM|Германское Самоа
+ESA|US|territory|ASM|Восточное Самоа
+FJI|GB|colony|FJI|Фиджи
+TON|GB|protected|TON|Тонга
+SOL|GB|protected|SLB|Британские Соломоновы острова
+HEB|DU|special|VUT|Новые Гебриды|Англо-французский кондоминиум.
+NCL|FR|colony|NCL|Новая Каледония
+POL|FR|group|PYF WLF|Французские владения в Полинезии
+COK|GB|group|COK NIU|Острова Кука и Ниуэ
+OCE|GB|group|KIR TUV TKL PCN NFK CXR CCK ATC|Прочие британские острова Индийского и Тихого океанов|Острова объединены для обзора. Мелкие острова и притязания показаны выборочно.
