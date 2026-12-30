@@ -142,6 +142,7 @@ def main():
     cmd = parser.add_subparsers(dest="task", required=True)
     for k in ("check", "doctor", "fetch", "hydro", "reconstruct", "preview"):
         cmd.add_parser(k)
+    cmd.add_parser("world")
     calc = cmd.add_parser("logistics")
     calc.add_argument("--scenario", type=Path)
     calc.add_argument("--snapshot", help="ISO date for Node.js batch export")
@@ -156,8 +157,13 @@ def main():
     b.add_argument("--targets", default="web,geojson")
     b.add_argument("--width", type=int, default=1920)
     args = parser.parse_args()
-    if args.task == "logistics":
+    if args.task == "world":
+        from .world import build as world_build
+
+        world_build()
+    elif args.task == "logistics":
         from .logistics import build as simulator
+
         simulator(args.scenario, args.snapshot)
     elif args.task == "doctor":
         for name in [
