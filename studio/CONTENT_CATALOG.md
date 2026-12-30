@@ -50,8 +50,12 @@ This generated corpus index does not replace source, decision or contribution re
 | CHAR016 | [Казачий атаман или вольный предводитель](../narrative/characters/drafts/char016-cossack-or-free-leader-v0-1.md) | 0.1.0 | draft | unassigned |
 | EP002 | [Давление / Pressure · 1.0](../narrative/episodes/archive/ep002-pressure-v1-0.md) | 1.0.0 | superseded | ivan-konyushkov |
 | ART-IVAN-EP002-STORYBOARD | [EP002 «Давление». Раскадровка / Pressure storyboard (паспорт / sidecar)](../narrative/episodes/drafts/4824-ep002-davlenie.pdf.asset.json) | 1.1.0 | review | ivan-konyushkov |
+| ART-IVAN-EP003-STORYBOARD-P01 | [EP003 «Между строк». Раскадровка 02, часть 1 / Between the Lines. Storyboard 02, part 1 (паспорт / sidecar)](../narrative/episodes/drafts/4824-ep003-mezhdu-strok-01.pdf.asset.json) | 1.0.0 | review | ivan-konyushkov |
+| ART-IVAN-EP003-STORYBOARD-P02 | [EP003 «Между строк». Раскадровка 02, часть 2 / Between the Lines. Storyboard 02, part 2 (паспорт / sidecar)](../narrative/episodes/drafts/4824-ep003-mezhdu-strok-02.pdf.asset.json) | 1.0.0 | review | ivan-konyushkov |
+| ART-IVAN-EP003-STORYBOARD-P03 | [EP003 «Между строк». Раскадровка 02, часть 3 / Between the Lines. Storyboard 02, part 3 (паспорт / sidecar)](../narrative/episodes/drafts/4824-ep003-mezhdu-strok-03.pdf.asset.json) | 1.0.0 | review | ivan-konyushkov |
 | EP001 | [Молчание](../narrative/episodes/drafts/ep001-silence-v0-1.md) | 0.2.0 | draft | ivankoniushkov |
 | EP002 | [Давление / Pressure](../narrative/episodes/drafts/ep002-pressure-v1-1.md) | 1.1.0 | review | ivan-konyushkov |
+| EP003 | [Между строк / Between the Lines](../narrative/episodes/drafts/ep003-between-the-lines-v1-0.md) | 1.0.0 | review | ivan-konyushkov |
 | EP005 | [Зимовка / Wintering](../narrative/episodes/drafts/ep005-wintering-v1-0.md) | 1.0.0 | review | ivan-konyushkov |
 | NAR-EPISODE-DEVELOPMENT-001 | [Форматы произведений и разработка выпусков](../narrative/episodes/drafts/episode-development-v0-1.md) | 0.1.0 | draft | unassigned |
 | NAR-ARCHITECTURE-001 | [Архитектура повествования и рассказчик](../narrative/episodes/drafts/narrative-architecture-v0-1.md) | 0.1.0 | draft | unassigned |
