@@ -6,6 +6,8 @@ GDD, механики, системы, квесты, прототипы и св�
 
 [Черновик концепции игры / Game concept draft](drafts/living-world-v0-1.md) · [Расчёт мира и макрорежим / World simulation and macro mode](drafts/technical-architecture/world-simulation-v0-1.md)
 
+[Архитектура симулятора / Simulator architecture](drafts/technical-architecture/oc-simulator-v0-1.md) · [Четыре порта / Four ports](drafts/prototypes/four-ports/README.md)
+
 | Папка | Назначение |
 | --- | --- |
 | [drafts](drafts/README.md) | Черновики, варианты и материалы на рассмотрении |

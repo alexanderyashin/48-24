@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-002"
 title: "48/24 · Жизнь в непрерывном мире / Life in a continuous world"
 status: "draft"
-version: "0.1.0"
+version: "0.1.1"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN012", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-LIVING · Концепция, переданная Александром Яшиным, и его уточнения / Concept supplied by Alexander Yashin and his design directions"
+source: "SRC-AY-OBSERVER, SRC-AY-LIVING · Концепция, переданная Александром Яшиным, и его уточнения / Concept supplied by Alexander Yashin and his design directions"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · развитие примеров, редактура и рабочий перевод / example development, editing and draft translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -25,6 +25,14 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · развитие при�
 Игрок проживает жизнь человека в работающей цивилизации. Жанр определяется тем, чем занят персонаж. Мир продолжает меняться, когда человек закрывает контору, уходит из города или теряет возможность влиять на события. За три недели рейса он успеет прожить три недели собственной жизни.
 
 **Статус.** Это черновик для обсуждения соавторами. Александр предложил рассмотреть общее научное ядро и макрорежим. По его указанию маклерская контора остаётся примером. Профессия героя, первый прототип, камера по умолчанию, движок и порядок производства открыты. Варианты сцен и испытаний ниже развивают исходный замысел.
+
+### Один человек в одном месте
+
+В партии у игрока один персонаж. Перечень профессий ниже показывает разные возможные биографии. У приказчика, машиниста и капитана остаётся собственная воля. Поручение капитану не даёт возможности видеть его глазами или действовать его руками.
+
+Чтобы застать судно, нужно купить билет, добраться до вокзала, сесть в поезд, доехать до станции, дойти до порта, дождаться судна и получить допуск на борт. Можно опоздать на поезд или разминуться с судном. Между станциями герой находится в вагоне. У него есть при себе только то, что он взял с собой или получил по пути.
+
+[Архитектура наблюдения и доступа](technical-architecture/oc-simulator-v0-1.md) · [Проба «Четыре порта»](prototypes/four-ports/README.md)
 
 ### Чем занят игрок
 
@@ -55,15 +63,17 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · развитие при�
 
 ### Что знает персонаж
 
-Для каждого важного сообщения различаем событие, момент наблюдения, отправку, доставку и прочтение. Баржа могла сняться с мели ещё до того, как маклер распечатал правдивое извещение о посадке. На карте можно показать последнюю подтверждённую точку с датой, предполагаемый путь и источник. На пристани человек собственными глазами видит то же судно. Увиденное исправляет его представление о рейсе.
+Для каждого важного сообщения различаем событие, момент наблюдения, отправку, доставку и прочтение. Баржа могла сняться с мели ещё до того, как маклер распечатал правдивое извещение о посадке. В конторе раз в день наносят на карту сведения, поступившие именно туда. Кораблики на листе неподвижны. Конторская карта остаётся в конторе.
 
-Письму нужны адресат и перевозчик, телеграмме нужны линия и оператор. Газета, осведомитель, сеть корреспондентов, разведка и доступ к ведомственной отчётности приобретают самостоятельную ценность. На другом конце этой цепочки можно играть за почтового служащего, журналиста или следователя.
+В поезде можно купить газету и не прочесть её, проспать радиосводку или на оборудованной станции заплатить за телеграмму. Выпуск газеты, покупка, чтение и ручная отметка на карманной карте — четыре отдельных события. Новость известна после чтения, бумага меняется только от нанесённой пометки. Личная встреча на пристани тоже требует присутствия и наблюдения.
+
+Письму нужны адресат и перевозчик, телеграмме нужны линия и оператор. Газета, осведомитель, сеть корреспондентов, разведка и доступ к ведомственной отчётности приобретают самостоятельную ценность. Почтовый служащий, журналист и следователь узнают о том же событии каждый своим путём.
 
 ### Рост через делегирование и макрорежим
 
 Сначала у человека есть собственные руки и один рабочий день. Часы позволяют точнее назначать встречи, извозчик экономит дорогу, посыльный отвозит письмо, пока хозяин занят. Секретарь разбирает почту. Приказчик вправе заключить сделку в пределах поручения. Затем появляются контора, представительства, управляющие, банк или государственная должность. У каждого исполнителя свои сведения, способности, интересы и пределы полномочий.
 
-Макрорежим даёт возможность за тем же столом принимать решения для целого предприятия, региона или страны. Владелец видит книги своей фирмы. Министр получает отчёты разных дат и может потребовать проверку. Уменьшая масштаб карты, игрок сохраняет те же полномочия и доступ к сведениям.
+Макрорежим даёт возможность за тем же столом принимать решения для целого предприятия, региона или страны. Владелец может потребовать книги своей фирмы и изучить их, когда их принесут. Министр получает отчёты разных дат и может потребовать проверку. Уменьшая масштаб карты, игрок сохраняет те же полномочия и доступ к сведениям.
 
 Предположим, ведомство даёт руднику приоритет на перевозку. Распоряжение доходит до начальника дороги. Тот снимает вагоны с другого заказа. На станции остаются ящики с оборудованием. Через неделю министерство получает отчёт о срыве выпуска на заводе. В обратную сторону десятки местных отказов меняют доступную мощность дороги. Можно проследить, какое решение повлияло на историю, сколько оно стоило и кто заплатил. Насколько далеко отдельная партия вправе отойти от линии эпоса, предстоит решить.
 
@@ -71,7 +81,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · развитие при�
 
 ### Время, пространство и производство
 
-Удар занимает доли секунды, драка минуты, торг часы, рейс недели, стройка годы. У всех процессов общий календарь. Открытая книга сделок не останавливает движение судов. Передача денег, приказа или груза меняет одно и то же состояние во всех представлениях. На карте, с пристани и с палубы можно встретить одну баржу с той же командой, грузом и историей повреждений.
+Удар занимает доли секунды, драка минуты, торг часы, рейс недели, стройка годы. У всех процессов общий календарь. Открытая книга сделок не останавливает движение судов. Передача денег, приказа или груза меняет одно и то же состояние во всех представлениях. Смена детализации происходит внутри расчёта. Положение героя меняется только в ходе его собственной поездки или перемещения.
 
 Масштаб времени 1:1 стоит испытать буквально. Три недели составляют 504 часа. Если мир замирает при выходе, при двух часах игры в день рейс займёт 252 дня. Если он идёт непрерывно, нужна возможность оставлять полномочия, пределы расходов и инструкции на случай отсутствия. Для одиночной игры можно проверить общее ускорение до оговорённого события с прерыванием по доступному герою сигналу. Режим сна персонажа, пауза игрока и закрытие приложения требуют отдельных решений.
 
@@ -82,7 +92,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · развитие при�
 - Интересна ли одна профессия на протяжении полной сессии? Меняют ли новые сведения решение, даже если игрок ни разу не покинул комнату?
 - Можно ли изменить исход через другую деятельность без специально написанной связи между двумя заданиями?
 - Можно ли по документам и личным наблюдениям восстановить причину проигрыша? Даёт ли поручение реальное преимущество при следующей попытке?
-- Сохраняет ли переход между отчётом и улицей местонахождение груза, обязательства и сроки? Какова цена расчёта при росте мира?
+- Когда герой уходит из конторы, сохраняются ли местонахождение груза, обязательства и сроки? Какова цена расчёта при росте мира?
 
 Проверить эти механики можно в конторе, в экспедиции или на станции. Для выбора нужны сравнимые пробы. [Техническое приложение](technical-architecture/world-simulation-v0-1.md) разбирает границы макрорасчёта на действующей модели зерновых запасов.
 
@@ -95,6 +105,14 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · развитие при�
 The player lives one person's life in a working civilisation. What the character does determines the genre. The world keeps changing when the character closes the office, leaves town or loses the power to intervene. A three-week voyage leaves three weeks in which to live a life.
 
 **Status.** A draft for the coauthors to discuss. Alexander suggested exploring a shared scientific simulation core and a macro mode. At his request the brokerage remains an example. The character's profession, first prototype, default camera, engine and production order remain open. The scenes and tests below develop the initial idea.
+
+### One person in one place
+
+A playthrough follows one character. The careers below describe possible lives. Clerks, train drivers and captains retain their own agency. Sending a captain instructions gives the player neither the captain’s eyes nor control of the captain’s actions.
+
+To meet a vessel, buy a ticket, reach the station, board the train, travel to the destination, walk to the port, wait for the vessel and secure permission to board. The traveller can miss the train or the vessel. Between stations the character is inside the carriage with only what they carried or acquired along the way.
+
+[Observation and access architecture](technical-architecture/oc-simulator-v0-1.md#en) · [Four ports experiment](prototypes/four-ports/README.md)
 
 ### What the player does
 
@@ -125,15 +143,17 @@ The men in the street may know nothing about grain. Two independent stories shar
 
 ### What the character knows
 
-For each important message, distinguish the event, observation, dispatch, delivery and reading. The barge may have floated free before the broker opened an accurate report of the grounding. The map can show a dated last confirmed position, a projected course and the source. At the wharf, the player sees the same vessel in person. The visit changes what the character knows.
+For each important message, distinguish the event, observation, dispatch, delivery and reading. The barge may have floated free before the broker opened an accurate report of the grounding. The office prepares a static map once a day from reports received there. The ships on the sheet stay put. The map stays at the office.
 
-A letter needs a recipient and a carrier. A telegram needs a line and an operator. Newspapers, informants, correspondents, intelligence work and access to official reports acquire value. Players could work at the other end of the chain as postal clerks, reporters or investigators.
+A traveller can buy a paper without reading it, sleep through the radio bulletin or pay for a telegram at an equipped station. Publication, purchase, reading and marking a pocket map are four separate events. Reading conveys the news. Only a deliberate mark changes the paper. A first-hand sighting at the wharf requires presence and observation.
+
+A letter needs a recipient and a carrier. A telegram needs a line and an operator. Newspapers, informants, correspondents, intelligence work and access to official reports acquire value. A postal clerk, a reporter and an investigator each learn about the same event through different channels.
 
 ### Progression through delegation and macro mode
 
 At first, a person has two hands and one working day. A watch makes appointments more precise, a cab saves travel time and a messenger delivers a letter while the employer is busy. A secretary sorts mail. A clerk can close a deal within a mandate. Later come offices, representatives, managers, a bank or a public post. Each agent has their own information, abilities, interests and limits of authority.
 
-At the same desk, macro mode allows strategic play at the scale of a business, region or country. An owner sees company accounts. A minister receives reports of different dates and can order an inspection. When the player zooms out, authority and access to information stay the same.
+At the same desk, macro mode allows strategic play at the scale of a business, region or country. An owner can request the books and study them once delivered. A minister receives reports of different dates and can order an inspection. When the player zooms out, authority and access to information stay the same.
 
 Suppose a ministry gives a mine transport priority. The instruction reaches a railway manager who diverts wagons from another order. Crates of equipment sit idle at the station. A week later, the ministry sees a factory miss its production target. In the other direction, dozens of local refusals change the railway's available capacity. Players can trace which decision changed history, how much it cost and who paid. How far an individual playthrough may diverge from the epic remains open.
 
@@ -141,7 +161,7 @@ Players can explore the central question of 48/24 through the consequences of th
 
 ### Time, space and production
 
-A blow takes a fraction of a second, a fight minutes, trading hours, a voyage weeks and construction years. All processes share a calendar. Ships keep moving while the ledger is open. Transferring funds, sending an order or handing over cargo affects a single state across all views. The map, wharf and deck offer encounters with the same barge, crew, cargo and damage history.
+A blow takes a fraction of a second, a fight minutes, trading hours, a voyage weeks and construction years. All processes share a calendar. Ships keep moving while the ledger is open. Transferring funds, sending an order or handing over cargo affects a single state across all views. Changes in simulation detail are internal. The character changes location only through movement and travel.
 
 A literal 1:1 clock deserves a trial. Three weeks is 504 hours. If the world stops on exit, at two hours of play a day the voyage takes 252 days. If it runs continuously, players need ways to leave mandates, spending limits and standing instructions. In single-player, test advancing the whole world to an agreed event, interrupted by a signal the character can receive. Character sleep, pausing play and closing the application require separate decisions.
 
@@ -152,7 +172,7 @@ One possible development path begins with the map and flows, then adds ownership
 - Does one profession hold attention for a full session? Can fresh information change a decision even if the player never leaves the room?
 - Can an unrelated activity change the outcome without a scripted link between two quests?
 - Can the player reconstruct a loss from documents and first-hand observations? Does delegation provide a tangible advantage on a second attempt?
-- Do the location of cargo, commitments and deadlines survive the transition from a report to the street? How does simulation cost grow with the world?
+- When the character leaves the office, do cargo locations, commitments and deadlines persist? How does simulation cost grow with the world?
 
 An office, expedition or station could all serve as examples. Comparable trials should inform the choice. The [technical note](technical-architecture/world-simulation-v0-1.md#en) explores the limits of macro simulation with the existing grain model.
 
@@ -160,9 +180,9 @@ An office, expedition or station could all serve as examples. Comparable trials 
 
 | Поле / Field | Значение / Value |
 | --- | --- |
-| Продукт / Product | [PRODUCT-VIDEO-GAME-001](starting-package-v0-1.md) · Концепция / Concept PRODUCT-VIDEO-GAME-002 v0.1.0 · Александр Яшин / Alexander Yashin |
+| Продукт / Product | [PRODUCT-VIDEO-GAME-001](starting-package-v0-1.md) · Концепция / Concept PRODUCT-VIDEO-GAME-002 v0.1.1 · Александр Яшин / Alexander Yashin |
 | Формат и аудитория / Format and audience | Компьютерная игра для любителей ролевых симуляций и стратегии. Документ для соавторов и разработчиков. / Video game for players drawn to role-playing simulations and strategy. This document is for coauthors and developers. |
-| Общая основа / Shared baseline | [48/24 · 82751e7](https://github.com/alexanderyashin/48-24/tree/82751e731aee5a1ad6d8afadb46d826622213ad3) · Рабочий срез после #26. Утверждённой версии игрового канона и согласованных отклонений пока нет. / Working snapshot after #26. No approved game canon baseline or agreed departures yet. |
+| Общая основа / Shared baseline | [48/24 · 4d7e192](https://github.com/alexanderyashin/48-24/tree/4d7e1927902aa37f8f9b5bf83c62a5fb38a3034a) · Рабочий срез после #28. Утверждённой версии игрового канона и согласованных отклонений пока нет. / Working snapshot after #28. No approved game canon baseline or agreed departures yet. |
 | Зависимости / Dependencies | [SPOT 0.1](../../../world/world-bible/drafts/spot-0-1-import.md) · CAN001, CAN011, CAN012, CAN013 отмечены в источнике как консенсус, CAN029 в совместной разработке. [Статусы](../../../studio/registers/decisions.csv) сохранены. / Source consensus for CAN001, CAN011, CAN012 and CAN013, joint development for CAN029. Source statuses preserved. |
 | Открытые вопросы / Open questions | [DIV001, DIV002, GAP021, GAP028, GAP031, GAP040, GAP045](../../../studio/registers/open-questions.csv) · Формат, аудитория, воздушный транспорт, владение, торговля, снабжение и быт. Дата начала игры не задана. / Format, audience, air transport, ownership, trade, supply and daily life. No game start date selected. |
-| Комплект и проверка / Package and review | Два текстовых черновика для обсуждения. Игровая проба, проверка прав на будущие ресурсы и решение о выпуске впереди. Арт, звук, шрифты и сборки не включены. / Two discussion drafts. Playtesting, rights review of future assets and a release decision are pending. No artwork, audio, fonts or builds included. |
+| Комплект и проверка / Package and review | Черновики и изолированная проба поездки. Выбор первой производственной версии, приёмка авторами и выпуск открыты. / Drafts and an isolated journey experiment. Production scope, coauthor acceptance and release are pending. |
