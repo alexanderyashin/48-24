@@ -51,6 +51,7 @@ This generated corpus index does not replace source, decision or contribution re
 | ART-IVAN-EP002-STORYBOARD | [EP002 «Давление». Раскадровка / Pressure storyboard (паспорт / sidecar)](../narrative/episodes/drafts/4824-ep002-davlenie.pdf.asset.json) | 1.1.0 | review | ivan-konyushkov |
 | EP001 | [Молчание](../narrative/episodes/drafts/ep001-silence-v0-1.md) | 0.2.0 | draft | ivankoniushkov |
 | EP002 | [Давление / Pressure](../narrative/episodes/drafts/ep002-pressure-v1-1.md) | 1.1.0 | review | ivan-konyushkov |
+| EP005 | [Зимовка / Wintering](../narrative/episodes/drafts/ep005-wintering-v1-0.md) | 1.0.0 | review | ivan-konyushkov |
 | NAR-EPISODE-DEVELOPMENT-001 | [Форматы произведений и разработка выпусков](../narrative/episodes/drafts/episode-development-v0-1.md) | 0.1.0 | draft | unassigned |
 | NAR-ARCHITECTURE-001 | [Архитектура повествования и рассказчик](../narrative/episodes/drafts/narrative-architecture-v0-1.md) | 0.1.0 | draft | unassigned |
 | NAR-LOGLINE-001 | [Варианты логлайна для авторского выбора](../narrative/premise/drafts/logline-options-v0-1.md) | 0.1.0 | draft | unassigned |
