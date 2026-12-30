@@ -1,0 +1,11 @@
+-r ../atlas-requirements.txt
+# Tested on CPython 3.12. Keep geometry and I/O versions together.
+shapely==2.2.0
+pyproj==3.8.0
+CairoSVG==2.9.1
+numpy==2.3.5
+mapbox-earcut==2.1.0
+geopandas==1.2.1
+pyogrio==0.13.0
+rasterio==1.5.2
+networkx==3.7

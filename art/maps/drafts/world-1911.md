@@ -2,10 +2,10 @@
 id: "ART-MAP-WORLD-1911"
 title: "Политическая карта мира / Political map of the world · 1911"
 status: draft
-version: "0.1.0"
+version: "0.2.0"
 owner: alexanderyashin
 updated: "2026-12-30"
-source: "Natural Earth 5.1.2, Ward et al. 1912, Shepherd 1911"
+source: "Natural Earth 5.1.1, Tarr & McMurry 1910, Ward et al. 1912"
 ai_assistance: "OpenAI Codex, 2026-12-30. Сборка и реконструкция, правки человека не зафиксированы / Build and reconstruction, no human edits recorded."
 ---
 # Политическая карта мира / Political map of the world
@@ -51,6 +51,14 @@ Austria-Hungary has already annexed Bosnia and Herzegovina. Serbia and Montenegr
 Finland is a grand duchy within the Russian Empire. Norway and Sweden on the Scandinavian Peninsula are now separate kingdoms.
 
 ## Источники и пределы / Sources and limits
+
+**0.2 · [Рабочая карта / Working map](atlas/world-1911.geojson)** · [Слои, даты и источники / Layers, dates and sources](atlas/README.md) · [Инструменты / Tools](../../../tools/maps/README.md)
+
+Для печати используем ту же геометрию, что и для просмотра и игры. Палитра и подписи относятся к изданию. Ниже сохранена история предыдущего варианта для сравнения через `--legacy`.
+
+Print uses the same political geometry as the viewer and game exports. Palette and labels are editorial. The following notes describe the earlier comparison build available through `--legacy`.
+
+### 0.1 · Первая проба / First proof
 
 [Территории и палитра / Territories and colours](world-1911.csv) · [Маски поправок / Editorial masks](world-1911.json) · [Подписи / Labels](world-1911-labels.csv) · [Сборка / Build](../../../tools/publications.md) · [География / Geography](../../../world/geography/README.md)
 

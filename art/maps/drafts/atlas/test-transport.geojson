@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ab",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            10,
+            48
+          ],
+          [
+            18,
+            49
+          ]
+        ]
+      },
+      "properties": {
+        "scenario": "sandbox",
+        "start": "a",
+        "end": "b",
+        "from": "1911-01-01",
+        "name_ru": "Линия ab",
+        "name_en": "Link ab"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bc",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            18,
+            49
+          ],
+          [
+            29,
+            51
+          ]
+        ]
+      },
+      "properties": {
+        "scenario": "sandbox",
+        "start": "b",
+        "end": "c",
+        "from": "1912-01-01",
+        "name_ru": "Линия bc",
+        "name_en": "Link bc"
+      }
+    }
+  ]
+}

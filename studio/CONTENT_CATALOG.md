@@ -18,7 +18,7 @@ This generated corpus index does not replace source, decision or contribution re
 | ID | Материал / Record | Версия / Version | Статус / Status | Ответственный / Owner |
 | --- | --- | --- | --- | --- |
 | ART-DIRECTION-001 | [Исходное художественное направление 48/24](../art/art-direction/drafts/art-direction-v0-1.md) | 0.1.0 | draft | unassigned |
-| ART-MAP-WORLD-1911 | [Политическая карта мира / Political map of the world · 1911](../art/maps/drafts/world-1911.md) | 0.1.0 | draft | alexanderyashin |
+| ART-MAP-WORLD-1911 | [Политическая карта мира / Political map of the world · 1911](../art/maps/drafts/world-1911.md) | 0.2.0 | draft | alexanderyashin |
 | ART-PALETTE-001 | [Палитра для первых проб](../art/palettes/drafts/palette-experiments-v0-1.md) | 0.1.0 | draft | unassigned |
 | ART-TYPE-001 | [Требования к шрифтам и надписям](../art/typography/drafts/typography-brief-v0-1.md) | 0.1.0 | draft | unassigned |
 

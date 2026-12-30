@@ -1,5 +1,7 @@
 # 48/24
 
+[Карты · данные, просмотр и экспорт / Maps · data, viewer and export](art/maps/drafts/atlas/README.md)
+
 **Совместная разработка оригинального гримдарк-эпоса и его будущих адаптаций.**
 
 **Worldbuilding and development of an original grimdark universe and its future adaptations.**

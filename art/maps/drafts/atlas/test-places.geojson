@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "a",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10,
+          48
+        ]
+      },
+      "properties": {
+        "scenario": "sandbox",
+        "name_ru": "Узел a",
+        "name_en": "Node a"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18,
+          49
+        ]
+      },
+      "properties": {
+        "scenario": "sandbox",
+        "name_ru": "Узел b",
+        "name_en": "Node b"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29,
+          51
+        ]
+      },
+      "properties": {
+        "scenario": "sandbox",
+        "name_ru": "Узел c",
+        "name_en": "Node c"
+      }
+    }
+  ]
+}

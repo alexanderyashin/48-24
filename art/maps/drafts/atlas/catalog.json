@@ -1,0 +1,130 @@
+{
+  "epoch": "1911-01-01",
+  "scenarios": [
+    "history",
+    "sandbox"
+  ],
+  "profiles": {
+    "baseline": {
+      "scenario": "history",
+      "layers": [
+        "politics",
+        "lakes"
+      ]
+    },
+    "hydro": {
+      "scenario": "history",
+      "layers": [
+        "politics",
+        "lakes",
+        "rivers"
+      ]
+    },
+    "demo": {
+      "scenario": "sandbox",
+      "layers": [
+        "politics",
+        "geology",
+        "lakes",
+        "rivers",
+        "transport",
+        "places",
+        "changes"
+      ],
+      "fixture": true
+    }
+  },
+  "layers": [
+    {
+      "id": "politics",
+      "file": "world-1911.geojson",
+      "ru": "Политические границы",
+      "en": "Political borders",
+      "kind": "Polygon",
+      "color": "#555555",
+      "evidence": "reconstruction",
+      "source": "ART-MAP-WORLD-1911 / metadata.references / inputs.json",
+      "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "public-domain",
+      "sha256": "f53150fe6f3f304967477da2f3715aa9d1ba81a038f3f1b9deca77dff473705d"
+    },
+    {
+      "id": "geology",
+      "file": "test-geology.geojson",
+      "ru": "Тестовая порода",
+      "en": "Test formation",
+      "kind": "Polygon",
+      "color": "#aa6540",
+      "evidence": "fixture",
+      "source": "Synthetic QA only / Только для проверки",
+      "terms": "LICENSE",
+      "rights": "project",
+      "sha256": "f16fe3780688397e4fb1cda6ec4f144f02004655e121605d7a3a59bba968fb13"
+    },
+    {
+      "id": "lakes",
+      "file": "lakes.geojson",
+      "ru": "Озёра · современные",
+      "en": "Lakes · modern",
+      "kind": "Polygon",
+      "color": "#97c6df",
+      "evidence": "modern",
+      "source": "Natural Earth lakes 5.0.0 / inputs.json",
+      "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "public-domain",
+      "sha256": "922b6d14da150351fb46003d2f755d62dcd3a511dbeffd5bd8ec20dd868f4633"
+    },
+    {
+      "id": "rivers",
+      "file": "rivers.geojson",
+      "ru": "Реки · современные",
+      "en": "Rivers · modern",
+      "kind": "LineString",
+      "color": "#2674ae",
+      "evidence": "modern",
+      "source": "Natural Earth rivers 5.0.0 / inputs.json",
+      "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "rights": "public-domain",
+      "sha256": "414ed2c631ba4d4fd8d066f50a86f6d2a1918e00172e9ae68b35ee18fa1f42cc"
+    },
+    {
+      "id": "transport",
+      "file": "test-transport.geojson",
+      "ru": "Тестовые линии",
+      "en": "Test links",
+      "kind": "LineString",
+      "color": "#803451",
+      "evidence": "fixture",
+      "source": "Synthetic QA only / Только для проверки",
+      "terms": "LICENSE",
+      "rights": "project",
+      "sha256": "a0b0d2c89c3150a143b5e469e1711ba58cf7355bd889b780fb936e843ddccb95"
+    },
+    {
+      "id": "places",
+      "file": "test-places.geojson",
+      "ru": "Тестовые узлы",
+      "en": "Test nodes",
+      "kind": "Point",
+      "color": "#48263e",
+      "evidence": "fixture",
+      "source": "Synthetic QA only / Только для проверки",
+      "terms": "LICENSE",
+      "rights": "project",
+      "sha256": "6a98523fde4f9d2f23fd3f965dd05dc243aa211b3cf3a96ce5b94db2141f76f7"
+    },
+    {
+      "id": "changes",
+      "file": "test-changes.geojson",
+      "ru": "Тестовые изменения",
+      "en": "Test events",
+      "kind": "Polygon",
+      "color": "#7453ae",
+      "evidence": "fixture",
+      "source": "Synthetic QA only / Только для проверки",
+      "terms": "LICENSE",
+      "rights": "project",
+      "sha256": "28329753456d908806a30a7b6798b3d6c3571b72fcf62b2328495d6d8cc411c5"
+    }
+  ]
+}

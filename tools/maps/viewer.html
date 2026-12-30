@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>48/24 · Мир в 1911 году</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #20373b;
+      background: #faf9f4;
+      font:
+        15px/1.45 Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 2150px;
+      margin: auto;
+      padding: 0 2vw;
+    }
+    header,
+    nav,
+    section,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 14px 0;
+      border-bottom: 1px solid #b5c3c0;
+    }
+    b {
+      letter-spacing: 1px;
+      color: #a84930;
+      font-size: 21px;
+    }
+    h1 {
+      font:
+        bold 27px Georgia,
+        serif;
+      margin: 0;
+    }
+    time {
+      margin-left: auto;
+      font:
+        20px Georgia,
+        serif;
+    }
+    nav {
+      gap: 7px;
+      padding: 10px 0;
+    }
+    button,
+    input,
+    select,
+    label {
+      font: inherit;
+      background: #fffef9;
+      color: #20373b;
+      border: 1px solid #b9c6c3;
+      border-radius: 4px;
+      padding: 7px 10px;
+      height: 37px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    input {
+      min-width: 0;
+      width: 235px;
+      cursor: text;
+    }
+    button.on,
+    button:hover,
+    label:hover {
+      color: white;
+      background: #22515a;
+    }
+    #plus,
+    #minus {
+      font-size: 21px;
+      width: 40px;
+      justify-content: center;
+    }
+    #zoom {
+      display: inline-flex;
+      gap: 6px;
+      margin-left: auto;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: clamp(335px, calc(100dvh - 246px), 47vw);
+      touch-action: none;
+      cursor: grab;
+      background: #e8f0f0;
+      border: 1px solid #b2c2bf;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    section {
+      padding: 14px 0;
+      border-bottom: 1px solid #b5c3c0;
+      min-height: 75px;
+    }
+    strong {
+      font:
+        700 22px Georgia,
+        serif;
+    }
+    em {
+      color: #995438;
+      font:
+        600 14px Arial,
+        sans-serif;
+    }
+    span#note {
+      flex: 1;
+      min-width: 260px;
+    }
+    footer {
+      font-size: 13px;
+      color: #476167;
+      padding: 9px 0 15px;
+      justify-content: space-between;
+    }
+    a {
+      color: #215560;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      max-width: 970px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    #found {
+      position: absolute;
+      background: white;
+      max-height: 300px;
+      overflow: auto;
+      max-width: 92vw;
+      box-shadow: 0 5px 16px #13282425;
+    }
+    #found button {
+      border: 0;
+      display: block;
+      width: 100%;
+      height: auto;
+      text-align: left;
+    }
+    #searchbox {
+      position: relative;
+    }
+    #import {
+      display: none;
+    }
+    #meter {
+      align-self: center;
+      min-width: 43px;
+      text-align: center;
+    }
+    #groups {
+      max-width: 200px;
+    }
+    #coords {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 820px) {
+      header {
+        gap: 8px;
+        padding: 9px 0;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      time {
+        font-size: 16px;
+      }
+      nav {
+        gap: 5px;
+      }
+      input,
+      button,
+      select,
+      label {
+        font-size: 14px;
+        padding: 6px;
+      }
+      #searchbox {
+        width: 53%;
+      }
+      input {
+        width: 100%;
+      }
+      #groups {
+        width: 44%;
+      }
+      canvas {
+        height: 45dvh;
+        min-height: 250px;
+      }
+      section {
+        gap: 6px;
+      }
+      strong {
+        font-size: 19px;
+      }
+      #note {
+        min-width: 100%;
+      }
+      #meter {
+        font-size: 12px;
+        min-width: 30px;
+      }
+      #zoom {
+        gap: 3px;
+      }
+      #plus,
+      #minus {
+        width: 32px;
+      }
+      footer {
+        gap: 4px;
+      }
+      #coords {
+        display: none;
+      }
+      #project {
+        font-size: 16px;
+      }
+    }
+    #layers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    #layers button {
+      font-size: 13px;
+      height: auto;
+      padding: 5px 10px;
+    }
+    #day {
+      font-size: 16px;
+    }
+    #when {
+      max-width: 45vw;
+    }
+    #day.test {
+      color: #a6361b;
+      font-weight: bold;
+    }
+    canvas {
+      height: clamp(280px, calc(100dvh - 306px), 46vw);
+    }
+    @media (max-width: 820px) {
+      canvas {
+        height: 43dvh;
+        min-height: 220px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b id="project">48/24</b>
+      <h1>Карта мира</h1>
+      <time id="day"></time
+      ><select id="when" aria-label="Дата"></select>
+    </header>
+    <nav>
+      <div id="searchbox">
+        <input
+          type="search"
+          id="search"
+          placeholder="Поиск территории"
+          aria-label="Поиск территории"
+          autocomplete="off"
+        />
+        <div id="found"></div>
+      </div>
+      <select id="groups" aria-label="Фильтр по державе">
+        <option value="">Все державы</option>
+      </select>
+      <button id="color">Цвет</button
+      ><button id="names" class="on">Подписи</button>
+      <div id="zoom">
+        <button id="home">Весь мир</button
+        ><button id="minus" aria-label="Отдалить">−</button
+        ><span id="meter">1×</span
+        ><button id="plus" aria-label="Приблизить">+</button>
+      </div>
+    </nav>
+    <div id="layers"></div>
+    <canvas id="map" aria-label="Контурная карта мира"></canvas>
+    <section aria-live="polite">
+      <strong id="title"></strong><em id="status"></em><span id="note"></span>
+    </section>
+    <footer>
+      <span id="count"></span><span id="coords"></span
+      ><label for="import">Открыть свой GeoJSON</label
+      ><input id="import" type="file" accept=".geojson,.json" /><button
+        id="export"
+      >
+        Сохранить карту в PNG
+      </button>
+    </footer>
+    <details>
+      <summary>Обозначения и источники</summary>
+      <p>
+        Кнопка «Подписи» отключает весь текст на карте. Нажмите на территорию,
+        чтобы увидеть статус. Для увеличения используйте колесо, двойной щелчок
+        или два пальца. Поиск переносит к выбранному объекту. Для просмотра
+        правок загрузите файл с теми же полями.
+      </p>
+      <p>
+        Цвет объединяет державу и связанные с ней территории. Правовой статус
+        указан отдельно. Условные зоны не обозначают единое государство.
+        Береговая линия современная. Границы и режимы контроля на периферии
+        приблизительны. Некоторые малые владения, анклавы и острова опущены.
+        Антарктида не показана.
+      </p>
+      <p>
+        Исходная геометрия —
+        <a href="https://www.naturalearthdata.com/about/terms-of-use/"
+          >Natural Earth</a
+        >, 1:50 млн. Историческая реконструкция по сведениям из атласов
+        1910–1912 годов и дипломатических документов. Подробности в каталоге
+        atlas и исходном GeoJSON. Гидрография современная. В режиме TEST
+        границы, геология, узлы и линии содержат вымышленные примеры.
+      </p>
+    </details>
+  </main>
+  <script type="application/json" id="base">
+    "MAP_PAYLOAD"
+  </script>
+  <script>
+    "use strict";
+    const $ = (s) => document.getElementById(s),
+      c = $("map"),
+      ctx = c.getContext("2d"),
+      names = $("names"),
+      color = $("color"),
+      search = $("search"),
+      found = $("found"),
+      groups = $("groups");
+    let extra = [],
+      custom = false,
+      units = [],
+      w,
+      h,
+      k,
+      z = 1,
+      ox = 0,
+      oy = 12,
+      selected = null,
+      hover = null,
+      waiting = false;
+    const short = {
+      RUS: "Российская империя",
+      QIN: "Империя Цин",
+      USA: "США",
+      HAB: "Австро-Венгрия",
+      JPN: "Япония",
+      GER: "Германия",
+      GBR: "Великобритания",
+      OTT: "Османская империя",
+      FRA: "Франция",
+      IND: "Британская Индия",
+      AUS: "Австралия",
+      INS: "Нидерландская Ост-Индия",
+      ITA: "Италия",
+      TRI: "Триполитания и Киренаика",
+      EGY: "Египет",
+      SUD: "Англо-Египетский Судан",
+      NIG: "Нигерия",
+      ARA: "Аравия",
+      GEA: "Герм. Восточная Африка",
+      SAF: "ЮАС",
+      FIN: "Финляндия",
+      BCO: "Бельгийское Конго",
+      MAR: "Марокко",
+      KAR: "Южный Сахалин",
+      GRL: "Гренландия",
+      SVA: "Шпицберген",
+      KHI: "Хива",
+      BUK: "Бухара",
+      FWA: "Французская Западная Африка",
+      FEA: "Фр. Экваториальная Африка",
+      FIC: "Индокитай",
+      GSA: "Герм. Юго-Западная Африка",
+      PES: "Персия",
+    };
+    const aliases = {
+      RUS: "россия петербург польша варшава",
+      QIN: "китай тибет монголия пекин",
+      GBR: "англия лондон британия",
+      HAB: "австрия венгрия чехия галиция вена",
+      OTT: "турция албания константинополь",
+      GER: "германия берлин пруссия",
+      TRI: "ливия",
+      PES: "иран",
+      INS: "индонезия",
+      SIA: "таиланд",
+      KAR: "сахалин",
+      ARA: "неджд",
+    };
+    const F = (y) => Math.sqrt(1 - (y * y) / 10800),
+      X = (lon, lat) => lon * F(lat),
+      limit = (a, b, d) => Math.min(d, Math.max(a, b));
+    function parse(f) {
+      if (!Array.isArray(f.features) || !f.features.length)
+        throw Error("Нужен GeoJSON FeatureCollection");
+      let items = f.features
+        .map((a) => {
+          let r = a.properties,
+            geom = a.geometry,
+            shape = new Path2D(),
+            size = 0,
+            center = null;
+          if (!["Polygon", "MultiPolygon"].includes(geom.type))
+            throw Error("Нужны полигоны");
+          for (let polygon of geom.type === "Polygon"
+            ? [geom.coordinates]
+            : geom.coordinates) {
+            for (let ring of polygon) {
+              let l = Infinity,
+                b = Infinity,
+                u = -Infinity,
+                t = -Infinity;
+              ring.forEach(([lon, y], j) => {
+                let x = X(lon, y);
+                l = Math.min(l, x);
+                u = Math.max(u, x);
+                b = Math.min(b, y);
+                t = Math.max(t, y);
+                j ? shape.lineTo(x, -y) : shape.moveTo(x, -y);
+              });
+              shape.closePath();
+              let weight = Math.sqrt((u - l) * (t - b));
+              if (weight > size) {
+                size = weight;
+                center = [(u + l) / 2, (b + t) / 2];
+              }
+            }
+          }
+          let text = r.name_ru || r.name || r.id || "Территория";
+          return {
+            ...r,
+            shape,
+            size,
+            text,
+            pos: Number.isFinite(r.label_x)
+              ? [X(r.label_x, r.label_y), r.label_y]
+              : center,
+          };
+        })
+        .sort((a, b) => b.size - a.size);
+      units = items;
+      groups.length = 1;
+      const all = new Map();
+      for (let a of units)
+        if (a.affiliation && !["-", "XX", "DU"].includes(a.affiliation))
+          all.set(a.affiliation, a.group_ru || a.affiliation);
+      for (let [key, t] of [...all].sort((a, b) =>
+        a[1].localeCompare(b[1], "ru"),
+      ))
+        groups.add(new Option(t, key));
+      $("count").textContent =
+        units.length +
+        " объектов · Модифицированная проекция Каврайского VII · 48/24";
+      reset();
+    }
+    function describe(a) {
+      $("title").textContent = a?.text || "Контурная карта";
+      $("status").textContent = a
+        ? [a.status_ru, a.group_ru !== a.text ? a.group_ru : ""]
+            .filter(Boolean)
+            .join(" · ")
+        : "";
+      $("note").textContent = a
+        ? a.note_ru || ""
+        : "Выберите территорию или введите название в поиске. Чтобы увидеть владения державы, выберите её из списка.";
+    }
+    function matches(a) {
+      return (
+        !groups.value ||
+        a.affiliation === groups.value ||
+        (a.affiliation === "DU" && ["FR", "GB"].includes(groups.value))
+      );
+    }
+    function transform() {
+      w = c.clientWidth;
+      h = c.clientHeight;
+      k = Math.min(w / 366, h / 155) * z;
+      ox = limit(
+        ox,
+        Math.min(0, -180 + w / 2 / k),
+        Math.max(0, 180 - w / 2 / k),
+      );
+      oy = limit(
+        oy,
+        Math.min(12, -64 + h / 2 / k),
+        Math.max(12, 88 - h / 2 / k),
+      );
+    }
+    function queue() {
+      transform();
+      if (!waiting) {
+        waiting = true;
+        requestAnimationFrame(() => {
+          waiting = false;
+          draw();
+        });
+      }
+    }
+    function draw() {
+      let d = Math.max(1.5, devicePixelRatio);
+      if (c.width != Math.round(w * d) || c.height != Math.round(h * d)) {
+        c.width = Math.round(w * d);
+        c.height = Math.round(h * d);
+      }
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      ctx.fillStyle = "#e7eff0";
+      ctx.fillRect(0, 0, w, h);
+      ctx.save();
+      ctx.translate(w / 2 - ox * k, h / 2 + oy * k);
+      ctx.scale(k, k);
+      ctx.lineJoin = "round";
+      for (let a of units) {
+        ctx.fillStyle = !matches(a)
+          ? "#e5e5dc"
+          : color.classList.contains("on") || groups.value
+            ? a.fill || "#efdbad"
+            : "#fffdf5";
+        ctx.fill(a.shape, "evenodd");
+        ctx.lineWidth = (z < 2 ? 0.68 : 1.04) / k;
+        ctx.strokeStyle = matches(a) ? "#48636c" : "#a3b2b1";
+        ctx.stroke(a.shape);
+      }
+      for (let a of [hover, selected])
+        if (a) {
+          ctx.fillStyle = a === selected ? "#f0ab54" : "#f6d8a4";
+          ctx.fill(a.shape, "evenodd");
+          ctx.strokeStyle = "#943e20";
+          ctx.lineWidth = 1.5 / k;
+          ctx.stroke(a.shape);
+        }
+      for (const layer of extra) {
+        if (!layer.on) continue;
+        ctx.globalAlpha = layer.name === "geology" ? 0.54 : 1;
+        for (const { path, kind, points, ink } of layer.shapes) {
+          ctx.strokeStyle = ctx.fillStyle = ink;
+          if (kind === "Polygon") ctx.fill(path, "evenodd");
+          if (kind === "LineString") {
+            ctx.lineWidth = (layer.name === "transport" ? 3 : 1.1) / k;
+            ctx.stroke(path);
+          }
+          for (const [x, y] of points) {
+            ctx.beginPath();
+            ctx.arc(X(x, y), -y, 4 / k, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
+      $("meter").textContent = +z.toFixed(1) + "×";
+      if (!names.classList.contains("on")) return;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineJoin = "round";
+      let occupied = [];
+      for (let a of [selected, ...units]) {
+        if (!a || (!matches(a) && a !== selected)) continue;
+        let x = (a.pos[0] - ox) * k + w / 2,
+          y = (oy - a.pos[1]) * k + h / 2;
+        if (
+          x < 0 ||
+          x > w ||
+          y < 0 ||
+          y > h ||
+          (a !== selected && a.size * k < 24)
+        )
+          continue;
+        let text = custom ? a.text : short[a.id] || a.text;
+        let fs = limit((a.size * k) / 11, 11, 20);
+        ctx.font = (fs >= 15 ? "bold " : "") + fs + "px Georgia,serif";
+        let l = ctx.measureText(text).width;
+        if (
+          a !== selected &&
+          (l > Math.max(55, a.size * k * 1.52) ||
+            x - l / 2 < 1 ||
+            x + l / 2 > w - 1 ||
+            occupied.some(
+              ([u, v, f, s]) =>
+                Math.abs(u - x) < (f + l) / 2 + 4 &&
+                Math.abs(v - y) < (s + fs) / 2 + 4,
+            ))
+        )
+          continue;
+        occupied.push([x, y, l, fs]);
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = "#fffef2cf";
+        ctx.strokeText(text, x, y);
+        ctx.fillStyle = "#1f383e";
+        ctx.fillText(text, x, y);
+      }
+    }
+    function reset() {
+      selected = hover = null;
+      groups.value = "";
+      z = 1;
+      ox = 0;
+      oy = 12;
+      search.value = "";
+      found.replaceChildren();
+      describe(null);
+      queue();
+    }
+    function zoom(f, x = w / 2, y = h / 2) {
+      let nz = limit(z * f, 1, 160);
+      ox += ((x - w / 2) / k) * (1 - z / nz);
+      oy -= ((y - h / 2) / k) * (1 - z / nz);
+      z = nz;
+      queue();
+    }
+    function pick(x, y) {
+      let u = (x - w / 2) / k + ox,
+        v = (y - h / 2) / k - oy;
+      ctx.save();
+      ctx.resetTransform();
+      let a = units.find((g) => ctx.isPointInPath(g.shape, u, v, "evenodd"));
+      ctx.restore();
+      return a;
+    }
+    function show(a) {
+      selected = a;
+      describe(a);
+      queue();
+    }
+    $("home").onclick = reset;
+    $("plus").onclick = () => zoom(1.6);
+    $("minus").onclick = () => zoom(0.625);
+    for (let b of [names, color])
+      b.onclick = () => {
+        b.classList.toggle("on");
+        queue();
+      };
+    groups.onchange = () => {
+      let v = groups.value;
+      reset();
+      groups.value = v;
+      if (v) {
+        $("title").textContent = groups.selectedOptions[0].textContent;
+        $("note").textContent =
+          "Цветом отмечены связанные территории. Выберите объект, чтобы уточнить его статус.";
+      }
+      queue();
+    };
+    search.oninput = () => {
+      found.replaceChildren();
+      let v = search.value.toLowerCase().trim();
+      if (!v) return;
+      for (let a of units
+        .filter((a) =>
+          (a.text + " " + (short[a.id] || "") + " " + (aliases[a.id] || ""))
+            .toLowerCase()
+            .includes(v),
+        )
+        .slice(0, 16)) {
+        let b = document.createElement("button");
+        b.textContent = a.text;
+        b.onclick = () => {
+          reset();
+          search.value = a.text;
+          search.blur();
+          ox = a.pos[0];
+          oy = a.pos[1];
+          z = limit(
+            (0.38 * Math.min(w, h)) / k / Math.max(a.size, 0.1),
+            1.4,
+            120,
+          );
+          show(a);
+        };
+        found.append(b);
+      }
+    };
+    search.onkeydown = (e) => {
+      if (e.key === "Enter") found.firstChild?.click();
+      if (e.key === "Escape") found.replaceChildren();
+    };
+    document.onpointerdown = (e) => {
+      if (!$("searchbox").contains(e.target)) found.replaceChildren();
+    };
+    c.onwheel = (e) => {
+      e.preventDefault();
+      zoom(Math.exp(-e.deltaY * 0.0017), e.offsetX, e.offsetY);
+    };
+    c.ondblclick = (e) => zoom(2, e.offsetX, e.offsetY);
+    let points = new Map(),
+      drag = false;
+    c.onpointerdown = (e) => {
+      c.setPointerCapture(e.pointerId);
+      drag = points.size > 0;
+      points.set(e.pointerId, [e.offsetX, e.offsetY]);
+    };
+    c.onpointermove = (e) => {
+      let x = e.offsetX,
+        y = e.offsetY,
+        p = points.get(e.pointerId);
+      if (!p) {
+        let a = pick(x, y);
+        if (a !== hover) {
+          hover = a;
+          queue();
+        }
+        $("coords").textContent = a?.text || "";
+        return;
+      }
+      let dx = x - p[0],
+        dy = y - p[1];
+      if (!drag && Math.hypot(dx, dy) < 3) return;
+      drag = true;
+      hover = null;
+      if (points.size === 2) {
+        let q = [...points.values()].find((m) => m !== p);
+        zoom(
+          Math.hypot(q[0] - x, q[1] - y) /
+            Math.max(1, Math.hypot(q[0] - p[0], q[1] - p[1])),
+          (p[0] + q[0]) / 2,
+          (p[1] + q[1]) / 2,
+        );
+      } else {
+        ox -= dx / k;
+        oy += dy / k;
+        queue();
+      }
+      points.set(e.pointerId, [x, y]);
+    };
+    c.onpointerup = (e) => {
+      points.delete(e.pointerId);
+      if (!drag) show(pick(e.offsetX, e.offsetY));
+    };
+    c.onpointercancel = (e) => points.delete(e.pointerId);
+    c.onpointerleave = () => {
+      hover = null;
+      $("coords").textContent = "";
+      queue();
+    };
+    $("import").onchange = async (e) => {
+      try {
+        let file = e.target.files[0];
+        if (!file) return;
+        let f = JSON.parse(await file.text());
+        parse(f);
+        custom = true;
+        extra = [];
+        $("layers").replaceChildren();
+        $("when").value = "";
+        $("day").textContent = file.name;
+      } catch (err) {
+        alert("Не удалось открыть карту. " + err.message);
+      }
+      e.target.value = "";
+    };
+    $("export").onclick = () => {
+      hover = null;
+      draw();
+      if (atlas.fixture && !custom) {
+        ctx.font = "bold 16px Arial";
+        ctx.fillStyle = "#9a300c";
+        ctx.fillText("TEST · " + when.value, w / 2, h - 15);
+      }
+      let a = document.createElement("a");
+      a.download =
+        "48-24-" + (when.value || "map") + (atlas.fixture && !custom ? "-test" : "") + ".png";
+      a.href = c.toDataURL();
+      a.click();
+    };
+    window.onresize = queue;
+    function drawLayer(name, entry, features) {
+      const shapes = entry.ids.map((i) => {
+        let f = features[i],
+          g = f.geometry,
+          kind = g.type.replace("Multi", "");
+        let pieces = g.type === kind ? [g.coordinates] : g.coordinates;
+        let path = new Path2D(),
+          points = [];
+        for (const a of pieces) {
+          if (kind === "Point") {
+            points.push(a);
+            continue;
+          }
+          for (const ring of kind === "Polygon" ? a : [a]) {
+            ring.forEach(([lon, y], j) =>
+              j ? path.lineTo(X(lon, y), -y) : path.moveTo(X(lon, y), -y),
+            );
+            if (kind === "Polygon") path.closePath();
+          }
+        }
+        return {
+          path,
+          kind,
+          points,
+          ink: f.properties.fill || entry.style.color,
+        };
+      });
+      return { name, shapes, on: true };
+    }
+    const atlas = JSON.parse($("base").textContent),
+      when = $("when");
+    const disabled = new Set();
+    function switchDate(keep) {
+      const focus = [ox, oy, z, groups.value],
+        day = when.value,
+        frame = atlas.dates[day];
+      custom = false;
+      parse({ features: frame.politics.ids.map((i) => atlas.features[i]) });
+      if (keep) {
+        [ox, oy, z] = focus;
+        if ([...groups.options].some((o) => o.value === focus[3]))
+          groups.value = focus[3];
+      }
+      $("day").textContent = atlas.fixture
+        ? "ТЕСТ · ВЫМЫШЛЕННЫЕ ДАННЫЕ"
+        : "48/24 · Черновик";
+      $("day").classList.toggle("test", atlas.fixture);
+      extra = [];
+      $("layers").replaceChildren();
+      for (const [name, entry] of Object.entries(frame)) {
+        if (name === "politics") continue;
+        const l = drawLayer(name, entry, atlas.features);
+        extra.push(l);
+        l.on = !disabled.has(name);
+        let b = document.createElement("button");
+        b.textContent = entry.style.ru + " · " + entry.ids.length;
+        b.classList.toggle("on", l.on);
+        b.setAttribute("aria-pressed", String(l.on));
+        b.onclick = () => {
+          l.on = !l.on;
+          l.on ? disabled.delete(name) : disabled.add(name);
+          b.classList.toggle("on", l.on);
+          b.setAttribute("aria-pressed", String(l.on));
+          queue();
+        };
+        $("layers").append(b);
+      }
+      queue();
+    }
+    if (typeof atlas === "string") {
+      $("day").textContent =
+        "Откройте world-1911.geojson или соберите автономную версию";
+      $("title").textContent = "48/24";
+      when.hidden = true;
+    } else {
+      for (const d of Object.keys(atlas.dates)) when.add(new Option(d, d));
+      when.onchange = () => switchDate(true);
+      switchDate(false);
+    }
+  </script>
+</html>

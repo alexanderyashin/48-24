@@ -1,5 +1,7 @@
 # Инструменты репозитория / Repository tools
 
+[Карты · данные, просмотр и экспорт / Maps · data, viewer and export](../art/maps/drafts/atlas/README.md)
+
 ## Русский
 
 Для навигации и проверки репозитория достаточно Python 3.11+ и Git. У [сборки атласа](publications.md) есть дополнительные зависимости. Команды выполняются из корня. Если интерпретатор называется `python3`, используйте это имя вместо `python`.
@@ -171,6 +173,7 @@ Navigation tests verify manual-text preservation, repeatable builds, stale index
 
 ### Подразделы / Subfolders
 
+- [Инструменты карт / Map tools](maps/README.md) — `maps/`.
 - [Проверки предохранителей](tests/README.md) — `tests/`.
 
 ### Файлы рядом / Files here

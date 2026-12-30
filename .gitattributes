@@ -22,3 +22,6 @@
 *.otf binary
 *.woff2 binary
 # Git LFS is deliberately not activated before storage/quota are agreed.
+art/maps/drafts/atlas/*.geojson text eol=lf
+art/maps/drafts/atlas/*.txt text eol=lf
+tools/maps/*.html text eol=lf
