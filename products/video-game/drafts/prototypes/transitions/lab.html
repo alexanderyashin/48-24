@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48/24 · От грузопотока к одной партии</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183838;--paper:#fffdf6;--rust:#993b20;--gold:#ffdf94;--line:#c8c9bc}
+body{margin:0 auto;max-width:1040px;padding:clamp(12px,3vw,34px);background:#f0ede4;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header,nav,.row,.controls,dl,.key{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header,.row{justify-content:space-between}
+header{border-bottom:2px solid var(--ink);font-weight:bold;font-size:14px}
+header b{font-size:30px;color:var(--rust)}
+h1,h2,dd{font-family:Georgia,serif}
+h1{font-size:clamp(27px,4vw,40px);margin:14px 0 0;line-height:1.15}
+h2{font-size:23px;margin:0}
+p,dl,dd{margin:6px 0}
+nav,.controls{margin-top:14px;gap:8px}
+button,select{color:inherit;background:var(--paper);font:600 15px/1.2 system-ui,sans-serif;border:1px solid #8e9c92;padding:9px 12px;min-height:42px;border-radius:4px;cursor:pointer}
+button:hover,select:hover{border-color:var(--rust)}
+nav button{flex:1}
+button[aria-pressed=true]{color:white;background:var(--rust);border-color:var(--rust)}
+:focus-visible{outline:3px solid #be722e;outline-offset:3px}
+section{margin:14px 0;padding:clamp(12px,2.4vw,22px);background:var(--paper);border:1px solid var(--line);border-radius:5px}
+#dispatch{background:var(--ink);color:var(--paper);border:none}
+#dispatch h2,#dispatch dd{color:var(--gold)}
+dl{align-items:flex-start;border-block:1px solid #91a59966;margin:13px 0;padding:9px 0}
+dl div{flex:1}
+dt,small,.key,footer{font-size:14px}
+dd{font-size:clamp(20px,3vw,27px);font-weight:bold;line-height:1.12;font-variant-numeric:tabular-nums}
+#result{color:var(--gold);font-weight:600}
+.controls label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px}
+input{accent-color:var(--rust);cursor:pointer}
+input[type=checkbox]{width:19px;height:19px}
+input[type=range]{width:100%;margin:4px 0;min-height:28px}
+.key span{font-weight:650}
+#chart{display:block;width:100%;height:174px}
+#date{color:var(--rust);font-weight:700;font-size:22px}
+#axis{display:flex;justify-content:space-between;color:#57615e;font-size:13px}
+footer{color:#4d6260}
+@media(max-width:670px){nav,.controls{display:grid;grid-template-columns:1fr}dl{display:grid;grid-template-columns:1fr 1fr}.row{gap:6px}.row button{flex-grow:1}.key{gap:7px}dt{font-size:13px}#chart{height:142px}}
+#probe{border-top:1px solid #91a59966;margin-top:12px;padding-top:10px}
+#minute{font:600 16px system-ui;padding:6px;border:0;border-radius:4px;color:var(--ink);background:var(--paper)}
+#probe small{display:block;color:var(--gold);margin-top:5px}
+#plot{display:flex;align-items:stretch}
+#ticks{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:#51665e;line-height:1;padding:4px 5px 0 0}
+#chart{min-width:0}
+#axis{padding-left:24px}
+</style>
+<header><b>48/24</b><span>АВТОРСКИЙ СТЕНД · 1911 — 1941</span></header>
+<h1>От грузопотока к одной партии</h1>
+<p>Три прогона на одной сети. Меняется только действие с рудой на линии Гавр — Рур. Все величины условны.</p>
+<nav aria-label="Действие">
+<button data-mode="macro">Только общий поток</button>
+<button data-mode="inspect">Выделить и вернуть</button>
+<button data-mode="delay">Задержать на месяц</button>
+</nav>
+<section id="dispatch" aria-live="polite">
+<h2 id="lot"></h2>
+<p id="who"></p>
+<dl>
+<div><dt>Вся отправка, кг</dt><dd id="total"></dd></div>
+<div><dt>Остаток при выделении, кг</dt><dd id="rest"></dd></div>
+<div><dt>Выделено, кг</dt><dd id="unit"></dd></div>
+<div><dt>После возврата отложено, кг</dt><dd id="late"></dd></div>
+</dl>
+<p id="result"></p>
+<p id="effect"></p>
+<div id="probe">
+<div class="row"><label for="minute">Проверить выход с узла · 1 февраля 1911</label><input id="minute" type="time" value="01:24" required></div>
+<small id="seen"></small>
+</div>
+</section>
+<section>
+<h2>Экономика за 360 месяцев</h2>
+<div class="controls">
+<label><input id="dry" type="checkbox">Засуха на Волге в 1921–1922</label>
+<label><input id="change" type="checkbox">Новая граница с 1926</label>
+<label>Спрос на машины <select id="demand"><option>75</option><option selected>100</option><option>150</option><option>200</option></select> %</label>
+</div>
+<p><small id="policy"></small></p>
+<div class="row"><h2>Индекс цены зерна</h2><span id="date"></span></div>
+<div class="key"><span id="local"></span><span id="region"></span><span id="national"></span></div>
+<div id="plot"><div id="ticks"><span>300</span><span>200</span><span>100</span><span>0</span></div><svg id="chart" role="img" aria-label="Динамика трёх индексов цены зерна за 30 лет" viewBox="0 0 900 180" preserveAspectRatio="none"></svg></div>
+<div id="axis"><span>1911</span><span>1916</span><span>1921</span><span>1926</span><span>1931</span><span>1936</span><span>1941</span></div>
+<input type="range" min="0" max="359" value="2" id="month" aria-label="Месяц">
+<div class="row">
+<button data-m="2">Март 1911</button><button data-m="3">Апрель 1911</button>
+<button data-m="121">Февраль 1921</button><button data-m="180">Январь 1926</button><button data-m="359">Декабрь 1940</button>
+</div>
+<dl>
+<div><dt>Руда в Рур, т</dt><dd id="ore"></dd></div>
+<div><dt>Сталь Рура, т</dt><dd id="steel"></dd></div>
+<div><dt>Выпуск машин, т</dt><dd id="machines"></dd></div>
+<div><dt>Груз в пути, т</dt><dd id="transit"></dd></div>
+</dl>
+<p id="unions"></p><small id="totals"></small>
+</section>
+<footer>Условная сеть 1911 года · 19 узлов. Производство и перевозки сведены к месяцу. Индексы цен начинаются со 100. Граница задаётся сценарием, союзы зависят от регулярности обмена. Показаны результаты опыта, исторические выводы из него делать рано.</footer>
+<!--MODEL-->
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const put=(id,t)=>el(id).textContent=t;
+const fmt=(x,d=0)=>x.toLocaleString("ru-RU",{ maximumFractionDigits:d });
+const tons=x=>fmt(x/1000,3);
+const time=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const monthNames="Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь".split(" ");
+const lines=[["national","Страна","#365a9c"],["region","Волга","#157460"],["local","Нижний Новгород","#aa3c20"]];
+let mode="inspect", current, base, paths;
+function build(){
+  const options={dry:el("dry").checked,change:el("change").checked,demand:Number(el("demand").value)};
+  base=runWorld(options);
+  current=mode==="macro"?base:runWorld({...options,mode});
+  const lot=current.sampleFlow, a=base.series, b=current.series;
+  const first=b.findIndex(x=>x.oreSent>0);
+  el("probe").hidden=!lot;
+  if(lot)probe();
+  put("lot","Гавр — Рур · "+monthNames[b[first].month-1].toLowerCase()+" 1911");
+  put("who",lot?"Окно на выходе с узла · "+time(lot.unit.from)+"–"+time(lot.unit.until)+
+    ". В нём одна из "+lot.count+" партий. Известен перевозчик, конкретный состав не установлен.":
+    "Движок обрабатывает месячный поток без отдельных партий и траекторий.");
+  put("total",fmt(b[first].oreSent));
+  put("unit",fmt(lot?.unit.kg??0));
+  put("rest",fmt(lot?.during.pooled??b[first].oreSent));
+  put("late",fmt(current.delayed));
+  const identical=JSON.stringify(a)===JSON.stringify(b)&&
+    JSON.stringify(base.checkpoint)===JSON.stringify(current.checkpoint);
+  put("result",mode==="macro"?fmt(current.groups)+" групповых отправок. Подробных расчётов партий нет.":
+    identical?fmt(current.visits)+" выделений. Совпали все 360 месяцев и состояние на 1 января 1941 года.":
+    "Изменён срок одной партии. Остальной груз отправлен по прежнему расписанию.");
+  const delta=i=>fmt(b[i].oreIn-a[i].oreIn);
+  put("effect",mode==="delay"?"Изменение поставок руды в Рур за март "+delta(2)+
+    " кг, за апрель +"+delta(3)+" кг. "+(a[2].ruhrSteel===b[2].ruhrSteel?
+    "В марте запасов хватило для прежнего выпуска стали.":"В марте изменился выпуск стали."):
+    "Поставка в Рур за март "+fmt(b[2].oreIn)+" кг. За апрель "+fmt(b[3].oreIn)+" кг.");
+  put("policy",options.change?"С января 1926 года Казань и Нижний Новгород образуют условную отдельную юрисдикцию. Меняются сборы и состав индекса страны.":
+    "Сохраняется принадлежность узлов на начало расчёта. Индекс страны учитывает узлы сети в границах выбранного месяца.");
+  const y=v=>175-165*v/300, x=i=>900*i/359;
+  paths=[50,100,150,200,250].map(n=>'<path stroke="#d3d6c9" d="M0 '+y(n)+'H900"/>').join("");
+  for(const [key,,color] of lines){
+    const points=b.map((r,i)=>x(i).toFixed(2)+","+y(r[key]).toFixed(2)).join(" ");
+    paths+='<polyline fill="none" stroke="'+color+'" stroke-width="1.6" vector-effect="non-scaling-stroke" points="'+points+'"/>';
+  }
+  for(const btn of document.querySelectorAll("[data-mode]"))
+    btn.setAttribute("aria-pressed",btn.dataset.mode===mode);
+  draw();
+}
+function probe(){
+  const timeValue=el("minute").valueAsNumber/60000;
+  if(!Number.isInteger(timeValue)||!current.sampleFlow)return put("seen","Укажите часы и минуты.");
+  const found=Transition.open(current.sampleFlow.spec).inspect(timeValue,timeValue+1);
+  const x=found.result[0];
+  put("seen",x?"На выходе партия "+(x.rank+1)+" из "+current.sampleFlow.count+" · "+fmt(x.kg)+" кг. Состав не установлен.":
+    "В эту минуту на выходе нет партии руды. Соседние интервалы не пересчитывались.");
+}
+el("minute").oninput=probe;
+function draw(){
+  const i=el("month").valueAsNumber, r=current.series[i], x=900*i/359;
+  const date=monthNames[r.month-1]+" "+r.year;
+  put("date",date);
+  el("month").setAttribute("aria-valuetext",date);
+  el("chart").innerHTML=paths+'<path stroke="#152c31" stroke-width="2" d="M'+x+' 0V180"/>';
+  for(const [key,label,color] of lines){
+    el(key).style.color=color;
+    put(key,label+" · "+fmt(r[key],1));
+  }
+  for(const b of document.querySelectorAll("[data-m]")) b.setAttribute("aria-pressed",Number(b.dataset.m)===i);
+  put("ore",tons(r.oreIn));
+  put("steel",tons(r.ruhrSteel));
+  put("machines",tons(r.output[4]));
+  put("transit",tons(r.transit.reduce((a,b)=>a+b,0)));
+  put("unions","Узлов в региональном союзе — "+r.regional.length+", в отраслевом — "+r.sector.length+
+    ". Групп транспорта в ремонте — "+r.repairs+".");
+  put("totals","За 30 лет выпущено "+tons(current.series.reduce((s,x)=>s+x.output[4],0))+
+    " т машин. В пути на начало 1941 года остаётся "+current.checkpoint.bookings.length+" поставок.");
+}
+for(const btn of document.querySelectorAll("[data-mode]"))btn.onclick=()=>{mode=btn.dataset.mode;build()};
+for(const btn of document.querySelectorAll("[data-m]"))btn.onclick=()=>{el("month").value=btn.dataset.m;draw()};
+el("month").oninput=draw;
+for(const id of ["dry","change","demand"])el(id).onchange=()=>{
+  if(id==="dry")el("month").value=121;
+  if(id==="change")el("month").value=180;
+  build();
+};
+build();
+</script>
+</html>

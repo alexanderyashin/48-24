@@ -2,14 +2,14 @@
 id: "PRODUCT-VIDEO-GAME-003"
 title: "Расчёт мира и макрорежим / World simulation and macro mode"
 status: "draft"
-version: "0.1.3"
+version: "0.1.4"
 owner: "alexanderyashin"
 reviewers: []
-updated: "2026-12-30"
+updated: "2026-12-31"
 canon_refs: ["CAN001", "CAN029"]
 supersedes: []
-source: "SRC-AY-CONE, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-AY-LIVING, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1, material-1911-v1 · world-demo-01"
-ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектурная гипотеза, численный пример и перевод / architecture proposal, numerical example and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
+source: "SRC-AY-TRANSITIONS, SRC-AY-CONE, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-AY-LIVING, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1, material-1911-v1 · world-demo-01"
+ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · связь с тридцатилетним прогоном / link to thirty-year trial. ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектурная гипотеза, численный пример и перевод / architecture proposal, numerical example and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
 # Расчёт мира и макрорежим / World simulation and macro mode
@@ -19,6 +19,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектурна
 <a id="ru"></a>
 
 ## Один расчёт для авторов и игроков
+
+[Переходы между уровнями](transitions-v0-1.md#ru) проверяются на периоде от начала 1911 до начала 1941 года. В [опыте](../prototypes/transitions/README.md) одна и та же группа может давать статистику, отдельную проверку и участника местной сцены. Для авторского прогона без наблюдения расчёт ведётся по узлам, товарам и линиям без траекторий.
 
 [Следующий шаг · Архитектура единого симулятора](oc-simulator-v0-1.md). Авторское сравнение сценариев доступно в отдельном инструменте разработки. В игре один человек перемещается физически. Укрупнение расчёта и раскрытие деталей выполняет ядро.
 
@@ -74,6 +76,8 @@ $$
 <a id="en"></a>
 
 ## One simulation for authors and players
+
+[Transitions between levels](transitions-v0-1.md#en) are tested from the start of 1911 to the start of 1941. In the [trial](../prototypes/transitions/README.md) one group can provide an aggregate, a specific answer or a participant in a local scene. An unobserved author run uses nodes, goods and lines without trajectories.
 
 [Next step · Unified simulator architecture](oc-simulator-v0-1.md#en). Authors compare scenarios in a separate development tool. In play one person travels physically. The core handles all changes of computational detail.
 

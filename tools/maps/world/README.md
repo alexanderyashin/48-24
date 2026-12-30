@@ -72,6 +72,8 @@ EN · Add a profile with unique id, name and a list of disjoint region or territ
 
 ### Выделение груза / Shipment custody
 
+[Переходы между уровнями и расчёт 1911–1941 / Transitions and 1911–1941 run](../../../products/video-game/drafts/prototypes/transitions/README.md) · `build/maps/world/horizon-1911-1941.html`
+
 [Пять ступеней детализации / Five levels of detail](../../../products/video-game/drafts/prototypes/cone/README.md#detail) · `build/maps/world/detail-1911.html`
 
 [Суточная регистрация в портах / Daily port registration](../../../products/video-game/drafts/prototypes/cone/README.md#ports) · `build/maps/world/ports-1911.html`
