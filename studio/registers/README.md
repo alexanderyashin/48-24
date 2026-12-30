@@ -13,6 +13,20 @@
 | [work-register.csv](work-register.csv) | Задачи без GitHub Issue / Work without a GitHub Issue | Начало, передача или завершение такой задачи / Start, handoff or completion of such a task |
 | [release-register.csv](release-register.csv) | Согласованные и выпущенные версии продуктов / Agreed and published product versions | Фактический переход выпуска с основанием / Evidenced release transition |
 
+## Обсуждения 28–30 декабря 2026 года / Discussions of 28–30 December 2026
+
+В [реестре вопросов](open-questions.csv) у исходных записей сохранены статус и адрес в SPOT 0.1. В поле `source_refs` после ссылок на переписку стоят идентификаторы [новых источников](source-register.csv). Вопросы уточнены по рабочим материалам. Вариант Александра, сводка беседы и решение обоих соавторов имеют разный статус.
+
+The [question register](open-questions.csv) retains the original SPOT 0.1 status and location for inherited entries. In `source_refs`, [new source IDs](source-register.csv) follow the original references. Updated questions reflect working drafts. Alexander’s proposal, a discussion digest and a joint decision have distinct standing.
+
+| С чего начать / Starting point | Что сопоставить / What to compare |
+| --- | --- |
+| GAP001–003, DIV008 | [Двадцать лет покоя / Twenty years of peace](../../world/chronology/drafts/twenty-years-of-peace.md) · [Петербург и региональные союзы / Regional alliances](../../world/institutions/drafts/imperial-coalitions.md) |
+| GAP010, GAP014, GAP028–029 | [Исполнение закона / Enforcement](../../world/world-bible/drafts/mechanics/imperial-enforcement.md) · [Доходы казны / Revenue](../../world/economy/drafts/trade-and-finance/imperial-revenue.md) |
+| GAP020–021, GAP038, GAP040 | [Региональное снабжение / Regional supply](../../world/economy/drafts/resources-and-supply/regional-markets-1941.md) · [Стыки дорог / Rail connections](../../world/geography/drafts/transport-networks/basins-and-rail.md) · [Срочные грузы / Express cargo](../../world/technology/drafts/transport-systems/imperial-express.md) |
+| GAP005, GAP027, GAP042–045, GAP048–049 | [Рабочая семья / Worker household](../../world/society/drafts/daily-life/worker-household-1941.md) · [Стачка / Strike](../../world/society/drafts/social-structure/local-conflict.md) · [Поступок героя / Character choice](../../narrative/premise/drafts/ordinary-life-and-the-hero.md) |
+| GAP061–067 | [Пятая беседа, вопросы 1–7 по порядку / Fifth discussion, questions 1–7 in order](https://github.com/alexanderyashin/48-24/blob/408f508944f7177c21b9285fc280cd52f7cf2858/production/planning/drafts/project-management/sessions/2026-12-28-life-and-culture.md#call5) · SRC-IVAN-LIFE-CALL5 |
+
 ## Русский
 
 [CONTENT_CATALOG](../CONTENT_CATALOG.md) автоматически показывает карточки, найденные в файлах; его обновляет `python tools/navigate.py build`. Он не заменяет редакционный `content-index.csv`, реестры источников, вкладов и решений. Совпадение ID в историческом источнике и в рабочей карточке не является новым авторским решением.
