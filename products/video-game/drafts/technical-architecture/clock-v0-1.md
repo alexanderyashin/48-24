@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-006"
 title: "Такты единого симулятора / Simulation cadence"
 status: "draft"
-version: "0.1.0"
+version: "0.1.2"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-CLOCK, PRODUCT-VIDEO-GAME-004 v0.1.4, PRODUCT-VIDEO-GAME-005 v0.1.0, GAME-CLOCK-001 v0.1.0"
+source: "SRC-AY-CONE, SRC-AY-INQUIRY, SRC-AY-CLOCK, PRODUCT-VIDEO-GAME-004 v0.1.6, PRODUCT-VIDEO-GAME-005 v0.1.0, GAME-CLOCK-001 v0.1.1"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, код, сценарий, проверки и перевод / design, code, fixture, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -20,7 +20,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 ## Русский
 
-**У мира одно время. У каждого процесса свой следующий повод для расчёта.** Баржа может три недели идти по реке без единого промежуточного вызова движка. За это время человек успеет сменить работу. Архив за эти три недели может вообще не получить ни одного сигнала.
+**У мира одно время. У каждого процесса свой следующий повод для расчёта.** Дальний переход может занимать три недели без единого промежуточного вызова и без положения судна на реке. За это время человек успеет сменить работу. Архив за эти три недели может вообще не получить ни одного сигнала.
 
 Тактом здесь называем обработку изменений в конкретном процессе. Время идёт и между тактами. Частота кадров, частота регистрации в порту и периодичность выпуска карт независимы.
 
@@ -29,7 +29,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 | Состояние | Что остаётся между обращениями | Что возобновляет расчёт |
 | --- | --- | --- |
 | Здание, закрытая книга, запас без расхода | Последнее состояние | Адресованное воздействие. Для чтения достаточно открыть доступный экземпляр |
-| Равномерный ход баржи | Положение и время отсчёта, закон движения, граница его применимости | Подход, пересечение, изменение условий или доступное наблюдение. Положение вычисляется на требуемый момент |
+| Дальний переход | Исход между портами или объём по датам, потери, обязательства | Приёмка, срок или адресный запрос. Координата на участке отсутствует |
+| Участок с кинематикой | Положение и время отсчёта, закон движения, граница его применимости | Подход, пересечение, изменение условий или доступное наблюдение. Положение вычисляется на требуемый момент |
 | Убывание запаса при известном расходе | Остаток, скорость расхода, срок исчерпания | Поставка, новый режим или достижение порога. Даже дальний завод может встать в полдень |
 | Независимые приходы | Упорядоченные подходы и граница уже обработанной части | Ближайшая непустая регистрация, обязательство или вмешательство |
 | Контакт в сцене | Участники, положение, текущие действия | Следующее различимое взаимодействие. Мелкий шаг ограничен участниками сцены |
@@ -39,7 +40,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 ### Как выбрать ближайший такт
 
-1. Определить обычную точность по достижимости человека, его средств и исполнителей. Удалённый пост без интереса для сюжета может вести суточную ведомость. Связанный с делом участок требует более частых решений. Доступный причал требует расчёта до ближайшего действия. Один посетитель не повышает частоту расчёта всей губернии.
+1. Определить обычную точность по текущим действиям, действующим обязательствам и взаимодействиям. Одна лишь доступность канала связи не меняет частоту. [Звонок в порт](inquiry-v0-1.md#ru) уточняет только зависимости поручения, которое дошло до исполнителя. Удалённый пост без интереса для сюжета может вести суточную ведомость. Связанный с делом участок требует более частых решений. Доступный причал требует расчёта до ближайшего действия. Один посетитель не повышает частоту расчёта всей губернии.
 2. У каждого действующего основания свой срок или требуемый шаг. Брать самый ранний из непустой обработки, конца применимости расчёта, возможного взаимодействия и обязательного действия. При отсутствии оснований оставить процесс без назначенного такта. Входящий сигнал может прервать ожидание.
 3. В срок обработать только наступившие изменения. На дальнем плане обычный приход, запись, закрытие ведомости и отправка могут быть одной автоматической процедурой. При детализации разделить её **перед первым выбором**, который может изменить исход. Писарь может ошибиться, задержать бумагу или получить запрет на отправку. Там, где эти различия важны, их требуется сохранить и вдали.
 4. На повышении детализации довести состояние до текущего момента. Не менять прошлые решения, даты и уже отправленные документы. При снижении снять только завершившееся основание. Сохранить вещество, обязательства, очередь, доступные действия, носители сведений и ещё не исполненные сигналы.
@@ -58,7 +59,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 | По минутам | 10:17 | 10:43 | 16:05 | 3 | 4 |
 | Герой в порту с 10:30 до 11:00 | 10:30 | 10:43 | 18:00 | 3 | 4 |
 
-Последняя строка включает вход и выход героя. В 10:30 уже можно установить приход Б-1 в 10:17. Б-2 ещё в пути. В 11:00 герой уходит, и порт может ждать до вечера. Если к этому часу остаётся другое основание для подробного расчёта, оно продолжает действовать.
+Последняя строка включает вход и выход героя. В 10:30 уже можно установить приход Б-1 в 10:17. Б-2 ещё не прибыла. В 11:00 герой уходит, и порт может ждать до вечера. Если к этому часу остаётся другое основание для подробного расчёта, оно продолжает действовать.
 
 - В 18:00 закрывается одна и та же ведомость с тремя исходными временами прихода. Порт отправляет выписку. Если действовало поручение на 10:30, первая телеграмма уходит тогда с одной строкой. Вечером уходят две оставшиеся строки.
 - При исправной линии контора получает и по местному правилу сразу читает телеграммы через два часа после отправки. Лист меняют в 08:00 следующего утра при наличии новых сведений. Поступившее ровно к выпуску учитывается. Минута опоздания переносит сообщение на следующий выпуск. Обрыв линии оставляет запись в порту и старый лист в конторе.
@@ -76,13 +77,13 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 Пусть у двух барж один причал. Первая занимает его до полудня. У второй в 11:00 истекает срок разгрузки. Вечером обе разгружены. Сумма тонн совпадает даже при потере очереди и штрафа. Поэтому занятость причала и срок разбивают интервал заранее. Если затронуто одно судно, выделяем его и связанные с ним ресурсы. Остальные независимые подходы можно оставить в суточной группе.
 
-Проба проверяет независимые подходы, пересмотр ещё не наступившего прихода, визит, поручение, регистрацию, архив и передачу сведений. Время и задержки условны. Конкуренция за причал, ручной выбор писаря, непрерывная физика сцены, автоматический вывод связей по всей экономике и восстановление после остановки процесса остаются открытыми. Сравнение числа вызовов не измеряет ускорение процессора. Формального доказательства или интеграции с исполняемым ядром OC и Logion нет.
+Проба проверяет независимые подходы, пересмотр ещё не наступившего прихода, визит, поручение, регистрацию, архив и передачу сведений. Время и задержки условны. Конкуренция за один причал проверяется в [отдельной пробе](../prototypes/inquiry/README.md). Ручной выбор писаря, непрерывная физика сцены, автоматический вывод связей по всей экономике и восстановление после остановки процесса остаются открытыми. Сравнение числа вызовов не измеряет ускорение процессора. Формального доказательства или интеграции с исполняемым ядром OC и Logion нет.
 
 <a id="en"></a>
 
 ## English
 
-**The world has one timeline. Each process has its own next reason to run.** A barge can spend three weeks on a river without a single intervening call to the engine. A person might change jobs in that time. An archive might receive no signals at all.
+**The world has one timeline. Each process has its own next reason to run.** A distant transfer can take three weeks without an intervening engine call or any vessel position on the river. A person might change jobs in that time. An archive might receive no signals at all.
 
 A tick handles changes in one process. Time elapses between ticks. Rendering, registration at the port and map publication have independent rates.
 
@@ -91,7 +92,8 @@ A tick handles changes in one process. Time elapses between ticks. Rendering, re
 | State | Retained between calls | Next reason to compute |
 | --- | --- | --- |
 | Building, closed volume, stock with no consumption | Last state | Addressed effect. Access to an available copy suffices for reading |
-| Steady barge motion | Position and reference time, motion law and its limit | Approach, crossing, changed conditions or reachable observation. Evaluate position at the required time |
+| Distant leg | Port outcome or totals by date, losses, obligations | Receipt, deadline or addressed inquiry. No position on the leg |
+| Leg with kinematics | Position and reference time, motion law and its limit | Approach, crossing, changed conditions or reachable observation. Evaluate position at the required time |
 | Steady stock consumption | Balance, rate, depletion deadline | Supply, changed rate or threshold. A distant factory can still stop at noon |
 | Independent arrivals | Ordered approaches and the end of the processed prefix | Next nonempty registration, obligation or intervention |
 | Local encounter | Participants, positions and actions | Next distinguishable interaction. Fine steps are local to the participants |
@@ -101,7 +103,7 @@ Deadlines can change the world. If a contract permits a claim after three days o
 
 ### Choosing the next tick
 
-1. Set ordinary resolution from the reach of the character, available means and agents. A distant post with no plot involvement can file daily. A shipment implicated in a decision can require more frequent attention. A reachable berth needs resolution down to the next action. One visitor need not change the rate of the entire province.
+1. Set ordinary resolution from current actions, obligations and interactions. Mere link availability leaves the rate unchanged. [Calling the port](inquiry-v0-1.md#en) refines only dependencies of an order that reached the clerk. A distant post with no plot involvement can file daily. A shipment implicated in a decision can require more frequent attention. A reachable berth needs resolution down to the next action. One visitor need not change the rate of the entire province.
 2. Each active reason has its own deadline or required step. Take the earliest nonempty routine operation, limit of the current model, possible interaction or required action. Leave a process unscheduled when none exists. An incoming signal can interrupt the wait.
 3. At the deadline handle only elapsed changes. In the background, ordinary arrival, entry, closing and dispatch can run automatically together. Split the procedure **before the first consequential choice**. A clerk could make a mistake, hold a document or receive an order stopping dispatch. Preserve such distinctions at a distance whenever they matter.
 4. On refinement bring the process up to the present. Preserve past decisions, dates and dispatched documents. On reduction release only the expired demand. Retain material balances, obligations, queues, enabled actions, carriers and outstanding signals.
@@ -120,7 +122,7 @@ Three vessels arrive on 5 May at 10:17, 10:43 and 16:05. With no urgent request 
 | By the minute | 10:17 | 10:43 | 16:05 | 3 | 4 |
 | Visit from 10:30 to 11:00 | 10:30 | 10:43 | 18:00 | 3 | 4 |
 
-The last row includes entering and leaving the port. At 10:30 the first arrival at 10:17 can already be established. The second vessel is still under way. At 11:00 the visitor leaves and the port can wait until evening. Other active demands for greater detail would remain in force.
+The last row includes entering and leaving the port. At 10:30 the first arrival at 10:17 can already be established. There is no arrival for the second vessel yet. At 11:00 the visitor leaves and the port can wait until evening. Other active demands for greater detail would remain in force.
 
 - At 18:00 all modes close an identical record with the three original arrival times. The port sends an extract. If an urgent report was due at 10:30, a telegram carrying the first entry left then. The evening telegram carries the remaining two.
 - With a working line the office receives each telegram two hours after dispatch and local policy opens it immediately. New information prompts a fresh sheet at 08:00 the following morning. Delivery exactly at press time qualifies. A minute late means waiting until the next edition. A failed link leaves the record at the port and the old sheet at the office.
@@ -138,4 +140,4 @@ For declared observations, admissible interventions and deadlines, compare fine 
 
 Consider two barges sharing one berth. The first occupies it until noon. The second has an unloading deadline of 11:00. Both finish by evening. Daily tonnage can match after losing the queue and the penalty. Berth occupancy and the deadline therefore split the interval in advance. Isolate the affected vessel and the resources it shares. Independent approaches can stay in the daily group.
 
-The trial covers independent approaches, revisions to future arrivals, a visit, a standing order, registration, archiving and communication. Dates and delays are synthetic. Berth contention, manual clerk decisions, continuous scene physics, automatic economy-wide dependency discovery and recovery after shutdown remain open. Callback counts do not measure processor speedup. There is no formal proof or OC or Logion runtime integration.
+The trial covers independent approaches, revisions to future arrivals, a visit, a standing order, registration, archiving and communication. Dates and delays are synthetic. A [separate experiment](../prototypes/inquiry/README.md) tests contention at one berth. Manual clerk decisions, continuous scene physics, automatic economy-wide dependency discovery and recovery after shutdown remain open. Callback counts do not measure processor speedup. There is no formal proof or OC or Logion runtime integration.

@@ -54,6 +54,16 @@ def clock_report():
     return bundle(source / "lab.html", [*scripts, "window.runClock = PortTrial.run;"])
 
 
+def inquiry_report():
+    source = ROOT / "products/video-game/drafts/prototypes/inquiry"
+    clock = source.parent / "clock"
+    files = [source.parent / "information" / "information.js",
+             clock / "clock.js", clock / "archive.js",
+             source / "slots.js", source / "traffic.js", source / "inquiry.js"]
+    scripts = [p.read_text(encoding="utf-8") for p in files]
+    return bundle(source / "lab.html", [*scripts, "window.openLine = Inquiry.openLine;"])
+
+
 def bundle(page, scripts):
     template = page.read_text(encoding="utf-8")
     if template.count("<!--MODEL-->") != 1 or any("</script" in x.lower() for x in scripts):
@@ -121,6 +131,7 @@ def build():
         ("voyage-1911.html", voyage_report(s, engine, read("accounts.js"))),
         ("hearing-1911.html", voyage_report(s, engine, read("accounts.js"), hearing=True)),
         ("clock-1911.html", clock_report()),
+        ("inquiry-1911.html", inquiry_report()),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),

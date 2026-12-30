@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48/24 · Звонок в порт</title>
+  <style>
+    :root {
+      --ink: #203d3d;
+      --muted: #506561;
+      --paper: #fffaeb;
+      --gold: #f2e3bf;
+      --red: #993e2d;
+      --rule: #cec6b1;
+      color: var(--ink);
+      background: #e9e9df;
+      font: 16px/1.45 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p, fieldset, dd, dl, ol { margin: 0 }
+    main { max-width: 1000px; padding: clamp(10px, 3vw, 26px); margin: auto }
+    header, .clock, .conditions, .options { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px }
+    header { align-items: baseline; margin-bottom: 14px }
+    h1 { font: bold clamp(24px, 5vw, 38px)/1.1 Georgia, serif }
+    h1 b { color: var(--red); margin-right: .4em }
+    h2 { font: bold 22px/1.2 Georgia, serif }
+    .small, legend, .eyebrow { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .095em }
+    .paper { background: var(--paper); border: 1px solid var(--rule); padding: clamp(12px, 2.5vw, 24px); box-shadow: 0 3px 7px #44392612 }
+    .desk { display: grid; grid-template-columns: minmax(325px, 40%) 1fr; gap: 22px }
+    fieldset { border: 0; min-width: 0; padding: 0; margin-bottom: 12px }
+    legend { color: var(--muted); padding: 0; margin-bottom: 4px }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 7px }
+    #sources label:first-child { grid-column: 1 / -1 }
+    label, button, input { cursor: pointer }
+    button, .pair label, #seed {
+      background: transparent;
+      min-height: 44px;
+      border: 1px solid #879b94;
+      border-radius: 4px;
+      font: 650 15px/1.2 system-ui, sans-serif;
+      color: var(--ink);
+      padding: 7px;
+    }
+    label { display: flex; align-items: center; gap: 7px; min-height: 44px }
+    input { accent-color: var(--red); margin: 0; width: 18px; height: 18px; flex: none }
+    :focus-visible { outline: 3px solid #bd6329; outline-offset: 3px }
+    .pair label:has(:checked) { border-color: var(--ink); background: var(--gold) }
+    button:enabled:hover, fieldset:enabled label:hover { border-color: var(--red) }
+    button:disabled, fieldset:disabled label { cursor: default }
+    button:disabled { opacity: .52 }
+    #call:enabled { color: var(--paper); background: var(--red); border-color: var(--red) }
+    #step:enabled { color: var(--paper); background: var(--ink); border-color: var(--ink) }
+    .receipt { border-left: 1px dashed #aa9d82; padding-left: 22px; min-width: 0; overflow-wrap: anywhere }
+    .clock { border-bottom: 3px double var(--ink); padding-bottom: 8px }
+    .eyebrow { color: var(--red) }
+    #time { font: bold 21px/1.2 Georgia, serif }
+    #stage { margin: 14px 0 5px }
+    #heard { font: 19px/1.45 Georgia, serif; margin-bottom: 14px }
+    .last { color: var(--muted); font-size: 14px; padding-top: 10px; border-top: 1px solid var(--rule) }
+    .last strong { display: block; margin-bottom: 3px }
+    .hint { margin-top: 13px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px }
+    .engine { background: var(--ink); color: var(--paper); padding: clamp(14px, 2.5vw, 24px); margin: 14px 0; border-radius: 5px; overflow-wrap: anywhere }
+    .engine .small { color: var(--gold); margin-bottom: 2px }
+    #detail { margin-top: 8px }
+    #path { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 9px; list-style: none; padding: 0; color: var(--gold); font-size: 15px }
+    #path:not(:empty) { margin-top: 10px }
+    #path li + li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 11px 1px 0; border-top: 2px solid; border-right: 2px solid; transform: rotate(45deg) }
+    dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 15px 0 10px; border-block: 1px solid #77938d; padding-block: 10px; gap: 12px }
+    dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end }
+    dt { font-size: 14px }
+    dd { font: bold 29px/1.2 Georgia, serif; color: var(--gold) }
+    #summary { font-size: 14px }
+    #distribution { margin: 10px 0 0; color: var(--gold); border-top: 1px solid #76908b; padding-top: 10px; font-size: 15px }
+    #risk { background: var(--paper); color: var(--ink); font: inherit; border: 1px solid #879b94;
+      padding: 5px; min-height: 44px; border-radius: 4px }
+    .conditions h2 { font-size: 19px }
+    .options { margin-top: 6px; font-size: 15px }
+    #seed { width: 74px; text-align: center; background: var(--paper); cursor: text; font-size: 16px }
+    footer { color: var(--muted); font-size: 14px; margin-top: 7px }
+    #error { color: var(--red); font-weight: 650 }
+    @media (max-width: 760px) {
+      main { max-width: 580px }
+      .desk { display: block }
+      .receipt { border: none; padding: 0; margin-top: 15px }
+      #stage { margin-top: 10px; font-size: 20px }
+      #heard { margin-bottom: 10px; font-size: 17px }
+      dl { grid-template-columns: 1fr 1fr }
+      .options { align-items: flex-start; flex-direction: column; gap: 0 }
+    }
+    @media (max-width: 400px) {
+      .pair label, button { font-size: 14px; padding: 5px }
+      .clock { gap: 4px }
+      #time { font-size: 18px }
+      .hint, .last, dt, #summary { font-size: 13px }
+      dl { gap: 8px }
+      fieldset { margin-bottom: 8px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><b>48/24</b>Звонок в порт</h1>
+      <span class="small">Авторская проба · 7 мая 1911</span>
+    </header>
+    <article class="paper">
+      <div class="desk">
+        <form id="request" autocomplete="off">
+          <fieldset id="vessels">
+            <legend>О какой барже спросить?</legend>
+            <div class="pair">
+              <label><input type="radio" name="target" value="Б-17" checked>Б-17</label>
+              <label><input type="radio" name="target" value="Б-18">Б-18</label>
+            </div>
+          </fieldset>
+          <fieldset id="sources">
+            <legend>Что спросить у служащего?</legend>
+            <div class="pair">
+              <label><input type="radio" name="source" value="arrival" checked>Пришла ли баржа?</label>
+              <label><input type="radio" name="source" value="quay">Видно у причала?</label>
+              <label><input type="radio" name="source" value="journal">Есть в журнале?</label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <button type="button" id="call" disabled>Позвонить в порт</button>
+            <button type="button" id="step" disabled>Следующий сигнал</button>
+          </div>
+          <noscript>Для запуска включите JavaScript.</noscript>
+          <p id="error" role="alert"></p>
+        </form>
+        <section class="receipt" aria-live="polite">
+          <div class="clock">
+            <span class="eyebrow">У телефона</span>
+            <output id="time"></output>
+          </div>
+          <h2 id="stage"></h2>
+          <p id="heard"></p>
+          <div class="last">
+            <strong>Последний ответ</strong>
+            <p id="previous"></p>
+          </div>
+        </section>
+      </div>
+      <p class="hint">Пока служащий идёт к телефону, обстановка у причала может измениться. Если в журнале нет записи о приходе, баржа всё равно может быть в порту.</p>
+    </article>
+    <section class="engine">
+      <p class="small">Видно только автору</p>
+      <h2>Что считает движок</h2>
+      <p id="detail"></p>
+      <ol id="path" aria-label="Путь зависимостей"></ol>
+      <dl>
+        <div><dt>Отдельно сейчас</dt><dd id="active"></dd></div>
+        <div><dt>В общем потоке</dt><dd id="pooled"></dd></div>
+        <div><dt>Всего барж</dt><dd id="total"></dd></div>
+        <div><dt>Разных барж за опыт</dt><dd id="computed"></dd></div>
+      </dl>
+      <p id="summary"></p>
+      <p id="distribution"></p>
+    </section>
+    <div class="conditions">
+      <h2>Условия опыта</h2>
+      <button type="button" id="reset">Начать заново</button>
+    </div>
+    <div class="options">
+      <label>Вариант мира <input type="number" inputmode="numeric" id="seed" min="1" max="999" step="1" required value="1" autocomplete="off"></label>
+      <label>Риск гибели
+        <select id="risk" autocomplete="off">
+          <option value="0">0 %</option><option value="0.01" selected>1 %</option>
+          <option value="0.05">5 %</option><option value="0.10">10 %</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="shared" autocomplete="off">Один причал на двоих</label>
+      <label><input type="checkbox" id="cut" autocomplete="off">Обрыв обратной связи</label>
+    </div>
+    <footer>При риске 1 % спросите о Б-17 в вариантах 3 и 40. Сравните слова служащего и то, что известно движку. Между портами координат нет.</footer>
+    <footer>Изменение условий запускает опыт заново. Кнопка «Следующий сигнал» переносит автора к следующему событию. Для повторного звонка достаточно выбрать баржу и способ проверки.</footer>
+  </main>
+  <!--MODEL-->
+  <script>
+    (() => {
+      const byId = id => document.getElementById(id);
+      const request = byId('request').elements;
+      const seed = byId('seed');
+      let line, variant = 1;
+
+      function update(action) {
+        try {
+          action();
+          const state = line.view();
+          for (const id of ['time', 'stage', 'heard', 'previous', 'detail', 'active', 'pooled', 'total', 'computed', 'summary', 'distribution']) {
+            byId(id).textContent = state[id];
+          }
+          byId('path').replaceChildren(...state.path.map(name => {
+            const item = document.createElement('li');
+            item.textContent = name;
+            return item;
+          }));
+          for (const id of ['call', 'vessels', 'sources']) byId(id).disabled = !state.canCall;
+          byId('step').disabled = !state.canStep;
+          byId('error').textContent = '';
+        } catch (error) {
+          byId('error').textContent = 'Ошибка опыта. Начните заново.';
+          byId('call').disabled = byId('step').disabled = true;
+          console.error(error);
+        }
+      }
+
+      function restart() {
+        if (!seed.validity.valid) {
+          seed.value = variant;
+          byId('error').textContent = 'Укажите целое число от 1 до 999. Вариант мира сохранён.';
+          return;
+        }
+        variant = seed.valueAsNumber;
+        update(() => {
+          line = window.openLine({
+            seed: variant, risk: Number(byId('risk').value), shared: byId('shared').checked, cut: byId('cut').checked
+          });
+        });
+      }
+      byId('call').addEventListener('click', () => {
+        update(() => line.call(request.target.value, request.source.value));
+      });
+      byId('step').addEventListener('click', () => update(() => line.step()));
+      byId('reset').addEventListener('click', restart);
+      for (const id of ['seed', 'risk', 'shared', 'cut']) byId(id).addEventListener('change', restart);
+      restart();
+    })();
+  </script>
+</body>
+</html>

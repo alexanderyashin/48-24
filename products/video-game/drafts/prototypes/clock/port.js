@@ -157,7 +157,7 @@ const PortTrial = ((Clock, Archive, Reports) => {
       "Порт отмечает каждый новый приход сразу. Пустые минуты пропускает.";
     return { cadence: names[s.cadence], note,
       vessels: s.vessels.map(v => ({ id: v.id, arrival: time(v.eta),
-        physical: v.present ? "Прибыло" : "В пути",
+        physical: v.present ? "Прибыло" : "Нет прихода",
         registered: v.registered === null ? "—" : time(v.registered) })),
       batches: s.batches, operations: s.operations, sent: s.sent, delivered: s.delivered,
       archive: s.book ? "Ведомость от " + time(s.book.sealedAt) + " · судов " + s.book.rows.length :
