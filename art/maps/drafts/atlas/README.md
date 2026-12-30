@@ -1,5 +1,7 @@
 # Картографическая мастерская / Map studio
 
+[Калькулятор снабжения / Supply calculator](../../../../products/video-game/drafts/prototypes/logistics/README.md) · `python -m tools.maps logistics`
+
 [Карта 1911 / Map](world-1911.geojson) · [Слои / Layers](catalog.json) · [Инструменты / Tools](../../../../tools/maps/README.md) · [Атлас / Atlas](../world-1911.md) · [География / Geography](../../../../world/geography/README.md)
 
 **ART-MAP-WORLD-1911 · v0.2.0 · 1911-01-01 · draft**

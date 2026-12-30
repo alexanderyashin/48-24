@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>48/24 · Снабжение Поволжья</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #173237;
+        background: #f2f3ee;
+        font:
+          14px/1.36 Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        --line: #d5ddd8;
+        --green: #00695c;
+        --red: #af422e;
+      }
+      main {
+        max-width: 1700px;
+        margin: auto;
+        padding: 16px 3% 30px;
+      }
+      header,
+      .flex,
+      nav,
+      .tools,
+      .date,
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        background: #102e33;
+        color: #ecf4ee;
+        padding: 13px 3%;
+        gap: 16px;
+      }
+      header b {
+        font: bold 23px Georgia;
+        color: #ffcc87;
+      }
+      header span {
+        letter-spacing: 1.75px;
+        font-size: 11px;
+        font-weight: 650;
+      }
+      header small {
+        background: #2c4a4b;
+        border-radius: 4px;
+        padding: 5px 9px;
+        color: #ffe0a9;
+      }
+      .space {
+        flex: 1;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          500 clamp(23px, 2.1vw, 36px) Georgia,
+          serif;
+        letter-spacing: -0.7px;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.35px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      p,
+      small,
+      .muted,
+      label {
+        color: #51686a;
+      }
+      small {
+        font-size: 12px;
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #bdcbc6;
+        background: #fff;
+        border-radius: 5px;
+        padding: 7px;
+        min-width: 0;
+      }
+      button,
+      select,
+      summary,
+      input[type="range"] {
+        cursor: pointer;
+      }
+      button {
+        padding: 7px 12px;
+        font-weight: 550;
+        transition: background 0.12s;
+      }
+      button:hover,
+      select:hover {
+        background: #e8f4ef;
+        border-color: #789f96;
+      }
+      button.active,
+      .primary {
+        background: #09695e;
+        color: white;
+        border-color: #09695e;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #c78623;
+        outline-offset: 1px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      input {
+        width: 100%;
+        font-weight: 550;
+        color: #173237;
+        padding: 6px 8px;
+      }
+      input:invalid {
+        border-color: var(--red);
+      }
+      input[type="range"] {
+        padding: 0;
+        accent-color: var(--green);
+      }
+      input[type="checkbox"] {
+        width: auto;
+        accent-color: var(--green);
+      }
+      .top {
+        margin: 3px 0 15px;
+        justify-content: space-between;
+      }
+      .top p {
+        margin-top: 5px;
+        font-size: 13px;
+      }
+      .tools {
+        gap: 6px;
+      }
+      nav {
+        gap: 5px;
+      }
+      nav button {
+        font-size: 13px;
+      }
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: #fff;
+        overflow: hidden;
+      }
+      #scores {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        margin: 14px 0;
+        gap: 1px;
+        background: var(--line);
+      }
+      .metric {
+        padding: 13px 17px;
+        background: white;
+        min-width: 0;
+      }
+      .metric b {
+        display: block;
+        font-size: clamp(20px, 1.8vw, 30px);
+        letter-spacing: -0.8px;
+        font-weight: 600;
+        margin: 2px 0;
+      }
+      .metric span {
+        font-size: 13px;
+        color: #4f6266;
+      }
+      .good {
+        color: var(--green);
+      }
+      .bad {
+        color: var(--red);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(350px, 30%, 460px);
+        align-items: start;
+        gap: 15px;
+      }
+      .pad {
+        padding: 14px 16px;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .maphead {
+        padding: 12px 15px;
+        gap: 7px;
+        border-bottom: 1px solid var(--line);
+      }
+      #chart,
+      #map {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .viewport {
+        position: relative;
+        background: #e6ece4;
+        overflow: auto;
+      }
+      #map {
+        min-width: 560px;
+        touch-action: pan-x pan-y;
+      }
+      .legend {
+        gap: 10px 18px;
+        font-size: 12px;
+        padding: 10px 15px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .legend label {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        color: #264244;
+        cursor: pointer;
+      }
+      .swatch {
+        display: inline-block;
+        width: 17px;
+        border-bottom: 3px solid;
+        margin-right: 3px;
+        vertical-align: middle;
+      }
+      #map text {
+        pointer-events: none;
+        user-select: none;
+      }
+      #map g[role="button"] {
+        cursor: pointer;
+      }
+      #map g[role="button"]:hover .mark {
+        stroke: #082d2b;
+        stroke-width: 6;
+      }
+      #map .label {
+        font-weight: 650;
+        paint-order: stroke;
+        stroke: #f6faf3;
+        stroke-width: 5;
+        stroke-linejoin: round;
+        fill: #173337;
+      }
+      #chart {
+        cursor: crosshair;
+        margin-top: 8px;
+      }
+      #chart text {
+        font: 12px Arial;
+        fill: #587070;
+      }
+      .date input[type="range"] {
+        flex: 1;
+        min-width: 110px;
+      }
+      .date input[type="date"] {
+        width: 152px;
+      }
+      .date button {
+        padding: 6px 10px;
+      }
+      .date {
+        margin-top: 5px;
+        gap: 5px;
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        border-bottom: 1px solid var(--line);
+      }
+      .tabs button {
+        border: 0;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+        font-size: 13px;
+        padding: 13px 4px;
+        color: #506367;
+      }
+      .tabs button.active {
+        border-color: var(--green);
+        background: #eff7f3;
+        color: var(--green);
+      }
+      #picker {
+        width: 100%;
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+      .panel h3 {
+        margin: 12px 0 7px;
+      }
+      .panel h3:first-child {
+        margin-top: 0;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 11px;
+        margin: 10px 0;
+      }
+      .fields label {
+        font-size: 12px;
+        display: grid;
+        align-content: space-between;
+        gap: 3px;
+      }
+      .callout {
+        background: #eef5f1;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      .callout strong {
+        font-size: 16px;
+      }
+      .callout p {
+        margin-top: 4px;
+      }
+      .line {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: baseline;
+        margin: 3px 0;
+      }
+      .line b {
+        text-align: right;
+        font-weight: 600;
+      }
+      details {
+        margin-top: 12px;
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+      }
+      summary {
+        font-weight: 600;
+        cursor: pointer;
+      }
+      details p {
+        margin: 8px 0;
+        font-size: 13px;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font-size: 13px;
+        text-align: right;
+      }
+      td,
+      th {
+        padding: 9px;
+        border-bottom: 1px solid #e4e9e5;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      th {
+        background: #f6f7f4;
+        font-size: 12px;
+        color: #4d6265;
+        font-weight: 580;
+      }
+      tr[data-route],
+      tr[data-node] {
+        cursor: pointer;
+      }
+      tr:hover td,
+      tr.chosen {
+        background: #eaf4ef;
+      }
+      #ledger {
+        margin-top: 14px;
+      }
+      .mini td,
+      .mini th {
+        padding: 7px 5px;
+        font-size: 12px;
+      }
+      .mini input {
+        width: 72px;
+      }
+      #error {
+        background: #fee2cf;
+        color: #992d15;
+        padding: 8px 12px;
+        margin: 10px 0;
+      }
+      #error:empty {
+        display: none;
+      }
+      .minor {
+        font-size: 12px;
+        padding: 5px 8px;
+      }
+      footer {
+        margin-top: 13px;
+        font-size: 12px;
+        color: #4a6364;
+      }
+      .hint {
+        font-size: 12px;
+        margin: 6px 0;
+        color: #536969;
+      }
+      .chip {
+        padding: 4px 8px;
+        background: #eef2ee;
+        border-radius: 5px;
+        font-size: 12px;
+      }
+      @media (max-width: 1010px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .metric {
+          padding: 10px;
+        }
+        .panel {
+          order: 1;
+        }
+        #scores {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .metric:nth-child(5) {
+          grid-column: span 2;
+        }
+        .fields {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 620px) {
+        main {
+          padding: 12px 9px;
+        }
+        .layout {
+          gap: 10px;
+        }
+        header {
+          gap: 8px;
+        }
+        header span {
+          font-size: 10px;
+        }
+        header small {
+          font-size: 11px;
+        }
+        .pad {
+          padding: 12px;
+        }
+        #scores {
+          grid-template-columns: repeat(2, 1fr);
+          margin: 10px 0;
+        }
+        .metric span,
+        .metric small {
+          font-size: 11px;
+        }
+        .fields {
+          grid-template-columns: 1fr 1fr;
+        }
+        .metric b {
+          font-size: 21px;
+        }
+        #map {
+          min-width: 0;
+        }
+        .top {
+          margin: 2px 0 9px;
+        }
+        .tools button,
+        nav button {
+          font-size: 12px;
+          padding: 6px 8px;
+        }
+        .date input[type="range"] {
+          order: 6;
+          flex-basis: 100%;
+        }
+        .legend {
+          gap: 5px 8px;
+        }
+        .maphead {
+          padding: 9px;
+        }
+        .top p {
+          font-size: 12px;
+        }
+        .date {
+          justify-content: space-between;
+        }
+        .minor {
+          padding: 4px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>48/24</b><span>АТЛАС &nbsp; / &nbsp; ЛОГИСТИКА</span>
+      <div class="space"></div>
+      <small>ПРОБНАЯ МОДЕЛЬ · ДАННЫЕ УСЛОВНЫЕ</small>
+    </header>
+    <main>
+      <div class="flex top">
+        <div>
+          <h1>Снабжение Поволжья</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="tools">
+          <button id="reset">Сбросить</button
+          ><button id="load">Открыть JSON</button
+          ><input
+            id="file"
+            type="file"
+            accept=".json"
+            hidden
+            style="display: none"
+          /><button id="save">Сохранить</button
+          ><button class="primary" id="csv">Отчёт CSV ↓</button>
+        </div>
+      </div>
+      <nav id="presets"></nav>
+      <div id="error" role="alert"></div>
+      <section id="scores"></section>
+      <div class="layout">
+        <div style="min-width: 0">
+          <section class="box">
+            <div class="flex maphead">
+              <h3>Сеть перевозок</h3>
+              <span class="chip" id="period"></span>
+              <div class="space"></div>
+              <button class="minor" id="minus" aria-label="Уменьшить">−</button
+              ><button class="minor" id="zoom">100%</button
+              ><button class="minor" id="plus" aria-label="Увеличить">+</button
+              ><button class="minor" id="geo">GeoJSON ↓</button>
+            </div>
+            <div class="viewport">
+              <svg
+                id="map"
+                viewBox="0 0 900 440"
+                role="group"
+                aria-label="Карта маршрутов и складов"
+              ></svg>
+            </div>
+            <div class="legend" id="legend"></div>
+            <div class="pad">
+              <div class="flex spread">
+                <h3>Спрос и снабжение</h3>
+                <small
+                  ><span class="swatch" style="border-color: #087568"></span
+                  >Покрыто &nbsp;
+                  <span class="swatch" style="border-color: #b85532"></span
+                  >Дефицит</small
+                >
+              </div>
+              <svg
+                id="chart"
+                viewBox="0 0 900 106"
+                aria-label="Покрытие потребностей по дням"
+              ></svg>
+              <div class="date">
+                <button id="play" aria-label="Воспроизвести">▶</button
+                ><button id="prev" aria-label="Предыдущий день">‹</button
+                ><input type="date" id="date" aria-label="Дата" /><button
+                  id="next"
+                  aria-label="Следующий день"
+                >
+                  ›</button
+                ><input type="range" min="0" id="time" aria-label="День" /><b
+                  id="service"
+                ></b>
+              </div>
+              <p class="hint" id="today"></p>
+            </div>
+          </section>
+        </div>
+        <aside class="box panel">
+          <div class="tabs">
+            <button data-tab="edge">Маршрут</button
+            ><button data-tab="node">Узел</button
+            ><button data-tab="all">Условия</button>
+          </div>
+          <div class="pad">
+            <div id="form"></div>
+            <div id="answer"></div>
+          </div>
+        </aside>
+      </div>
+      <section id="ledger" class="box">
+        <div class="flex spread pad">
+          <h3 id="ledgerTitle">Баланс</h3>
+          <div class="tools" id="sheets">
+            <button class="minor active" data-sheet="lines">Рейсы</button
+            ><button class="minor" data-sheet="stores">Склады</button
+            ><button class="minor" data-sheet="goods">Баланс грузов</button>
+          </div>
+        </div>
+        <div id="table" class="scroll"></div>
+        <div id="note" class="pad muted"></div>
+      </section>
+      <footer>
+        48/24 · Симулятор 0.1 · Километры по ломаной или по заданному
+        расстоянию. Условные линии и нормы 1941 года. Современная гидрография
+        Natural Earth 1:50m.
+        <details>
+          <summary>Как читать результаты</summary>
+          <p>
+            День начинается с прибытия и пополнения запасов. Затем местные
+            жители получают товары, предприятия потребляют сырьё и выпускают
+            продукцию, перевозчики отправляют грузы. Неудовлетворённый спрос за
+            день учитывается как потеря. Товары в пути не попадают в запасы до
+            прибытия. Порядок маршрутов задаёт приоритет отгрузки. Пустой
+            возврат включён в расход и оборот парка. Для рейса действует худшее
+            ограничение за весь оборот.
+          </p>
+          <p>
+            Тонны отправок считают каждое плечо. Спрос учитывается только в
+            точке потребления. Тариф за тонно-километр выражен в условных
+            денежных единицах. Это расчёт заданной диспетчерской политики.
+            Координаты, сезонные окна, парк и производительность служат для
+            проверок модели. Историческая точность и оптимальность плана не
+            заявлены.
+          </p>
+        </details>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      __DATA__
+    </script>
+    <script>
+      /*ENGINE*/
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>
