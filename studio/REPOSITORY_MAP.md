@@ -189,6 +189,7 @@ Every folder in the current working tree. Titles come from README files; this in
 | [products/video-game/drafts/integrations](../products/video-game/drafts/integrations/README.md) | Интеграции и адаптеры / Integrations and adapters | Разработка / Drafts |
 | [products/video-game/drafts/prototypes](../products/video-game/drafts/prototypes/README.md) | Прототипы / Prototypes | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/clock](../products/video-game/drafts/prototypes/clock/README.md) | Такты порта / Port cadence | Разработка / Drafts |
+| [products/video-game/drafts/prototypes/cone](../products/video-game/drafts/prototypes/cone/README.md) | Баржа в порту? / Is the barge in port? | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/four-ports](../products/video-game/drafts/prototypes/four-ports/README.md) | Четыре порта / Four ports | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/information](../products/video-game/drafts/prototypes/information/README.md) | Цена показаний / The cost of testimony | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/inquiry](../products/video-game/drafts/prototypes/inquiry/README.md) | Звонок в порт / Calling the port | Разработка / Drafts |

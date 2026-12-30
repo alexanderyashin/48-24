@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-004"
 title: "Единый симулятор 48/24 · Наблюдение и действие / Observation and action"
 status: "draft"
-version: "0.1.6"
+version: "0.1.8"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-30"
 canon_refs: ["CAN001", "CAN011", "CAN013", "CAN029"]
 supersedes: []
-source: "SRC-AY-CONE, SRC-AY-INQUIRY, SRC-AY-CLOCK, SRC-AY-TESTIMONY, SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
+source: "SRC-AY-LOD, SRC-AY-LIGHTCONE, SRC-AY-CONE, SRC-AY-INQUIRY, SRC-AY-CLOCK, SRC-AY-TESTIMONY, SRC-AY-CARRIERS, SRC-AY-FLEET, SRC-AY-OBSERVER, SRC-OC-R6, PRODUCT-VIDEO-GAME-002 v0.1.1 and PRODUCT-VIDEO-GAME-003 v0.1.2"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, проба, проверки и перевод / architecture, experiment, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -49,7 +49,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 | Сценарий и календарь | Версии правил и исходных данных, дата, ветвь, внешние воздействия, порядок одновременных событий. В ветви один текущий мир. Прошлое доступно по сохранившимся следам |
 | Объекты и предметные модели | ID человека, судна, партии и документа, расположение и вложенность, права, запасы, процессы, очереди, договоры. Каждую величину изменяет один ответственный расчёт |
 | Планировщик | Ближайшая граница применимости текущего закона движения, следующая заявка или наблюдение. Новое воздействие прерывает расчёт соответствующего объекта |
-| Выбор детализации | Собирает требования активных наблюдателей, обязательств и возможных взаимодействий. Для каждой задачи выбирает достаточное представление, хранит различимые исключения |
+| Выбор детализации | По действующей связи с героем выбирает механику и её такты для каждого участка. На снижении сохраняет значимые последствия и снимает лишние вычисления |
 | Средства сообщения | Порождают свидетельства с источником и датой, физически доставляют их определённому получателю. По сроку закрытия выпуска составляют неизменяемые экземпляры документов |
 | Персонаж | Положение, деньги, вещи, прочитанное, увиденное, услышанное, личные записи. Получает перечень попыток, доступных отсюда. Результат попытки определяется при исполнении |
 | Среда авторов | Сравнивает ветви, воспроизводит причины и проверяет укрупнение. Отдельная точка входа для разработчиков, недоступная герою |
@@ -64,14 +64,16 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-30 · архитектура, 
 
 ### Переключение расчёта
 
-**Меняется сама математика.** У далёкой баржи между портами нет положения, скорости и физического состояния «в пути». Время мира при этом идёт. Порт X выдал партию, порт Y пока её не получил. В балансе груз исключён из обоих доступных запасов. Обязательство по доставке остаётся открытым. Движок учитывает переход X → Y без создания тела на реке.
+**Меняется сама математика.** У далёкой баржи есть адрес на сети перевозок — участок X → Y и отправление. Положение на реке, скорость и текущее состояние можно оставить неопределёнными. Время мира при этом идёт. Порт X выдал партию, порт Y пока её не получил. В балансе груз исключён из обоих доступных запасов. Обязательство по доставке остаётся открытым. Движок учитывает переход X → Y без создания тела на реке.
 
-«Световой конус» героя здесь обозначает область, в которой конкретные различия могут повлиять на его действия или стать доступны наблюдению в рассматриваемый срок. Важны уже действующие связи в обе стороны, время поездки, сообщения и исполнения. Потенциальная возможность когда-нибудь позвонить оставляет дальний порт в обычном режиме. Сюжет может заранее потребовать определённых различий, например встречи двух судов. Другие процессы мира сохраняют собственные обязательства и сроки независимо от героя.
+**Общими остаются время мира и последствия действий.** В световом конусе героя меняются сами законы расчёта. Участок может существовать в виде статистики, перехода между узлами, результата проверки, последовательности местных операций или сцены с движением. Выбор зависит от фактического наблюдения и влияния героя. Возможность когда-нибудь позвонить, географическая близость и отдалённая цепочка экономических связей сами по себе не запускают подробную механику.
+
+В [модели светового конуса](observer-v0-1.md#ru) заданы пять ступеней. Заснувший пассажир сохраняет поездку до следующей станции. Траектории его поезда и встречных составов в это время отсутствуют. При новом наблюдении подробная сцена возникает сразу на текущий момент.
 
 | Какой вопрос стал существенным | Достаточная модель для участка |
 | --- | --- |
 | Сколько груза придёт в Y к каждой дате? | Группа однородных отправок. Распределение по срокам и потерям. Индивидуальных объектов на карте нет |
-| Пришла ли конкретная Б-17? | Идентификатор рейса и один исход участка. Приход через 5–7 суток либо потеря с вероятностью $p$. При осмотре возможна местная очередь. Между портами по-прежнему нет координаты |
+| Пришла ли конкретная Б-17? | Идентификатор рейса и один исход участка. Приход через 5–7 суток либо потеря с вероятностью $p$. При осмотре возможна местная очередь. Положение на реке не вычисляется |
 | Успеет ли судно с таким грузом пройти до шторма? | Для затронутого участка учесть массу, зависимость скорости от нагрузки, погоду и изменение риска. Когда достаточно времени и вероятности, геометрия не нужна |
 | Возможна ли встреча с пиратами или героем? | У затронутых участников нужны согласованные во времени траектории и условия видимости или контакта. Пересечение линий в разные часы встречи не даёт |
 
@@ -198,7 +200,7 @@ An available link permits a character to act under the right conditions. A worki
 | Scenario and clock | Rule and data versions, date, branch, external inputs and ordering of simultaneous events. One current world per branch. Surviving traces determine what can be recovered |
 | Entities and domain models | Person, vessel, lot and document IDs, location and containment, rights, stocks, processes, queues and contracts. One calculation owns each quantity |
 | Scheduler | Next limit of validity of a motion law, request or observation. A new intervention interrupts the affected object's calculation |
-| Resolution selection | Combines active observers' needs, obligations and possible interactions. Chooses a sufficient representation per task and retains distinct exceptions |
+| Resolution selection | Selects a model and its cadence for each section from active connections to the character. On reduction, preserves significant consequences and drops redundant work |
 | Communications | Generates dated, attributed reports and delivers them to specified recipients. Creates immutable document editions at publication cutoffs |
 | Character | Location, money, possessions, things read, seen and heard, private notes. Receives the attempts available here. The outcome is decided at execution |
 | Author environment | Compares branches, reconstructs causes and checks aggregation. A separate developer entry point outside the character's reach |
@@ -213,14 +215,16 @@ Communications and actions both take time.
 
 ### Changing computational resolution
 
-**The mathematical model changes.** A distant barge has no position, speed or physical travelling state between ports. World time still elapses. Port X has released a consignment and port Y has yet to receive it. Neither port can use the cargo, and the delivery obligation remains open. The engine accounts for X → Y without instantiating a body on the river.
+**The mathematical model changes.** A distant barge has a transport network address consisting of leg X → Y and a dispatch. River position, speed and current condition can remain unresolved. World time still elapses. Port X has released a consignment and port Y has yet to receive it. Neither port can use the cargo, and the delivery obligation remains open. The engine accounts for X → Y without instantiating a body on the river.
 
-The character's “light cone” denotes the region where distinctions can affect actions or be observed within the relevant horizon. Consider active links in either direction and the time needed for travel, communication and execution. Merely having a telephone leaves distant ports on their normal schedule. A story may require preserving a distinction in advance, such as a future encounter. Other processes retain their own deadlines and obligations independently of the character.
+**World time and consequences of actions are shared.** The rules of computation change within the character’s light cone. A section can exist as statistics, a transition between nodes, a check result, a sequence of local operations or a scene with motion. Actual observation and influence by the character select the model. Potential access to a telephone, proximity or a distant chain of economic links alone cannot activate detailed mechanics.
+
+The [observer cone model](observer-v0-1.md#en) defines five levels. A sleeping passenger retains the journey to the next station. During sleep there are no trajectories for that train or passing trains. A new observation creates the detailed scene directly at the current time.
 
 | Consequential question | Sufficient model for the leg |
 | --- | --- |
 | How much cargo reaches Y by each date? | Homogeneous dispatch grouped by delivery dates and losses. No individual map entities |
-| Has Б-17 arrived? | One voyage identity and leg outcome. Arrival after 5–7 days or loss with probability $p$. A local inspection may require a berth queue. There is still no coordinate between ports |
+| Has Б-17 arrived? | One voyage identity and leg outcome. Arrival after 5–7 days or loss with probability $p$. A local inspection may require a berth queue. No river position is computed |
 | Can a vessel with this load pass before a storm? | Include load, its effect on speed, weather and changed risk for the affected leg. Omit geometry if time and risk suffice |
 | Can pirates or the character encounter it? | Time-aligned trajectories and visibility or contact conditions for the participants. Lines crossing at different times do not produce an encounter |
 

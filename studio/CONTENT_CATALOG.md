@@ -105,10 +105,11 @@ This generated corpus index does not replace source, decision or contribution re
 | PRODUCT-TABLETOP-001 | [Стартовый пакет настольной игры](../products/tabletop/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 | PRODUCT-VIDEO-GAME-002 | [48/24 · Жизнь в непрерывном мире / Life in a continuous world](../products/video-game/drafts/living-world-v0-1.md) | 0.1.1 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-001 | [Стартовый пакет компьютерной игры](../products/video-game/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
-| PRODUCT-VIDEO-GAME-006 | [Такты единого симулятора / Simulation cadence](../products/video-game/drafts/technical-architecture/clock-v0-1.md) | 0.1.2 | draft | alexanderyashin |
+| PRODUCT-VIDEO-GAME-006 | [Такты единого симулятора / Simulation cadence](../products/video-game/drafts/technical-architecture/clock-v0-1.md) | 0.1.4 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-005 | [Распространение информации, доверие и действие / Information, trust and action](../products/video-game/drafts/technical-architecture/information-v0-1.md) | 0.1.0 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-007 | [Адресный запрос и зависимости рейса / Addressed inquiry and voyage dependencies](../products/video-game/drafts/technical-architecture/inquiry-v0-1.md) | 0.1.1 | draft | alexanderyashin |
-| PRODUCT-VIDEO-GAME-004 | [Единый симулятор 48/24 · Наблюдение и действие / Observation and action](../products/video-game/drafts/technical-architecture/oc-simulator-v0-1.md) | 0.1.6 | draft | alexanderyashin |
+| PRODUCT-VIDEO-GAME-008 | [Световой конус героя и частота расчёта / The character’s light cone and calculation cadence](../products/video-game/drafts/technical-architecture/observer-v0-1.md) | 0.1.2 | draft | alexanderyashin |
+| PRODUCT-VIDEO-GAME-004 | [Единый симулятор 48/24 · Наблюдение и действие / Observation and action](../products/video-game/drafts/technical-architecture/oc-simulator-v0-1.md) | 0.1.8 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-003 | [Расчёт мира и макрорежим / World simulation and macro mode](../products/video-game/drafts/technical-architecture/world-simulation-v0-1.md) | 0.1.3 | draft | alexanderyashin |
 | EP001-SB-01 | [EP001 «Молчание» — кадр 01, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-01.png.asset.json) | 1.0.0 | draft | ivankoniushkov |
 | EP001-SB-02 | [EP001 «Молчание» — кадр 02, вырезка из утверждённого листа (паспорт / sidecar)](../products/youtube/drafts/ep001-molchanie-storyboard/ep001-shot-02.png.asset.json) | 1.0.0 | draft | ivankoniushkov |

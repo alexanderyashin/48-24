@@ -72,6 +72,12 @@ EN · Add a profile with unique id, name and a list of disjoint region or territ
 
 ### Выделение груза / Shipment custody
 
+[Пять ступеней детализации / Five levels of detail](../../../products/video-game/drafts/prototypes/cone/README.md#detail) · `build/maps/world/detail-1911.html`
+
+[Суточная регистрация в портах / Daily port registration](../../../products/video-game/drafts/prototypes/cone/README.md#ports) · `build/maps/world/ports-1911.html`
+
+[Световой конус / Observer cone](../../../products/video-game/drafts/prototypes/cone/README.md) · `build/maps/world/cone-1911.html`
+
 [Звонок в порт / Calling the port](../../../products/video-game/drafts/prototypes/inquiry/README.md) · `build/maps/world/inquiry-1911.html`
 
 [Такты порта / Port cadence](../../../products/video-game/drafts/prototypes/clock/README.md) · `build/maps/world/clock-1911.html`
