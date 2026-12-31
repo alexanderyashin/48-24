@@ -1,32 +1,11 @@
 /* Author experiment. No player, messages or map access here. */
 "use strict";
-const MaterialVoyage = ((flow, accounts, voyage, registry, reports) => {
+const MaterialVoyage = ((flow, accounts, voyage, registry, reports, risk) => {
   function check(ok, message) {
     if (!ok) throw new Error(message);
   }
 
-  // Independent exposure per passage. Geometric gaps skip whole runs of
-  // survivors. Only casualties need physical identities. Stable fleet order,
-  // unaffected by which hold happens to be open. Synthetic PRNG for replay.
-  function casualties(n, probability, seed, district, date) {
-    check(Number.isSafeInteger(n) && n > 0 && Number.isFinite(probability) &&
-      probability >= 0 && probability <= 1 && Number.isSafeInteger(seed), "Invalid risk");
-    if (probability === 0) return [];
-    let state = seed | 0;
-    for (const c of district + "/" + date) state = Math.imul(state ^ c.charCodeAt(0), 16777619);
-    function draw() {
-      state = (state + 0x6d2b79f5) | 0;
-      let z = Math.imul(state ^ (state >>> 15), state | 1);
-      z ^= z + Math.imul(z ^ (z >>> 7), z | 61);
-      return (((z ^ (z >>> 14)) >>> 0) + 0.5) / 4294967296;
-    }
-    const ids = [], logSurvival = Math.log1p(-probability);
-    for (let i = 0; i < n;) {
-      i += 1 + Math.floor(Math.log(draw()) / logSurvival);
-      if (i <= n) ids.push("V" + i);
-    }
-    return ids;
-  }
+  const {casualties}=risk;
 
   function run(s, { mode = "healthy", probability = 0, seed = 1911, seal = false,
                     resolution = "adaptive", changes = [], insured = true,
@@ -154,6 +133,6 @@ const MaterialVoyage = ((flow, accounts, voyage, registry, reports) => {
 })(...(typeof module !== "undefined" && module.exports ? [
   require("../../../../../tools/maps/world/flow"),
   require("../../../../../tools/maps/world/accounts"),
-  require("./engine"), require("./registry"), require("./signals")
-] : [Flow, Accounts, Voyage, VesselRegistry, PassageReports]));
+  require("./engine"), require("./registry"), require("./signals"), require("./risk")
+] : [Flow, Accounts, Voyage, VesselRegistry, PassageReports, PassageRisk]));
 if (typeof module !== "undefined" && module.exports) module.exports = MaterialVoyage;

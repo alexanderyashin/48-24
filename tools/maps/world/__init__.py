@@ -35,7 +35,7 @@ def voyage_report(s, engine, accounts, *, hearing=False):
     information = source.parent / "information"
     page = information / "lab.html" if hearing else source / "material.html"
     scripts = [engine, accounts, (information / "information.js").read_text(encoding="utf-8")]
-    for filename in ("engine.js", "registry.js", "signals.js", "material.js"):
+    for filename in ("engine.js", "registry.js", "signals.js", "risk.js", "material.js"):
         scripts.append((source / filename).read_text(encoding="utf-8"))
     scenario = json.dumps(s, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     if hearing:
@@ -111,6 +111,27 @@ def proposals_report(transfer=False):
         source = source.parent / "diffusion"
         files.extend([source / "methods.js", source / "transfer.js"])
     return bundle(source / "lab.html", [p.read_text(encoding="utf-8") for p in files])
+
+
+def simulation_report(s):
+    source = ROOT / "products/video-game/drafts/prototypes"
+    modules = [
+        "clock/clock", "clock/archive", "cone/observation", "cone/index",
+        "transitions/transition", "transitions/horizon", "control/control",
+        "identity/registry", "identity/growth", "information/information",
+        "proposals/region", "proposals/proposals", "discovery/opportunity",
+        "discovery/discovery", "diffusion/methods", "diffusion/transfer",
+        "four-ports/risk", "simulation/accounts", "simulation/signals", "simulation/industry", "simulation/simulator",
+    ]
+    scripts = [(source / f"{name}.js").read_text(encoding="utf-8") for name in modules]
+
+    def encode(data):
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+    scripts.append(f"const world = {encode(s)};")
+    scripts.append("const baseline = HistoricalControl.free(world);")
+    scripts.append(f"const observations = {encode(load(source / 'control/observations.json'))};")
+    return bundle(source / "simulation/lab.html", scripts)
 
 
 def control_report(s):
@@ -211,6 +232,7 @@ def build():
         ("diffusion-1911.html", proposals_report(transfer=True)),
         ("discovery-1911.html", discovery_report()),
         ("control-1911-1941.html", control_report(s)),
+        ("simulation-1911-1941.html", simulation_report(s)),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),

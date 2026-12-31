@@ -1,6 +1,8 @@
 # Завод и переправа / Mill and crossing
 
-**GAME-IDENTITY-001 · v0.1.0 · draft · 2026-12-31**
+**GAME-IDENTITY-001 · v0.1.1 · draft · 2026-12-31**
+
+[Единый расчёт / Integrated run](../simulation/README.md) · выбор выгодной доступной заявки / selection of a feasible profitable bid. SRC-AY-SIMULATION · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 
 [Архитектура / Design](../../technical-architecture/identity-v0-1.md) · [Реестр / Registry](registry.js) · [Вложения / Investment](growth.js) · [Поток / Flow](../transitions/transition.js) · [Сборка / Build](../../../../../tools/maps/world/README.md)
 

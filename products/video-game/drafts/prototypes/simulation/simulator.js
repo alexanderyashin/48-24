@@ -1,0 +1,69 @@
+"use strict";
+const Simulator = ((Solver,Industry,Control)=>{
+  const defaults=Object.freeze({demand:100,retention:70,fund:1500000,delay:1,read:true,invest:true,
+    risk:0,seed:1911,trust:true,inflate:false,research:true,share:true,pays:true,cut:null,after:50,ask:null,intervene:false,dry:false,change:false});
+  const ranges={risk:[0,1000],seed:[0,2147483647],demand:[50,200],retention:[0,100],fund:[0,10000000],delay:[1,12],
+    cut:[0,371],after:[0,200],ask:[0,370]};
+  function config(input) {
+    if(!input || typeof input!=="object" || Array.isArray(input)) throw new Error("Invalid configuration");
+    const options={...defaults};
+    for (const [k,v] of Object.entries(input)) {
+      if(!Object.hasOwn(defaults,k)) throw new Error("Unknown option "+k);
+      if(v===null && defaults[k]===null) continue;
+      const r=ranges[k];
+      if(r ? !Number.isSafeInteger(v) || v<r[0] || v>r[1] : typeof v!=="boolean")
+        throw new Error("Invalid option "+k);
+      options[k]=v;
+    }
+    if(options.intervene && options.ask===null) throw new Error("Select an addressed dispatch");
+    return Object.freeze(options);
+  }
+  function run(world,input={}, {until=372,resume=null}={}) {
+    const options=config(input);
+    if(resume!==null && (!resume?.industry || resume.next!==resume.industry.registry?.floor+1 ||
+        resume.next<1 || !Number.isSafeInteger(resume.next))) throw new Error("Invalid checkpoint");
+    const mode=options.ask===null?"macro":options.intervene?"delay":"inspect";
+    return Solver.run(world,{until,resume,mode,dry:options.dry,change:options.change,
+      demand:options.demand,industry:Industry.create(options)});
+  }
+
+  function annual(series) {
+    if(series.length!==372) throw new Error("Expected a complete run");
+    const rows=[];
+    for (let k=0;k<31;k++) {
+      const months=series.slice(k*12,k*12+12);
+      const year=1911+k;
+      if(months.some((r,i)=>r.year!==year||r.month!==i+1)) throw new Error("Broken calendar");
+      const total=fn=>months.reduce((a,r)=>a+fn(r),0);
+      const last=months.at(-1).industry;
+      rows.push({year,steel:total(r=>r.output[3]),machines:total(r=>r.output[4]),
+        shortage:total(r=>r.short[4]),investment:total(r=>r.industry.invested),
+        mills:last.capacity[3]-last.removed[3],works:last.capacity[4]-last.removed[4],
+        active:last.active,profit:total(r=>r.industry.profit)});
+    }
+    return rows;
+  }
+  // Score only after the run. The old stock ceiling is invalid once
+  // construction, research and changes in plant capacity enter the ledger.
+  function compare(output,baseline,observations) {
+    const rows=annual(output.series), base=baseline.rows;
+    if(observations.worldSource!=="SRC-IISI-1983" || observations.columns[1]!=="worldCrudeSteelMt" ||
+      observations.rows.length!==31 || base.length!==31 || rows[0].steel<=0)
+      throw new Error("Unmatched reference");
+    for(const [i,row] of rows.entries()) {
+      const [year,value]=observations.rows[i];
+      if(year!==row.year || base[i].year!==year || !(value>0)) throw new Error("Mismatched year");
+      row.observed=100*value/observations.rows[0][1];
+      row.model=100*row.steel/rows[0].steel;
+      row.fixed=100*base[i].steelKg/base[0].steelKg;
+      row.flat=100;
+    }
+    const fixed=rows.map(r=>({...r,model:r.fixed}));
+    return {rows,score:Control.score(rows,1912,1941),fixed:Control.score(fixed,1912,1941),
+      episode:Control.episode(rows),events:output.series.flatMap(r=>r.industry.events)};
+  }
+  return Object.freeze({run,annual,compare,config,defaults});
+})(...(typeof module!=="undefined" && module.exports ?
+  [require("../transitions/horizon"),require("./industry"),require("../control/control")] :
+  [Horizon,Industry,HistoricalControl]));
+if(typeof module!=="undefined" && module.exports) module.exports=Simulator;

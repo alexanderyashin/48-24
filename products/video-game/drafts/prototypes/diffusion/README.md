@@ -1,6 +1,8 @@
 # После отъезда мастера / After the expert leaves
 
-**GAME-DIFFUSION-001 · v0.1.0 · draft · 2026-12-31**
+**GAME-DIFFUSION-001 · v0.1.1 · draft · 2026-12-31**
+
+[Единый расчёт / Integrated run](../simulation/README.md) · проверка повторного локального успеха / test for repeated local success. SRC-AY-SIMULATION · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 
 [Архитектура / Design](../../technical-architecture/diffusion-v0-1.md) · [Передача / Transfer](transfer.js) · [Испытания / Methods](methods.js) · [Тесты / Tests](transfer.test.js) · [Сборка / Build](../../../../../tools/maps/world/README.md)
 

@@ -41,10 +41,10 @@ const Discovery = ((Mail,Window) => {
     if (difference === "same") return "wireOnly";
     return null;  // neither of these two predictions fits
   }
-  function reproduce(first, second) {
+  function reproduce(first, second, interpret=distinguish) {
     if (first.team === second.team || first.batch === second.batch) return false;
-    const a = distinguish(first);
-    return a !== null && a === distinguish(second);
+    const a = interpret(first);
+    return a !== null && a === interpret(second);
   }
 
   // The chosen question only uses locally encountered symptoms and known techniques.
