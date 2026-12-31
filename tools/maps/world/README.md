@@ -70,6 +70,14 @@ RU · Для своего смешанного расчёта добавьте �
 
 EN · Add a profile with unique id, name and a list of disjoint region or territory IDs in pools, e.g. `["volga"]`. Nodes outside pools stay detailed. Inventory, targets, rates and compatible capacities add up. External links retain dispatch order, kilometres, limits, lags, seasons and fuel rates. Internal transport becomes instantaneous and free. Pool markers are schematic. Incompatible recipes, overlaps and interventions on removed links fail explicitly. Compare B − A against the same shock on individual nodes when targets still exist. A pooled-only shock requires a separate allocation rule. Each profile has versioned saves. API run, save and history take `?profile=mixed` and default to nodes.
 
+### Исторический контроль / Historical control
+
+[Выпуск стали / Steel output](../../../products/video-game/drafts/prototypes/control/README.md) · `build/maps/world/control-1911-1941.html`
+
+RU · Панель выполняет 372 месяца расчёта на условной сети и сравнивает форму ряда с наблюдениями. Канадский пример получает известный выпуск чугуна отдельно. Оба расчёта и оценки можно выгрузить в JSON. Те же данные выводит `node products/video-game/drafts/prototypes/control/run.js --json`.
+
+EN · Run 372 months on the synthetic network and compare trajectory shape against observations. The separate Canadian estimate receives actual pig iron output. The panel exports both runs and scores to JSON. Use `node products/video-game/drafts/prototypes/control/run.js --json` for the same data.
+
 ### Возникновение знаний / Discovery
 
 [От опыта к изобретению / From experiment to invention](../../../products/video-game/drafts/prototypes/discovery/README.md) · `build/maps/world/discovery-1911.html`

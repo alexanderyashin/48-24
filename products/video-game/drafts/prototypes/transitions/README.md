@@ -1,6 +1,6 @@
 # От потока к одной партии / From a flow to a single lot
 
-**GAME-TRANSITIONS-001 · v0.1.0 · draft · 2026-12-31**
+**GAME-TRANSITIONS-001 · v0.1.1 · draft · 2026-12-31**
 
 [Архитектура / Design](../../technical-architecture/transitions-v0-1.md) · [Переходы / Transitions](transition.js) · [Расчёт / Solver](horizon.js) · [Вход / Inputs](../../../../../world/economy/drafts/resources-and-supply/flow-example.json) · [Сборка / Build](../../../../../tools/maps/world/README.md)
 
@@ -16,6 +16,10 @@ node --test products/video-game/drafts/prototypes/transitions/*test.js
 RU · Откройте `build/maps/world/horizon-1911-1941.html` без сети. Русская панель для авторов сравнивает общий поток, выделение с возвратом и задержку. Основу дают 19 узлов и 41 линия условной сети 1911 года. Период с 01.01.1911 до 01.01.1941, правая граница исключена. В пробе нет исторических оценок или решений о каноне.
 
 EN · Open `build/maps/world/horizon-1911-1941.html` offline. The Russian-language author panel compares aggregate flow, extraction with return, and delay. Inputs come from 19 nodes and 41 lines of the synthetic 1911 network. The period is 1 January 1911 through 1 January 1941 exclusive. No historical estimates or canon decisions are implied.
+
+RU · В версии 0.1.1 [расчёт](horizon.js) принимает также явную границу `until:372` для [исторического контроля](../control/README.md) за весь 1941 год. Исходная панель и вызов по умолчанию сохраняют границу 360. SRC-AY-CONTROL · 2026-12-31 · ChatGPT (Codex, GPT-6) · проверяет Александр Яшин.
+
+EN · In 0.1.1 the [solver](horizon.js) also accepts an explicit `until:372` for the [historical check](../control/README.md) including all of 1941. The original panel and default call retain the 360-month endpoint. SRC-AY-CONTROL · 2026-12-31 · ChatGPT (Codex, GPT-6) · review owner Alexander Yashin.
 
 ## Что проверить / Acceptance
 

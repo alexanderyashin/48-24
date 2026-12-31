@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48/24 · Контроль выпуска стали</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123b3a;--red:#a33820;--muted:#48635e;--line:#c5cabb;--paper:#fffdf6;--gold:#ffdf92}
+body{margin:0 auto;max-width:1070px;background:#f1eee5;padding:clamp(12px,3vw,34px);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+header,nav,.row,.key{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,.row{justify-content:space-between}
+header{border-bottom:2px solid;font-weight:650;font-size:14px}
+header b{font-size:29px;color:var(--red)}
+h1,h2,.big{font-family:Georgia,serif;line-height:1.12}
+h1{font-size:clamp(28px,4.7vw,46px);margin:18px 0 6px}
+h2{font-size:22px;margin:6px 0}
+p{margin:6px 0}
+nav{margin:15px 0}
+button,input,summary,select{cursor:pointer;accent-color:var(--red)}
+button,summary,select{color:inherit;font:inherit;font-weight:620}
+button,select{border:1px solid #87978b;border-radius:4px;padding:8px 11px;background:var(--paper);max-width:100%}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bb5733;outline-offset:3px}
+button:hover{border-color:var(--red);color:var(--red)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(240px,1fr);gap:14px}
+section,details,aside{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:clamp(12px,2vw,20px);min-width:0}
+aside{background:var(--ink);color:var(--paper);border:none;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+aside .kicker,aside strong{color:var(--gold)}
+aside div+div{border-top:1px solid #66827d;padding-top:10px}
+.kicker{font-size:13px;font-weight:750;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.key,small,.fine{font-size:14px;color:var(--muted)}
+.key{margin:10px 0 0;gap:12px}
+.key span:before{display:inline-block;width:19px;border-top:3px solid;content:"";vertical-align:middle;margin-right:5px}
+.key .computed{color:var(--red)}
+.key .flat:before{border-top:2px dashed}
+.key .limit:before{border-top:2px dotted #947031}
+.key .actual{color:var(--ink)}
+#plot{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+#year{width:100%;margin:12px 0 0}
+#point{border-top:1px solid var(--line);padding-top:10px}
+.big{font-size:32px}
+#window{font-size:15px;padding:6px}
+#compare{margin-top:14px}
+.scores{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:12px}
+.scores div{border-top:1px solid var(--line);padding:10px 0 0}
+.scores strong{display:block;font-size:25px;line-height:1.2}
+details{margin-top:12px}
+summary{font-size:17px}
+.table{max-height:335px;overflow:auto}
+table{width:100%;text-align:right;font-size:14px;border-collapse:collapse;white-space:nowrap}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;background:var(--ink);color:var(--paper)}
+tr.chosen{background:#ffebb9}
+a{color:var(--red)}
+footer{margin:16px 0}
+[hidden]{display:none!important}
+@media(max-width:770px){main{grid-template-columns:minmax(0,1fr)}aside{gap:7px}.scores{grid-template-columns:1fr 1fr}.scores strong{font-size:22px}}
+@media(max-width:485px){body{font-size:15px}.key{gap:6px;font-size:12px}nav button{flex:1;padding:7px}header{font-size:12px}.big{font-size:26px}}
+</style>
+<header><b>48/24</b><span id="lab"></span><button id="lang" lang="en">English</button></header>
+<h1 id="heading"></h1>
+<p id="lead"></p>
+<nav><button id="network"></button><button id="canada"></button></nav>
+<main>
+<section>
+<div class="kicker" id="scope"></div>
+<h2 id="metric"></h2>
+<div class="key" id="key"></div>
+<svg id="plot" role="img"></svg>
+<div class="row" id="point"><strong id="yearLabel" class="big"></strong><span id="readout"></span></div>
+<input type="range" min="1911" max="1941" step="1" value="1932" id="year">
+<p class="fine" id="trace"></p>
+</section>
+<aside id="episode"></aside>
+</main>
+<section id="compare">
+<div class="row"><h2 id="measure"></h2><select id="window"></select></div>
+<div class="scores" id="scores"></div>
+<p id="diagnosis"></p>
+<p id="sensitivity" class="fine"></p>
+</section>
+<details><summary id="how"></summary><div id="method"></div></details>
+<details><summary id="all"></summary><p id="unit" class="fine"></p><div class="table"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></details>
+<footer class="row"><button id="export"></button><small id="foot"></small></footer>
+<!--MODEL-->
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+let english=false, mode="network", windowKey=0;
+const t=(ru,en)=>english?en:ru;
+const number=(n,d=1)=>n.toLocaleString(t("ru-RU","en-US"),{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(n,d=1)=>(n>0?"+":"")+number(n,d)+"%";
+const say=(id,s)=>{el(id).textContent=s;};
+const selected=()=>result[mode].rows[+el("year").value-1911];
+const label=(s)=>s===null?"—":s;
+let frame;
+function graph(){
+  const svg=el("plot"), rows=result[mode].rows, point=selected();
+  const width=Math.max(210,Math.round(svg.getBoundingClientRect().width)), height=width<420?213:253;
+  const left=width<420?34:44, right=width-13, base=height-28;
+  const top=mode==="network"?300:3000;
+  const x=y=>left+(y-1911)*(right-left)/30, y=v=>base-(base-14)*v/top;
+  frame={left,right,width};
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);
+  svg.setAttribute("aria-label",el("metric").textContent+" · "+el("readout").textContent);
+  const line=(x1,y1,x2,y2,stroke,w=1,dash="")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+  const text=(x,y,n,a)=>'<text x="'+x+'" y="'+y+'" font-size="11" fill="#46625d" text-anchor="'+a+'">'+n+'</text>';
+  let ink='<rect x="'+x(1929)+'" y="12" width="'+(x(1932)-x(1929))+'" height="'+(base-12)+'" fill="#f3e7cf"/>';
+  for(let i=0;i<=6;i++){
+    const v=i*top/6;
+    ink+=line(left,y(v),right,y(v),"#d8dbce")+text(left-5,y(v)+4,v,"end");
+  }
+  for(const yr of (width<420?[1911,1921,1932,1941]:[1911,1916,1921,1926,1932,1936,1941]))
+    ink+=text(x(yr),base+17,yr,"middle");
+  const path=(k,c,w,d="")=>'<polyline stroke-linejoin="round" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" points="'+
+    rows.map(r=>x(r.year)+","+y(r[k])).join(" ")+'"/>';
+  ink+=path("flat","#657975",1.5,"6 4");
+  if(mode==="network") ink+=path("upper","#947031",1.6,"2 4");
+  ink+=line(x(point.year),10,x(point.year),base,"#967d56",1.2);
+  for(const [k,c] of [["observed","#123b3a"],["model","#ac3d25"]])
+    ink+=path(k,c,2.6)+'<circle cx="'+x(point.year)+'" cy="'+y(point[k])+'" r="4.3" stroke="#fffdf6" stroke-width="1.6" fill="'+c+'"/>';
+  svg.innerHTML=ink;
+}
+function cursor(){
+  const r=selected(), net=mode==="network";
+  say("yearLabel",r.year);
+  say("readout",t("Факт ","Actual ")+number(r.observed)+" · "+t("Расчёт ","Model ")+number(r.model)+" · Δ "+pct(100*(r.model/r.observed-1)));
+  say("trace",net?
+    t("Мир · ","World · ")+number(r.sourceMt)+t(" млн т. Сеть · "," Mt. Network · ")+number(r.steelKg,0)+t(" кг. Сравниваем только индексы."," kg. Only indices are comparable.") :
+    t("Известная выплавка чугуна · ","Observed pig iron supplied · ")+number(r.pig,0)+t(" тыс. коротких тонн."," thousand net tons."));
+  for(const row of el("tbody").rows) row.classList.toggle("chosen",+row.cells[0].textContent===r.year);
+  graph();
+}
+const periods=()=>[[mode==="network"?1912:1911,1941],[mode==="network"?1912:1911,1918],[1919,1928],[1929,1933],[1934,1941]];
+function metrics(){
+  const net=mode==="network", s=HistoricalControl.score(result[mode].rows,...periods()[windowKey]);
+  const names=[t("Ошибка расчёта","Model error"),t("Без изменений","Flat baseline"),t("Смещение","Bias"),t("Совпадения при сдвиге от 5%","Moves of 5% or more")];
+  const values=[number(s.model,2)+"%",number(s.flat,2)+"%",pct(s.bias,2),s.hits+" / "+s.changes];
+  el("scores").innerHTML=names.map((n,i)=>'<div><strong>'+values[i]+'</strong>'+n+'</div>').join("");
+  say("diagnosis",(s.model<s.flat?t("Ошибка меньше, чем у неизменного уровня. ","Error is below the flat baseline. "):t("По ошибке расчёт не превзошёл прогноз «всё останется как было». ","The run does not improve on a flat baseline. "))+
+    t("Самый большой промах по уровню в ","Largest level error in ")+s.worst+t(" г. Ложных сигналов · ",". False alarms · ")+s.falseAlarms+"."+
+    (net?t(" Лет выше предела сети · "," Above the network bound · ")+s.above.length+" / "+s.n+".":""));
+  const z=result.network.laterBase;
+  say("sensitivity",net?t("Отдельная проверка с базой 1912 года. За 1913–1941 годы ошибка ","Separate 1912 base check. Over 1913–1941 error is ")+number(z.model,2)+"% "+t("против ","versus ")+number(z.flat,2)+"%. "+t("Угадано значимых перемен · ","Material moves matched · ")+z.hits+" / "+z.changes+".":
+    t("Здесь расчёт знает выпуск чугуна того же года. По этой ошибке нельзя судить о самостоятельном прогнозе.","This calculation knows the same year’s pig iron output. Its error cannot measure autonomous forecasting skill."));
+}
+function draw(){
+  const net=mode==="network", {rows,episode}=result[mode], e=episode;
+  document.documentElement.lang=t("ru","en");
+  document.title=t("48/24 · Контроль выпуска стали","48/24 · Steel output check");
+  el("lang").lang=t("en","ru");
+  say("lang",t("English","Русский"));
+  say("lab",t("КОНТРОЛЬНЫЙ ПРОГОН","HISTORICAL CONTROL")+"  /  1911–1941");
+  say("heading",t("Увидит ли модель обвал производства?","Can the model detect a collapse?"));
+  say("lead",net?t("В 1932 году линии почти сходятся. Проследите, как каждая пришла в эту точку. В расчёте нет вмешательств из сюжета и подсказок о кризисе.",
+    "The lines almost meet in 1932. Follow their paths to that point. The run has no story interventions or information about the crash."):
+    t("Здесь известна выплавка чугуна в том же году. Проверяем, сколько она объясняет при неизменной довоенной связи со сталью.",
+    "Here the year’s pig iron output is known. How much does that explain if its pre-war relationship with steel stays fixed?"));
+  say("network",t("Мир · сеть без подсказок","World · unforced network"));
+  say("canada",t("Канада · известен чугун","Canada · given pig iron"));
+  for (const k of ["network","canada"]) el(k).setAttribute("aria-pressed",k===mode);
+  say("scope",net?t("Условная сеть · 19 узлов · 372 месяца","Synthetic network · 19 nodes · 372 months"):
+    t("Условная оценка · отдельный расчёт","Conditional estimate · separate model"));
+  say("metric",net?t("Выпуск стали · индекс, 1911 = 100","Steel output · index, 1911 = 100"):
+    t("Сталь · тыс. коротких тонн","Steel · thousand net tons"));
+  const names=[t("Факт","Observed"),t("Расчёт","Model"),t("Без изменений","Flat"),t("Предел сети","Upper bound")];
+  el("key").innerHTML=["actual","computed","flat","limit"].slice(0,net?4:3).map((k,i)=>'<span class="'+k+'">'+names[i]+'</span>').join("");
+  el("year").setAttribute("aria-label",t("Год","Year"));
+  const recovery=r=>r.rate>=0?t("Спада нет","No decline"):label(r.recovery);
+  el("episode").innerHTML='<div><div class="kicker">1929–1932</div><h2>'+t("Изменение выпуска","Change in output")+'</h2>'+
+    '<p>'+names[0]+' &nbsp; <strong>'+pct(e.observed.rate,2)+'</strong></p><p>'+names[1]+' &nbsp; <strong>'+pct(e.model.rate,2)+'</strong></p></div>'+
+    '<div><h2>'+t("Возврат к уровню 1929 года","Back to 1929 output")+'</h2><p>'+names[0]+' · '+recovery(e.observed)+'</p><p>'+names[1]+' · '+recovery(e.model)+'</p></div>'+
+    '<div>'+ (net?t("За близкими значениями 1932 года стоят разные пути. Сеть пропускает и предшествующий рост, и сам спад.",
+    "The figures for 1932 conceal different paths. The network misses both the preceding rise and the fall."):
+    t("Направление спада совпало. Расчёт завысил его глубину и запоздал с восстановлением.",
+    "The direction matches. The estimate overstates the drop and recovers too late."))+'</div>';
+  say("measure",t("Насколько велика ошибка?","How large is the error?"));
+  el("window").setAttribute("aria-label",t("Период оценки","Scoring period"));
+  el("window").innerHTML=periods().map(([a,b],i)=>'<option value="'+i+'">'+a+'–'+b+'</option>').join("");
+  el("window").value=windowKey;
+  say("how",t("Что проверяется и откуда взяты числа","Scope, measures and sources"));
+  const notes=net?[
+    t("История охватывает мировую выплавку сырой стали. Расчёт складывает выпуск стали на условных заводах. Уровни несопоставимы. Оба ряда делятся на собственный выпуск 1911 года. Первый год исключён из оценки.",
+    "The reference covers world crude steel. The network sums steel produced by hypothetical plants. Levels are incomparable. Each series uses its own 1911 output as base. This year is excluded from scoring."),
+    t("В этой сети сталь расходуется только на машины. Даже при полной загрузке расход ограничен мощностью машиностроения. Годовой выпуск не превышает этот расход плюс место на складах и в пути. Пунктирная граница рассчитана только для этой сети.",
+    "Machinery is the only steel consumer here. At full utilisation its capacity still limits use. Annual output cannot exceed that use plus the storage and in-transit allowance. The dotted bound applies only to this fixture."),
+    '<a href="https://worldsteel.org/wp-content/uploads/Steel-Statistical-Yearbook-1983.pdf#page=7">IISI · Steel Statistical Yearbook 1983 · 1</a> · <a href="https://worldsteel.org/wp-content/uploads/A-handbook-of-world-steel-statistics-1978-2.pdf#page=8">IISI · 1978 · 1</a>'
+  ]:[
+    t("Сталь в слитках и прямые стальные отливки. Отношение сумм выпуска стали и чугуна за 1906–1910 годы равно ","Steel ingots and direct steel castings. The ratio of total steel to pig iron in 1906–1910 is ")+number(forecast.canada.ratio,4)+
+    t(". Умножаем его на фактическую выплавку чугуна каждого года. Постоянный ориентир — 822 тыс. коротких тонн стали 1910 года. Это статистическая зависимость. Лом, торговля и запасы не моделируются.",
+      ". Multiply by observed annual pig iron. The flat benchmark is 1910 steel output of 822 thousand net tons. This empirical relationship omits scrap, trade and inventories."),
+    '<a href="https://publications.gc.ca/collections/collection_2020/bcp-pco/Z1-1955-2-41/Z1-1955-2-41-15-eng.pdf#page=76">The Canadian Primary Iron and Steel Industry · 1956 · 9</a>'
+  ];
+  notes.push(t("Ошибка WAPE — сумма абсолютных отклонений, делённая на сумму наблюдений. Смещение сохраняет знак. Для соседних лет внутри выбранного периода считаем совпадения направления при изменении от 5% в обоих рядах. Ложный сигнал — движение от 5% при меньшем фактическом изменении. Порог условный.",
+    "WAPE divides the sum of absolute errors by the sum of observations. Bias retains the sign. For adjacent years within the selected period, a hit requires both series to move at least 5% in the same direction. A false alarm is a model move of at least 5% with a smaller observed move. The threshold is illustrative."));
+  el("method").innerHTML=notes.map(s=>"<p>"+s+"</p>").join("");
+  say("all",t("Все годы и исходные величины","All years and underlying values"));
+  say("unit",net?t("Индексы приведены к 1911 году. Последние две колонки показывают исходные объёмы.","Indices use 1911 as base. The last two columns give original volumes."):
+    t("Все объёмы в тысячах коротких тонн.","All volumes in thousand net tons."));
+  const headers=[t("Год","Year"),...names.slice(0,net?4:3),...(net?[t("Мир, млн т","World, Mt"),t("Сеть, кг","Network, kg")]:[t("Чугун","Pig iron")])];
+  el("thead").innerHTML="<tr>"+headers.map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+  el("tbody").innerHTML=rows.map(r=>"<tr>"+[r.year,number(r.observed),number(r.model),number(r.flat),...(net?[number(r.upper),number(r.sourceMt),number(r.steelKg,0)]:[number(r.pig,0)])].map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("");
+  say("export",t("Скачать оба расчёта · JSON","Download both runs · JSON"));
+  say("foot",t("48/24 · Черновик 0.1.0 · Аудит одного показателя","48/24 · Draft 0.1.0 · Single-indicator audit"));
+  metrics();cursor();
+}
+for(const k of ["network","canada"]) el(k).onclick=()=>{mode=k;draw();};
+el("lang").onclick=()=>{english=!english;draw();};
+el("window").onchange=()=>{windowKey=+el("window").value;metrics();};
+el("year").oninput=cursor;
+el("plot").onclick=e=>{
+  const box=el("plot").getBoundingClientRect();
+  const x=(e.clientX-box.left)*frame.width/box.width;
+  el("year").value=Math.round(1911+30*(x-frame.left)/(frame.right-frame.left));
+  cursor();
+};
+el("export").onclick=()=>{
+  const link=document.createElement("a");
+  link.download="control-1911-1941.json";
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({run:forecast,report:result},null,2)],{type:"application/json"}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+window.addEventListener("resize",graph);
+draw();
+</script>
+</html>

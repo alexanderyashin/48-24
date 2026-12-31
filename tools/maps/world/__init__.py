@@ -113,6 +113,21 @@ def proposals_report(transfer=False):
     return bundle(source / "lab.html", [p.read_text(encoding="utf-8") for p in files])
 
 
+def control_report(s):
+    source = ROOT / "products/video-game/drafts/prototypes/control"
+    files = [source.parent / "cone" / "index.js", source.parent / "transitions" / "transition.js",
+             source.parent / "transitions" / "horizon.js", source / "control.js"]
+    scripts = [p.read_text(encoding="utf-8") for p in files]
+
+    def encode(data):
+        return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
+    # Run before making the steel observations available to the scoring stage.
+    scripts.append(f"const forecast = HistoricalControl.predict({encode(s)}, {encode(load(source / 'conditions.json'))});")
+    scripts.append(f"const result = HistoricalControl.report(forecast, {encode(load(source / 'observations.json'))});")
+    return bundle(source / "lab.html", scripts)
+
+
 def discovery_report():
     source = ROOT / "products/video-game/drafts/prototypes/discovery"
     files = [source.parent / "information" / "information.js", source / "opportunity.js", source / "discovery.js"]
@@ -195,6 +210,7 @@ def build():
         ("proposals-1911.html", proposals_report()),
         ("diffusion-1911.html", proposals_report(transfer=True)),
         ("discovery-1911.html", discovery_report()),
+        ("control-1911-1941.html", control_report(s)),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),

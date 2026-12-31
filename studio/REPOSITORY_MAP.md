@@ -190,6 +190,7 @@ Every folder in the current working tree. Titles come from README files; this in
 | [products/video-game/drafts/prototypes](../products/video-game/drafts/prototypes/README.md) | Прототипы / Prototypes | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/clock](../products/video-game/drafts/prototypes/clock/README.md) | Такты порта / Port cadence | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/cone](../products/video-game/drafts/prototypes/cone/README.md) | Баржа в порту? / Is the barge in port? | Разработка / Drafts |
+| [products/video-game/drafts/prototypes/control](../products/video-game/drafts/prototypes/control/README.md) | Контроль выпуска стали 1911–1941 / Steel output check 1911–1941 | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/diffusion](../products/video-game/drafts/prototypes/diffusion/README.md) | После отъезда мастера / After the expert leaves | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/discovery](../products/video-game/drafts/prototypes/discovery/README.md) | От опыта к изобретению / From experiment to invention | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/four-ports](../products/video-game/drafts/prototypes/four-ports/README.md) | Четыре порта / Four ports | Разработка / Drafts |
