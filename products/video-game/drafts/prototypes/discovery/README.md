@@ -13,9 +13,9 @@ python -S -m tools.maps world
 node --test products/video-game/drafts/prototypes/discovery/*test.js
 ```
 
-RU · Откройте `build/maps/world/discovery-1911.html` без сети. Сравните заказ станций с местным. Перенесите поставку проволоки на март 1913 года. Верните февраль 1912 года, займите вторую группу и выберите «Сразу собрать образец». Затем закрепите декабрь, распустите коллектив и проверьте дату прежней поставки. Скачайте декабрьский срез, откройте другой сценарий и загрузите файл для продолжения. Январское решение можно выбрать заново.
+RU · Откройте `build/maps/world/discovery-1911.html` без сети. Переключатель языка сохраняет состояние опыта. Сравните заказ станций с местным. Перенесите поставку проволоки на март 1913 года. Верните февраль 1912 года, займите вторую группу и выберите «Сразу собрать образец». Затем закрепите декабрь, распустите коллектив и проверьте дату прежней поставки. Скачайте декабрьский срез, откройте другой сценарий и загрузите файл для продолжения. Январское решение можно выбрать заново.
 
-EN · Open `build/maps/world/discovery-1911.html` offline. In this Russian-language author panel, compare the stations and local briefs. Move wire delivery to March 1913. Restore February 1912, make the second group busy and choose “Сразу собрать образец” (build directly). Seal December, disband the team and check the previous delivery. Download the December snapshot, start a separate scenario and reload the file to try a different January decision.
+EN · Open `build/maps/world/discovery-1911.html` offline. Select English to switch languages without changing the trial. Compare the stations and local briefs. Move wire delivery to March 1913. Restore February 1912, make the second group busy and choose “Сразу собрать образец” (build directly). Seal December, disband the team and check the previous delivery. Download the December snapshot, start a separate scenario and reload the file to try a different January decision.
 
 <a id="sources"></a>
 

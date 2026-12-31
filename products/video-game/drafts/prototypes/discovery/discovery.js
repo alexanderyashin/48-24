@@ -80,7 +80,11 @@ const Discovery = ((Mail,Window) => {
   function run(input={}) {
     const p=config(input), order=briefs[p.policy], wire=supply[p.wire];
     const events=[], facts={}, evidence=[];
-    let left=order.funds, t=order.at, stop=null;
+    let left=order.funds, t=order.at, stop=null, blocked=null;
+    function block(reason,note,job=null,cost=null) {
+      blocked={reason,job,cost};
+      stop=note;
+    }
     const add=(at,id,note,cost=0,start=at) => {
       events.push({at,id,note,cost,start});
       facts[id]=at;
@@ -95,7 +99,7 @@ const Discovery = ((Mail,Window) => {
       routes:[{id,status:"supported",source:"SRC-BRIGHT-1949",needs:roles}]});
     if (p.approach!=="routine") needs.push("nitrogen");
     const opening=check("first-trial",tasks[next(p.approach,facts)][0],needs);
-    if (opening.state!=="possible") stop="Для этой серии опытов нет проволоки. Заказ и деньги её не заменяют.";
+    if (opening.state!=="possible") block("wire","Для этой серии опытов нет проволоки. Заказ и деньги её не заменяют.");
     else {
       t=opening.start;
       add(t,"ready","На месте есть задание, проволока, оснащённая лаборатория и исполнители.");
@@ -103,20 +107,20 @@ const Discovery = ((Mail,Window) => {
     while (!stop) {
       const job=next(p.approach,facts);
       if (!job) {
-        if (facts.vacuum) stop="Руководитель закрыл тему после проверки откачки.";
+        if (facts.vacuum) block("vacuum","Руководитель закрыл тему после проверки откачки.");
         break;
       }
       const [duration,cost,title]=tasks[job];
       if (job==="confirm" && check(job,duration,[...needs,"secondTeam"]).state!=="possible") {
-        stop="Независимая группа занята до закрытия программы. Есть только первое наблюдение.";
+        block("busy","Независимая группа занята до закрытия программы. Есть только первое наблюдение.");
         break;
       }
       if (cost>left) {
-        stop=title + ". Требуется " + cost + " ед., осталось " + left + ".";
+        block("funds",title + ". Требуется " + cost + " ед., осталось " + left + ".",job,cost);
         break;
       }
       if (t+duration>end) {
-        stop=title + ". Работа не укладывается в срок программы.";
+        block("deadline",title + ". Работа не укладывается в срок программы.",job,cost);
         break;
       }
       const start=t;
@@ -138,14 +142,14 @@ const Discovery = ((Mail,Window) => {
           evidence.push(obs);
           if (!distinguish(obs)) {
             record("unresolved","Разброс показаний скрывает разницу. Обе гипотезы остаются.");
-            stop="Нужен более точный стенд. Неопределённость не доказывает отсутствия эффекта.";
+            block("precision","Нужен более точный стенд. Неопределённость не доказывает отсутствия эффекта.");
           } else if (!second) {
             record(job,"При той же температуре у тесной спирали потери в газе меньше. Одного диаметра проволоки для объяснения мало.");
           } else if (reproduce(evidence[0],obs)) {
             record(job,"Другая группа повторила сравнение. Для испытанных нитей геометрия влияет на потери в газе.");
           } else {
             record("disagree","Повтор не подтвердил вывод.");
-            stop="Нужно разобрать расхождение опытов.";
+            block("disagree","Нужно разобрать расхождение опытов.");
           }
           break;
         }
@@ -166,7 +170,7 @@ const Discovery = ((Mail,Window) => {
         default: throw new Error("Unknown experiment");
       }
     }
-    return freeze({version:1,plan:p,through:end,opening,events,facts,evidence,stop,
+    return freeze({version:1,plan:p,through:end,opening,events,facts,evidence,stop,blocked,
       spent:order.funds-left,unspent:left,repairs:treasury-order.funds,capable:!!facts.batch});
   }
 
