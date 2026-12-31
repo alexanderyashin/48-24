@@ -74,9 +74,9 @@ EN · Add a profile with unique id, name and a list of disjoint region or territ
 
 [Месячный симулятор 1911–1941 / Monthly simulator 1911–1941](../../../products/video-game/drafts/prototypes/simulation/README.md) · `simulation-1911-1941.html`
 
-RU · Меняйте сбережения, кредитование и инвестиции. Сверьте бюджет семей, баланс банка, выдачу оборудования и судьбу завода. Сеть и суммы условны.
+RU · Сравните наём, безработицу и переезды семей при разных окладах, сроках почты и доступности жилья. Сверьте бюджет семей, баланс банка, выдачу оборудования и судьбу завода. Сеть и суммы условны.
 
-EN · Vary saving, credit and investment. Reconcile family budgets, bank balances, equipment purchases and plant histories. The network and amounts are synthetic.
+EN · Compare hiring, unemployment and family migration under different wages, mail delays and housing limits. Reconcile family budgets, bank balances, equipment purchases and plant histories. The network and amounts are synthetic.
 
 ### Исторический контроль / Historical control
 

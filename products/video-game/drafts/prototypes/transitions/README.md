@@ -1,6 +1,8 @@
 # От потока к одной партии / From a flow to a single lot
 
-**GAME-TRANSITIONS-001 · v0.1.3 · draft · 2026-12-31**
+**GAME-TRANSITIONS-001 · v0.1.4 · draft · 2026-12-31**
+
+[Занятость / Employment](../../technical-architecture/labour-v0-1.md) · При планировании потребности в сырье учитываем, сколько дней могут отработать нанятые бригады. Режим #42 доступен через `labour=false` / Input planning uses the days that hired crews can work. Set `labour=false` for #42. SRC-AY-LABOUR · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 
 [Платёжеспособный спрос / Effective demand](../../technical-architecture/demand-v0-1.md) · Заказы ограничены средствами покупателя в новом режиме. Версия #41 доступна через `money=false` / The new mode limits orders by buyer funds. Use `money=false` for #41. SRC-AY-DEMAND · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 

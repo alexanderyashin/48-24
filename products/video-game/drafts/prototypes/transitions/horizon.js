@@ -127,7 +127,7 @@ const Horizon = (Transition => {
           clamp(.45 + n.price[p.out] / 250, .4, 1)));
         n.need = n.demand.map((d,g) =>
           order(n.price[g], kg(d * days * (g === 4 ? orders / 100 : 1))));
-        industry?.budget(n,plans);
+        industry?.budget(n,plans,days);
         const final = [...n.need];
         industry?.procure(n);
         n.plants.forEach((p,i) => p.inputs.forEach((x,g) => n.need[g] += Math.ceil(x * plans[i])));

@@ -1,8 +1,9 @@
 "use strict";
 const Simulator = ((Solver,Industry,Control)=>{
-  const defaults=Object.freeze({money:true,sweep:true,freeze:null,wealth:100,saving:12,credit:true,rate:12,demand:100,retention:70,fund:1500000,delay:1,read:true,invest:true,
+  const defaults=Object.freeze({labour:true,migration:true,search:2,housing:20,fare:100,wage:100,crossBorder:true,
+    money:true,sweep:true,freeze:null,wealth:100,saving:12,credit:true,rate:12,demand:100,retention:70,fund:1500000,delay:1,read:true,invest:true,
     risk:0,seed:1911,trust:true,inflate:false,research:true,share:true,pays:true,cut:null,after:50,ask:null,intervene:false,dry:false,change:false});
-  const ranges={freeze:[0,371],wealth:[0,300],saving:[0,100],rate:[0,60],risk:[0,1000],seed:[0,2147483647],demand:[50,200],retention:[0,100],fund:[0,10000000],delay:[1,12],
+  const ranges={search:[1,24],housing:[0,100],fare:[0,500],wage:[50,200],freeze:[0,371],wealth:[0,300],saving:[0,100],rate:[0,60],risk:[0,1000],seed:[0,2147483647],demand:[50,200],retention:[0,100],fund:[0,10000000],delay:[1,12],
     cut:[0,371],after:[0,200],ask:[0,370]};
   function config(input) {
     if(!input || typeof input!=="object" || Array.isArray(input)) throw new Error("Invalid configuration");
@@ -15,12 +16,14 @@ const Simulator = ((Solver,Industry,Control)=>{
         throw new Error("Invalid option "+k);
       options[k]=v;
     }
+    if(!options.money) options.labour=false;
     if(options.intervene && options.ask===null) throw new Error("Select an addressed dispatch");
     return Object.freeze(options);
   }
   function run(world,input={}, {until=372,resume=null}={}) {
-    const options=config(resume?.industry && !resume.industry.money && !Object.hasOwn(input,"money")
-      ? {...input,money:false} : input);
+    const options=config(resume?.industry?{
+      money:!!resume.industry.money,labour:!!resume.industry.labour,...input
+    }:input);
     if(resume!==null && (!resume?.industry || resume.next!==resume.industry.registry?.floor+1 ||
         resume.next<1 || !Number.isSafeInteger(resume.next))) throw new Error("Invalid checkpoint");
     const mode=options.ask===null?"macro":options.intervene?"delay":"inspect";
@@ -48,7 +51,18 @@ const Simulator = ((Solver,Industry,Control)=>{
         finance.orders=total(r=>r.industry.money.orders[4]);
         finance.bought=total(r=>r.industry.money.bought[4]);
       }
-      rows.push({year,...finance,steel:total(r=>r.output[3]),machines:total(r=>r.output[4]),
+      const jobs={};
+      if(last.labour) {
+        for(const key of ["population","travelling","workforce","employed","unemployed","vacancies","longTerm","migrants"])
+          jobs[key]=last.labour[key];
+        for(const key of ["hired","laidOff","changed","departed","arrived","placed","stale","fares","payroll"])
+          jobs[key]=total(r=>r.industry.labour[key]);
+        jobs.joblessRate=100*jobs.unemployed/jobs.workforce;
+        jobs.groups=last.labour.groups.map((g,j)=>({...g,
+          income:total(r=>r.industry.labour.groups[j].income),
+          spent:total(r=>r.industry.labour.groups[j].spent)}));
+      }
+      rows.push({year,...jobs,...finance,steel:total(r=>r.output[3]),machines:total(r=>r.output[4]),
         shortage:total(r=>r.short[4]),investment:total(r=>r.industry.invested),
         mills:last.capacity[3]-last.removed[3],works:last.capacity[4]-last.removed[4],
         active:last.active,profit:total(r=>r.industry.profit)});

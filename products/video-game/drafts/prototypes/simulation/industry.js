@@ -53,7 +53,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
           }
         }
       }
-      circuit=options.money?Circuit.create(state,nodes,Accounts.price,options,note):null;
+      circuit=options.money?Circuit.create(state,nodes,Accounts.price,options,note,lanes):null;
       book=Accounts.create(state,nodes,options.retention,circuit);
       book.check();
       bus=Signals.create(nodes,lanes,options,start,save?.signals,receive);
@@ -255,20 +255,26 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
         learn(n,s);
         s.available=[...n.stock];
         // Plants completed this month enter the real recipe loop now.
+        circuit?.workforce?.match(n,active(n));
         n.plants=active(n).sort((a,b)=>a.g-b.g).map(f=>{
           book.open(f);
           stats.capacity[f.g]+=f.size;
-          const rate=maintain(n,f);
+          const maintained=maintain(n,f);
+          const rate=circuit?.workforce?.capacity(f,maintained)??maintained;
           stats.usable[f.g]+=rate;
-          return {id:f.id,out:f.g,rate:rate/1000,inputs:recipe(f.g)};
+          return {id:f.id,out:f.g,rate:maintained/1000,inputs:recipe(f.g)};
         });
       }
+      circuit?.move();
     }
-    function budget(n,plans) {
+    function budget(n,plans,days) {
       if(!circuit) return;
       n.need=circuit.orders(n,n.need);
       // The input order book excludes plans that cannot meet payroll.
-      n.plants.forEach((p,i)=>{plans[i]=book.affordable(n,p,plans[i]);});
+      n.plants.forEach((p,i)=>{
+        const slots=circuit.workforce?.limit(state.firms[p.id],days)??Infinity;
+        plans[i]=book.affordable(n,p,Math.min(plans[i],slots));
+      });
     }
     function procure(n) {
       const {job,lab}=state.sites[n.id];
@@ -293,7 +299,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
     // question. Neither those receipts nor estimated gains commit resources.
     function consider(n,s) {
       if(s.job || s.lab || t<s.cooldown || !options.invest) return;
-      const all=active(n), free=s.slots-sum(all.map(f=>f.size));
+      const all=active(n), free=circuit?.workforce?.room(n.id)??(s.slots-sum(all.map(f=>f.size)));
       const bids=[];
       for(const g of goods) {
         const records=s.signals[g];
@@ -379,6 +385,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
           size[f.g]+=f.size;
           if(f.unpaid>=3 && s.job?.owner!==f.id && f.cash<f.arrears) {
             ids.close(ids.get(f.id),t);
+            circuit?.workforce?.close(f);
             f.closed=true;
             f.arrears-=f.cash;
             circuit?.abandon(f,n.id);
@@ -402,7 +409,11 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       }
       if(circuit) {
         stats.money=circuit.finish();
-        nodes.forEach((n,i)=>{bySite[i].market=circuit.report(n);});
+        if(circuit.workforce) stats.labour=circuit.summary();
+        nodes.forEach((n,i)=>{
+          bySite[i].market=circuit.report(n);
+          if(circuit.workforce) bySite[i].labour=circuit.workforce.report(n.id);
+        });
       }
       book.check();
       const firms=Object.values(state.firms);
@@ -419,8 +430,9 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       stats.sites=bySite;
       return stats;
     }
-    // A trusted v1 save keeps its original rules and signature.
-    const {money,sweep,freeze,wealth,saving,credit,rate,...legacy}=options;
+    // A trusted earlier save retains its original model and signature.
+    const {labour,migration,search,housing,fare,wage,crossBorder,...v2}=options;
+    const {money,sweep,freeze,wealth,saving,credit,rate,...legacy}=v2;
     return {
       init,risk,open,budget,procure,shortage,produce,settle,snapshot,
       use:(n,g,q)=>{circuit?.buy(n,g,q);stats.consumption[g]+=q;},
@@ -429,7 +441,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       goods:(...args)=>book.goods(...args),
       inspect:m=>options.ask===m,
       demand:(m,normal)=>options.cut!==null && m>=options.cut?options.after:normal,
-      signature:money?["industry-v2",options]:["industry-v1",legacy]
+      signature:labour?["industry-v3",options]:money?["industry-v2",v2]:["industry-v1",legacy]
     };
   }
   return Object.freeze({create});

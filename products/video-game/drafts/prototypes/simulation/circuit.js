@@ -1,7 +1,7 @@
 "use strict";
-// One household sector per site, one trading pool and a cash-funded bank.
+// Separate wallets (pooled by site in v0.2), one trade pool and a funded bank.
 // Balances are integer experimental units. A deposit is a claim, not extra cash.
-const Circuit = (()=>{
+const Circuit = (Labour=>{
   const sum=xs=>xs.reduce((a,b)=>a+b,0);
   const total=(xs,key)=>sum(xs.map(x=>x[key]));
   const valid=x=>Number.isSafeInteger(x) && x>=0;
@@ -23,15 +23,18 @@ const Circuit = (()=>{
     return {homes,float,bank:{cash:capital,equity:capital,deposits:0,loans:0}};
   }
 
-  function create(state,nodes,price,options,note) {
+  function create(state,nodes,price,options,note,lanes) {
     if(!state.money) {
       if(state.total!==null) throw new Error("Missing monetary checkpoint");
       state.money=initial(nodes,price,options);
       state.clearing=state.money.float;
     }
+    const workforce=options.labour?Labour.create(state,nodes,lanes,options,note,price):null;
+    const entries=Object.entries(state.money.homes);
     const {homes,bank,float}=state.money, people=Object.values(homes);
     const balances=()=>[bank.cash,...people.map(h=>h.cash)];
     function check() {
+      workforce?.check();
       const contracts=[...people,...Object.values(state.firms),
         ...Object.values(state.sites).map(s=>s.job).filter(Boolean)].filter(x=>x.loan);
       verify(contracts.every(x=>!x.closed && valid(x.loan.left) && x.loan.left>0 &&
@@ -42,7 +45,7 @@ const Circuit = (()=>{
       verify(bank.cash+bank.loans===bank.deposits+bank.equity);
     }
 
-    let month, m, local;
+    let month, m, local, wallets;
     // Cash changes hands at drawdown. Lend against paid-in savings, keep
     // 20% liquid at origination, and cap exposure at four times equity.
     function room() {
@@ -103,94 +106,118 @@ const Circuit = (()=>{
         saved:0,withdrawn:0,blocked:0,consumerCredit:0,projectCredit:0,returned:0,
         principal:0,interest:0,defaults:0,houseService:0,spent:0,
         desired:zeros(),orders:zeros(),bought:zeros(),desiredValue:0,orderValue:0};
+      workforce?.start(t);
       local={};
-      for(const n of nodes) {
-        const h=homes[n.id];
+      wallets=new Map();
+      for(const n of nodes)
         local[n.id]={raw:0,wages:0,dividends:0,spent:0,orders:0,wants:0,bought:0,credit:0};
-        // Old deposits can cover a shortfall before a missed instalment.
+      for(const [key,h] of entries) {
+        const site=workforce?h.site??h.trip.from:key;
         if(h.loan) {
           const due=Math.min(h.loan.left,h.loan.slice)+interest(h.loan.left,options.rate);
-          const take=Math.min(h.deposit,bank.cash,Math.max(0,due-h.cash));
-          h.cash+=take;
-          h.deposit-=take;
-          bank.cash-=take;
-          bank.deposits-=take;
-          m.withdrawn+=take;
+          withdraw(h,Math.min(h.deposit,Math.max(0,due-h.cash)));
         }
         const before=h.cash;
-        service(h,n.id);
+        service(h,site);
         const disposable=Math.max(0,h.income-(before-h.cash));
-        const deposit=Math.min(h.cash,Math.floor(disposable*options.saving/100));
+        const share=workforce?workforce.saving(h):options.saving;
+        const deposit=Math.min(h.cash,Math.floor(disposable*share/100));
         h.cash-=deposit;
         h.deposit+=deposit;
         bank.cash+=deposit;
         bank.deposits+=deposit;
         m.saved+=deposit;
-        local[n.id].mature=h.deposit-deposit;
-        local[n.id].last=h.income;
+        wallets.set(h,{mature:h.deposit-deposit,last:h.income,spent:0});
         h.income=0;
       }
     }
+    function withdraw(h,request) {
+      const q=Math.min(request,bank.cash);
+      bank.cash-=q;
+      bank.deposits-=q;
+      h.cash+=q;
+      h.deposit-=q;
+      m.withdrawn+=q;
+      return q;
+    }
+    function move() {
+      if(!workforce) return;
+      m.fares=0;
+      workforce.move((h,fare)=>{
+        const withdrawn=withdraw(h,Math.max(0,fare-h.cash+h.income));
+        wallets.get(h).mature=Math.max(0,wallets.get(h).mature-withdrawn);
+        verify(fare<=h.cash-h.income);
+        h.cash-=fare;
+        state.clearing+=fare;
+        m.fares+=fare;
+      });
+    }
     // Earnings enter the cash ledger immediately but the next basket only.
-    function income(site,amount,category) {
+    function income(site,amount,category,firm=null) {
       verify(valid(amount) && state.clearing>=amount);
       state.clearing-=amount;
-      const h=homes[site];
-      h.cash+=amount;
-      h.income+=amount;
+      function credit(h,q) {h.cash+=q;h.income+=q;}
+      if(workforce) workforce.pay(site,amount,category,firm,credit);
+      else credit(homes[site],amount);
       m[category]+=amount;
       local[site][category]+=amount;
     }
     function orders(n,wish) {
-      const h=homes[n.id], a=local[n.id];
-      const prices=wish.map((_,g)=>price(n,g));
-      const wanted=sum(wish.map((q,g)=>q*prices[g]));
-      let budget=h.cash-h.income;
-      const request=Math.min(Math.ceil(a.mature/6),Math.max(0,wanted-budget));
-      const drawdown=Math.min(request,bank.cash);
-      bank.cash-=drawdown;
-      bank.deposits-=drawdown;
-      h.cash+=drawdown;
-      h.deposit-=drawdown;
-      budget+=drawdown;
-      m.withdrawn+=drawdown;
-      m.blocked+=request-drawdown;
-      const funded=zeros();
-      // Essentials first. Credit is available only for durable equipment.
-      for(let g=0;g<5;g++) {
-        const p=prices[g];
-        if(g===4 && !h.loan && h.ban<=month) {
-          const limit=Math.floor(a.last*.10);
-          const principal=Math.min(room(),2*budget,Math.floor(Math.max(0,limit-2)*1200/(100+options.rate)));
-          if(Math.ceil(principal/12)+interest(principal,options.rate)<=limit) budget+=principal;
-        }
-        funded[g]=Math.min(wish[g],Math.floor(budget/p));
-        budget-=p*funded[g];
-        m.desired[g]+=wish[g];
-        m.orders[g]+=funded[g];
-        m.orderValue+=p*funded[g];
+      const a=local[n.id], prices=wish.map((_,g)=>price(n,g));
+      const baskets=workforce?workforce.baskets(n,wish):[{h:homes[n.id],wish}];
+      // Settle all withdrawals before offering credit. The limit can only
+      // back one order at a time. No loan is drawn for undelivered goods.
+      for(const {h,wish:needs} of baskets) {
+        const wanted=sum(needs.map((q,g)=>q*prices[g]));
+        const request=Math.min(Math.ceil(wallets.get(h).mature/6),Math.max(0,wanted-h.cash+h.income));
+        m.blocked+=request-withdraw(h,request);
+        m.desiredValue+=wanted;
+        a.wants+=needs[4];
       }
-      m.desiredValue+=wanted;
-      a.wants=wish[4];
+      let credit=room();
+      const funded=zeros();
+      for(const item of baskets) {
+        const {h,wish:needs}=item;
+        const order=item.order=zeros();
+        let budget=h.cash-h.income;
+        for(let g=0;g<5;g++) {
+          const p=prices[g], own=budget;
+          if(g===4 && !h.loan && h.ban<=month) {
+            const limit=Math.floor(wallets.get(h).last*.10);
+            const principal=Math.min(credit,2*budget,Math.floor(Math.max(0,limit-2)*1200/(100+options.rate)));
+            if(Math.ceil(principal/12)+interest(principal,options.rate)<=limit) budget+=principal;
+          }
+          order[g]=Math.min(needs[g],Math.floor(budget/p));
+          budget-=p*order[g];
+          credit-=Math.max(0,order[g]*p-own);
+          funded[g]+=order[g];
+          m.desired[g]+=needs[g];
+          m.orders[g]+=order[g];
+          m.orderValue+=p*order[g];
+        }
+      }
       a.orders=funded[4];
+      a.baskets=baskets;
       return funded;
     }
     function buy(n,g,q) {
-      const h=homes[n.id], a=local[n.id], cost=q*price(n,g);
-      const gap=cost-(h.cash-h.income);
-      if(gap>0) {
-        verify(g===4);
-        draw(h,gap,12,"consumerCredit");
-        a.credit=gap;
-      }
-      h.cash-=cost;
-      state.clearing+=cost;
-      m.spent+=cost;
+      const a=local[n.id], p=price(n,g);
+      Labour.divide(q,a.baskets,item=>item.order[g],({h},qty)=>{
+        const cost=qty*p, gap=cost-(h.cash-h.income);
+        if(gap>0) {
+          verify(g===4);
+          draw(h,gap,12,"consumerCredit");
+          a.credit+=gap;
+        }
+        h.cash-=cost;
+        wallets.get(h).spent+=cost;
+      });
+      state.clearing+=p*q;
+      m.spent+=p*q;
       m.bought[g]+=q;
-      a.spent+=cost;
+      a.spent+=p*q;
       if(g===4) a.bought=q;
     }
-
     // Only the chosen project draws its loan. Before procurement the
     // principal stays inside escrow and can be returned in full.
     function quote(wallet,escrow,gain) {
@@ -226,11 +253,11 @@ const Circuit = (()=>{
     // The trade cooperative handles primary supply and resale. Its opening
     // working float is finite. Share only realised excess with workers and
     // owners. An unprofitable month pays nothing out of the protected float.
-    function distribute(pool,weights,category) {
+    function distribute(pool,weights,category,operator=null) {
       let left=pool, weight=sum(weights);
       for(const [i,n] of nodes.entries()) {
         const amount=weight?Math.floor(left*weights[i]/weight):0;
-        income(n.id,amount,category);
+        income(n.id,amount,category,operator);
         left-=amount;
         weight-=weights[i];
       }
@@ -244,8 +271,8 @@ const Circuit = (()=>{
       m.surplus+=amount;
     }
     function finish() {
-      const weights=people.map(h=>h.weight);
-      const labour=nodes.map(n=>local[n.id].raw+homes[n.id].weight);
+      const weights=nodes.map(n=>workforce?workforce.weight(n.id):homes[n.id].weight);
+      const labour=nodes.map((n,i)=>local[n.id].raw+weights[i]);
       if(options.sweep) {
         for(const f of Object.values(state.firms)) {
           if(f.closed || f.loan || f.arrears || state.sites[f.site].job?.owner===f.id) continue;
@@ -260,7 +287,7 @@ const Circuit = (()=>{
       m.tradeIncome=Math.max(0,state.clearing-float);
       const payroll=Math.floor(.75*m.tradeIncome);
       distribute(payroll,labour,"wages");
-      distribute(m.tradeIncome-payroll,weights,"dividends");
+      distribute(m.tradeIncome-payroll,weights,"dividends","trade");
       m.bankIncome=Math.min(bank.cash,Math.max(0,bank.equity-capital));
       bank.equity-=m.bankIncome;
       bank.cash-=m.bankIncome;
@@ -268,7 +295,7 @@ const Circuit = (()=>{
       distribute(m.bankIncome,weights,"dividends");
       const household=total(people,"cash");
       verify(household===m.openingCash+m.wages+m.dividends+m.withdrawn+m.consumerCredit-
-        m.spent-m.saved-m.houseService);
+        m.spent-m.saved-m.houseService-(m.fares??0));
       verify(bank.deposits===m.openingDeposits+m.saved-m.withdrawn);
       verify(bank.loans===m.openingDebt+m.consumerCredit+m.projectCredit-m.principal-m.returned-m.defaults);
       verify(bank.equity===m.openingEquity+m.interest-m.defaults-m.bankIncome);
@@ -278,13 +305,23 @@ const Circuit = (()=>{
     }
     function report(n) {
       const a=local[n.id], h=homes[n.id];
+      if(workforce) {
+        const group=workforce.residents(n.id);
+        return {income:total(group,"income"),wages:a.wages,spent:a.spent,wants:a.wants,orders:a.orders,
+          bought:a.bought,credit:a.credit,cash:total(group,"cash"),savings:total(group,"deposit"),
+          debt:sum(group.map(x=>x.loan?.left??0))};
+      }
       return {income:h.income,wages:a.wages,spent:a.spent,wants:a.wants,orders:a.orders,
         bought:a.bought,credit:a.credit,cash:h.cash,savings:h.deposit,debt:h.loan?.left??0};
     }
-    return {balances,check,begin,income,orders,buy,quote,finance,cancel,commission,service,abandon,
+    return {workforce,move,summary:()=>workforce.finish(h=>wallets.get(h).spent),
+      balances,check,begin,income,orders,buy,quote,finance,cancel,commission,service,abandon,
       finish,report,raw:(n,g,q)=>{if(g<3) local[n.id].raw+=q;},
-      tradeLimit:(n,g,q)=>g<3?q:Math.min(q,Math.floor(state.clearing/price(n,g)))};
+      tradeLimit:(n,g,q)=>{
+        const limit=g<3?q:Math.min(q,Math.floor(state.clearing/price(n,g)));
+        return workforce?workforce.handle(n,limit):limit;
+      }};
   }
   return Object.freeze({create,interest});
-})();
+})(typeof module!=="undefined" && module.exports?require("./labour"):Labour);
 if(typeof module!=="undefined" && module.exports) module.exports=Circuit;
