@@ -70,6 +70,14 @@ RU · Для своего смешанного расчёта добавьте �
 
 EN · Add a profile with unique id, name and a list of disjoint region or territory IDs in pools, e.g. `["volga"]`. Nodes outside pools stay detailed. Inventory, targets, rates and compatible capacities add up. External links retain dispatch order, kilometres, limits, lags, seasons and fuel rates. Internal transport becomes instantaneous and free. Pool markers are schematic. Incompatible recipes, overlaps and interventions on removed links fail explicitly. Compare B − A against the same shock on individual nodes when targets still exist. A pooled-only shock requires a separate allocation rule. Each profile has versioned saves. API run, save and history take `?profile=mixed` and default to nodes.
 
+### Возникновение знаний / Discovery
+
+[От опыта к изобретению / From experiment to invention](../../../products/video-game/drafts/prototypes/discovery/README.md) · `build/maps/world/discovery-1911.html`
+
+RU · Сопоставьте два заказа при одинаковых условиях снабжения. Проверьте, что останется от опыта после роспуска группы. Сценарий изолирован от общего баланса карты.
+
+EN · Compare two orders with identical supply assumptions. Check what survives the breakup of the team. The trial is isolated from the map's ledger.
+
 ### Передача опыта / Transfer of know-how
 
 [После отъезда мастера / After the expert leaves](../../../products/video-game/drafts/prototypes/diffusion/README.md) · `build/maps/world/diffusion-1911.html`

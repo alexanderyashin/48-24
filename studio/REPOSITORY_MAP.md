@@ -191,6 +191,7 @@ Every folder in the current working tree. Titles come from README files; this in
 | [products/video-game/drafts/prototypes/clock](../products/video-game/drafts/prototypes/clock/README.md) | Такты порта / Port cadence | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/cone](../products/video-game/drafts/prototypes/cone/README.md) | Баржа в порту? / Is the barge in port? | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/diffusion](../products/video-game/drafts/prototypes/diffusion/README.md) | После отъезда мастера / After the expert leaves | Разработка / Drafts |
+| [products/video-game/drafts/prototypes/discovery](../products/video-game/drafts/prototypes/discovery/README.md) | От опыта к изобретению / From experiment to invention | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/four-ports](../products/video-game/drafts/prototypes/four-ports/README.md) | Четыре порта / Four ports | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/identity](../products/video-game/drafts/prototypes/identity/README.md) | Завод и переправа / Mill and crossing | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/information](../products/video-game/drafts/prototypes/information/README.md) | Цена показаний / The cost of testimony | Разработка / Drafts |

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48/24 · От опыта к изобретению</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143b3a;--paper:#fffdf6;--rust:#993c23;--line:#c9cabc;--gold:#ffdf94}
+body{max-width:1070px;margin:auto;padding:clamp(12px,3vw,34px);font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:#f1eee5;font-variant-numeric:tabular-nums}
+header,.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,.row{justify-content:space-between}
+header{border-bottom:2px solid;font-weight:650;font-size:14px}
+header b{font-size:29px;color:var(--rust)}
+h1,h2,.big{font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(31px,5vw,47px);margin:18px 0 6px}
+h2{font-size:23px;margin:6px 0}
+p{margin:6px 0}
+nav{margin:12px 0}
+button,input,summary,select{cursor:pointer;accent-color:var(--rust)}
+button,summary,select{color:inherit;font:inherit;font-weight:600}
+button,select{border:1px solid #87978b;border-radius:4px;padding:8px 11px;background:var(--paper)}
+button:hover{border-color:var(--rust);color:var(--rust)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+:root{--pale:#e2ebe4}
+button:disabled,select:disabled{opacity:.76;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b75b39;outline-offset:3px}
+main,.cards{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr);gap:16px;margin:18px 0}
+section,details{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:clamp(12px,2vw,20px)}
+section,details,select,input{min-width:0;max-width:100%}
+section.controls{background:#e8e7da}
+label{display:block;font-weight:600;font-size:14px;margin-top:12px}
+select{display:block;width:100%;margin-top:4px;padding:8px;font-size:15px;font-weight:500}
+.kicker,small,.fine{font-size:13px;font-weight:500;color:#45605a}
+.kicker{font-weight:750;color:var(--rust);letter-spacing:.1em;text-transform:uppercase}
+.hero{font-family:Georgia,serif;font-size:clamp(23px,3vw,31px);margin:7px 0 1px;line-height:1.13}
+#summary{padding:14px 16px;background:var(--ink);color:var(--paper);border-radius:5px}
+#summary .kicker{color:var(--gold)}
+#summary p:last-child{font-size:14px}
+.legend,.step{display:grid;grid-template-columns:minmax(85px,1.3fr) repeat(2,1fr);align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:8px 0;font-size:14px}
+.legend{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.step span{position:relative;text-align:right;padding-bottom:7px;line-height:1.2}
+.step i{display:block;position:absolute;bottom:0;left:0;height:4px;background:currentColor;border-radius:4px}
+.step span:last-child,.legend span:last-child{color:var(--rust)}
+.legend span{text-align:right}
+#why{font-weight:550;margin-top:12px}
+#outcome{margin-top:10px;padding:10px;background:var(--pale);border-left:3px solid var(--ink)}
+#outcome.blocked{background:#f7e7d8;border-color:var(--rust)}
+#budget{margin-top:14px;font-size:14px}
+.meter{height:9px;display:flex;margin:9px 0 6px;border-radius:5px;overflow:hidden;background:var(--paper)}
+.meter b{background:var(--ink)}
+.meter b:last-child{background:var(--rust)}
+.cards{grid-template-columns:1fr 1fr}
+details{margin-top:12px}
+summary{font-size:17px}
+.entry{display:grid;grid-template-columns:84px 1fr 50px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.entry time{font-weight:700;color:var(--rust)}
+.entry b{text-align:right}
+button.primary{color:var(--paper);background:var(--ink)}
+button.primary:hover{background:#2c5553}
+#resume{background:var(--pale)}
+#err{color:var(--rust);font-weight:650}
+a{color:var(--rust)}
+footer{margin-top:18px;padding-bottom:26px}
+[hidden]{display:none!important}
+@media(max-width:730px){main,.cards{grid-template-columns:minmax(0,1fr);gap:12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.controls h2,.controls #budget{grid-column:1/-1}
+label{margin-top:4px}
+select{font-size:14px;padding:8px 3px}
+.entry{grid-template-columns:70px 1fr 30px;font-size:14px}
+}
+@media(max-width:440px){.controls{display:block}.controls label{margin-top:9px}#summary{padding:12px}
+.legend,.step{font-size:12px;gap:3px}.legend{font-size:10px}
+h1{font-size:30px}
+}
+</style>
+<header><b>48/24</b><span>АВТОРСКАЯ ЛАБОРАТОРИЯ &nbsp; / &nbsp; 1911–1915</span></header>
+<h1>Почему лампа появилась именно сейчас?</h1>
+<p>Колба темнеет, станции платят за всё более тусклый свет. Сравните два варианта заказа у одной мастерской. Что изменит ранний заказ, если проволока ещё в пути?</p>
+<main>
+<section class="controls" id="controls">
+<h2>Условия опыта</h2>
+<label>Заказ и смета<select id="policy"><option value="stations">Станции · 17 ед. · дек. 1911</option><option value="local">Местный · 14 ед. · июль 1912</option><option value="repair">Ремонт важнее · 6 ед. · дек. 1911</option></select></label>
+<label>Пластичная проволока<select id="wire"><option value="early">Февраль 1912</option><option value="late">Март 1913</option><option value="none">Не доставлена</option></select></label>
+<label>Решение руководителя<select id="approach"><option value="study">Проверить объяснение</option><option value="craft">Сразу собрать образец</option><option value="routine">Улучшить откачку</option></select></label>
+<label>Измерение теплопотерь<select id="precision"><option value="fine">Эффект различим</option><option value="coarse">Разброс слишком велик</option></select></label>
+<label>Независимая группа<select id="repeat"><option value="free">Может повторить опыт</option><option value="busy">Занята до конца программы</option></select></label>
+<label>Первая спираль<select id="winding"><option value="stable">Сохраняет форму</option><option value="sag">Витки провисают</option></select></label>
+<div id="budget"></div>
+</section>
+<section>
+<div id="summary" aria-live="polite"></div>
+<div class="legend"><b>Результат</b><span id="current"></span><span id="other"></span></div>
+<div id="timeline"></div>
+<p class="fine">Длина полосы показывает время с сентября 1911 года. Прочерк означает, что к декабрю 1914 года события не было.</p>
+<p id="why"></p><p id="outcome"></p>
+</section>
+</main>
+<section id="resume">
+<div class="kicker" id="pinstate"></div>
+<h2>Что останется в январе 1915 года?</h2>
+<p id="history"></p>
+<nav><button class="primary" id="pin">Закрепить декабрь 1914</button><button id="keep" hidden>Оставить коллектив</button><button id="disband" hidden>Распустить коллектив</button><button id="fork" hidden>Другой сценарий</button></nav>
+<p class="fine" id="receipt"></p>
+</section>
+<details open><summary>Журнал мастерской · события и расходы</summary>
+<div id="log"></div>
+<p id="message"></p></details>
+<details><summary>В каких случаях заказ помог?</summary>
+<p id="sweep"></p>
+<p>В каждой паре меняются только срок и смета заказа. Варианты с одинаковым результатом по разным причинам сохранены. Частота случаев в этой сетке ничего не говорит об их вероятности в истории.</p>
+</details>
+<details><summary>Что известно из истории и что здесь задано условно</summary>
+<p>Реальный ориентир — появление крупных газонаполненных ламп на рынке США в 1913 году. В апреле того же года Лэнгмюр подал заявку в США. В 1916 году патент опубликовали. Даты служат для сверки и не открывают участникам доступ к знаниям.</p>
+<p>Газ замедляет потерю вольфрама, но отводит тепло. В подходящем режиме плотная спираль помогает уменьшить относительные потери. Проверяем, достаточно ли знать диаметр самой проволоки, чтобы судить о потерях. Для двух серий принимаем одинаковые температуру нити, газ и давление. Измеряем вклад газа с поправкой на вакуумный контроль для каждой формы.</p>
+<p>Это условная мастерская. Ей доступны электричество, осушка, азот, стеклодув, откачка, навивка и испытания. Поставка проволоки охватывает все опыты. Сроки, сметы, сбыт, выбор людей, провисание и предел измерения заданы для сравнения. Отдельно проверяется пригодность образца при равных требованиях к свету и сроку службы. Численного расчёта лампы, угля, сети или прибыли здесь нет.</p>
+<p><a href="https://homepages.hass.rpi.edu/simonk/pdf/bright1949.pdf#page=173">A. Bright, гл. XII, с. 319–323</a> · <a href="https://patents.google.com/patent/US1180159A/en">US 1 180 159</a></p>
+</details>
+<details id="files"><summary>Сохранить срез или восстановить из файла</summary>
+<p>После закрепления сохраните декабрьский срез в JSON. Вкладка хранит его до закрытия страницы. Выбор января можно повторить на том же срезе. Открытие файла доступно в свободном сценарии.</p>
+<button id="save" disabled>Скачать срез</button>
+<label>Открыть ранее сохранённый срез<input id="loadfile" type="file" accept=".json,application/json"></label>
+<p id="err" role="alert"></p>
+</details>
+<footer class="fine">48/24 · Черновик 0.1.0 · Локальный опыт для авторов. После сентября 1911 года здесь показана одна условная ветвь. Материалы мира остаются без изменений.</footer>
+<!--MODEL-->
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const policies={stations:"Станции",local:"Местный",repair:"Ремонт"};
+const tags={ready:"Есть условия",gas:"Первый опыт",compare:"Различие",confirm:"Подтверждение",sample:"Образец",batch:"Партия",delivery:"Поставка"};
+const stamp=t=>t==null?"—":String(1+(8+t)%12).padStart(2,"0")+"."+ (1911+Math.floor((8+t)/12));
+const plan=()=>Object.fromEntries(Object.keys(Discovery.axes).map(k=>[k,$(k).value]));
+let sealed=null, branch=null, last=null;
+function draw(){
+  const s=branch||sealed||Discovery.run(plan()), f=s.facts, p=s.plan;
+  const b=Discovery.run({...p,policy:p.policy==="local"?"stations":"local"}), delta=Discovery.contrast(s,b);
+  $("current").textContent=policies[p.policy];
+  $("other").textContent=policies[b.plan.policy];
+  const title=f.delivery?"Первая поставка · "+stamp(f.delivery):f.batch?"Есть партия, нет поставки":
+    f.sample?"Остался опытный образец":f.confirm?"Есть подтверждённый результат":f.compare?"Нужна вторая проверка":
+    f.unresolved?"Гипотезы неразличимы":f.vacuum?"Откачка не решила задачу": "Программа ждёт материал";
+  const diff=delta.delta===null?(delta.outcome==="neither"?"Ни один заказ не дошёл до поставки.":"Только один заказ дошёл до поставки."):
+    delta.delta===0?"Даты поставки совпали.":"Выбранный заказ дал поставку на "+Math.abs(delta.delta)+" мес. "+(delta.delta<0?"раньше.":"позже.");
+  $("summary").innerHTML='<div class="kicker">'+policies[p.policy]+' · декабрь 1914</div><div class="hero">'+title+'</div><p>'+diff+'</p>';
+  const bar=t=>'<span>'+stamp(t)+(t?'<i style="width:'+100*t/Discovery.end+'%"></i>':'')+'</span>';
+  $("timeline").innerHTML=Object.entries(tags).map(([k,label])=>{
+    const key=k==="gas" && p.approach==="routine"?"vacuum":k;
+    return '<div class="step"><b>'+label+'</b>'+bar(f[key])+bar(b.facts[key])+'</div>';
+  }).join("");
+  $("why").textContent=(p.wire==="none"?"Оба заказа остаются на бумаге.":f.ready===b.facts.ready?
+    "В обоих вариантах начало работ определяет дата поставки проволоки.":
+    "Начало работ расходится на "+Math.abs(f.ready-b.facts.ready)+" мес. из-за сроков заказа и подвоза.")+
+    " На ремонт остаётся "+s.repairs+" ед. против "+b.repairs+".";
+  $("outcome").className=s.stop?"blocked":"";
+  $("outcome").textContent=s.stop||(f.confirm?"Опыт повторили на другой партии. Конструкцию отдельно проверили в цехе.":"Есть рабочая конструкция. Зависимость потерь от формы нити группа отдельно не проверяла.");
+  const pct=x=>x*100/Discovery.treasury;
+  $("budget").innerHTML='<strong>Общий фонд · '+Discovery.treasury+' ед.</strong><div class="meter"><b style="width:'+pct(s.spent)+'%"></b><b style="width:'+pct(s.repairs)+'%"></b></div>Опыты и выпуск · '+s.spent+' &nbsp; Ремонт · '+s.repairs+'<br>Остаток сметы · '+s.unspent;
+  $("log").innerHTML=s.events.map(e=>'<div class="entry"><time>'+stamp(e.at)+'</time><span>'+e.note+'</span><b>'+(e.cost?"−"+e.cost:"")+'</b></div>').join("");
+  const mail=Discovery.report(s);
+  $("message").textContent=mail?
+    "Соседняя мастерская получила сообщение в "+stamp(mail.received)+". В нём только вывод о потерях. Чертежи и мастера остались на месте.":
+    "Подтверждённого вывода для письма соседней мастерской нет.";
+  $("pinstate").textContent=!sealed?"Свободный расчёт":branch?"Продолжение ветви":"Прошлое закреплено";
+  $("history").textContent=!sealed?"Закрепите события и расходы. Затем решите, сохранится ли команда после закрытия программы.":
+    !branch?"Сроки, расходы и результаты сохранены. Выберите дальнейшую судьбу группы.":
+    (f.disband?"Группа распущена. ":"Группа сохранена. ")+(s.capable?"Цех умеет повторить выпуск.":"Самостоятельный выпуск сейчас не подтверждён.")+
+    (f.delivery?" Поставка "+stamp(f.delivery)+" осталась в истории.":"")+(f.confirm?" Протокол "+stamp(f.confirm)+" сохранился.":"")+" Потрачено "+s.spent+" ед.";
+  $("pin").hidden=!!sealed;
+  for(const key of ["keep","disband"]) $(key).hidden=!sealed||!!branch;
+  $("fork").hidden=!sealed;
+  $("save").disabled=!sealed && !last;
+  $("loadfile").disabled=!!sealed;
+  for (const k of Object.keys(p)) $(k).disabled=!!sealed;
+  $("receipt").textContent=sealed?"Срез можно скачать внизу страницы. Для изменения прошлого откройте другой сценарий.":
+    last?"Предыдущий срез доступен для скачивания до закрепления нового.":"Сценарий не меняет документы мира.";
+}
+function pin(s){
+  sealed=s;
+  for (const k of Object.keys(s.plan)) $(k).value=s.plan[k];
+  $("err").textContent="";
+  draw();
+}
+for(const k of Object.keys(Discovery.axes)) $(k).onchange=draw;
+$("pin").onclick=()=>pin(Discovery.run(plan()));
+for (const k of ["keep","disband"]) $(k).onclick=()=>{branch=Discovery.advance(sealed,k);draw();};
+$("fork").onclick=()=>{last=sealed;sealed=branch=null;draw();};
+$("save").onclick=()=>{
+  const link=document.createElement("a");
+  link.download="48-24-lab-1914.json";
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(sealed||last,null,2)],{type:"application/json"}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$("loadfile").onchange=async e=>{
+  const file=e.target.files[0];
+  e.target.value="";
+  if(!file) return;
+  try {
+    if(file.size>65536) throw new Error();
+    const data=Discovery.restore(JSON.parse(await file.text()));
+    if(!sealed) pin(data);
+  } catch {
+    $("err").textContent="Файл повреждён или относится к другой версии. Сценарий сохранён без изменений.";
+  }
+};
+const rows=Discovery.pairs();
+const count=fn=>rows.filter(fn).length;
+$("sweep").textContent="Из "+rows.length+" пар условий в "+count(r=>r.delta<0)+" случаях станции получили партию на пять месяцев раньше местного заказчика. В "+count(r=>r.delta===0)+" случаях сроки совпали. Только станции дошли до поставки ещё в одном случае. В остальных "+count(r=>r.outcome==="neither")+" случаях обе ветви остались без поставки.";
+draw();
+</script>
+</html>
