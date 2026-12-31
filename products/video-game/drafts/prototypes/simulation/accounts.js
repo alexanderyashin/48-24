@@ -1,6 +1,6 @@
 "use strict";
-// Synthetic integer settlement units. The clearing account includes customers,
-// raw material suppliers, workers, freight buyers and households.
+// Synthetic integer settlement units. With the circuit enabled, clearing
+// is a finite trade cooperative. The earlier pooled case remains a control.
 const IndustrialAccounts = (()=>{
   const sum=xs=>xs.reduce((a,b)=>a+b,0);
   const receipts=()=>({sales:0,sold:0,expense:0,costSold:0,overhead:0,dividends:0});
@@ -10,12 +10,13 @@ const IndustrialAccounts = (()=>{
   function bill(n,p,q) {
     return q*wage(p.out)+sum(p.inputs.map((x,g)=>price(n,g)*Math.ceil(Math.round(x*1000)*q/1000)));
   }
-  function create(state,nodes,retention) {
+  function create(state,nodes,retention,circuit=null) {
     const {sites,firms}=state;
-    const balances=()=>[state.clearing,...Object.values(firms).map(f=>f.cash),
+    const balances=()=>[state.clearing,...(circuit?.balances()??[]),...Object.values(firms).map(f=>f.cash),
       ...Object.values(sites).flatMap(s=>[s.cash,s.job?.escrow??0])];
     if(state.total===null) state.total=sum(balances());
     function check() {
+      circuit?.check();
       const values=balances();
       if(!values.every(x=>Number.isSafeInteger(x)&&x>=0) || sum(values)!==state.total)
         throw new Error("Unbalanced settlement");
@@ -30,6 +31,7 @@ const IndustrialAccounts = (()=>{
       wallet.cash-=cost;
       state.clearing+=cost;
     }
+    function wages(site,amount) { circuit?.income(site,amount,"wages"); }
     function reset(f) {
       f.month=receipts();
       f.made=0;
@@ -39,6 +41,7 @@ const IndustrialAccounts = (()=>{
       const due=charge+f.arrears;
       const payment=Math.min(f.cash,due);
       pay(f,payment);
+      wages(f.site,payment);
       f.month.overhead=charge;
       f.arrears=due-payment;
       f.unpaid=f.arrears?f.unpaid+1:0;
@@ -75,7 +78,7 @@ const IndustrialAccounts = (()=>{
         if(!lot.kg) lots.shift();
       }
     }
-    function produce(n,p,requested) {
+    function affordable(n,p,requested) {
       const f=firms[p.id];
       let lo=0, hi=f.arrears?0:requested;
       if (bill(n,p,hi)<=f.cash) lo=hi;
@@ -84,24 +87,31 @@ const IndustrialAccounts = (()=>{
         if(bill(n,p,mid)<=f.cash) lo=mid;
         else hi=mid-1;
       }
+      return lo;
+    }
+    function produce(n,p,requested) {
+      const f=firms[p.id], lo=affordable(n,p,requested);
       const cost=bill(n,p,lo);
       pay(f,cost);
+      wages(n.id,lo*wage(p.out));
       f.month.expense+=cost;
       f.made+=lo;
       return lo;
     }
     function settle(f) {
       const a=f.month;
-      const profit=a.sales-a.costSold-a.overhead;
+      if(circuit) a.interest=circuit.service(f,f.site);
+      const profit=a.sales-a.costSold-a.overhead-(a.interest??0);
       const payout=Math.min(f.cash,Math.floor(Math.max(0,profit)*(100-retention)/100));
       pay(f,payout);
+      circuit?.income(f.site,payout,"dividends");
       a.dividends=payout;
       f.profit=profit;
       f.loss=profit<0?f.loss+1:0;
       f.retained+=profit-payout;
       return profit;
     }
-    return {check,pay,reset,open,goods,produce,settle};
+    return {check,pay,reset,open,goods,produce,settle,wages,affordable};
   }
   return Object.freeze({create,price,bill});
 })();

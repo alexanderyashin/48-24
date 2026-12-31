@@ -1,7 +1,7 @@
 "use strict";
 // This extension owns investment decisions, not a second production loop.
 // Supply, shipments, production and monthly mass checks remain in Horizon.
-const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Accounts,Signals,Risk)=>{
+const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Accounts,Signals,Risk,Circuit)=>{
   const sum=xs=>xs.reduce((a,b)=>a+b,0);
   const goods=[3,4], name=g=>g===3?"mill":"works";
   const zeros=()=>[0,0,0,0,0];
@@ -16,7 +16,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       slots:size+4000,signals:{3:[],4:[]},counts:{},cooldown:0};
   }
   function create(options) {
-    let ids,state,nodes,book,bus,t,post,stats,events;
+    let ids,state,nodes,book,bus,circuit,t,post,stats,events;
     const active=n=>Object.values(state.firms).filter(f=>!f.closed && f.site===n.id);
     const note=(site,type,extra={})=>events.push({t,site,type,...extra});
     function issue(n,g,size,cash) {
@@ -42,7 +42,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
         }
       } else {
         ids=Ledger.create();
-        state={sites:{},firms:{},serial:1,clearing:100000000000,total:null,writeOff:0};
+        state={sites:{},firms:{},serial:1,clearing:options.money?0:100000000000,total:null,writeOff:0};
         for(const n of nodes) {
           state.sites[n.id]=site(n,options.fund);
           for(const p of n.plants) {
@@ -53,7 +53,8 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
           }
         }
       }
-      book=Accounts.create(state,nodes,options.retention);
+      circuit=options.money?Circuit.create(state,nodes,Accounts.price,options,note):null;
+      book=Accounts.create(state,nodes,options.retention,circuit);
       book.check();
       bus=Signals.create(nodes,lanes,options,start,save?.signals,receive);
     }
@@ -76,6 +77,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
     }
     function stopJob(n,s,reason) {
       const job=s.job;
+      circuit?.cancel(job);
       (job.owner?state.firms[job.owner]:s).cash+=job.escrow;
       note(n.id,"cancel",{g:job.g,reason,escrow:job.escrow});
       s.job=null;
@@ -97,6 +99,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
           f=issue(n,j.g,j.size,j.escrow);
           book.reset(f);
         }
+        circuit?.commission(j,f);
         note(n.id,j.owner?"expand":"build",{id:f.id,g:j.g,added:j.size,from:j.at});
         stats.added[j.g]+=j.size;
         s.job=null;
@@ -113,6 +116,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       // remains escrowed until commissioning.
       j.escrow-=j.cost;
       state.clearing+=j.cost;
+      book.wages(n.id,j.cost);
       j.due=t+(j.owner?3:6)-(s.shifts?1:0);
       stats.invested+=price+j.cost;
       note(n.id,"start",{id:j.owner,g:j.g,due:j.due,cost:price+j.cost,material:j.material});
@@ -134,8 +138,9 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       lab.shifts=passed.streak;
       s.shifts=passed.qualified;
       if(!handover.pass) return;
-      const deal=trade.measure(lab.mix,lab.requested,options.pays);
+      const deal=trade.measure(lab.mix,lab.requested,options.pays && state.clearing>=12);
       book.pay(s,trade.cost);
+      book.wages(n.id,trade.cost);
       state.clearing-=deal.received;
       s.cash+=deal.received;
       s.receivable+=deal.receivable;
@@ -158,6 +163,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       const cost=2000+100*Accounts.price(n,3)+20*Accounts.price(n,1);
       if(s.cash<cost+Methods.consignment.cost) return;
       book.pay(s,cost);
+      book.wages(n.id,2000);
       consume(n,3,100);
       consume(n,1,20);
       stats.research+=cost;
@@ -201,6 +207,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       if(!f.arrears && f.cash>=cost) {
         if(n.stock[4]>=parts) {
           book.pay(f,cost);
+          book.wages(n.id,10*f.size);
           consume(n,4,parts);
           f.month.overhead+=cost;
           f.load-=interval;
@@ -235,6 +242,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
         invested:0,research:0,profit:0,receipts:0,sold:zeros(),dividends:0,
         opening:zeros().map((_,g)=>sum(nodes.map(n=>n.stock[g]+n.incoming[g]))+lost[g]),
         inputs:zeros(),consumption:zeros()};
+      circuit?.begin(t);
       stats.reports=bus.open(t,oreIn);
       ids.advance(t);
       for(const n of nodes) {
@@ -255,6 +263,12 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
           return {id:f.id,out:f.g,rate:rate/1000,inputs:recipe(f.g)};
         });
       }
+    }
+    function budget(n,plans) {
+      if(!circuit) return;
+      n.need=circuit.orders(n,n.need);
+      // The input order book excludes plans that cannot meet payroll.
+      n.plants.forEach((p,i)=>{plans[i]=book.affordable(n,p,plans[i]);});
     }
     function procure(n) {
       const {job,lab}=state.sites[n.id];
@@ -317,11 +331,13 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
           const estimate=sum(material.map((q,i)=>q*Accounts.price(n,i)));
           const escrow=cost+(owner?0:working);
           const wallet=owner??s;
-          const gain=Math.floor(Math.min(size*28,gap)*margin*12/1000)-size*18*12-cost-estimate;
-          const reason=free<size?"staff":wallet.cash<escrow+estimate?"cash":
+          const gross=Math.floor(Math.min(size*28,gap)*margin*12/1000)-size*18*12-cost-estimate;
+          const borrow=circuit?.quote(wallet,escrow,gross)??0;
+          const gain=gross-12*Circuit.interest(borrow,options.rate);
+          const reason=free<size?"staff":wallet.cash+borrow<escrow+estimate?"cash":
             gain<=0?"return":owner && (owner.arrears || owner.loss>=3 || owner.upgrades>=2)?
               "risk":!owner && gap<size*8?"volume":null;
-          bids.push({owner:owner?.id??null,size,g,cost,material,escrow,gain,reason,
+          bids.push({owner:owner?.id??null,size,g,cost,material,escrow,gain,reason,...(circuit?{borrow}:{}),
             basis:proposal.basis,at:t,due:null,expires:t+7});
         };
         for(const f of incumbents) if(g===3 || s.skill) offer(f,unit,50000);
@@ -336,6 +352,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
         return;
       }
       const wallet=best.owner?state.firms[best.owner]:s;
+      circuit?.finance(wallet,best,n.id);
       wallet.cash-=best.escrow;
       s.job=best;
       s.signals[best.g]=[];
@@ -364,7 +381,10 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
             ids.close(ids.get(f.id),t);
             f.closed=true;
             f.arrears-=f.cash;
-            book.pay(f,f.cash);
+            circuit?.abandon(f,n.id);
+            const paid=f.cash;
+            book.pay(f,paid);
+            book.wages(f.site,paid);
             state.writeOff+=f.arrears;
             stats.removed[f.g]+=f.size;
             note(n.id,"close",{id:f.id,g:f.g,removed:f.size,arrears:f.arrears});
@@ -379,6 +399,10 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
         stats.profit+=profit;
         bySite.push({site:n.id,steel:output[3],machines:output[4],mills:size[3],works:size[4],
           price:n.price.slice(3),gap:s.gap.slice(3),profit,skill:s.skill,job:s.job?.g??null});
+      }
+      if(circuit) {
+        stats.money=circuit.finish();
+        nodes.forEach((n,i)=>{bySite[i].market=circuit.report(n);});
       }
       book.check();
       const firms=Object.values(state.firms);
@@ -395,19 +419,23 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       stats.sites=bySite;
       return stats;
     }
+    // A trusted v1 save keeps its original rules and signature.
+    const {money,sweep,freeze,wealth,saving,credit,rate,...legacy}=options;
     return {
-      init,risk,open,procure,shortage,produce,settle,snapshot,
-      use:(g,q)=>{stats.consumption[g]+=q;},
+      init,risk,open,budget,procure,shortage,produce,settle,snapshot,
+      use:(n,g,q)=>{circuit?.buy(n,g,q);stats.consumption[g]+=q;},
+      tradeLimit:(n,g,q)=>circuit?.tradeLimit(n,g,q)??q,
+      raw:(n,g,q)=>circuit?.raw(n,g,q),
       goods:(...args)=>book.goods(...args),
       inspect:m=>options.ask===m,
       demand:(m,normal)=>options.cut!==null && m>=options.cut?options.after:normal,
-      signature:["industry-v1",options]
+      signature:money?["industry-v2",options]:["industry-v1",legacy]
     };
   }
   return Object.freeze({create});
 })(...(typeof module!=="undefined" && module.exports ?
   [require("../identity/registry"),require("../identity/growth"),require("../proposals/proposals"),
    require("../discovery/opportunity"),require("../discovery/discovery"),require("../diffusion/methods"),
-   require("../diffusion/transfer"),require("./accounts"),require("./signals"),require("../four-ports/risk")] :
-  [Identity,Growth,Proposals,Opportunity,Discovery,Methods,Diffusion,IndustrialAccounts,IndustrialSignals,PassageRisk]));
+   require("../diffusion/transfer"),require("./accounts"),require("./signals"),require("../four-ports/risk"),require("./circuit")] :
+  [Identity,Growth,Proposals,Opportunity,Discovery,Methods,Diffusion,IndustrialAccounts,IndustrialSignals,PassageRisk,Circuit]));
 if(typeof module!=="undefined" && module.exports) module.exports=Industry;

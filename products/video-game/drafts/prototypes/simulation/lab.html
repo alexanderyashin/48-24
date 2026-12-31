@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>48/24 · Промышленность 1911–1941</title>
+<title>48/24 · Покупательная способность 1911–1941</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#123b3a;--red:#a33820;--muted:#48635e;--line:#c5cabb;--paper:#fffdf6;--gold:#ffdf92}
@@ -54,6 +54,18 @@ aside .big{font-size:33px;display:block}
 article{border-top:1px solid var(--line);display:grid;grid-template-columns:80px auto;gap:8px;padding:7px 0;font-size:15px}
 article b{color:var(--red)}
 #method{padding:10px 0}
+#bar{display:flex;height:14px;overflow:hidden;border-radius:4px;margin:12px 0;background:#e9e5d7}
+#bar span:first-child{background:var(--ink)}#bar span:nth-child(2){background:#b27923}#bar span:last-child{background:var(--red)}
+#basket .facts{border:0;padding:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+#split div:nth-child(2) b{color:#865607}#split div:last-child b{color:var(--red)}
+.facts b{overflow-wrap:anywhere}
+#statements{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
+#statements h3{margin:8px 0}
+#statements .row{padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+#statements .row b{margin-left:auto}
+#point b{font-size:clamp(19px,3vw,26px)}
+#comparison{font-size:14px;padding:4px;margin-top:8px}
+@media(max-width:550px){#basket .facts{grid-template-columns:1fr}#basket .facts div{display:flex;justify-content:space-between;align-items:center;gap:6px}#basket .facts b{font-size:20px}}
 button:disabled{opacity:.6}
 @media(max-width:750px){main{grid-template-columns:1fr}#fields,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}button,select{font-size:14px}aside{gap:7px}.key{gap:6px}#fields label{font-size:13px}}
 @media(max-width:400px){#fields{grid-template-columns:1fr}article{font-size:14px;grid-template-columns:63px auto}}
@@ -63,10 +75,14 @@ button:disabled{opacity:.6}
 <h1 id="title"></h1><p id="subtitle"></p>
 <nav id="presets"></nav>
 <details id="settings"><summary id="controls"></summary><div id="fields"></div><p id="loss" class="fine"></p></details>
+<section id="basket">
+<div class="row"><h2 id="basketTitle"></h2><b id="need"></b></div>
+<div id="bar"></div><div class="facts" id="split"></div>
+</section>
 <main>
 <section>
 <div class="row"><h2 id="chart"></h2><select id="measure"></select></div>
-<div class="key" id="legend"></div>
+<div class="row"><div class="key" id="legend"></div><select id="comparison"></select></div>
 <svg id="plot" role="img"></svg>
 <div class="row"><button id="prev" aria-label="−1">−</button><b id="yearLabel"></b><button id="next" aria-label="+1">+</button></div>
 <input id="year" type="range" min="1911" max="1941" value="1912" aria-labelledby="yearLabel">
@@ -74,6 +90,10 @@ button:disabled{opacity:.6}
 </section>
 <aside aria-live="polite" id="summary"></aside>
 </main>
+<section>
+<div class="row"><h2 id="cashTitle"></h2><small id="currency"></small></div>
+<div id="statements"></div><p class="fine" id="balance"></p>
+</section>
 <section>
 <div class="row"><h2 id="siteLabel"></h2><select id="site" aria-labelledby="siteLabel"></select></div>
 <div class="facts" id="local"></div>
@@ -92,7 +112,7 @@ button:disabled{opacity:.6}
 const $=id=>document.getElementById(id);
 let en=false,options=Simulator.defaults,output,report,control,lastPreset=0;
 const t=(ru,eng)=>en?eng:ru;
-const fmt=(x,d=0)=>x.toLocaleString(t("ru-RU","en-US"),{maximumFractionDigits:d});
+const fmt=(x,d=0)=>(Object.is(x,-0)?0:x).toLocaleString(t("ru-RU","en-US"),{maximumFractionDigits:d});
 const pct=x=>x===null?t("нет базы","no base"):fmt(x,2)+"%";
 const date=m=>String(1+m%12).padStart(2,"0")+"."+Math.floor(1911+m/12);
 const option=(id,title)=>'<option value="'+id+'">'+title+'</option>';
@@ -101,31 +121,52 @@ const english="Newcastle|Ruhr|Le Havre|Genoa|St Petersburg|Nizhny Novgorod|Kazan
 const place=id=>{const i=world.nodes.findIndex(n=>n.id===id);return en?english[i]:world.nodes[i].name;};
 const units=()=>t("кг/сут","kg/day");
 const set=(id,label)=>{$(id).textContent=label;};
-const presets=[{}, {invest:false}, {retention:0}, {cut:120,after:0}, {delay:6},{ask:1,intervene:true}];
+const presets=[{}, {credit:false}, {saving:30}, {freeze:216}, {sweep:false},{invest:false}];
+const previous=Simulator.compare(Simulator.run(world,{money:false}),baseline,observations).score;
+function pair() {
+  const key=$("comparison").value||"credit";
+  control=Simulator.annual(Simulator.run(world,{...options,[key]:!options[key]}).series);
+}
+function other() {
+  if($("comparison").value==="invest")
+    return options.invest?t("Без вложений","No investment"):t("С вложениями","With investment");
+  return options.credit?t("Без кредита","No credit"):t("С кредитом","With credit");
+}
 function run(v) {
   options=Simulator.config(v);
   output=Simulator.run(world,options);
-  control=Simulator.annual(options.invest?Simulator.run(world,{...options,invest:false}).series:output.series);
+  pair();
   report=Simulator.compare(output,baseline,observations);
   render();
 }
 function render() {
   set("lang",t("English","Русский"));
   document.documentElement.lang=t("ru","en");
-  set("brand",t("ПРОМЫШЛЕННОСТЬ","INDUSTRY")+" · 1911 — 1941");
+  set("brand",t("ДЕНЕЖНЫЙ ОБОРОТ","MONEY FLOWS")+" · 1911 — 1941");
   document.title="48/24 · "+$("brand").textContent;
-  set("title",t("Когда выгодно расширять завод?","When does expansion pay?"));
-  set("subtitle",t("19 узлов, 41 маршрут, 372 месяца. Измените условия и проследите судьбу предприятия на условной сети.",
-    "19 sites, 41 routes, 372 months. Change the conditions and follow a plant on a synthetic network."));
-  $("presets").innerHTML=[t("Базовый","Default"),t("Без инвестиций","No investment"),t("Вывести прибыль","Pay out profits"),
-    t("Без заказов на машины с 1921","No machinery orders from 1921"),t("Почта за 6 мес.","Six-month mail"),
-    t("Задержать партию руды","Delay one ore shipment")].map((x,i)=>'<button aria-pressed="'+(i===lastPreset)+'">'+x+'</button>').join("");
+  set("title",t("Что могут купить семьи?","What can households afford?"));
+  set("subtitle",t("Условная сеть из 19 узлов. Проследите, как зарплата превращается в заказы, а сбережения финансируют стройку.",
+    "Follow pay into orders and savings into construction across 19 synthetic sites."));
+  $("presets").innerHTML=[t("Базовый","Default"),t("Без кредита","No credit"),t("Сберегать 30%","Save 30%"),
+    t("Пауза в кредитах на 1929 год","Pause lending in 1929"),t("Оставить излишки в кассе","Keep surplus cash"),
+    t("Без инвестиций","No investment")].map((x,i)=>'<button aria-pressed="'+(i===lastPreset)+'">'+x+'</button>').join("");
   [...$("presets").children].forEach((el,i)=>el.onclick=()=>{
-    lastPreset=i;$("year").value=[1912,1941,1941,1922,1912,1911][i];run(presets[i]);
+    lastPreset=i;$("year").value=[1912,1912,1912,1929,1941,1941][i];
+    $("comparison").value=i===5?"invest":"credit";run(presets[i]);
   });
-  set("controls",t("Параметры расчёта","Simulation settings")+" · "+t("заказы","orders")+" "+options.demand+"% · "+t("в компании остаётся","retained")+" "+options.retention+"%");
+  set("controls",t("Параметры расчёта","Simulation settings")+" · "+t("сбережения","saving")+" "+options.saving+"% · "+t("ставка","rate")+" "+options.rate+"%");
+  const comparison=$("comparison").value||"credit";
+  $("comparison").innerHTML=option("credit",t("Менять кредитование","Toggle credit"))+option("invest",t("Менять инвестиции","Toggle investment"));
+  $("comparison").value=comparison;
+  $("comparison").setAttribute("aria-label",t("Меняемый параметр","Comparison factor"));
   const fields=[
-    ["demand",t("Спрос на машины, %","Machine demand, %"),50,200,5],
+    ["saving",t("Сберегать, %","Save, %"),0,100,1],
+    ["rate",t("Ставка в год, %","Annual rate, %"),0,60,1],
+    ["wealth",t("Деньги на старте, %","Initial cash, %"),0,300,5],
+    ["credit",t("Разрешить кредит","Allow credit")],
+    ["freeze",t("Пауза в 1929 году","Pause in 1929")],
+    ["sweep",t("Выплачивать излишки","Pay out excess cash")],
+    ["demand",t("Потребность, %","Machinery needs, %"),50,200,5],
     ["retention",t("Оставить в фирме, %","Retain in firm, %"),0,100,5],
     ["fund",t("Фонд узла","Site fund"),0,3000000,50000],
     ["delay",t("Почта, мес.","Mail, months"),1,12,1],
@@ -145,6 +186,7 @@ function render() {
     if(step) input.oninput=()=>set("v"+id,fmt(+input.value));
     input.onchange=()=>{
       let v={...options,[id]:step?+input.value:input.checked};
+      if(id==="freeze")v.freeze=input.checked?216:null;
       if(id==="cut"){v.cut=input.checked?120:null;v.after=0;}
       if(id==="ask"){v.ask=input.checked?1:null;if(!input.checked)v.intervene=false;}
       if(v.intervene)v.ask=1;
@@ -153,34 +195,40 @@ function render() {
   }
   const loss=output.series.reduce((a,m)=>a+m.industry.lost.reduce((x,y)=>x+y,0),0);
   set("loss",t("Потери на воде к сроку поставки · ","Waterborne losses at due date · ")+fmt(loss/1000,1)+t(" т. Риск задаётся на одну долю партии."," t. Risk applies per shipment share."));
-  const id=$("site").value||"nng", what=$("measure").value||"steel";
+  const id=$("site").value||"nng", what=$("measure").value||"spent";
   $("site").innerHTML=world.nodes.map(n=>option(n.id,place(n.id))).join("");
   $("site").value=id;
-  $("measure").innerHTML=option("steel",t("Сталь","Steel"))+option("machines",t("Машины","Machines"))+
+  $("measure").innerHTML=option("spent",t("Покупки семей","Household spending"))+
+    option("wages",t("Зарплаты","Wages"))+option("deposits",t("Вклады","Deposits"))+
+    option("debt",t("Остаток долга","Outstanding debt"))+option("investment",t("Вложения","Investment"))+
+    option("consumerCredit",t("Кредиты семьям","Household loans"))+option("projectCredit",t("Кредиты на стройку","Project loans"))+
+    option("steel",t("Сталь","Steel"))+option("machines",t("Машины","Machines"))+
     option("works",t("Мощности машиностроения","Machinery capacity"))+option("mills",t("Мощности металлургии","Steel capacity"));
   $("measure").value=what;
   $("measure").setAttribute("aria-label",t("Показатель","Measure"));
   set("trace",t("Ход событий в узле","Site history"));set("only",t("Только выбранный год","Selected year only"));
   set("compare",t("Проверка по мировой выплавке стали","World steel output check"));
   const {score,fixed,episode}=report;
-  set("scores","WAPE 1912–1941 · "+t("расчёт ","model ")+pct(score.model)+t(" · фиксированные мощности #40 "," · fixed capacity #40 ")+pct(fixed.model)+t(" · постоянный индекс "," · flat index ")+pct(score.flat));
+  set("scores","WAPE 1912–1941 · "+t("расчёт ","model ")+pct(score.model)+t(" · расчёт #41 "," · model #41 ")+pct(previous.model)+t(" · фиксированные мощности #40 "," · fixed capacity #40 ")+pct(fixed.model)+t(" · постоянный индекс "," · flat index ")+pct(score.flat));
   set("crisis",t("1929–1932 · расчёт ","1929–1932 · model ")+pct(episode.model.rate)+t(" · данные "," · observed ")+pct(episode.observed.rate)+
      t(". Совпало направлений с изменением от 5% — ",". Matching moves of at least 5% — ")+score.hits+"/"+score.changes+".");
   set("note",t("Ряды приведены к 1911 = 100. Измеряется ошибка формы ряда. Исторический кризис модель не объясняет. Цифры не служат прогнозом.",
     "Both series use 1911 = 100. The score measures the shape of the series. The model does not explain the historical crisis. This is no forecast."));
   set("method",t("Авторский эксперимент · Данные для сверки — IISI, Steel Statistical Yearbook 1983, табл. 1. Условные цены и деньги. Все вычисления выполняются на устройстве.",
-    "Author experiment · Reference — IISI, Steel Statistical Yearbook 1983, table 1. Synthetic prices and money. Calculated on this device.")+" · GAME-SIMULATION-001 v0.1.0");
+    "Author experiment · Reference — IISI, Steel Statistical Yearbook 1983, table 1. Synthetic prices and money. Calculated on this device.")+" · GAME-SIMULATION-001 v0.2.0");
   update();
 }
 function graph(i) {
   const key=$("measure").value, cap=["works","mills"].includes(key);
+  const money=!cap && !["steel","machines"].includes(key);
   const a=report.rows.map(r=>r[key]), b=control.map(r=>r[key]);
   const top=Math.max(1,...a,...b)*1.1;
   const w=Math.max(254,$("plot").clientWidth), h=206, axis=47;
   const x=k=>axis+(w-axis-12)*k/30, y=v=>172-152*v/top;
   const line=(vs,color,dash="")=>'<polyline points="'+vs.map((v,k)=>x(k)+','+y(v)).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+dash+'"/>';
-  set("chart",cap?t("На конец года, т/сут","Year-end, t/day"):t("За год, тыс. т","Annual, kt"));
-  $("legend").innerHTML='<span class="computed">'+t("Сценарий","Scenario")+'</span><span class="flat">'+t("Те же условия без вложений","Same conditions, no investment")+'</span>';
+  const stock=["deposits","debt"].includes(key);
+  set("chart",money?(stock?t("На конец года, млн","Year-end, M"):t("За год, млн","Annual, M")):cap?t("На конец года, т/сут","Year-end, t/day"):t("За год, тыс. т","Annual, kt"));
+  $("legend").innerHTML='<span class="computed">'+t("Сценарий","Scenario")+'</span><span class="flat">'+other()+'</span>';
   $("plot").setAttribute("viewBox","0 0 "+w+" "+h);
   $("plot").setAttribute("aria-label",$("chart").textContent+" · "+$("measure").selectedOptions[0].textContent);
   $("plot").innerHTML='<g font-size="12" fill="#48635e">'+[0,.25,.5,.75,1].map(f=>
@@ -188,11 +236,11 @@ function graph(i) {
     (w<370?[0,10,20,30]:[0,5,10,15,20,25,30]).map(k=>'<text x="'+x(k)+'" y="195" text-anchor="'+(k===30?"end":"middle")+'">'+(1911+k)+'</text>').join("")+
     '</g>'+line(b,"#48635e","5 4")+line(a,"#a33820")+'<path stroke="#a33820" opacity=".6" d="M'+x(i)+' 12 V177"/><circle fill="#a33820" r="5" cx="'+x(i)+'" cy="'+y(a[i])+'"/>';
   $("plot").onclick=e=>{ $("year").value=1911+Math.round((e.clientX-$("plot").getBoundingClientRect().left-axis)*30/(w-axis-12)); update();};
-  const u=cap?units():t("кг","kg"), value=v=>fmt(v)+" "+u;
-  $("point").innerHTML=fact(t("Сценарий","Scenario"),value(a[i]))+fact(t("Без инвестиций","Without investment"),value(b[i]));
+  const u=cap?units():t("кг","kg"), value=v=>money?fmt(v/1e6,3)+t(" млн"," M"):fmt(v)+" "+u;
+  $("point").innerHTML=fact(t("Сценарий","Scenario"),value(a[i]))+fact(other(),value(b[i]));
 }
 function describe(e) {
-  const labels={study:t("Начаты опыты","Study opened"),test:t("Проверка группой","Test by team"),discovery:t("Результат воспроизведён","Result replicated"),
+  const labels={credit:t("Кредит на проект","Project loan"),default:t("Списание долга","Loan loss"),study:t("Начаты опыты","Study opened"),test:t("Проверка группой","Test by team"),discovery:t("Результат воспроизведён","Result replicated"),
     heard:t("Получено описание метода","Method received"),pilot:t("Пробная продажа","Pilot sale"),trial:t("Годные детали","Good parts"),
     qualified:t("Освоен выпуск","Production qualified"),abandon:t("Опыты прекращены","Study ended"),
     commit:t("Средства зарезервированы","Funds reserved"),start:t("Материалы списаны","Materials consumed"),
@@ -204,6 +252,7 @@ function describe(e) {
   if(e.added || e.removed) bits.push((e.added?"+":"−")+fmt(e.added||e.removed)+" "+units());
   if(e.escrow) bits.push(fmt(e.escrow));
   if(e.cost) bits.push(fmt(e.cost));
+  if(e.amount) bits.push(fmt(e.amount));
   if(e.reason) bits.push(e.reason==="timeout"?t("срок истёк","timed out"):t("не хватило денег","outpriced"));
   if(e.due) bits.push(t("ввод ","due ")+date(e.due));
   if(e.team) bits.push(e.team);
@@ -212,10 +261,44 @@ function describe(e) {
   if(e.type==="pilot") bits.push(t("получено ","paid ")+fmt(e.paid)+t(", долг ",", owed ")+fmt(e.unpaid));
   return '<article><b>'+date(e.t)+'</b><span>'+bits.join(" · ")+'</span></article>';
 }
+function statement(i,r) {
+  const tns=q=>fmt(q/1000,1)+t(" т"," t");
+  set("basketTitle",t("Машины и оборудование · ","Machinery and equipment · ")+r.year);
+  set("need",t("Потребность ","Wanted ")+tns(r.wants));
+  const parts=[r.bought,r.orders-r.bought,r.wants-r.orders];
+  $("bar").innerHTML=parts.map(q=>'<span style="width:'+100*q/(r.wants||1)+'%"></span>').join("");
+  $("split").innerHTML=fact(t("Купили","Purchased"),tns(parts[0]))+
+    fact(t("Не хватило товара","Unavailable stock"),tns(parts[1]))+
+    fact(t("Не хватило денег","Unaffordable"),tns(parts[2]));
+  set("cashTitle",t("Движение денег · ","Money flows · ")+r.year);
+  set("currency",t("Условные единицы","Synthetic units"));
+  const table=(title,lines)=>'<div><h3>'+title+'</h3>'+lines.map(([ru,eng,v])=>
+    '<div class="row"><span>'+t(ru,eng)+'</span><b>'+fmt(v)+'</b></div>').join("")+'</div>';
+  const open=output.series[i*12].industry.money;
+  $("statements").innerHTML=table(t("Бюджет семей","Household budget"),[
+    ["На руках в январе","Opening cash",open.openingCash],["Зарплаты","Wages",r.wages],
+    ["Доход владельцев","Owner income",r.dividends],["Новые кредиты","New loans",r.consumerCredit],
+    ["Изъяли со вкладов","Withdrawals",r.withdrawn],["На покупки","Purchases",-r.spent],
+    ["На вклады","Deposits made",-r.saved],["Взносы по кредитам","Debt service",-r.houseService],
+    ["Осталось в декабре","Closing cash",r.household]])+
+  table(t("Ссуды банка","Bank loans"),[
+    ["Долг в январе","Opening debt",open.openingDebt],["Выдано семьям","Household advances",r.consumerCredit],
+    ["На проекты","Project advances",r.projectCredit],["Возврат при отмене","Cancelled advances",-r.returned],
+    ["Погашено","Principal repaid",-r.principal],["Списано","Written off",-r.defaults],
+    ["Долг в декабре","Closing debt",r.debt],["Из него долг семей","Of which households",r.houseDebt],
+    ["Получено процентов","Interest collected",r.interest]])+
+  table(t("Производство и банк","Production and bank"),[
+    ["Вложено в стройку","Construction cost",r.investment],["Прибыль заводов","Plant profit",r.profit],
+    ["Выплачено излишков","Surplus paid out",r.surplus],["Вклады в декабре","Closing deposits",r.deposits],
+    ["Касса банка","Bank cash",r.bankCash],["Капитал банка","Bank equity",r.equity]]);
+  set("balance",t("Баланс банка на конец года. Касса и выданные ссуды равны вкладам и капиталу. Обе стороны — ",
+    "At year end, bank cash plus loans equals deposits plus equity. Each side totals ")+fmt(r.bankCash+r.debt)+".");
+}
 function update() {
   const i=+$("year").value-1911, r=report.rows[i], all=report.events;
   set("yearLabel",r.year);$("prev").disabled=!i;$("next").disabled=i===30;
   graph(i);
+  statement(i,r);
   const count=type=>all.filter(e=>e.type===type).length;
   const reply=output.series.at(-1).industry.reply;
   const card=(label,x,desc)=>'<div><span class="kicker">'+label+'</span><strong class="big">'+x+'</strong>'+desc+'</div>';
@@ -230,11 +313,21 @@ function update() {
   const sum=k=>months.reduce((a,m)=>a+m[k],0), last=months.at(-1);
   $("local").innerHTML=fact(t("Сталь, т","Steel, t"),fmt(sum("steel")/1000,1))+fact(t("Машины, т","Machinery, t"),fmt(sum("machines")/1000,1))+
     fact(t("Прибыль за год","Annual profit"),fmt(sum("profit")))+fact(t("Цены в декабре¹","Dec. prices¹"),last.price.join(" / "));
+  const localSum=k=>months.reduce((a,m)=>a+m.market[k],0);
+  $("local").innerHTML+=fact(t("Доходы семей","Household income"),fmt(localSum("income")))+
+    fact(t("Покупки семей","Household spending"),fmt(localSum("spent")))+
+    fact(t("Вклады на конец года","Year-end deposits"),fmt(last.market.savings))+
+    fact(t("Долг семей","Household debt"),fmt(last.market.debt));
+  $("local").innerHTML+=fact(t("Зарплаты","Wages"),fmt(localSum("wages")))+
+    fact(t("Хотели машин, т","Machines wanted, t"),fmt(localSum("wants")/1000,1))+
+    fact(t("Могли оплатить, т","Affordable, t"),fmt(localSum("orders")/1000,1))+
+    fact(t("Купили машин, т","Machines bought, t"),fmt(localSum("bought")/1000,1));
   const selected=all.filter(e=>e.site===site && (!$("filter").checked || Math.floor(e.t/12)===i));
   $("events").innerHTML=selected.map(describe).join("")||t("Изменений нет","No events");
   $("events").scrollTop=0;
   set("trace",t("¹ Индексы стали и машин · События","¹ Steel and machinery indices · Events")+" ("+selected.length+")");
 }
+$("comparison").onchange=()=>{pair();update();};
 $("lang").onclick=()=>{en=!en;render();};
 for(const id of ["site","measure","filter","year"]) $(id).oninput=update;
 $("prev").onclick=()=>{$("year").stepDown();update();};

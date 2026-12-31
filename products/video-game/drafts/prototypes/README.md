@@ -38,7 +38,7 @@ This is a working implementation area, not an approved engine or technology choi
 - [Звонок в порт / Calling the port](inquiry/README.md) — `inquiry/`.
 - [Калькулятор снабжения / Supply calculator](logistics/README.md) — `logistics/`.
 - [Почему здесь и сейчас / Why here and now](proposals/README.md) — `proposals/`.
-- [Промышленность и инвестиции 1911–1941 / Industry and investment 1911–1941](simulation/README.md) — `simulation/`.
+- [Спрос, деньги и производство 1911–1941 / Demand, money and production 1911–1941](simulation/README.md) — `simulation/`.
 - [От потока к одной партии / From a flow to a single lot](transitions/README.md) — `transitions/`.
 
 ### Подходящие формы / Relevant forms

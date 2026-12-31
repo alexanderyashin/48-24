@@ -127,6 +127,7 @@ const Horizon = (Transition => {
           clamp(.45 + n.price[p.out] / 250, .4, 1)));
         n.need = n.demand.map((d,g) =>
           order(n.price[g], kg(d * days * (g === 4 ? orders / 100 : 1))));
+        industry?.budget(n,plans);
         const final = [...n.need];
         industry?.procure(n);
         n.plants.forEach((p,i) => p.inputs.forEach((x,g) => n.need[g] += Math.ceil(x * plans[i])));
@@ -136,12 +137,13 @@ const Horizon = (Transition => {
           const q = Math.min(room, kg(n.supply[g] * days * weather * clamp(n.price[g] / 100, .25, 1.5)));
           post(n,g,q);
           source[g] += q;
+          industry?.raw(n,g,q);
         }
         const offered = [...n.stock];
         final.forEach((need,g) => {
           const used = Math.min(need,n.stock[g]);
+          if (used) industry?.use(n,g,used);
           post(n,g,-used);
-          if (used) industry?.use(g,used);
           short[g] += need - used;
           if (g===4) industry?.shortage(n,g,need-used);
         });
@@ -186,7 +188,8 @@ const Horizon = (Transition => {
           const available = a.stock[g] - Math.ceil(a.need[g] * .35);
           const burn = lane.km * lane.kgTkm / 1000;
           const coalLimit = burn || g === 1 ? Math.floor(a.stock[1] / (burn + Number(g === 1))) : Infinity;
-          const q = Math.min(request, available, capacity, coalLimit);
+          const limit = Math.min(request, available, capacity, coalLimit);
+          const q = industry?.tradeLimit(a,g,limit) ?? limit;
           if (q <= 0) continue;
           const cost = Math.min(Math.ceil(q * burn), a.stock[1] - (g === 1 ? q : 0));
           post(a,1,-cost);
