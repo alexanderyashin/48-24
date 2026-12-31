@@ -29,6 +29,7 @@ This is a working implementation area, not an approved engine or technology choi
 
 - [Такты порта / Port cadence](clock/README.md) — `clock/`.
 - [Баржа в порту? / Is the barge in port?](cone/README.md) — `cone/`.
+- [Контроль выпуска стали 1911–1941 / Steel output check 1911–1941](control/README.md) — `control/`.
 - [После отъезда мастера / After the expert leaves](diffusion/README.md) — `diffusion/`.
 - [От опыта к изобретению / From experiment to invention](discovery/README.md) — `discovery/`.
 - [Четыре порта / Four ports](four-ports/README.md) — `four-ports/`.

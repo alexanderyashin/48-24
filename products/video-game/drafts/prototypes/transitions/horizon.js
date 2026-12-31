@@ -36,6 +36,7 @@ const Horizon = (Transition => {
     return { key, spec, quantity, count, unit, present, local, during, after:flow.totals() };
   }
 
+  // Default ends at the 1941 checkpoint. A control may include calendar 1941.
   function run(s, { mode = "macro", dry = false, change = false, demand = 100,
                     sample = "nng", item = 0, region = ["nng","kzn"],
                     until = 360, resume = null } = {}) {
@@ -47,7 +48,7 @@ const Horizon = (Transition => {
     const start = resume?.next ?? 0;
     const scenario = JSON.stringify([s.id, s.nodes, s.routes, dry, change, demand, region]);
     if (!Number.isInteger(start) || !Number.isInteger(until) || start < 0 ||
-        start >= until || until > 360 || (resume && scenario !== resume.scenario))
+        start >= until || until > 372 || (resume && scenario !== resume.scenario))
       throw new Error("Wrong checkpoint or time");
     const nodes = s.nodes.map(n => ({ ...n, stock:n.initial.map(kg), incoming:blank(),
       price:blank().fill(100), area:n.area }));

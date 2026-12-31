@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-009"
 title: "Переходы между уровнями и расчёт 1911–1941 / Transitions between levels and the 1911–1941 run"
 status: "draft"
-version: "0.1.1"
+version: "0.1.2"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-31"
 canon_refs: ["CAN001", "CAN002", "CAN029"]
 supersedes: []
-source: "SRC-AY-IDENTITY, SRC-AY-TRANSITIONS, PRODUCT-VIDEO-GAME-003 v0.1.4, PRODUCT-VIDEO-GAME-008 v0.1.2, GAME-TRANSITIONS-001 v0.1.0, material-1911-v1 · world-demo-01"
+source: "SRC-AY-CONTROL, SRC-AY-IDENTITY, SRC-AY-TRANSITIONS, PRODUCT-VIDEO-GAME-003 v0.1.4, PRODUCT-VIDEO-GAME-008 v0.1.2, GAME-TRANSITIONS-001 v0.1.1, material-1911-v1 · world-demo-01"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, код, сценарные допущения, проверки и перевод / architecture, code, scenario assumptions, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -69,6 +69,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, 
 
 Границы здесь задаются сценарием. Индекс цены и правила вступления в союзы — проверочные допущения. Политические решения, биржевые сделки, климатическая модель и переход от сети узлов к геометрии политической карты требуют самостоятельных предметных моделей. Опыт проверяет механизм связи между ними и не устанавливает историю мира.
 
+[Исторический контроль](historical-control-v0-1.md) использует ещё 12 месяцев того же кода. Сохранение баланса при смене масштаба и совпадение с измеренной историей проверяются раздельно.
+
 <a id="en"></a>
 
 ## English
@@ -121,3 +123,5 @@ At extraction, **pooled + held + deferred = initial mass**. Each share goes to a
 The [1911–1941 run](../prototypes/transitions/README.md) compares 360 monthly snapshots and the state saved on 1 January 1941. All matched after 359 non-intervening refinements. A one-month delay reduced March ore receipts by 19,606 kg and increased April receipts by the same amount. Inventory sustained March steel output. Later convergence does not erase the March difference.
 
 Borders are scenario inputs. The price index and membership rules are trial assumptions. Political decisions, exchange trading, a climate model and the geographic boundaries of a political map require separate domain models. This experiment tests connections between processes and establishes no world history.
+
+The [historical check](historical-control-v0-1.md) runs another 12 months with the same code. Conservation under changes of resolution and agreement with historical observations are assessed separately.
