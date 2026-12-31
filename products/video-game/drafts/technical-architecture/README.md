@@ -28,6 +28,7 @@ This is a working implementation area, not an approved engine or technology choi
 ### Файлы рядом / Files here
 
 - [Такты единого симулятора / Simulation cadence](clock-v0-1.md) — `clock-v0-1.md`.
+- [Распространение технологий, организационных практик и бизнес-моделей / Diffusion of technologies, organisational practices and business models](diffusion-v0-1.md) — `diffusion-v0-1.md`.
 - [Идентичность объектов и рост хозяйственной сети / Object identity and economic network growth](identity-v0-1.md) — `identity-v0-1.md`.
 - [Распространение информации, доверие и действие / Information, trust and action](information-v0-1.md) — `information-v0-1.md`.
 - [Адресный запрос и зависимости рейса / Addressed inquiry and voyage dependencies](inquiry-v0-1.md) — `inquiry-v0-1.md`.

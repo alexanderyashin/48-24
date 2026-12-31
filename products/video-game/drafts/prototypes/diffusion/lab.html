@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48/24 · После отъезда мастера</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143b3a;--paper:#fffdf6;--rust:#993c23;--line:#c9cabc;--gold:#ffdf94}
+body{max-width:1070px;margin:auto;padding:clamp(12px,3vw,34px);font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:#f1eee5;font-variant-numeric:tabular-nums}
+header,.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,.row{justify-content:space-between}
+header{border-bottom:2px solid;font-weight:650;font-size:14px}
+header b{font-size:29px;color:var(--rust)}
+h1,h2,.big{font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(31px,5vw,47px);margin:18px 0 6px}
+h2{font-size:23px;margin:6px 0}
+p{margin:6px 0}
+nav{margin:12px 0}
+button,input,summary,select{cursor:pointer;accent-color:var(--rust)}
+button,summary,select{color:inherit;font:inherit;font-weight:600}
+button,select{border:1px solid #87978b;border-radius:4px;padding:8px 11px;background:var(--paper)}
+button:hover{border-color:var(--rust);color:var(--rust)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#method{border-bottom:1px solid var(--line);gap:14px}
+#method button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:7px 0}
+#method button[aria-pressed=true]{color:var(--rust);border-color:var(--rust)}
+summary{padding:10px 0}
+details{border-block:1px solid var(--line);margin:12px 0}
+details p{padding:0 0 10px}
+.controls,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.grid{grid-template-columns:1fr 1fr}
+label,small,footer,th,td{font-size:14px}
+output,.em,a{color:var(--rust);font-weight:bold}
+input[type=range],select{display:block;width:100%;margin:7px 0}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+article,section{padding:clamp(12px,2vw,20px);background:var(--paper);border:1px solid var(--line)}
+#hero{background:var(--ink);color:var(--paper);border:0}
+.big{color:var(--gold);font-size:clamp(24px,4vw,32px)}
+#hero p{margin-bottom:0}
+#clock{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+#clock button{padding:7px 0}
+#clock button[aria-pressed=true]{background:var(--rust);border-color:var(--rust)}
+small,footer{display:block;color:#46605c}
+article p{font-size:15px}
+.tag{font-size:13px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:var(--rust)}
+ol{padding:0;list-style:none;margin:0}
+li{display:grid;grid-template-columns:2em 1fr;gap:8px;border-top:1px solid var(--line);padding:7px 0}
+li b{color:var(--rust)}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:6px 0 6px 9px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+#evidence{font-size:15px}
+footer{padding:14px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}#clock{grid-template-columns:repeat(8,1fr)}nav button{font-size:14px}article{min-width:0}#method{gap:4px 12px}}
+@media(max-width:420px){.controls{grid-template-columns:1fr}header{font-size:12px}th,td{font-size:13px}}
+</style>
+<header><b>48/24</b>Приднепровье · Авторский стенд</header>
+<h1>После отъезда мастера</h1>
+<p>Что смогут повторить в Екатеринославе, когда приглашённый специалист вернётся в Каменское?</p>
+<nav id="method" aria-label="Что передаём"></nav>
+<p id="task"></p>
+<nav id="path" aria-label="Способ передачи"></nav>
+<details id="settings"><summary>Условия, местный опыт и смена людей</summary>
+<div class="controls">
+<label>Средства на освоение · <output id="money"></output><input type="range" min="0" max="60" id="funds"></label>
+<label>Событие в периоде 14<select id="loss"><option value="none">Без изменений</option><option value="person">Ключевой сотрудник уходит</option><option value="supply">Перерыв до периода 16</option></select></label>
+<div><button id="reset">Сбросить условия</button></div>
+</div>
+<div class="controls" id="flags"></div>
+</details>
+<section id="hero" aria-live="polite">
+<strong class="big" id="result"></strong>
+<p id="why"></p><p id="tender"></p>
+</section>
+<div class="row" style="margin-top:14px"><b id="period"></b><small id="where"></small></div>
+<nav id="clock" aria-label="Срез на конец периода"></nav>
+<div class="grid"><article id="host"></article><article id="peer"></article></div>
+<details id="journal"><summary>Движение писем, людей и результаты проб</summary><ol id="log"></ol></details>
+<details><summary>Как устроена проверка</summary>
+<p>Статья сообщает о существовании способа. Копия может дойти до соседей ещё до первой пробы. Отправляя запрос, первая команда оплачивает инструкцию за 1, приезд специалиста за 4 или оба варианта за 5. При срыве поездки подготовительные расходы не возвращаются.</p>
+<p>В режиме «Показ» специалист выполняет задание сам. При обучении он передаёт местную настройку. Плата за каждую пробу списывается в начале, результат известен через период. Только две самостоятельные удачные пробы подряд подтверждают исполнителя. Это условие данного опыта.</p>
+<p>Команда с опытом разбора ошибок может после неудачи за 1 изменить настройку. Рабочая инструкция первого предприятия доходит до второго через два периода. Второе проверяет её у себя. Для подготовки замены на первом предприятии нужны ещё две пробы. Если уходит единственный исполнитель, бумаги остаются.</p>
+<p id="rules"></p>
+</details>
+<section id="evidence">
+<div class="tag">Историческая основа</div>
+<h2>Из Варшавы в Каменское</h2>
+<p>Вместе с оборудованием в Каменское переехала часть коллектива варшавского предприятия. В ней были рабочие, инженеры и служащие. Подразделения переводили поэтапно.</p>
+<a href="https://history.org.ua/JournALL/Preprint/1993/8.pdf#page=13" target="_blank" rel="noopener noreferrer">И. Лисевич, 1993</a> ·
+<a href="https://lib.kam.gov.ua/sites/libdndz/files/files/Ignatius_Jasiukowicz_Name_in_history.pdf#page=12" target="_blank" rel="noopener noreferrer">А. Слоневский, 2009</a>
+<p>Все три опыта относятся к условному периоду после развилки 1911 года. Участники, испытания, сроки и суммы придуманы для проверки механизма.</p>
+</section>
+<footer>48/24 · Черновик 0.1 · Без сети работают все расчёты. Источники открываются в интернете.</footer>
+<!--MODEL-->
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const modes={
+  parts:["Технология","Партия деталей","Нужно изготовить четыре взаимозаменяемые детали. Проверяем каждую одним калибром.","Есть подходящий калибр",
+    "Проба стоит 3. Из-за различий станков одна и та же настройка даёт разную долю годных деталей. Проверяем все четыре. Контрольные торги используют отдельные счета и условия предыдущего опыта."],
+  shifts:["Организация","Передача смены","Две смены делят четыре задания. Для успеха каждое нужно выполнить ровно один раз.","Есть полномочия менять порядок смен",
+    "Проба стоит 1. Вторая смена должна начать с первого незавершённого задания. Слепое копирование чужой границы смен приводит к пропуску и повтору."],
+  consignment:["Бизнес-модель","Продажа через посредника","Нужно подобрать ассортимент, продать четыре изделия через посредника и получить оплату для новой закупки.","Есть согласие посредника",
+    "В начале цикла предприятие платит 8 за четыре изделия. Посредник перечисляет по 3 за проданную единицу. Для зачёта нужны четыре продажи и возврат не менее 8. Остатки и долги учитываются раздельно."],
+};
+const paths={press:"Только статья",paper:"Инструкция",guest:"Показ",coach:"Обучение"};
+const flags={lab:"Местная команда умеет разбирать ошибки",reserve:"Подготовить замену",support:"",read:"Почту читают",trust:"Изданию доверяют",
+  travel:"Поездка возможна",share:"Передавать опыт соседям",peerLab:"Соседи умеют разбирать ошибки",pays:"Посредник переводит выручку"};
+let p={...Diffusion.defaults}, tick=16;
+const why={unread:"Письмо осталось непрочитанным.",distrust:"Сообщение прочли, но ему не поверили.",cash:"Не хватает средств на продолжение.",
+  mismatch:"Результат не прошёл проверку. Нужен разбор ошибки.",gauge:"Проверять детали нечем.",authority:"Начальники смен не утвердили новый порядок.",
+  dealer:"Посредник не согласился участвовать.",unpaid:"Товар продан, но деньги не поступили.",absent:"Специалист не приехал.",
+  guestOnly:"Задание выполнил гость. У команды пока нет самостоятельных результатов.",replacement:"Ключевой сотрудник ушёл. Новому исполнителю нужна собственная проверка."};
+const actors={host:"Первое предприятие",peer:"Второе предприятие",source:"Каменское"};
+function status(s) {
+  if(s.qualified && s.paused) return "Навык сохранён, работа приостановлена";
+  if(s.busy) return "Идёт проверка";
+  if(s.ready) return s.crew===2?"Замена справляется самостоятельно":"Можно повторить своими силами";
+  if(s.qualified) return "Умеют, но нет средств на следующий цикл";
+  if(s.block==="replacement") return "Нет проверенного исполнителя";
+  if(s.block==="guestOnly") return "Показ прошёл успешно";
+  if(s.block==="unpaid") return "Выручка не вернулась";
+  if(s.block) return "Освоение остановилось";
+  if(s.streak) return "Одна самостоятельная проба пройдена";
+  if(s.trained) return "Обучение завершено, нужна проверка";
+  if(s.setting!==null && s.rounds.length) return "Поправка готова";
+  if(s.paper) return "Получена инструкция";
+  if(s.believes) return "Узнали о способе";
+  if(s.heard) return "Сообщению не поверили";
+  return s.unread?"Письмо не прочитано":"Сведений пока нет";
+}
+function explain(s) {
+  if(s.paused) return "Временная остановка не аннулирует пройденные испытания.";
+  if(s.busy) return "Расходы уже понесены. Результат станет известен в следующем периоде.";
+  if(s.block==="replacement" && s.paper) return "Инструкция осталась в архиве. После ухода сотрудника у сменщика нет двух успешных проб.";
+  if(s.block) return why[s.block];
+  if(s.qualified && !s.ready) return "Для следующего цикла требуется "+Methods[p.method].cost+".";
+  if(s.qualified) return s.crew===2?"Второй исполнитель прошёл обе проверки до ухода первого.":"Две самостоятельные пробы подряд прошли приёмку.";
+  if(s.streak) return "Для подтверждения способа нужна ещё одна удачная проба.";
+  if(s.trained) return "Работа специалиста не засчитывается в самостоятельные пробы.";
+  if(s.setting!==null && s.rounds.length) return "Команда внесла поправку. Теперь её нужно испытать.";
+  if(!s.believes) return s.heard?why.distrust:s.unread?why.unread:"Связь ещё не сработала.";
+  return s.paper?"Инструкцию предстоит проверить на месте.":"Сведений о существовании способа недостаточно для его применения.";
+}
+function card(s) {
+  const title=s.id==="host"?"Первое предприятие":"Соседнее предприятие";
+  const proof=s.crew===2?s.backup?.proof:s.proof;
+  const detail=proof?"Подтверждено в периоде "+proof.at:status(s);
+  const local=s.rounds.filter(x=>!x.guest && x.until);
+  const story=proof?(s.crew===2?"Оба раза работу выполнил сменщик.":
+    local.some(x=>!x.pass)?"Первую пробу отклонили. Команда нашла причину и повторила работу с поправкой.":
+    "После отъезда специалиста команда дважды справилась сама.") : explain(s);
+  const label={parts:"Годных",shifts:"Без повторов и пропусков",consignment:"Продано"}[p.method];
+  const rows=s.rounds.map(r=>"<tr><td>"+(r.guest?"Гость":r.crew===2?"Замена":"Свои")+"</td><td>"+(r.until??"…")+
+    "</td><td>"+(r.until?r.good+" из 4":"…")+"</td><td>"+(r.until?(r.pass?"Да":"Нет"):"…")+"</td></tr>").join("");
+  return '<div class="tag">'+title+'</div><h2>'+detail+'</h2><p>'+story+'</p>'+
+    (rows?"<table><thead><tr><th>Кто</th><th>Период</th><th>"+label+"</th><th>Принято</th></tr></thead><tbody>"+rows+"</tbody></table>":"")+
+    "<small>Инструкция "+(s.paper?"есть":"отсутствует")+" · Самостоятельно "+s.streak+" из 2</small>"+
+    "<small>Потрачено "+s.spent+" · Остаток денег "+s.funds+"</small>"+
+    (p.method==="consignment"?"<small>Получено "+s.received+" · К получению "+s.receivable+" · Осталось товара "+s.unsold+"</small>":"");
+}
+function describe(e){
+  return why[e.what]||({heard:"Прочитано сообщение о способе.",forward:"Переслана статья.",request:"Оплачен запрос. Расход "+e.fee+".",
+    guide:"Получена инструкция.",travel:"Специалист выехал.",arrive:"Специалист прибыл.",cancel:"Поездка сорвалась.",leave:"Специалист уехал.",back:"Специалист вернулся.",
+    start:"Начата проба. "+(e.guest?"Работает гость.":e.crew===2?"Проверяется замена.":"Работает местная команда."),
+    finish:"Результат "+e.good+" из 4. "+(e.pass?"Принято.":"Проверка не пройдена."),trained:"Местная команда прошла обучение.",
+    correct:"После разбора ошибок внесена поправка.",proved:"Подтверждена повторяемость.",sent:"Отправлен отчёт и местная инструкция.",
+    shadow:"Начата подготовка замены.",backup:"Замена прошла оба испытания.",retained:"Первый сотрудник ушёл. Замена готова.",
+    pause:"Временное прекращение работы.",resume:"Условия восстановлены."})[e.what];
+}
+function paint(){
+  const r=Diffusion.run(p,tick), a=r.host, b=r.peer, m=modes[p.method];
+  el("task").textContent=m[1]+". "+m[2];
+  el("rules").textContent=m[4];
+  el("supportText").textContent=m[3];
+  el("pays").parentElement.hidden=p.method!=="consignment";
+  el("money").textContent=p.funds;
+  el("period").textContent="Период "+tick+" из 16";
+  el("where").textContent="Специалист "+({source:"в Каменском",host:"в Екатеринославе",return:"на обратном пути",outbound:"в пути"})[r.mentor];
+  el("result").textContent=status(a)+(b.ready && a.ready && a.crew===1?" на обоих предприятиях":"");
+  el("why").textContent=a.ready && b.ready && a.crew===1 ?
+    "У соседей первая попытка не удалась. После местной поправки они дважды повторили результат." : explain(a);
+  const tender=Diffusion.tender(p,tick);
+  el("tender").hidden=!tender;
+  if(tender) el("tender").textContent="Если сейчас провести контрольные торги, "+(tender.actor==="engineer"?"выиграет местное производство":"победит закупка со склада")+
+    ". Цена за заказ — "+tender.price+".";
+  for(const s of [a,b]) el(s.id).innerHTML=card(s);
+  el("log").innerHTML=r.log.map(e=>"<li><b>"+e.t+"</b><span>"+actors[e.who]+". "+describe(e)+"</span></li>").join("");
+  for(const id of ["method","path","clock"]) Array.from(el(id).children).forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.key===String(id==="clock"?tick:p[id])));
+}
+function button(group,key,label){
+  const btn=document.createElement("button");
+  btn.textContent=label;btn.dataset.key=key;
+  btn.onclick=()=>{if(group==="clock") tick=key;else p[group]=key;paint();};
+  el(group).appendChild(btn);
+}
+for(const [k,v] of Object.entries(modes)) button("method",k,v[0]);
+for(const [k,v] of Object.entries(paths)) button("path",k,v);
+for(let i=1;i<=16;i++) button("clock",i,i);
+for(const [id,title] of Object.entries(flags))
+  el("flags").insertAdjacentHTML("beforeend",'<label><input type="checkbox" id="'+id+'"> <span id="'+id+'Text">'+title+'</span></label>');
+el("settings").oninput=e=>{
+  const x=e.target;
+  p[x.id]=x.type==="checkbox"?x.checked:x.type==="range"?Number(x.value):x.value;
+  paint();
+};
+el("reset").onclick=()=>{
+  p={...Diffusion.defaults,method:p.method};tick=16;
+  for(const k in flags) el(k).checked=p[k];
+  el("funds").value=p.funds;el("loss").value=p.loss;paint();
+};
+el("reset").click();
+</script>
+</html>

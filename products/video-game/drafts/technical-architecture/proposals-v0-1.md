@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-011"
 title: "Откуда берутся проекты, объекты и связи / How projects, objects and links arise"
 status: "draft"
-version: "0.1.0"
+version: "0.1.1"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-31"
 canon_refs: ["CAN001", "CAN002", "CAN029"]
 supersedes: []
-source: "SRC-AY-PROPOSALS, PRODUCT-VIDEO-GAME-005 v0.1.0, PRODUCT-VIDEO-GAME-010 v0.1.1, GAME-PROPOSALS-001 v0.1.0, SRC-ESBE-RAIL, SRC-IEU-KRYVYI, SRC-IEU-DONETS, SRC-IEU-KAMIANSKE, SRC-IEU-DMK, SRC-IEU-DNIPRO"
+source: "SRC-AY-DIFFUSION, SRC-AY-PROPOSALS, PRODUCT-VIDEO-GAME-005 v0.1.0, PRODUCT-VIDEO-GAME-010 v0.1.1, GAME-PROPOSALS-001 v0.1.0, SRC-ESBE-RAIL, SRC-IEU-KRYVYI, SRC-IEU-DONETS, SRC-IEU-KAMIANSKE, SRC-IEU-DMK, SRC-IEU-DNIPRO"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, подбор источников, код, сценарные допущения, проверки и перевод / architecture, source selection, code, scenario assumptions, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -58,6 +58,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, 
 
 Вдали от героя допустима одна запись для множества однотипных хозяйств с общим набором сведений, способов, доступного капитала и сроков. Если один владелец получил отдельное письмо, право на участок или индивидуальную кредитную линию, выделяем его перед следующим различающимся решением. Общий заказ при этом остаётся один. Частота наблюдения героем не определяет, придумал ли кто-то проект на другом конце страны.
 
+Отдельный [опыт с передачей навыков](diffusion-v0-1.md) проверяет, когда известный способ можно применить своими силами. Для производства деталей готовность местной команды служит входом контрольных торгов.
+
 ### Что уже проверяется
 
 [Опыт](../prototypes/proposals/README.md) использует доставку сообщений, две разные профессиональные реакции, платную проверку, конкуренцию за один заказ и реестр объектов. Появление завода, место, победитель и отсутствие сделки вычисляются. Срыв определяется по остатку при отгрузке. На вход подаются две прежние потребности, пополнение склада и решение объявить торги. Два срыва — проверочная гипотеза поведения одного инженера. Стоимость, сроки и объёмы в опыте условны.
@@ -105,6 +107,8 @@ An actor, need, method and place identify an option. A repeat report updates the
 For 1911–1941 runs we propose indexing signals and local changes by interested actors, products by known methods and inputs by known suppliers. Reconsider adjacent options on an addressed event. New capacity can change a supplier's sales, which in turn affect local choices. Replies and expiry dates are events. Skip empty intervals.
 
 Away from the player, group firms when they share evidence, methods, available capital and deadlines. A private letter, land right or credit line can split a firm out before its next distinct decision. One shared order remains one order. Player observation frequency does not decide whether a distant business conceived a project.
+
+A separate [transfer trial](diffusion-v0-1.md) tests when an actor can apply a known method independently. For parts, the local team’s current readiness becomes an input to a control tender.
 
 ### Tested scope
 
