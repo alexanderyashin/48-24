@@ -14,7 +14,7 @@ ai_assistance: "ChatGPT (GPT-6.2) · 2026-12-31 · transcript synthesis, archite
 
 # Критические вопросы мироустройства · 31 декабря 2026 / Critical worldbuilding review
 
-[Русский](#ru) · [English](#en) · [Проверка экономической модели / Economic model review](../../../../products/video-game/drafts/technical-architecture/review-2026-12-31-world-model.md)
+[Русский](#ru) · [English](#en) · [Проверка экономической модели / Economic model review](../../../../../products/video-game/drafts/technical-architecture/review-2026-12-31-world-model.md)
 
 **Статус:** рабочая запись разговора и уточнение гипотез. Не утверждение канона, не историческая справка и не техническое доказательство.
 
@@ -68,7 +68,7 @@ ai_assistance: "ChatGPT (GPT-6.2) · 2026-12-31 · transcript synthesis, archite
 
 В финале разговора сформулировано важное требование: последствия решений для 1911–1941 годов нужно **рассчитывать**, а не подменять правдоподобным на слух рассказом. Параметры должны попадать в единый калькулятор; результат сравнивается с исторической базой и проверяется на внутреннюю связность. В частности, нужно выяснять, какие нормы производства, доступность ресурсов, логистика и связи действительно могут привести к состоянию мира в 1941 году.
 
-Это требование рассмотрено отдельно в [проверке экономической модели и симулятора](../../../../products/video-game/drafts/technical-architecture/review-2026-12-31-world-model.md).
+Это требование рассмотрено отдельно в [проверке экономической модели и симулятора](../../../../../products/video-game/drafts/technical-architecture/review-2026-12-31-world-model.md).
 
 ### Что не сделано и почему
 
@@ -133,7 +133,7 @@ All these records retain their open or original divergence status. The discussio
 
 The closing part of the discussion sets an important requirement: the consequences of decisions between 1911 and 1941 must be **calculated**, not replaced by a plausible-sounding narrative. Parameters should enter one calculator; results should be compared with the historical baseline and checked for internal consistency. In particular, the authors need to test whether production rates, resource availability, logistics and institutional relationships can actually produce the world state proposed for 1941.
 
-This requirement is reviewed separately in the [economic model and simulator review](../../../../products/video-game/drafts/technical-architecture/review-2026-12-31-world-model.md).
+This requirement is reviewed separately in the [economic model and simulator review](../../../../../products/video-game/drafts/technical-architecture/review-2026-12-31-world-model.md).
 
 ### Not done and why
 
