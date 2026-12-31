@@ -1,8 +1,8 @@
 "use strict";
 const Simulator = ((Solver,Industry,Control)=>{
-  const defaults=Object.freeze({demand:100,retention:70,fund:1500000,delay:1,read:true,invest:true,
+  const defaults=Object.freeze({money:true,sweep:true,freeze:null,wealth:100,saving:12,credit:true,rate:12,demand:100,retention:70,fund:1500000,delay:1,read:true,invest:true,
     risk:0,seed:1911,trust:true,inflate:false,research:true,share:true,pays:true,cut:null,after:50,ask:null,intervene:false,dry:false,change:false});
-  const ranges={risk:[0,1000],seed:[0,2147483647],demand:[50,200],retention:[0,100],fund:[0,10000000],delay:[1,12],
+  const ranges={freeze:[0,371],wealth:[0,300],saving:[0,100],rate:[0,60],risk:[0,1000],seed:[0,2147483647],demand:[50,200],retention:[0,100],fund:[0,10000000],delay:[1,12],
     cut:[0,371],after:[0,200],ask:[0,370]};
   function config(input) {
     if(!input || typeof input!=="object" || Array.isArray(input)) throw new Error("Invalid configuration");
@@ -19,7 +19,8 @@ const Simulator = ((Solver,Industry,Control)=>{
     return Object.freeze(options);
   }
   function run(world,input={}, {until=372,resume=null}={}) {
-    const options=config(input);
+    const options=config(resume?.industry && !resume.industry.money && !Object.hasOwn(input,"money")
+      ? {...input,money:false} : input);
     if(resume!==null && (!resume?.industry || resume.next!==resume.industry.registry?.floor+1 ||
         resume.next<1 || !Number.isSafeInteger(resume.next))) throw new Error("Invalid checkpoint");
     const mode=options.ask===null?"macro":options.intervene?"delay":"inspect";
@@ -36,7 +37,18 @@ const Simulator = ((Solver,Industry,Control)=>{
       if(months.some((r,i)=>r.year!==year||r.month!==i+1)) throw new Error("Broken calendar");
       const total=fn=>months.reduce((a,r)=>a+fn(r),0);
       const last=months.at(-1).industry;
-      rows.push({year,steel:total(r=>r.output[3]),machines:total(r=>r.output[4]),
+      const finance={};
+      if(last.money) {
+        const flows=["wages","dividends","saved","withdrawn","spent","houseService","consumerCredit",
+          "projectCredit","principal","interest","defaults","returned","desiredValue","orderValue","surplus"];
+        for(const key of flows) finance[key]=total(r=>r.industry.money[key]);
+        for(const key of ["household","deposits","bankCash","equity","debt","houseDebt"])
+          finance[key]=last.money[key];
+        finance.wants=total(r=>r.industry.money.desired[4]);
+        finance.orders=total(r=>r.industry.money.orders[4]);
+        finance.bought=total(r=>r.industry.money.bought[4]);
+      }
+      rows.push({year,...finance,steel:total(r=>r.output[3]),machines:total(r=>r.output[4]),
         shortage:total(r=>r.short[4]),investment:total(r=>r.industry.invested),
         mills:last.capacity[3]-last.removed[3],works:last.capacity[4]-last.removed[4],
         active:last.active,profit:total(r=>r.industry.profit)});

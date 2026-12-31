@@ -14,7 +14,7 @@ while(args.length) {
   else if(key==="--resume") {
     const saved=JSON.parse(fs.readFileSync(args.shift(),"utf8"));
     if(!saved.checkpoint || !saved.options || input!==undefined) throw new Error("Invalid saved run");
-    input=saved.options;
+    input=saved.checkpoint.industry?.money?saved.options:{money:false,...saved.options};
     resume=saved.checkpoint;
   } else if(!mode && ["--predict","--checkpoint","--json"].includes(key)) mode=key;
   else throw new Error("Unknown or conflicting argument "+key);

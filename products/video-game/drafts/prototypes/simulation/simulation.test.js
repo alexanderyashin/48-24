@@ -8,7 +8,9 @@ const C=require("../control/control");
 const obs=require("../control/observations.json");
 const world=require("../../../../../world/economy/drafts/resources-and-supply/flow-example.json");
 const copy=x=>JSON.parse(JSON.stringify(x));
-const run=(options={},until=372)=>S.run(world,options,{until});
+// Keep the full PR #41 suite against its original exogenous demand model.
+const legacy=(options={})=>({...options,money:false});
+const run=(options={},until=372)=>S.run(world,options && !Array.isArray(options)?legacy(options):options,{until});
 const normal=run(), fixed=C.free(world);
 const events=a=>a.series.flatMap(m=>m.industry.events);
 const by=(a,type)=>events(a).filter(e=>e.type===type);
@@ -177,24 +179,24 @@ test("JSON restore through mail, construction, experiments, wear and the boundar
   const all=run(opts);
   let resume=null;
   for(const until of [1,2,3,6,9,16,19,70,120,180,371,372]) {
-    const a=S.run(world,opts,{until,resume});
+    const a=S.run(world,legacy(opts),{until,resume});
     assert.deepEqual(a.series,all.series.slice(resume?.next??0,until));
     resume=copy(a.checkpoint);
   }
   assert.deepEqual(resume,all.checkpoint);
   const mid=run({},6).checkpoint;
   assert.ok(mid.industry.sites.kzn.job.due && mid.industry.sites.nng.lab);
-  assert.deepEqual(S.run(world,{},{resume:copy(mid)}).checkpoint,normal.checkpoint);
+  assert.deepEqual(S.run(world,legacy(),{resume:copy(mid)}).checkpoint,normal.checkpoint);
 });
 
 test("reject malformed settings, changed scenarios and unbalanced records",()=>{
   for(const options of [null,[],{unknown:1},{delay:0},{demand:201},{cut:372},{ask:371},
     {read:1},{retention:-1},{intervene:true}]) assert.throws(()=>run(options,1));
   const resume=run({},4).checkpoint;
-  assert.throws(()=>S.run(world,{fund:0},{resume}));
-  assert.throws(()=>S.run(world,{},{resume:{}}));
+  assert.throws(()=>S.run(world,legacy({fund:0}),{resume}));
+  assert.throws(()=>S.run(world,legacy(),{resume:{}}));
   resume.industry.firms.I1.cash++;
-  assert.throws(()=>S.run(world,{},{resume}),/Unbalanced settlement/);
+  assert.throws(()=>S.run(world,legacy(),{resume}),/Unbalanced settlement/);
 });
 
 test("post-run comparison preserves the fixed reference and exposes the missed downturn",()=>{
@@ -224,7 +226,7 @@ test("command line prediction reads no answer sheet and restarts from disk",t=>{
     };
     require("./run");`,"run.js",...args],{cwd:__dirname,encoding:"utf8"});
   const file=path.join(dir,"checkpoint.json");
-  fs.writeFileSync(file,cli("--checkpoint","--until","6"));
+  fs.writeFileSync(file,cli("--checkpoint","--options",JSON.stringify(legacy()),"--until","6"));
   const part=JSON.parse(cli("--predict","--resume",file,"--until","15"));
   assert.deepEqual(part.output.series,normal.series.slice(6,15));
   assert.equal(part.report,undefined);

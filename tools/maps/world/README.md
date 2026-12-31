@@ -74,9 +74,9 @@ EN · Add a profile with unique id, name and a list of disjoint region or territ
 
 [Месячный симулятор 1911–1941 / Monthly simulator 1911–1941](../../../products/video-game/drafts/prototypes/simulation/README.md) · `simulation-1911-1941.html`
 
-RU · Меняйте спрос, долю реинвестиций и задержку сообщений. Проследите закупку оборудования, ввод, ремонт и закрытие заводов. Сеть и суммы условны.
+RU · Меняйте сбережения, кредитование и инвестиции. Сверьте бюджет семей, баланс банка, выдачу оборудования и судьбу завода. Сеть и суммы условны.
 
-EN · Vary demand, profit retention and message delays. Trace equipment purchases, commissioning, maintenance and plant closures. The network and amounts are synthetic.
+EN · Vary saving, credit and investment. Reconcile family budgets, bank balances, equipment purchases and plant histories. The network and amounts are synthetic.
 
 ### Исторический контроль / Historical control
 

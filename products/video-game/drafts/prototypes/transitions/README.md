@@ -1,6 +1,8 @@
 # От потока к одной партии / From a flow to a single lot
 
-**GAME-TRANSITIONS-001 · v0.1.2 · draft · 2026-12-31**
+**GAME-TRANSITIONS-001 · v0.1.3 · draft · 2026-12-31**
+
+[Платёжеспособный спрос / Effective demand](../../technical-architecture/demand-v0-1.md) · Заказы ограничены средствами покупателя в новом режиме. Версия #41 доступна через `money=false` / The new mode limits orders by buyer funds. Use `money=false` for #41. SRC-AY-DEMAND · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 
 [Единый расчёт / Integrated run](../simulation/README.md) · месячный расчёт с подключаемым производственным реестром / monthly solver with an optional industrial register. SRC-AY-SIMULATION · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 

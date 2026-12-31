@@ -28,6 +28,7 @@ This is a working implementation area, not an approved engine or technology choi
 ### Файлы рядом / Files here
 
 - [Такты единого симулятора / Simulation cadence](clock-v0-1.md) — `clock-v0-1.md`.
+- [Платёжеспособный спрос и денежный оборот / Effective demand and money circulation](demand-v0-1.md) — `demand-v0-1.md`.
 - [Распространение технологий, организационных практик и бизнес-моделей / Diffusion of technologies, organisational practices and business models](diffusion-v0-1.md) — `diffusion-v0-1.md`.
 - [Возникновение знаний и пределы технологического сдвига / Discovery and the limits of technological change](discovery-v0-1.md) — `discovery-v0-1.md`.
 - [Исторический контроль 1911–1941 / Historical control 1911–1941](historical-control-v0-1.md) — `historical-control-v0-1.md`.

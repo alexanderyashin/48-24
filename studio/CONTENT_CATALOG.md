@@ -106,6 +106,7 @@ This generated corpus index does not replace source, decision or contribution re
 | PRODUCT-VIDEO-GAME-002 | [48/24 · Жизнь в непрерывном мире / Life in a continuous world](../products/video-game/drafts/living-world-v0-1.md) | 0.1.1 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-001 | [Стартовый пакет компьютерной игры](../products/video-game/drafts/starting-package-v0-1.md) | 0.1.0 | draft | unassigned |
 | PRODUCT-VIDEO-GAME-006 | [Такты единого симулятора / Simulation cadence](../products/video-game/drafts/technical-architecture/clock-v0-1.md) | 0.1.4 | draft | alexanderyashin |
+| PRODUCT-VIDEO-GAME-016 | [Платёжеспособный спрос и денежный оборот / Effective demand and money circulation](../products/video-game/drafts/technical-architecture/demand-v0-1.md) | 0.1.0 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-012 | [Распространение технологий, организационных практик и бизнес-моделей / Diffusion of technologies, organisational practices and business models](../products/video-game/drafts/technical-architecture/diffusion-v0-1.md) | 0.1.1 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-013 | [Возникновение знаний и пределы технологического сдвига / Discovery and the limits of technological change](../products/video-game/drafts/technical-architecture/discovery-v0-1.md) | 0.1.0 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-014 | [Исторический контроль 1911–1941 / Historical control 1911–1941](../products/video-game/drafts/technical-architecture/historical-control-v0-1.md) | 0.1.0 | draft | alexanderyashin |
