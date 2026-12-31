@@ -31,6 +31,7 @@ const Family=(()=>{
   function census(k,t,options) {
     const age=k.age;
     const flow={opening:k.size,births:0,deaths:0,matured:0,retired:0};
+    if(options.property) flow.losses=[];
     if(t && t%12===0) {
       flow.matured=age[16];
       flow.retired=age[60];
@@ -49,6 +50,7 @@ const Family=(()=>{
         const j=lo+(k.cursor[b]++%(hi-lo));
         if(!age[j]) continue;
         if(k.unmoved?.[j]) k.unmoved[j]--;
+        flow.losses?.push(j);
         age[j]--;
         losses--;
       }
@@ -157,6 +159,7 @@ const Family=(()=>{
         const spare=h.role==="worker" && !h.job?k.crew:0;
         r.gardeners=options.plots && n.supply[0]>0?
           Math.floor(free/2)+(h.role==="farmer"?k.crew:Math.floor(spare*(longSearch(h)?0.8:0.35))):0;
+        if(h.land!==undefined) r.gardeners=Math.min(r.gardeners,h.land);
         const mature=k.plot.shift();
         k.plot.push(r.gardeners);
         r.claim=mature*summer*14;
@@ -244,7 +247,7 @@ const Family=(()=>{
       state.family.food=result.pantry;
       return result;
     }
-    return {start,move,verify,prepare,order,purchase,finish,report:id=>local[id]};
+    return {start,move,verify,prepare,order,purchase,finish,losses:h=>rows.get(h).losses,report:id=>local[id]};
   }
   return Object.freeze({create});
 })();

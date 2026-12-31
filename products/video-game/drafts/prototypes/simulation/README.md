@@ -1,8 +1,8 @@
-# Семейное хозяйство и воспроизводство населения 1911–1941 / Households and population renewal 1911–1941
+# Собственность и межпоколенческая передача капитала 1911–1941 / Ownership and intergenerational capital transfers 1911–1941
 
-**GAME-SIMULATION-001 · v0.4.0 · draft · 2026-12-31**
+**GAME-SIMULATION-001 · v0.5.0 · draft · 2026-12-31**
 
-[Воспроизводство / Renewal](../../technical-architecture/family-v0-1.md) · [Семья / Household](family.js) · [Тесты семей / Family tests](family.test.js) · [Рынок труда / Labour market](../../technical-architecture/labour-v0-1.md) · [Наём / Hiring](labour.js) · [Проверки найма / Labour tests](labour.test.js) · [Денежный оборот / Circulation](../../technical-architecture/demand-v0-1.md) · [Модель / Model](circuit.js) · [Проверки / Checks](circuit.test.js) · [Мощности / Capacity](../../technical-architecture/simulation-v0-1.md) · [Вход / Fixture](../../../../../world/economy/drafts/resources-and-supply/flow-example.json) · [Интерфейс / API](simulator.js) · [Запуск / Runner](run.js) · [Тесты / Tests](simulation.test.js) · [Источники наблюдений / Observation sources](../control/README.md#sources)
+[Собственность / Ownership](../../technical-architecture/property-v0-1.md) · [Реестр / Register](property.js) · [Тесты наследования / Succession tests](property.test.js) · [Воспроизводство / Renewal](../../technical-architecture/family-v0-1.md) · [Семья / Household](family.js) · [Тесты семей / Family tests](family.test.js) · [Рынок труда / Labour market](../../technical-architecture/labour-v0-1.md) · [Наём / Hiring](labour.js) · [Проверки найма / Labour tests](labour.test.js) · [Денежный оборот / Circulation](../../technical-architecture/demand-v0-1.md) · [Модель / Model](circuit.js) · [Проверки / Checks](circuit.test.js) · [Мощности / Capacity](../../technical-architecture/simulation-v0-1.md) · [Вход / Fixture](../../../../../world/economy/drafts/resources-and-supply/flow-example.json) · [Интерфейс / API](simulator.js) · [Запуск / Runner](run.js) · [Тесты / Tests](simulation.test.js) · [Источники наблюдений / Observation sources](../control/README.md#sources)
 
 ## Запуск / Run
 
@@ -10,6 +10,11 @@
 
 ```sh
 node products/video-game/drafts/prototypes/simulation/run.js
+node products/video-game/drafts/prototypes/simulation/run.js --options '{"compact":false}'
+node products/video-game/drafts/prototypes/simulation/run.js --options '{"compact":false,"buyout":true}'
+node products/video-game/drafts/prototypes/simulation/run.js --options '{"heirs":1}'
+node products/video-game/drafts/prototypes/simulation/run.js --options '{"estatePct":20}'
+node products/video-game/drafts/prototypes/simulation/run.js --options '{"property":false}'
 node products/video-game/drafts/prototypes/simulation/run.js --options '{"plots":false,"aid":false,"oddJobs":false}'
 node products/video-game/drafts/prototypes/simulation/run.js --options '{"fertility":0}'
 node products/video-game/drafts/prototypes/simulation/run.js --options '{"family":false}'
@@ -28,17 +33,17 @@ node --test products/video-game/drafts/prototypes/simulation/*test.js
 python -S -m tools.maps world
 ```
 
-RU · Откройте `build/maps/world/simulation-1911-1941.html` без сети. Сравните 1941 год с участками, помощью соседей и подработками и без них. Посмотрите, сколько человек осталось в рабочей силе при каждом уровне безработицы. Выберите Рур и декабрь 1941 года в карточке группы, затем Галифакс и февраль–март 1912 года. Переключайте на графике отдельные меры или все три сразу. По умолчанию пунктир показывает отключение всех трёх. Измените настройки, чтобы проверить другой сценарий.
+RU · Откройте `build/maps/world/simulation-1911-1941.html` без сети. В разделе имущества за декабрь 1927 года выберите I8 в Генуе. В таблице виден унаследованный пакет, ниже раскрывается полный список владельцев после расчётов. Для личного кредита выберите 1911 год и фильтр «Личные долги», затем апрель в Галифаксе. В 1941 году сравните число заводов и выпуск стали. По умолчанию пунктир отключает семейное соглашение. График и таблица сравнения рассчитывают оба варианта, остальные карточки показывают выбранный сценарий. Справочные значения ошибок #41–#44 взяты из контрольных прогонов версий.
 
-EN · Open `build/maps/world/simulation-1911-1941.html` offline and select English. Compare 1941 with and without plots, food aid and side work. Check labour force size alongside unemployment. In the group panel select the Ruhr in December 1941, then Halifax in February and March 1912. Compare one measure at a time or all three. By default the dashed run disables all three. Change settings to test another scenario.
+EN · Open `build/maps/world/simulation-1911-1941.html` offline and select English. Under division of property select Genoa I8 in December 1927. The table shows the inherited block. Expand the owners list to see all holdings after settlement. For personal credit choose 1911, filter by personal debt and select April in Halifax. Compare plant counts and steel output in 1941. By default the dashed line disables the family pact. The plot and comparison table compute both scenarios. Other panels show the selected run. Reference errors for #41–#44 are recorded release controls.
 
 RU · Обычный вызов печатает сводку. `--predict` работает без чтения исторического ряда. `--json` печатает настройки, расчёт и оценку, как кнопка JSON. Данные оценки добавляются после завершения сети. Фиксированный контроль #40 всегда использует свои исходные настройки. Его нельзя считать парным опытом на изменённых условиях.
 
 EN · The default command prints a summary. `--predict` never opens the historical series. `--json` prints options, output and report, matching the JSON button. The reference series enters evaluation after the network finishes. Fixed control #40 always uses its original inputs. Only the dashed curve matches changes in scenario conditions.
 
-RU · Версия 0.4 ведёт месячные счета в `series[].industry.money`, местные бюджеты в `industry.sites[].market` и договоры в `checkpoint.industry`. Годовые поля в `report.rows` суммируют потоки и берут остатки за декабрь. Доходы и расходы даны в условных единицах. Для машин `wants`, `orders` и `bought` даны в кг. В `shortage` входят только необслуженные платёжеспособные заказы. Отчёт и выгрузка JSON относятся к выбранному варианту. Пунктир рассчитывается отдельно.
+RU · Версия 0.5 ведёт месячные счета в `series[].industry.money`, местные бюджеты в `industry.sites[].market` и договоры в `checkpoint.industry`. Годовые поля в `report.rows` суммируют потоки и берут остатки за декабрь. Доходы и расходы даны в условных единицах. Для машин `wants`, `orders` и `bought` даны в кг. В `shortage` входят только необслуженные платёжеспособные заказы. Отчёт и выгрузка JSON относятся к выбранному варианту. Пунктир рассчитывается отдельно.
 
-EN · Version 0.4 reports monthly accounts under `series[].industry.money`, local budgets under `industry.sites[].market` and contracts under `checkpoint.industry`. Annual fields in `report.rows` sum flows and take December balances. Money is synthetic. Machinery `wants`, `orders` and `bought` are kilograms. Only unfilled funded orders enter `shortage`. The report and JSON export describe the selected case. The dashed run is separate.
+EN · Version 0.5 reports monthly accounts under `series[].industry.money`, local budgets under `industry.sites[].market` and contracts under `checkpoint.industry`. Annual fields in `report.rows` sum flows and take December balances. Money is synthetic. Machinery `wants`, `orders` and `bought` are kilograms. Only unfilled funded orders enter `shortage`. The report and JSON export describe the selected case. The dashed run is separate.
 
 RU · Помесячно смотрите `industry.labour` и `industry.sites[].labour`. В `checkpoint.industry.money.homes` ключ группы постоянен. `industry.labour.notices` в сохранении содержит недоставленные объявления. В отчёте `departed` и `arrived` считают людей с повторами, `migrants` — разных людей с начала расчёта. `placed` и `stale` учитывают только соискателей в месяц прибытия. `payroll` — заводские оклады без сдельных выплат. `groups` содержит доход и покупки за период и остатки к концу периода.
 
@@ -47,6 +52,10 @@ EN · Read monthly `industry.labour` and `industry.sites[].labour`. Each group k
 RU · В `industry.family` и `industry.sites[].family` учитываются демография, зерно и работа других взрослых. В `family.transit` собран баланс пассажиров. В месячном `family.trace` показана первая группа рабочих каждого исходного узла. Это диагностика автора. Сохранение держит текущее состояние в `checkpoint.industry.money.homes[key].kin`, общие итоги — в `checkpoint.industry.family`. В отчёте `grainBought` — купленное зерно, `bought` — купленные машины. `earned` — внутренняя оплата услуг с равным расходом другой семьи. `unfit` — взрослые, временно потерявшие возможность работать. Долгий поиск учитывается по группе основной бригады.
 
 EN · `industry.family` and `industry.sites[].family` cover demography, grain and secondary work. `family.transit` balances passengers. Monthly `family.trace` samples the first worker group of each origin for author inspection. Saves retain current state in `checkpoint.industry.money.homes[key].kin` and totals in `checkpoint.industry.family`. In annual rows `grainBought` is grain purchased, `bought` is machinery. Side work `earned` has an equal expense in another household. `unfit` counts adults temporarily unable to work. Long searches refer to the primary crew as a group.
+
+RU · `industry.events` с типом `estate` показывает доли до выкупа, разбиение личных долгов и кредит завода перед платежом. В `industry.property.plants` видно состояние после расчётов за месяц. В `checkpoint.industry.property` сохраняются представители, связи ветвей, счётчики замены, земля, доли и действующие личные договоры. Для сохранений версий #41–#44 используется прежний режим без назначения прав задним числом.
+
+EN · In `industry.events`, an `estate` records the division before buyouts, personal debt allocation and outstanding plant credit before payment. Inspect `industry.property.plants` after monthly settlement. The save keeps representatives, kin links, replacement counters, land, equity and active personal contracts in `checkpoint.industry.property`. Saves from #41–#44 continue in their original modes without retrospective title allocation.
 
 ## Сохранение / Restart
 
@@ -61,6 +70,11 @@ EN · Once the build directory exists, the first command saves state after June 
 
 | Параметр / Option | Значение по умолчанию / Default | Назначение / Meaning |
 | --- | ---: | --- |
+| property | true | false возвращает #44 при family=true. Требует включённых семей / false restores #44 with family=true. Requires the family model |
+| heirs | 3 | До 1–3 ветвей на наследство / Maximum of 1–3 branches per estate |
+| estatePct | 1 | Доля денег и личного долга представителя, 1–100% / Representative’s share of pooled balances and personal debt, 1–100% |
+| compact | true | Согласие на расширение и выплату излишков без единоличного большинства / Pact permits expansion and surplus release without a single majority holder |
+| buyout | false | Попытка выкупа из наличных первой ветви / Attempt buyout with the first branch’s cash |
 | family | true | false сохраняет фиксированный состав групп #43. Требует labour=true и money=true для включения / false keeps fixed #43 groups. Requires labour=true and money=true to enable |
 | fertility | 100 | Рождений на 1 000 в расчётной возрастной группе за год, 0–180 / Annual births per 1,000 in the model's reproductive band, 0–180 |
 | plots, aid, oddJobs | true | Домашний урожай, передача зерна и подработки / Home harvest, grain sharing and side work |
@@ -85,7 +99,28 @@ EN · Once the build directory exists, the first command saves state after June 
 
 ## Контрольные результаты / Reproduction targets
 
-### Воспроизводство / Renewal
+### Передача капитала / Transfer of capital
+
+RU · Передачи пакетов и выкупы за 372 месяца. Один завод может передаваться неоднократно. Число действующих заводов, совладение и отсутствие полномочий одобрить расширение даны за декабрь 1941 года. Сталь за весь 1941 год. WAPE сравнивает индексы мировой выплавки стали за 1912–1941 годы при базе 1911 = 100.
+
+EN · Transfers and buyouts over 372 months. One plant can change hands several times. Active, co-owned and blocked plant counts refer to December 1941. Steel covers 1941. WAPE compares annual world steel indices over 1912–1941 with 1911 = 100.
+
+| Вариант / Case | Пакеты / Transfers | Выкуп / Buyouts | Работают / Active | Совладение / Shared | Блокировка / Blocked | Сталь, кг / Steel, kg | WAPE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Соглашение / Default pact | 29 | 0 | 6 | 6 | 0 | 914 527 | 83.92% |
+| compact=false | 25 | 0 | 7 | 7 | 7 | 545 234 | 88.28% |
+| compact=false, buyout=true | 26 | 5 | 5 | 4 | 4 | 629 113 | 88.32% |
+| heirs=1 | 16 | 0 | 5 | 0 | 0 | 700 020 | 85.41% |
+| estatePct=20 | 29 | 0 | 6 | 6 | 0 | 978 391 | 83.68% |
+| property=false (#44) | — | — | 6 | — | — | 1 043 556 | 83.51% |
+
+RU · Из 1 220 случаев базового прогона 1 060 дали нескольких получателей, 138 остались под опекой, 22 получили одного преемника. Передано 1 138 226 единиц денег и вкладов и 50 769 прав землепользования с повторами. Из 16 749 переданного долга одна единица сменила должника повторно. Погашено 16 505, потеряно банком 23, осталось 220. В сценарии выкупа на 5 сделок ушло 4 104 034 единицы. В 21 случае средств не хватило. Соглашение затрагивает и инвестиции, и распределение излишков. Разница выпуска отражает оба эффекта и последующие изменения в сети. Ошибка базового варианта выросла относительно #44 на 0,41 процентного пункта. Историческая точность остаётся низкой.
+
+EN · Of 1,220 default settlements, 1,060 involved multiple recipients, 138 went into custody and 22 had one successor. Cash and deposits of 1,138,226 and 50,769 land units passed including repeats. One unit of the 16,749 transferred principal passed twice. Heirs repaid 16,505, the bank lost 23 and 220 remained. In the buyout scenario 5 deals cost 4,104,034 units. Another 21 lacked funding. The pact affects both investment and surplus distribution. Output differences reflect both channels and subsequent network responses. The default error rose by 0.41 percentage points from #44. Historical fit remains poor.
+
+### Предыдущий контроль #44 / Previous control #44
+
+Во всех строках этой таблицы `property=false` / Use `property=false` in every row of this table.
 
 RU · Население и занятость за декабрь 1941 года. Нехватка — доля непокрытого годового минимума зерна за 1941 год по всем группам. Последняя колонка сравнивает индекс выпуска стали с контрольным рядом 1912–1941 годов.
 
@@ -148,7 +183,7 @@ RU · В последней строке исчезают только коне�
 
 EN · The last case removes only final machinery orders. Steel production vanishes within this small network with few uses for steel. Steel and machinery start at 80 and 31 t/day and end at 65.5 and 45 in the default case. Separate installed capacity, availability after wear and realised output. In `industry`, `capacity` includes commissioning at the start of the month, `usable` reflects maintenance, and `removed` leaves at month end. Arrays list grain, coal, ore, steel and machinery, in kg or kg/day.
 
-SRC-AY-FAMILY · SRC-AY-LABOUR · SRC-AY-DEMAND · SRC-AY-SIMULATION · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-31 · проект, программирование, тесты и перевод / design, programming, tests and translation. Проверка автором ожидается / Pending author review.
+SRC-AY-PROPERTY · SRC-AY-FAMILY · SRC-AY-LABOUR · SRC-AY-DEMAND · SRC-AY-SIMULATION · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-31 · проект, программирование, тесты и перевод / design, programming, tests and translation. Проверка автором ожидается / Pending author review.
 
 <!-- NAVIGATION:START -->
 ## Навигация / Navigation
@@ -174,6 +209,8 @@ SRC-AY-FAMILY · SRC-AY-LABOUR · SRC-AY-DEMAND · SRC-AY-SIMULATION · Алек
 - [lab.html](lab.html) — `lab.html`.
 - [labour.js](labour.js) — `labour.js`.
 - [labour.test.js](labour.test.js) — `labour.test.js`.
+- [property.js](property.js) — `property.js`.
+- [property.test.js](property.test.js) — `property.test.js`.
 - [run.js](run.js) — `run.js`.
 - [signals.js](signals.js) — `signals.js`.
 - [simulation.test.js](simulation.test.js) — `simulation.test.js`.

@@ -53,7 +53,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
           }
         }
       }
-      circuit=options.money?Circuit.create(state,nodes,Accounts.price,options,note,lanes):null;
+      circuit=options.money?Circuit.create(state,nodes,Accounts.price,options,note,lanes,ids,start):null;
       book=Accounts.create(state,nodes,options.retention,circuit);
       book.check();
       bus=Signals.create(nodes,lanes,options,start,save?.signals,receive);
@@ -99,6 +99,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
           f=issue(n,j.g,j.size,j.escrow);
           book.reset(f);
         }
+        if(!j.owner) circuit?.property?.issue(f);
         circuit?.commission(j,f);
         note(n.id,j.owner?"expand":"build",{id:f.id,g:j.g,added:j.size,from:j.at});
         stats.added[j.g]+=j.size;
@@ -342,7 +343,8 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
           const gross=Math.floor(Math.min(size*28,gap)*margin*12/1000)-size*18*12-cost-estimate;
           const borrow=circuit?.quote(wallet,escrow,gross)??0;
           const gain=gross-12*Circuit.interest(borrow,options.rate);
-          const reason=free<size?"staff":wallet.cash+borrow<escrow+estimate?"cash":
+          const reason=owner && circuit?.property && !circuit.property.approved(owner)?"control":
+            free<size?"staff":wallet.cash+borrow<escrow+estimate?"cash":
             gain<=0?"return":owner && (owner.arrears || owner.loss>=3 || owner.upgrades>=2)?
               "risk":!owner && gap<size*8?"volume":null;
           bids.push({owner:owner?.id??null,size,g,cost,material,escrow,gain,reason,...(circuit?{borrow}:{}),
@@ -389,6 +391,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
             ids.close(ids.get(f.id),t);
             circuit?.workforce?.close(f);
             f.closed=true;
+            circuit?.property?.close(f);
             f.arrears-=f.cash;
             circuit?.abandon(f,n.id);
             const paid=f.cash;
@@ -412,6 +415,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       if(circuit) {
         stats.money=circuit.finish();
         if(circuit.workforce) stats.labour=circuit.summary();
+        if(circuit.property) stats.property=circuit.property.finish();
         if(circuit.workforce?.family) stats.family=circuit.households();
         nodes.forEach((n,i)=>{
           bySite[i].market=circuit.report(n);
@@ -435,7 +439,8 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       return stats;
     }
     // A trusted earlier save retains its original model and signature.
-    const {family,fertility,plots,aid,oddJobs,...v3}=options;
+    const {property,heirs,estatePct,compact,buyout,...v4}=options;
+    const {family,fertility,plots,aid,oddJobs,...v3}=v4;
     const {labour,migration,search,housing,fare,wage,crossBorder,...v2}=v3;
     const {money,sweep,freeze,wealth,saving,credit,rate,...legacy}=v2;
     return {
@@ -446,7 +451,7 @@ const Industry = ((Ledger,Growth,Proposals,Access,Discovery,Methods,Diffusion,Ac
       goods:(...args)=>book.goods(...args),
       inspect:m=>options.ask===m,
       demand:(m,normal)=>options.cut!==null && m>=options.cut?options.after:normal,
-      signature:family?["industry-v4",options]:labour?["industry-v3",v3]:money?["industry-v2",v2]:["industry-v1",legacy]
+      signature:property?["industry-v5",options]:family?["industry-v4",v4]:labour?["industry-v3",v3]:money?["industry-v2",v2]:["industry-v1",legacy]
     };
   }
   return Object.freeze({create});

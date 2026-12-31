@@ -4,7 +4,8 @@ const assert=require("node:assert/strict");
 const S=require("./simulator");
 const w=require("../../../../../world/economy/drafts/resources-and-supply/flow-example.json");
 const copy=x=>JSON.parse(JSON.stringify(x));
-const run=(opts={},until=372)=>S.run(w,opts,{until});
+// Keep the pooled property control from #44 reproducible.
+const run=(opts={},until=372)=>S.run(w,{property:false,...opts},{until});
 const base=run();
 const rows=S.annual(base.series);
 const sum=(a,k)=>a.reduce((n,x)=>n+x[k],0);

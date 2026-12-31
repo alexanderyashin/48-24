@@ -1,7 +1,7 @@
 "use strict";
 // Separate wallets (pooled by site in v0.2), one trade pool and a funded bank.
 // Balances are integer experimental units. A deposit is a claim, not extra cash.
-const Circuit = (Labour=>{
+const Circuit = ((Labour,Property)=>{
   const sum=xs=>xs.reduce((a,b)=>a+b,0);
   const total=(xs,key)=>sum(xs.map(x=>x[key]));
   const valid=x=>Number.isSafeInteger(x) && x>=0;
@@ -23,7 +23,7 @@ const Circuit = (Labour=>{
     return {homes,float,bank:{cash:capital,equity:capital,deposits:0,loans:0}};
   }
 
-  function create(state,nodes,price,options,note,lanes) {
+  function create(state,nodes,price,options,note,lanes,registry,start) {
     if(!state.money) {
       if(state.total!==null) throw new Error("Missing monetary checkpoint");
       state.money=initial(nodes,price,options);
@@ -31,18 +31,21 @@ const Circuit = (Labour=>{
     }
     const workforce=options.labour?Labour.create(state,nodes,lanes,options,note,price):null;
     const family=workforce?.family;
+    const property=options.property?Property.create(state,options,family,Labour.divide,note,registry,start):null;
     const entries=Object.entries(state.money.homes);
     const {homes,bank,float}=state.money, people=Object.values(homes);
     const balances=()=>[bank.cash,...people.map(h=>h.cash)];
     function check() {
       workforce?.check();
-      const contracts=[...people,...Object.values(state.firms),
+      property?.verify();
+      const contracts=[...(property?[]:people),...Object.values(state.firms),
         ...Object.values(state.sites).map(s=>s.job).filter(Boolean)].filter(x=>x.loan);
       verify(contracts.every(x=>!x.closed && valid(x.loan.left) && x.loan.left>0 &&
         valid(x.loan.slice) && x.loan.slice>0 && valid(x.loan.missed) && x.loan.missed<3));
       verify(people.every(h=>[h.income,h.deposit,h.cash,h.ban].every(valid) && h.income<=h.cash));
       verify([bank.cash,bank.deposits,bank.loans].every(valid) && Number.isSafeInteger(bank.equity));
-      verify(sum(contracts.map(x=>x.loan.left))===bank.loans && total(people,"deposit")===bank.deposits);
+      const personal=property?sum(people.map(h=>h.loan?.left??0)):0;
+      verify(personal+sum(contracts.map(x=>x.loan.left))===bank.loans && total(people,"deposit")===bank.deposits);
       verify(bank.cash+bank.loans===bank.deposits+bank.equity);
     }
 
@@ -61,6 +64,7 @@ const Circuit = (Labour=>{
       bank.loans+=amount;
       wallet.cash+=amount;
       wallet.loan={left:amount,slice:Math.ceil(amount/term),missed:0};
+      if(property && category==="consumerCredit") property.openLoan(wallet);
       m[category]+=amount;
     }
     function repay(wallet,principal,fee) {
@@ -112,15 +116,17 @@ const Circuit = (Labour=>{
       wallets=new Map();
       for(const n of nodes)
         local[n.id]={raw:0,wages:0,dividends:0,spent:0,orders:0,wants:0,bought:0,credit:0};
+      property?.begin(t);
+      const walletService=property?.service(m,withdraw);
       for(const [key,h] of entries) {
         const site=workforce?h.site??h.trip.from:key;
-        if(h.loan) {
+        if(!property && h.loan) {
           const due=Math.min(h.loan.left,h.loan.slice)+interest(h.loan.left,options.rate);
           withdraw(h,Math.min(h.deposit,Math.max(0,due-h.cash)));
         }
         const before=h.cash;
-        service(h,site);
-        const disposable=Math.max(0,h.income-(before-h.cash));
+        if(!property) service(h,site);
+        const disposable=Math.max(0,h.income-(property?(walletService.get(h)??0):before-h.cash));
         const share=workforce?workforce.saving(h):options.saving;
         const deposit=Math.min(h.cash,Math.floor(disposable*share/100));
         h.cash-=deposit;
@@ -158,7 +164,8 @@ const Circuit = (Labour=>{
       verify(valid(amount) && state.clearing>=amount);
       state.clearing-=amount;
       function credit(h,q) {h.cash+=q;h.income+=q;}
-      if(workforce) workforce.pay(site,amount,category,firm,credit);
+      if(property && firm?.id && category==="dividends") property.payout(firm,amount,credit);
+      else if(workforce) workforce.pay(site,amount,category,firm,credit);
       else credit(homes[site],amount);
       m[category]+=amount;
       local[site][category]+=amount;
@@ -277,15 +284,22 @@ const Circuit = (Labour=>{
       const weights=nodes.map(n=>workforce?workforce.weight(n.id):homes[n.id].weight);
       const labour=nodes.map((n,i)=>local[n.id].raw+weights[i]);
       if(options.sweep) {
+        let direct=0;
         for(const f of Object.values(state.firms)) {
           if(f.closed || f.loan || f.arrears || state.sites[f.site].job?.owner===f.id) continue;
           const reserve=f.size*320+50000;
           const amount=Math.max(0,Math.min(f.retained,f.cash-reserve));
+          if(property && !property.approved(f)) continue;
           f.retained-=amount;
           release(f,amount);
+          if(property && amount) {
+            direct+=amount;
+            f.month.released=amount;
+            income(f.site,amount,"dividends",f);
+          }
         }
         for(const s of Object.values(state.sites)) release(s,Math.max(0,s.cash-options.fund));
-        distribute(m.surplus,weights,"dividends");
+        distribute(m.surplus-direct,weights,"dividends");
       }
       m.tradeIncome=Math.max(0,state.clearing-float);
       const payroll=Math.floor(.75*m.tradeIncome);
@@ -324,7 +338,7 @@ const Circuit = (Labour=>{
       return {income:h.income,wages:a.wages,spent:a.spent,wants:a.wants,orders:a.orders,
         bought:a.bought,credit:a.credit,cash:h.cash,savings:h.deposit,debt:h.loan?.left??0};
     }
-    return {workforce,move,households:()=>householdReport,summary:()=>workforce.finish(h=>wallets.get(h).spent),
+    return {workforce,property,move,households:()=>householdReport,summary:()=>workforce.finish(h=>wallets.get(h).spent),
       balances,check,begin,income,orders,buy,quote,finance,cancel,commission,service,abandon,
       finish,report,raw:(n,g,q)=>{if(g<3) local[n.id].raw+=q;},
       tradeLimit:(n,g,q)=>{
@@ -333,5 +347,6 @@ const Circuit = (Labour=>{
       }};
   }
   return Object.freeze({create,interest});
-})(typeof module!=="undefined" && module.exports?require("./labour"):Labour);
+})(...(typeof module!=="undefined" && module.exports?
+  [require("./labour"),require("./property")]:[Labour,Property]));
 if(typeof module!=="undefined" && module.exports) module.exports=Circuit;

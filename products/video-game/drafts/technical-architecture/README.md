@@ -39,6 +39,7 @@ This is a working implementation area, not an approved engine or technology choi
 - [Экономические агенты, занятость и миграция / Economic agents, employment and migration](labour-v0-1.md) — `labour-v0-1.md`.
 - [Световой конус героя и частота расчёта / The character’s light cone and calculation cadence](observer-v0-1.md) — `observer-v0-1.md`.
 - [Единый симулятор 48/24 · Наблюдение и действие / Observation and action](oc-simulator-v0-1.md) — `oc-simulator-v0-1.md`.
+- [Собственность, наследование и семейные предприятия / Ownership, inheritance and family firms](property-v0-1.md) — `property-v0-1.md`.
 - [Откуда берутся проекты, объекты и связи / How projects, objects and links arise](proposals-v0-1.md) — `proposals-v0-1.md`.
 - [Эндогенные производственные мощности / Endogenous production capacity](simulation-v0-1.md) — `simulation-v0-1.md`.
 - [Переходы между уровнями и расчёт 1911–1941 / Transitions between levels and the 1911–1941 run](transitions-v0-1.md) — `transitions-v0-1.md`.

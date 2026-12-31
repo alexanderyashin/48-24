@@ -74,9 +74,9 @@ EN · Add a profile with unique id, name and a list of disjoint region or territ
 
 [Месячный симулятор 1911–1941 / Monthly simulator 1911–1941](../../../products/video-game/drafts/prototypes/simulation/README.md) · `simulation-1911-1941.html`
 
-RU · Сравните питание, смену поколений и занятость при разных условиях доступа к участкам, помощи соседей и подработкам. Сверьте бюджет семей, баланс банка, выдачу оборудования и судьбу завода. Сеть и суммы условны.
+RU · Проследите раздел земли, личного кредита и долей завода. Сравните соглашение совладельцев, выкуп и передачу одному наследнику. Проверьте питание, смену поколений и занятость при разных условиях доступа к участкам, помощи соседей и подработкам. Сверьте бюджет семей, баланс банка, выдачу оборудования и судьбу завода. Сеть и суммы условны.
 
-EN · Compare food supply, generational change and employment with varying access to plots, local aid and side work. Reconcile family budgets, bank balances, equipment purchases and plant histories. The network and amounts are synthetic.
+EN · Trace a division of land, personal loans and plant shares. Compare a family pact, buyouts and sole succession. Check food supply, generational change and employment with varying access to plots, local aid and side work. Reconcile family budgets, bank balances, equipment purchases and plant histories. The network and amounts are synthetic.
 
 ### Исторический контроль / Historical control
 

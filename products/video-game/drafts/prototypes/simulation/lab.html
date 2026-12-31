@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>48/24 · Семейное хозяйство 1911–1941</title>
+<title>48/24 · Собственность и наследование 1911–1941</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#123b3a;--red:#a33820;--muted:#48635e;--line:#c5cabb;--paper:#fffdf6;--gold:#ffdf92}
@@ -92,6 +92,18 @@ article span{min-width:0;overflow-wrap:anywhere}
 #case small{display:block}
 #funding{margin-top:16px}
 #rule{margin-top:10px}
+#probate{border-top:4px solid var(--red)}
+#probate p,#probate select{font-size:15px}
+#probate .row{margin-bottom:10px}
+#probate .facts b{font-size:22px}
+#probate b,#probate p{overflow-wrap:anywhere}
+#probate select{min-width:0;max-width:100%}
+#estate{flex:1 1 270px}
+#blockList{margin-top:12px}
+#blockList .firm{padding:10px 0;border-top:1px solid var(--line)}
+#blockList .firm:last-child{padding-bottom:0}
+#estateNote{padding-top:8px}
+#settings summary{overflow-wrap:anywhere}
 @media(max-width:550px){#pair{table-layout:fixed}#pair th:first-child{width:39%;min-width:0}#pair th,#pair td{font-size:13px;padding:7px 3px;white-space:normal;overflow-wrap:anywhere}#caseData{grid-template-columns:repeat(2,minmax(0,1fr))}#caseData b{font-size:19px}}
 </style>
 <body>
@@ -105,11 +117,24 @@ article span{min-width:0;overflow-wrap:anywhere}
 <div class="row"><div class="key" id="legend"></div><select id="comparison"></select></div>
 <svg id="plot" role="img"></svg>
 <div class="row"><button id="prev" aria-label="−1">−</button><b id="yearLabel"></b><button id="next" aria-label="+1">+</button></div>
-<input id="year" type="range" min="1911" max="1941" value="1941" aria-labelledby="yearLabel">
+<input id="year" type="range" min="1911" max="1941" value="1927" aria-labelledby="yearLabel">
 <div id="point" class="facts"></div>
 </section>
 <aside aria-live="polite" id="summary"></aside>
 </main>
+<section id="probate">
+<div class="row"><h2 id="estateTitle"></h2><select id="estateType"></select></div>
+<div class="row"><select id="estate" aria-labelledby="estateTitle"></select></div>
+<div id="division">
+<b id="decedent"></b>
+<div class="scroll" tabindex="0"><table id="heirsTable" aria-labelledby="decedent"></table></div>
+<p class="fine" id="notes"></p>
+<div id="blockList"></div>
+</div>
+<p class="fine" id="estateNote"></p>
+<div class="facts" id="annualRights"></div>
+<p class="fine" id="debtPath"></p>
+</section>
 <section>
 <h2 id="compareTitle"></h2>
 <div class="scroll" tabindex="0"><table id="pair" aria-labelledby="compareTitle"></table></div>
@@ -177,16 +202,15 @@ const place=id=>{const i=world.nodes.findIndex(n=>n.id===id);return en?english[i
 const units=()=>t("кг/сут","kg/day");
 const set=(id,label)=>{$(id).textContent=label;};
 const none={plots:false,aid:false,oddJobs:false};
-const presets=[{},none,{plots:false},{aid:false},{oddJobs:false},{fertility:0},{dry:true},{migration:false}];
-const fixedPopulation=Simulator.compare(Simulator.run(world,{family:false}),baseline,observations).score;
+const presets=[{},{compact:false},{heirs:1},{buyout:true,compact:false},{estatePct:20},{credit:false},none,{dry:true}];
 const cache=new Map();
 const keyOf=o=>JSON.stringify(Simulator.config(o));
 const coping=()=>options.plots && options.aid && options.oddJobs;
-const pooled=Simulator.compare(Simulator.run(world,{labour:false}),baseline,observations).score;
-const previous=Simulator.compare(Simulator.run(world,{money:false}),baseline,observations).score;
+// Prior release scores are labelled reference values. Both plotted runs are live.
 function pair() {
-  const key=$("comparison").value||"coping";
-  const delta=key==="fertility"?{fertility:options.fertility?0:100}:key==="coping"?(coping()?none:{plots:true,aid:true,oddJobs:true}):{[key]:!options[key]};
+  const key=$("comparison").value||"compact";
+  const delta=key==="heirs"?{heirs:options.heirs===1?3:1}:key==="estatePct"?{estatePct:options.estatePct===1?20:1}:
+    key==="fertility"?{fertility:options.fertility?0:100}:key==="coping"?(coping()?none:{plots:true,aid:true,oddJobs:true}):{[key]:!options[key]};
   const v={...options,...delta}, id=keyOf(v);
   if(!cache.has(id)) cache.set(id,Simulator.annual(Simulator.run(world,v).series));
   control=cache.get(id);
@@ -194,6 +218,10 @@ function pair() {
 }
 function other() {
   const key=$("comparison").value;
+  if(key==="compact") return options.compact?t("Без соглашения","No pact"):t("С соглашением","With pact");
+  if(key==="heirs") return options.heirs===1?t("До трёх наследников","Up to three heirs"):t("Один наследник","One heir");
+  if(key==="estatePct") return t("Доля счёта ","Account share ")+pct(options.estatePct===1?20:1);
+  if(key==="buyout") return options.buyout?t("Без выкупа","No buyout"):t("С выкупом","With buyout");
   if(key==="fertility") return options.fertility?t("Без рождений","No births"):t("Базовая рождаемость","Default fertility");
   if(key==="dry") return options.dry?t("Без засухи","No drought"):t("С засухой","With drought");
   if(key==="coping") return coping()?t("Без трёх мер","All three off"):t("Все три включены","All three on");
@@ -217,28 +245,35 @@ function run(v) {
 function render() {
   set("lang",t("English","Русский"));
   document.documentElement.lang=t("ru","en");
-  set("brand",t("СЕМЕЙНОЕ ХОЗЯЙСТВО","HOUSEHOLD ECONOMY")+" · 1911 — 1941");
+  set("brand",t("СОБСТВЕННОСТЬ И НАСЛЕДОВАНИЕ","OWNERSHIP AND SUCCESSION")+" · 1911 — 1941");
   document.title="48/24 · "+$("brand").textContent;
-  set("title",t("Как семья живёт без зарплаты?","How do families live without wages?"));
-  set("subtitle",t("В начале опыта в 19 узлах живут 166 800 человек. Сравните, как свой урожай, помощь соседей и подработка влияют на питание и численность рабочей силы.",
-    "The experiment starts with 166,800 people at 19 sites. Compare how home harvests, help from neighbours and side work affect food shortages and the labour force."));
-  $("presets").innerHTML=[t("Базовый","Default"),t("Без трёх мер","All three off"),t("Без участков","No plots"),
-    t("Без помощи","No food aid"),t("Без подработок","No side work"),t("Без рождений","No births"),
-    t("Засуха","Drought"),t("Без переездов","No migration")].map((x,i)=>'<button aria-pressed="'+(i===lastPreset)+'">'+x+'</button>').join("");
+  set("title",t("Кому достанется семейный завод?","Who inherits the family business?"));
+  set("subtitle",t("Наследники делят доли. Завод сохраняет оборудование и долги. Сравните, как семейное соглашение о расширении влияет на производство в 19 узлах.",
+    "Heirs divide shares. Each plant keeps its equipment and debts. Compare how family agreements on expansion affect production across 19 sites."));
+  $("presets").innerHTML=[t("Соглашение","Family pact"),t("Без соглашения","No pact"),t("Один наследник","One heir"),
+    t("Выкуп долей","Buyout"),t("20% счёта","20% of account"),t("Без кредита","No credit"),
+    t("Без трёх мер поддержки","No coping measures"),t("Засуха","Drought")].map((x,i)=>'<button aria-pressed="'+(i===lastPreset)+'">'+x+'</button>').join("");
   [...$("presets").children].forEach((el,i)=>el.onclick=()=>{
     lastPreset=i;
-    if(i===6) $("year").value=1921;
-    $("comparison").value=["coping","coping","plots","aid","oddJobs","fertility","dry","migration"][i];
+    if(i===7) $("year").value=1921;
+    $("comparison").value=["compact","compact","heirs","buyout","estatePct","credit","coping","dry"][i];
     run(presets[i]);
   });
-  set("controls",t("Параметры расчёта","Simulation settings")+" · "+t("оклад","base pay")+" "+options.wage+"% · "+t("почта, мес.","mail, months")+" "+options.delay);
-  const comparison=$("comparison").value||"coping";
-  $("comparison").innerHTML=option("coping",t("Все три меры","All three measures"))+
+  set("controls",t("Параметры расчёта · максимум наследников ","Simulation settings · maximum heirs ")+options.heirs+
+    t(" · доля счёта "," · account share ")+pct(options.estatePct)+
+    (options.compact?t(" · соглашение"," · pact"):t(" · без соглашения"," · no pact")));
+  const comparison=$("comparison").value||"compact";
+  $("comparison").innerHTML=option("compact",t("Семейное соглашение","Family pact"))+
+    option("heirs",t("Число наследников","Number of heirs"))+option("buyout",t("Выкуп долей","Buyout"))+
+    option("estatePct",t("Доля счёта","Account share"))+option("coping",t("Три меры поддержки","Three coping measures"))+
     option("plots",t("Участки","Plots"))+option("aid",t("Помощь","Food aid"))+option("oddJobs",t("Подработки","Side work"))+
     option("fertility",t("Рождаемость","Fertility"))+option("dry",t("Засуха","Drought"))+option("migration",t("Менять миграцию","Toggle migration"))+option("credit",t("Менять кредитование","Toggle credit"))+option("invest",t("Менять инвестиции","Toggle investment"));
   $("comparison").value=comparison;
   $("comparison").setAttribute("aria-label",t("Меняемый параметр","Comparison factor"));
   const fields=[
+    ["heirs",t("Максимум наследников","Maximum heirs"),1,3,1],
+    ["estatePct",t("Доля счёта и долга, %","Account and debt share, %"),1,100,1],
+    ["compact",t("Семейное соглашение","Family pact")],["buyout",t("Попытка выкупа долей","Attempt a buyout")],
     ["plots",t("Свой участок","Home plots")],["aid",t("Помощь зерном","Share food")],
     ["oddJobs",t("Семейные подработки","Side work")],
     ["fertility",t("Рождения на 1 000¹","Births per 1,000¹"),0,180,5],
@@ -283,10 +318,14 @@ function render() {
   }
   const loss=output.series.reduce((a,m)=>a+m.industry.lost.reduce((x,y)=>x+y,0),0);
   set("loss",t("¹ В год на 1 000 человек в расчётной возрастной группе. ","¹ Annual rate per 1,000 in the model's reproductive age band. ")+t("Потери на воде к сроку поставки · ","Waterborne losses at due date · ")+fmt(loss/1000,1)+t(" т. Риск задаётся на одну долю партии."," t. Risk applies per shipment share."));
-  const id=$("site").value||"lehavre", what=$("measure").value||"gapRate";
+  const id=$("site").value||"genoa", what=$("measure").value||"active";
   $("site").innerHTML=world.nodes.map(n=>option(n.id,place(n.id))).join("");
   $("site").value=id;
-  $("measure").innerHTML=option("gapRate",t("Нехватка зерна","Grain shortfall"))+
+  $("measure").innerHTML=option("active",t("Действующие заводы","Active plants"))+
+    option("continued",t("После смены владельца","After succession"))+option("shared",t("В совместной собственности","Co-owned plants"))+
+    option("blocked",t("Без права расширения","Expansion blocked"))+option("handovers",t("Передачи пакетов","Stake transfers"))+
+    option("estates",t("Случаи наследования","Estates"))+option("ownerIncome",t("Выплаты по долям","Share payouts"))+
+    option("passedDebt",t("Передано долга","Debt transferred"))+option("gapRate",t("Нехватка зерна","Grain shortfall"))+
     option("population",t("Население","Population"))+option("births",t("Рождения","Births"))+option("deaths",t("Смерти","Deaths"))+
     option("workforce",t("Рабочая сила","Labour force"))+option("unfit",t("Временно нетрудоспособны","Temporarily unable to work"))+
     option("earned",t("Подработки","Side earnings"))+option("kept",t("Свой урожай","Home harvest"))+
@@ -304,39 +343,47 @@ function render() {
   set("trace",t("Ход событий в узле","Site history"));set("only",t("Только выбранный год","Selected year only"));
   set("compare",t("Проверка по мировой выплавке стали","World steel output check"));
   const {score,fixed,episode}=report;
-  set("scores","WAPE 1912–1941 · "+t("расчёт ","model ")+pct(score.model)+t(" · состав семей #43 "," · fixed households #43 ")+pct(fixedPopulation.model)+t(" · общий бюджет #42 "," · pooled #42 ")+pct(pooled.model)+t(" · расчёт #41 "," · model #41 ")+pct(previous.model)+t(" · фиксированные мощности #40 "," · fixed capacity #40 ")+pct(fixed.model)+t(" · постоянный индекс "," · flat index ")+pct(score.flat));
+  set("scores","WAPE 1912–1941 · "+t("расчёт ","model ")+pct(score.model)+t(" · контрольные значения версий "," · release references ")+
+    "#44 "+pct(83.51)+" · #43 "+pct(89.75)+" · #42 "+pct(56.87)+" · #41 "+pct(26.29)+
+    t(" · фиксированные мощности #40 "," · fixed capacity #40 ")+pct(fixed.model)+t(" · постоянный индекс "," · flat index ")+pct(score.flat));
   set("crisis",t("1929–1932 · расчёт ","1929–1932 · model ")+pct(episode.model.rate)+t(" · данные "," · observed ")+pct(episode.observed.rate)+
      t(". Совпало направлений с изменением от 5% — ",". Matching moves of at least 5% — ")+score.hits+"/"+score.changes+".");
   set("note",t("Ряды приведены к 1911 = 100. Измеряется ошибка формы ряда. Исторический кризис модель не объясняет. Цифры не служат прогнозом.",
     "Both series use 1911 = 100. The score measures the shape of the series. The model does not explain the historical crisis. This is no forecast."));
   set("method",t("Авторский эксперимент · Данные для сверки — IISI, Steel Statistical Yearbook 1983, табл. 1. Условные цены и деньги. Все вычисления выполняются на устройстве.",
-    "Author experiment · Reference — IISI, Steel Statistical Yearbook 1983, table 1. Synthetic prices and money. Calculated on this device.")+" · GAME-SIMULATION-001 v0.4.0");
+    "Author experiment · Reference — IISI, Steel Statistical Yearbook 1983, table 1. Synthetic prices and money. Calculated on this device.")+" · GAME-SIMULATION-001 v0.5.0");
   update();
 }
 function graph(i) {
   const key=$("measure").value, cap=["works","mills"].includes(key);
   const rate=["gapRate","joblessRate"].includes(key), people=["population","births","deaths","workforce","unfit","unemployed","longTerm","employed","departed","vacancies"].includes(key);
+  const plants=["active","continued","shared","blocked"].includes(key);
+  const count=plants||["estates","handovers"].includes(key), debt=key==="passedDebt";
   const money=!rate && !people && !cap && !["steel","machines","received","kept"].includes(key);
   const a=report.rows.map(r=>r[key]), b=control.map(r=>r[key]);
-  const top=Math.max(1,...a,...b)*1.1;
+  const peak=Math.max(1,...a,...b);
+  const top=count?4*Math.ceil(peak/4):peak*1.1;
   const w=Math.max(254,$("plot").clientWidth), h=206, axis=47;
   const x=k=>axis+(w-axis-12)*k/30, y=v=>172-152*v/top;
   const line=(vs,color,dash="")=>'<polyline points="'+vs.map((v,k)=>x(k)+','+y(v)).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+dash+'"/>';
   const stock=["deposits","debt"].includes(key);
-  set("chart",key==="gapRate"?t("Дефицит за год, %","Annual gap, %"):rate?t("На конец года, %","Year-end, %"):people?
+  set("chart",plants?t("Заводы в декабре","Plants in December"):count?t("Случаев за год","Cases per year"):debt?t("За год, тыс. ед.","Annual, thousands"):
+    key==="gapRate"?t("Дефицит за год, %","Annual gap, %"):rate?t("На конец года, %","Year-end, %"):people?
     (["departed","births","deaths"].includes(key)?t("За год, тыс.","Annual, thousands"):t("На конец года, тыс.","Year-end, thousands")):money?(stock?t("На конец года, млн","Year-end, M"):t("За год, млн","Annual, M")):cap?t("На конец года, т/сут","Year-end, t/day"):t("За год, тыс. т","Annual, kt"));
   $("legend").innerHTML='<span class="computed">'+t("Сценарий","Scenario")+'</span><span class="flat">'+other()+'</span>';
   $("plot").setAttribute("viewBox","0 0 "+w+" "+h);
   $("plot").setAttribute("aria-label",$("chart").textContent+" · "+$("measure").selectedOptions[0].textContent);
   $("plot").innerHTML='<g font-size="12" fill="#48635e">'+[0,.25,.5,.75,1].map(f=>
-    '<path d="M'+axis+' '+y(f*top)+' H'+(w-9)+'" stroke="#d3d6c9"/><text x="40" text-anchor="end" y="'+(y(f*top)+4)+'">'+fmt(f*top/(rate?1:cap||people?1000:1e6),1)+'</text>').join("")+
+    '<path d="M'+axis+' '+y(f*top)+' H'+(w-9)+'" stroke="#d3d6c9"/><text x="40" text-anchor="end" y="'+(y(f*top)+4)+'">'+fmt(f*top/(rate||count?1:cap||people||debt?1000:1e6),1)+'</text>').join("")+
     (w<370?[0,10,20,30]:[0,5,10,15,20,25,30]).map(k=>'<text x="'+x(k)+'" y="195" text-anchor="'+(k===30?"end":"middle")+'">'+(1911+k)+'</text>').join("")+
     '</g>'+line(b,"#48635e","5 4")+line(a,"#a33820")+'<path stroke="#a33820" opacity=".6" d="M'+x(i)+' 12 V177"/><circle fill="#a33820" r="5" cx="'+x(i)+'" cy="'+y(a[i])+'"/>';
   $("plot").onclick=e=>{ $("year").value=1911+Math.round((e.clientX-$("plot").getBoundingClientRect().left-axis)*30/(w-axis-12)); update();};
-  const u=cap?units():t("кг","kg"), value=v=>rate?pct(v):people?fmt(v):money?fmt(v/1e6,3)+t(" млн"," M"):fmt(v)+" "+u;
+  const u=cap?units():t("кг","kg"), value=v=>rate?pct(v):people||count||debt?fmt(v):money?fmt(v/1e6,3)+t(" млн"," M"):fmt(v)+" "+u;
   $("point").innerHTML=fact(t("Сценарий","Scenario"),value(a[i]))+fact(other(),value(b[i]));
 }
 function describe(e) {
+  if(e.type==="estate") return '<article><b>'+date(e.t)+'</b><span>'+t("Наследство","Estate")+" · "+ownerName(e.from)+
+    " · "+fmt(e.cash+e.deposit)+t(" ед. · долг "," units · debt ")+fmt(e.debt)+e.firms.map(f=>" · "+f.id).join("")+"</span></article>";
   const labels={layoff:t("Потеряли работу","Lost jobs"),arrival:t("Пункт отправления","Arrived from"),
     placed:t("Получили работу","Hired"),miss:t("По приезде работы нет","No job on arrival"),depart:t("Пункт назначения","Depart for"),credit:t("Кредит на проект","Project loan"),default:t("Списание долга","Loan loss"),study:t("Начаты опыты","Study opened"),test:t("Проверка группой","Test by team"),discovery:t("Результат воспроизведён","Result replicated"),
     heard:t("Получено описание метода","Method received"),pilot:t("Пробная продажа","Pilot sale"),trial:t("Годные детали","Good parts"),
@@ -437,17 +484,20 @@ function labour(i,r) {
 function family(i,r) {
   const alt=control[i];
   const metrics=[
+    ["continued","Заводы после передачи","Plants after succession"],["blocked","Без права расширения","Expansion blocked"],
+    ["handovers","Передачи пакетов","Stake transfers"],["buyouts","Выкупы","Buyouts"],["unfunded","Не хватило денег на выкуп","Unfunded buyouts"],
+    ["compensation","Уплачено за доли","Buyout payments"],["investment","Вложения","Investment"],["steel","Сталь, кг","Steel, kg"],
     ["population","Население","Population"],["workforce","Рабочая сила","Labour force"],
     ["employed","Заняты","Employed"],["joblessRate","Безработица","Unemployment rate"],
     ["gapRate","Нехватка зерна","Grain shortfall"],["unfit","Не могут работать","Unable to work"]];
-  set("compareTitle",t("Население и занятость · ","Population and work · ")+r.year);
+  set("compareTitle",t("Предприятия и семьи · ","Firms and families · ")+r.year);
   $("pair").innerHTML='<thead><tr><th scope="col">'+t("Показатель","Measure")+'</th><th scope="col">'+t("Сценарий","Scenario")+
     '</th><th scope="col">'+other()+'</th></tr></thead><tbody>'+metrics.map(([key,ru,eng])=>{
       const show=key.endsWith("Rate")?pct:fmt;
       return '<tr><th scope="row">'+t(ru,eng)+'</th><td>'+show(r[key])+'</td><td>'+show(alt[key])+'</td></tr>';
     }).join("")+'</tbody>';
-  set("rule",t("Нехватка зерна — доля годового минимума, которую семьи не смогли покрыть. Остальные показатели даны на конец декабря. Долгая нехватка еды сокращает рабочую силу. При этом процент безработицы может снизиться.",
-    "The grain shortfall is the unmet share of the annual minimum. Other values refer to December. Prolonged shortages reduce the labour force and can lower the unemployment rate."));
+  set("rule",t("Число заводов и людей дано на конец декабря. Прочие суммы и события относятся ко всему году. Нехватка зерна измерена в долях годового минимума.",
+    "Plant and population counts refer to December. Other amounts and events cover the year. Grain shortfall measures the unmet share of the annual minimum."));
   const origin=$("origin").value||"ruhr", period=$("sampleMonth").value||"12";
   $("origin").innerHTML=world.nodes.map(n=>option(n.id,place(n.id))).join("");
   $("origin").value=origin;
@@ -463,7 +513,6 @@ function family(i,r) {
   $("minimum").innerHTML='<span style="width:'+(100-gap)+'%"></span><span style="width:'+gap+'%"></span>';
   set("ration",t("Минимум зерна за месяц — ","Minimum grain this month — ")+fmt(h.minimum)+t(" кг. Не хватило "," kg. Short by ")+
     fmt(h.missing)+t(" кг"," kg")+" ("+pct(gap)+").");
-  const entries=(fields,obj)=>fields.map(([key,ru,en])=>fact(t(ru,en),fmt(obj[key]))).join("");
   $("caseData").innerHTML=entries([
     ["openingFood","В начале, кг","Opening stock, kg"],["kept","С участка, кг","From plot, kg"],["bought","Купили, кг","Purchased, kg"],
     ["received","Приняли, кг","Received, kg"],["given","Передали, кг","Given, kg"],["spoiled","Потери, кг","Spoilage, kg"],
@@ -487,19 +536,84 @@ function family(i,r) {
   set("ledger",t("Передачи между соседями не меняют общий запас. Собственный урожай уменьшает предложение зерна на рынке. Меры, состав населения и нормы питания условны.",
     "Local transfers leave total stock unchanged. Home harvest reduces market supply. Measures, demographics and consumption assumptions are synthetic."));
 }
+const entries=(fields,obj)=>fields.map(([key,ru,en])=>fact(t(ru,en),fmt(obj[key]))).join("");
+function ownerName(id) {
+  const [branch,born]=id.split("@"), [origin,role,n]=branch.split("/");
+  const roles={worker:t("рабочие","workers"),farmer:t("земледельцы","farmers"),clerk:t("служащие","clerks"),
+    owner:t("владельцы","owners"),entrepreneur:t("предприниматели","entrepreneurs")};
+  return place(origin)+" · "+roles[role]+" "+n+" · "+(born==="pool"?t("под опекой","custody"):born.replace("#"," №"));
+}
+function succession(i,r) {
+  const kind=$("estateType").value||"all", selected=$("estate").value;
+  set("estateTitle",t("Раздел имущества · ","Division of property · ")+r.year);
+  $("estateType").innerHTML=option("all",t("Все случаи","All estates"))+option("firm",t("Заводы","Plants"))+
+    option("loan",t("Личные долги","Personal debt"))+option("land",t("Земля","Land"));
+  $("estateType").setAttribute("aria-label",t("Вид имущества","Property type"));
+  $("estateType").value=kind;
+  const cases=report.events.filter(e=>e.type==="estate" && Math.floor(e.t/12)===i &&
+    (kind==="all" || (kind==="firm"?e.firms.length:kind==="loan"?e.debt:e.land)));
+  const tag=e=>e.t+"-"+e.from;
+  const e=cases.find(x=>tag(x)===selected)||cases.find(x=>x.firms.some(f=>f.companyDebt))||cases.find(x=>x.firms.length)||cases.find(x=>x.debt)||cases[0];
+  $("estate").innerHTML=cases.map(x=>option(tag(x),date(x.t)+" · "+x.firms.map(f=>f.id+" · ").join("")+ownerName(x.from))).join("")||
+    option("",t("Нет случаев за выбранный год","No cases in this year"));
+  $("estate").disabled=!e;
+  $("division").hidden=!e;
+  if(e) {
+    $("estate").value=tag(e);
+    set("decedent",(e.primary?t("Представитель группы","Group representative"):t("Держатель отдельных прав","Named holder"))+" · "+place(e.site)+
+      (e.parts[0].id.endsWith("@pool")?t(" · имущество остаётся у группы без раздела"," · group retains the undivided estate"):""));
+    const cols=t(["Получатель · год рождения","Наличные","Вклад","Права на землю","Личный долг"],
+      ["Recipient · birth year","Cash","Deposit","Land rights","Personal debt"]);
+    const header=cols.concat(e.firms.map(f=>f.id+t(" · доли"," · units")));
+    const row=(name,values)=>'<tr><th scope="row">'+name+'</th>'+values.map(v=>"<td>"+fmt(v)+"</td>").join("")+"</tr>";
+    const amounts=x=>[x.cash,x.deposit,x.land,x.debt];
+    $("heirsTable").innerHTML="<thead><tr>"+header.map(x=>'<th scope="col">'+x+"</th>").join("")+"</tr></thead><tbody>"+
+      e.parts.map((x,j)=>row(ownerName(x.id),amounts(x).concat(e.firms.map(f=>f.units[j])))).join("")+
+      "</tbody><tfoot>"+row(t("Всего передано","Total transferred"),amounts(e).concat(e.firms.map(f=>f.block)))+"</tfoot>";
+    set("notes",e.notes.map(n=>n.id+" · "+date(n.origin)+" · "+pct(n.rate)+t(" в год · передано "," annual · transferred ")+
+      fmt(n.amount)+t(" · пропущено взносов "," · missed payments ")+n.missed+(n.repeat?t(" · повторно"," · repeat"):"")).join(" / "));
+    const current=output.series[e.t].industry.property.plants;
+    $("blockList").innerHTML=e.firms.map(f=>{
+      const plant=current.find(x=>x.id===f.id);
+      const sale=f.paid?t("Первая ветвь выкупила остальные доли этого пакета за ","First branch bought the remaining units of this block for ")+fmt(f.paid):
+        options.buyout && f.block>f.units[0]?t("На выкуп не хватило наличных","Insufficient cash for the buyout"):t("Без выкупа","No buyout");
+      const status=!plant?t("Закрылся в этом месяце","Closed this month"):
+        fmt(Object.keys(plant.owners).length)+t(" в реестре владельцев · остаток кредита "," registered holders · loan balance ")+fmt(plant.debt)+t(" · выпущено "," · output ")+fmt(plant.output)+t(" кг"," kg")+
+        (plant.canInvest?t(" · можно одобрить расширение"," · expansion can be approved"):t(" · расширение заблокировано"," · expansion blocked"));
+      return '<div class="firm"><b>'+f.id+" · "+fmt(f.block)+t(" из 10 000 долей"," of 10,000 shares")+'</b><p>'+sale+
+        t(". Долг завода при передаче — ",". Plant debt at transfer was ")+fmt(f.companyDebt)+".</p><p>"+date(e.t)+" · "+status+"</p>"+
+        (plant?'<details><summary>'+t("Все владельцы после расчётов","All holders after settlement")+'</summary>'+
+        Object.entries(plant.owners).map(([id,q])=>'<p>'+ownerName(id)+" · <b>"+pct(q/100)+"</b> · "+t("выплачено ","paid ")+
+          fmt(plant.payouts[id]??0)+"</p>").join("")+"</details>":"")+"</div>";
+    }).join("");
+  }
+  set("estateNote",t("Каждая группа начинала со 100 хозяйств. Представитель передаёт ","Each group started with 100 households. Its representative passes on ")+
+    pct(options.estatePct)+t(" наличных, вкладов и личных долгов группы. Именные права передаются полностью. Таблица показывает раздел до выкупа. Правила условны.",
+      " of group cash, deposits and personal debts. Named holdings pass in full. The table shows the split before buyouts. Rules are synthetic."));
+  $("annualRights").innerHTML=entries([["estates","Случаи за год","Annual estates"],["divisions","Разделы","Divisions"],
+    ["custody","Без преемника","In custody"],["handovers","Передачи пакетов","Stake transfers"],
+    ["passedCash","Передано наличных","Cash passed on"],["passedDeposits","Передано вкладов","Deposits passed on"],
+    ["passedLand","Права на землю","Land rights passed on"],["ownerIncome","Выплаты по долям","Share payouts"]],r);
+  const old=output.series[i*12].industry.property.openingInherited;
+  set("debtPath",t("Личный долг у наследников за год. Было ","Annual inherited principal. Opening balance ")+fmt(old)+
+    t(", перешло ",", transferred ")+fmt(r.passedDebt)+t(" (повторно "," (repeat ")+fmt(r.repassedDebt)+
+    t("), погашено ","), repaid ")+fmt(r.inheritedPaid)+t(", списано ",", written off ")+fmt(r.inheritedLost)+
+    t(", осталось ",", closing balance ")+fmt(r.inheritedBalance)+".");
+}
 function update() {
   const i=+$("year").value-1911, r=report.rows[i], all=report.events;
   set("yearLabel",r.year);$("prev").disabled=!i;$("next").disabled=i===30;
   graph(i);
+  succession(i,r);
   statement(i,r);
   labour(i,r);
   family(i,r);
   const reply=output.series.at(-1).industry.reply;
   const card=(label,x,desc)=>'<div><span class="kicker">'+label+'</span><strong class="big">'+x+'</strong>'+desc+'</div>';
-  $("summary").innerHTML=card(t("Население · ","Population · ")+r.year,fmt(r.population),t("человек в декабре","people in December"))+
-    card(t("Рабочая сила","Labour force"),fmt(r.workforce),t("из них заняты ","employed ")+fmt(r.employed))+
-    card(t("Ищут от полугода","Searching 6+ months"),fmt(r.longTerm),t("из ","of ")+fmt(r.unemployed)+t(" безработных"," unemployed"))+
-    card(t("Временно не могут работать","Unable to work"),fmt(r.unfit),t("взрослых из-за нехватки еды","adults affected by food shortages"))+
+  $("summary").innerHTML=card(t("Заводы · ","Plants · ")+r.year,fmt(r.active),t("действуют в декабре","active in December"))+
+    card(t("После наследования","After succession"),fmt(r.continued),t("заводов с передачей долей","plants with a stake transfer"))+
+    card(t("Совладение","Co-ownership"),fmt(r.shared),t("заводов с несколькими владельцами","plants with several owners"))+
+    card(t("Нет согласия","No mandate"),fmt(r.blocked),t("не могут одобрить расширение","cannot approve expansion"))+
     (reply?'<div>'+t("Рур, руда · ","Ruhr ore · ")+date(reply.asOf)+" → "+date(reply.read)+" · "+fmt(reply.kg)+t(" кг. Задержано ", " kg. Delayed ")+fmt(output.delayed)+t(" кг"," kg")+'</div>':"");
   const site=$("site").value;
   set("siteLabel",t("Местный рынок · ","Local market · ")+r.year);
@@ -535,6 +649,10 @@ function update() {
 $("comparison").onchange=()=>{pair();update();};
 $("lang").onclick=()=>{en=!en;render();};
 for(const id of ["site","measure","filter","year","origin","sampleMonth"]) $(id).oninput=update;
+for(const id of ["estateType","estate"]) $(id).onchange=()=>{
+  const i=+$("year").value-1911;
+  succession(i,report.rows[i]);
+};
 $("prev").onclick=()=>{$("year").stepDown();update();};
 $("next").onclick=()=>{$("year").stepUp();update();};
 $("export").onclick=()=>{
