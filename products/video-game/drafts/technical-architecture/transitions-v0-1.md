@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-009"
 title: "Переходы между уровнями и расчёт 1911–1941 / Transitions between levels and the 1911–1941 run"
 status: "draft"
-version: "0.1.0"
+version: "0.1.1"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-31"
 canon_refs: ["CAN001", "CAN002", "CAN029"]
 supersedes: []
-source: "SRC-AY-TRANSITIONS, PRODUCT-VIDEO-GAME-003 v0.1.4, PRODUCT-VIDEO-GAME-008 v0.1.2, GAME-TRANSITIONS-001 v0.1.0, material-1911-v1 · world-demo-01"
+source: "SRC-AY-IDENTITY, SRC-AY-TRANSITIONS, PRODUCT-VIDEO-GAME-003 v0.1.4, PRODUCT-VIDEO-GAME-008 v0.1.2, GAME-TRANSITIONS-001 v0.1.0, material-1911-v1 · world-demo-01"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, код, сценарные допущения, проверки и перевод / architecture, code, scenario assumptions, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -48,7 +48,7 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, 
 
 Для запроса на одну минуту достаточно деления с округлением вниз, затем одной проверки границ контакта. Масса одной доли равна целой части M/N, первым M mod N долям добавляется по килограмму. Поэтому раскрытие одной доли не требует обхода остальных. В тесте на миллион долей проверена одна. Для широкого окна работа пропорциональна числу пересечённых интервалов плюс поиск подходящих групп.
 
-Это специально выбранная простая гипотеза о ритме потока. Она подходит для проверки переходов. Для групп с очередями, пачками отправок, запретами по времени или несколькими связанными участками потребуется другая модель размещения. Сейчас противоречивая привязка вызывает отказ. Согласование путей по нескольким участкам и реальные расписания остаются открытыми задачами.
+Это специально выбранная простая гипотеза о ритме потока. Она подходит для проверки переходов. Для групп с очередями, пачками отправок, запретами по времени или несколькими связанными участками потребуется другая модель размещения. Сейчас противоречивая привязка вызывает отказ. Для последовательных рейсов одного судна [реестр объектов](identity-v0-1.md) проверяет стыковку портов и занятость. Построение полного расписания и перестройка связанных назначений при задержке остаются открытыми задачами.
 
 ### Что нельзя потерять при свёртке
 
@@ -101,7 +101,7 @@ For one contact location the trial takes a half-open time window, count N, mass 
 
 A one-minute query takes one floor division and a check of the contact boundaries. Each member gets floor(M/N) kg, with one extra kilogram for the first M mod N members. Resolving one share requires no scan of its peers. A test with one million shares inspected one candidate. A wider window costs work proportional to the overlapping cells plus candidate group lookup.
 
-This is a simple timing hypothesis for testing transitions. Queues, bursts, blackout periods and linked sections would require another placement model. The implementation rejects conflicting pins. Coordinating multiple legs and modelling real timetables remain open.
+This is a simple timing hypothesis for testing transitions. Queues, bursts, blackout periods and linked sections would require another placement model. The implementation rejects conflicting pins. For consecutive legs of one vessel the [object registry](identity-v0-1.md) checks matching ports and occupancy. Full timetabling and reassignment after a delay remain open.
 
 ### Distinctions to keep
 

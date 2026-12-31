@@ -95,6 +95,13 @@ def horizon_report(s):
     return bundle(source / "lab.html", [*scripts, f"window.runWorld = options => Horizon.run({scenario}, options);"])
 
 
+def identity_report():
+    source = ROOT / "products/video-game/drafts/prototypes/identity"
+    files = [source.parent / "cone" / "index.js", source.parent / "transitions" / "transition.js",
+             source / "registry.js", source / "growth.js"]
+    return bundle(source / "lab.html", [p.read_text(encoding="utf-8") for p in files])
+
+
 def bundle(page, scripts):
     template = page.read_text(encoding="utf-8")
     if template.count("<!--MODEL-->") != 1 or any("</script" in x.lower() for x in scripts):
@@ -167,6 +174,7 @@ def build():
         ("ports-1911.html", ports_report()),
         ("detail-1911.html", detail_report()),
         ("horizon-1911-1941.html", horizon_report(s)),
+        ("identity-1911.html", identity_report()),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48/24 · Завод и переправа</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153b39;--paper:#fffdf6;--rust:#983c22;--line:#c8caba;--gold:#ffdf94}
+body{max-width:1060px;margin:auto;padding:clamp(12px,3vw,34px);font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:#f1eee5;font-variant-numeric:tabular-nums}
+header,nav,.row,summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,.row{justify-content:space-between}
+header{border-bottom:2px solid;font-weight:650;font-size:14px}
+header b{font-size:29px;color:var(--rust)}
+h1,h2,.big,dd{font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(30px,5vw,47px);margin:18px 0 6px}
+h2{font-size:24px;margin:0 0 8px}
+p,dl,dd{margin:5px 0}
+nav{margin:18px 0 10px}
+button,input,summary{cursor:pointer;accent-color:var(--rust)}
+button,summary{color:inherit;font:inherit;font-weight:600}
+button{border:1px solid #87978b;border-radius:4px;padding:8px 13px;background:var(--paper)}
+button:hover{border-color:var(--rust);color:var(--rust)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+summary{display:list-item;padding:10px 0}
+details{border-block:1px solid var(--line);margin:12px 0}
+details p{padding:0 0 12px}
+#controls,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+label,small,dt,footer{font-size:14px}
+output,.em{color:var(--rust);font-weight:bold}
+input{display:block;width:100%;margin:7px 0}
+article,.banner,section{padding:clamp(12px,2vw,20px);background:var(--paper);border:1px solid var(--line)}
+.banner{background:var(--ink);color:var(--paper);border:0}
+.banner .big{color:var(--gold);font-size:clamp(24px,4vw,32px)}
+dl{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 0;gap:10px}
+dl>div{border-top:1px solid #7d9991;padding-top:8px}
+dd{font-size:30px}
+#periods{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0}
+#periods button{padding:8px 1px}
+#periods span{display:block;font-size:12px;font-weight:450}
+.grid{grid-template-columns:1.25fr 1fr}
+.bid,.line{padding:10px 0;border-top:1px solid var(--line)}
+.bid:last-child,.line:last-child{padding-bottom:0}
+small{display:block;color:#405854}
+section{margin-top:14px}
+footer{padding:8px 0;color:#415754}
+@media(max-width:730px){.grid{grid-template-columns:1fr}#controls,dl{grid-template-columns:1fr 1fr}#periods{grid-template-columns:repeat(4,1fr)}nav button{font-size:14px;padding:8px}article{min-width:0}}
+@media(max-width:365px){#controls{grid-template-columns:1fr}header{font-size:12px}}
+</style>
+<header><b>48/24</b>Авторский стенд · 1911 · Черновик</header>
+<h1>Завод и переправа</h1>
+<p>Руда на одном берегу, покупатели на другом. Кто вложится в производство, когда появится заказ на детали?</p>
+<nav id="presets" aria-label="Сценарии"></nav>
+<details id="settings"><summary>Изменить условия опыта</summary><div id="controls"></div></details>
+<div class="banner" aria-live="polite">
+  <strong class="big" id="result"></strong>
+  <p id="bridge"></p>
+  <dl id="metrics"></dl>
+</div>
+<nav id="periods" aria-label="Выбор периода"></nav>
+<div class="grid">
+  <article><h2 id="step"></h2><p id="output"></p><div id="offers"></div></article>
+  <article><h2>Что осталось к концу периода</h2><div id="ledger"></div></article>
+</div>
+<details><summary>Как принимаются решения</summary>
+<p>Сначала район проверяет, окупится ли мост за восемь периодов. Плата за каждую перевезённую единицу руды равна единице. Без моста перевозок нет. Строительство требует восьми денежных единиц, двух комплектов и двух работников.</p>
+<p>Затем в каждом периоде одна бригада берёт самый выгодный из доступных проектов. Выигрыш равен дополнительному сбыту за выбранный срок, умноженному на маржу, за вычетом вложений. При равном выигрыше меньшее вложение получает приоритет. Если никто не выигрывает, бригада простаивает.</p>
+<p>Единица стали стоит 10, затраты равны 6 с учётом переправы. Деталь продаётся за 16. На неё нужны единица стали и дополнительная единица энергии. Сначала обслуживаются прямые заказы на сталь. Завод деталей может ошибиться в прогнозе и остаться без поставок. Введённые мощности работают со следующего периода.</p>
+<p>В каждом варианте свои номера объектов. Выручка, цены, занятость и срок приведены в условных единицах. Это расчёт для одного вымышленного района.</p>
+</details>
+<section>
+<h2>Одно судно на двух линиях</h2>
+<p id="vessel"></p>
+<button id="trace">Закрепить судно по записи</button>
+</section>
+<footer>48/24 · 0.1 · Отдельный расчёт без сети. События опыта не входят в канон.</footer>
+<!--MODEL-->
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const presets=[
+  ["Базовый",{}],["Вся прибыль на дивиденды",{savings:0}],
+  ["Нет денег на расширение",{savings:0,entry:0}],["Крупный заказ",{goods:64,term:4}],
+  ["Мало спроса",{buyers:20}]
+];
+const controls={savings:["Доля прибыли на развитие, %",100,5],entry:["Капитал владельца B",36,1],
+  term:["Срок расчёта инвестора",8,1,1],buyers:["Бюджет на сталь",40,10],
+  goods:["Бюджет на детали",64,16],workers:["Работники",8,1],power:["Энергия",12,1],
+  ore:["Доступная руда",10,1],beds:["Места в жилье",8,1],food:["Пайки",8,1],
+  treasury:["Казна",12,1],kits:["Комплекты для моста",3,1]};
+const names={bridge:"Мост",mill:"Завод стали",works:"Завод деталей",expand:"Модернизация",wait:"Без стройки"};
+const short={bridge:"Мост",mill:"Сталь",works:"Детали",expand:"Рост",wait:"Пауза"};
+const reasons={cash:"не хватает денег",labour:"нет свободных работников",kits:"нет комплектов для моста",
+  volume:"нужно ещё как минимум три единицы сбыта для нового завода",demand:"свободного спроса нет",
+  supplier:"пока нет местного выпуска стали",margin:"маржа мала",route:"нет пути для руды",
+  ore:"нет руды",power:"нет энергии",inputs:"не хватает руды или энергии",orders:"нет заказа на детали",
+  return:"вложения не окупятся за выбранный срок",tolls:"сборы не покроют стройку"};
+const signed=v=>v>0?"+"+v:String(v).replace("-","−");
+const line=(name,value,note)=>'<div class="line"><div class="row"><b>'+name+'</b><strong class="em">'+value+'</strong></div><small>'+note+'</small></div>';
+let selected=4, model;
+function paint() {
+  const {history,bridge:b,params:p}=model, end=history[7], row=history[selected-1], out=row.output;
+  el("result").textContent=end.mills.length===2?"Появился второй сталелитейный завод":
+    end.capacity===7?"Прежний завод расширился с 4 до 7":
+    !end.capacity?"Район остался без переправы":end.output.unfilled?"Часть заказов осталась без стали":"Работает один завод стали";
+  const failed=b.trial?.[1].bids[0].reason;
+  el("bridge").textContent=b.net===null?"Строительство невозможно. Причина — "+reasons[b.reason]+".":
+    "Мост за 8 периодов. Сборы "+b.withTolls+" − затраты 8 = "+signed(b.net)+". Без моста 0."+
+    (b.reason?" Даже с переправой первый завод не откроется. Причина — "+reasons[failed]+".":"");
+  el("metrics").innerHTML=[["Заводов стали",end.mills.length],["Сталь, период 8",end.output.steel+" из "+end.output.order],
+    ["Рабочих мест",end.jobs],["Жителей",end.town?.size??0]].map(([k,v])=>"<div><dt>"+k+"</dt><dd>"+v+"</dd></div>").join("");
+  el("periods").innerHTML=history.map(x=>'<button aria-pressed="'+(x.t===selected)+'" data-t="'+x.t+'">'+x.t+'<span>'+short[x.event]+'</span></button>').join("");
+  el("step").textContent=selected+" · "+names[row.event]+(row.target?" "+row.target:"");
+  el("output").textContent="Стали выпущено "+out.steel+" из "+out.order+" заказанных единиц. Готовых деталей — "+out.finished+".";
+  el("offers").innerHTML=row.bids.map(x=>{
+    const won=x.action===row.event && row.mills.concat(row.works||[]).some(m=>m.id===row.target && m.owner===x.owner);
+    return line(names[x.action]+" · "+x.owner,x.reason?"Недоступно":signed(x.gain)+(won?" · выбор":""),
+      "На счету "+row.before[x.owner]+". Нужно "+x.cost+". "+(x.reason?reasons[x.reason]+".":"Сбыт "+x.units+" × маржа "+(x.action==="works"?6:4)+" × срок "+p.term+" − "+x.cost+"."));
+  }).join("") || "<p>Все проекты выполнены.</p>";
+  el("ledger").innerHTML=line("Путь от рудника",row.routes[0]?.via??"Нет пути",row.routes.length?"Путь открыт. Лимит 8 единиц.":"Перевозка пока невозможна.")+
+    row.mills.map(m=>line("Сталь · "+m.id,"Мощность "+m.size,"Владелец "+m.owner+" · Остаток денег "+row.cash[m.owner]+" · Версия "+m.rev)).join("")+
+    (row.works?line("Детали · "+row.works.id,"Заказ "+row.works.size,"Владелец C · Первый поставщик "+row.orders[0].initialSupplier):"")+
+    line(row.town?"Заречье · "+row.town.id:"Поселения нет",(row.town?.size??0)+" жит.","Работают "+row.jobs+" · Приезжают на смену "+row.commuters+".");
+}
+function calculate(i) {
+  const params={};
+  for (const k in controls) {
+    params[k]=Number(el(k).value);
+    el(k+"Value").textContent=params[k];
+  }
+  Array.from(el("presets").children).forEach((btn,j)=>btn.setAttribute("aria-pressed",j===i));
+  model=Growth.run(params);
+  paint();
+}
+for(const [k,[label,max,step,min=0]] of Object.entries(controls))
+  el("controls").insertAdjacentHTML("beforeend",'<label>'+label+' · <output id="'+k+'Value"></output><input type="range" id="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'"></label>');
+presets.forEach(([name,params],i)=>{
+  const button=document.createElement("button");
+  button.textContent=name;
+  button.onclick=()=>{
+    for(const k in controls) el(k).value=params[k]??Growth.defaults[k];
+    selected=4;
+    calculate(i);
+  };
+  el("presets").appendChild(button);
+});
+el("periods").onclick=e=>{
+  const button=e.target.closest("button");
+  if(button) { selected=Number(button.dataset.t); paint(); el("periods").children[selected-1].focus({preventScroll:true}); }
+};
+el("controls").oninput=()=>calculate(-1);
+el("presets").firstChild.click();
+let show=false;
+function trace() {
+  const r=Identity.create(), s={key:"ab",owner:"line",origin:"A",destination:"B",depart:1,
+    start:10,end:30,count:2,kg:81,dwell:5};
+  const first=r.book(s);
+  let next="";
+  if(show) {
+    const v=r.distinguish("ab",1,{name:"N",size:50});
+    const second=r.book({...s,key:"bc",origin:"B",destination:"C",depart:30,start:50,end:70,
+      pins:[{rank:0,id:v.id,rev:v.rev,at:50}]});
+    next=" На линии из Б в В это уже первая доля. Номер судна "+second.inspect(50,51).result[0].id+".";
+  }
+  const [a,b]=first.inspect(10,30).result;
+  el("vessel").textContent="Из А в Б. Две доли, всего "+(a.kg+b.kg)+" кг. Вторая доля — "+b.kg+" кг, судно "+(b.id??"не установлено")+"."+next;
+  el("trace").textContent=show?"Начать опыт заново":"Закрепить судно по записи";
+}
+el("trace").onclick=()=>{show=!show;trace();};
+trace();
+</script>
+</html>
