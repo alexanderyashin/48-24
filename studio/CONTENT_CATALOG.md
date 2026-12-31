@@ -95,7 +95,7 @@ This generated corpus index does not replace source, decision or contribution re
 | PM-WORK-LOG-001 | [Выполненная работа / Work Log](../production/planning/drafts/project-management/WORK_LOG.md) | 0.1.0 | draft | alexanderyashin |
 | PM-SESSION-2026-11-19 | [Сессия 2026-11-19 / Session 2026-11-19](../production/planning/drafts/project-management/sessions/2026-11-19.md) | 0.1.0 | draft | alexanderyashin |
 | PM-SESSION-2026-11-21-NAVIGATION | [Навигация и инструкции / Navigation and instructions](../production/planning/drafts/project-management/sessions/2026-11-21-navigation.md) | 0.1.0 | draft | alexanderyashin |
-| PM-IVAN-LIFE-02 | [Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander](../production/planning/drafts/project-management/sessions/2026-12-28-life-and-culture.md) | 0.3.0 | draft | ivan-konyushkov |
+| PM-IVAN-LIFE-02 | [Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander](../production/planning/drafts/project-management/sessions/2026-12-28-life-and-culture.md) | 0.4.0 | draft | ivan-konyushkov |
 
 ## products
 

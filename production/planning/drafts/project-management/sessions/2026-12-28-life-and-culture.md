@@ -2,13 +2,13 @@
 id: PM-IVAN-LIFE-02
 title: "Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander"
 status: draft
-version: "0.3.0"
+version: "0.4.0"
 owner: ivan-konyushkov
 reviewers: []
 updated: "2026-12-30"
 canon_refs: []
 supersedes: []
-source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, SRC-IVAN-LIFE-TALK, WLD-IVAN-WORKER-1941, WLD-IVAN-REGIONS-1941, SRC-IVAN-LIFE-CALL3, SRC-IVAN-LIFE-CALL4"
+source: "SRC-IVAN-LIFE-CALL2, SRC-IVAN-WORKER-SCOPE, SRC-IVAN-LIFE-TALK, WLD-IVAN-WORKER-1941, WLD-IVAN-REGIONS-1941, SRC-IVAN-LIFE-CALL3, SRC-IVAN-LIFE-CALL4; transcript supplied 2026-12-30 (source-register registration pending due concurrent PR edits)"
 ai_assistance: "OpenAI ChatGPT · Codex (GPT-6) · 2026-12-28 · сводка, редакторские предложения и перевод / synthesis, editorial proposals and translation · OpenAI ChatGPT (GPT-6.2) · 2026-12-29 · тематическая сводка и рабочий перевод / thematic synthesis and draft translation · 2026-12-30 · OpenAI ChatGPT (GPT-6.2) · thematic synthesis and draft translation"
 ---
 
@@ -86,6 +86,61 @@ Alexander Yashin approved the materials in [PR #14](https://github.com/alexander
 
 [Итоги по самолётам, дирижаблям, дорогам и механизации](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#transport-call4). В рабочую модель добавлены самолёты для дорогих срочных перевозок; дирижабли не используют угольный силовой привод; межрегиональные автомобильные перевозки ограничены дорожной сетью, а региональный транспорт существует. Сохранены сезонность речной логистики и ограниченный стимпанк. Частные самолёты, автогонки, авиационные соревнования и сельскохозяйственные применения остаются предложениями или открытыми вопросами. Следующий исследовательский вопрос: реальные гражданские применения авиации к 1941 году, требования к двигателям, топливу, инфраструктуре и обслуживанию. Историческая и инженерная проверка не проводилась. SRC-IVAN-LIFE-CALL4 — расшифровка предоставлена Иваном; личные реплики и оригинал не публикуются, говорящие не размечены. Канон не изменён.
 
+
+<a id="call5"></a>
+
+### Итоги пятого разговора · 30 декабря 2026 года
+
+**Темы:** бытовая механика и электричество; промышленная цепочка дирижаблей; религия; социальная структура; охранка и доносительство; производственная инвалидность; взаимопомощь и идентичность.
+
+**Источник и ограничения.** Разговор восстановлен по голосовой расшифровке, предоставленной Иваном. В расшифровке не размечены говорящие, поэтому отдельные идеи не приписываются конкретному участнику. Исходная запись и полный текст распознавания в публичный репозиторий не переносятся. В тексте есть ошибки распознавания; неоднозначные фразы не использованы как факты. Беседа описывает главным образом модель мира к 1941 году. Это не историческое исследование и не подтверждение канона.
+
+#### Рабочие направления беседы
+
+| Область | Рабочая модель, прозвучавшая в беседе | Что пока не установлено |
+| --- | --- | --- |
+| Бытовая техника и электричество | Электричество существует, но его надёжность и стабильность проблемны. Для многих небольших бытовых устройств предпочтительны ручной, пружинный или иной механический привод. Электрические и редкие эксклюзивные варианты не исключаются; автомобильный электростартер не отменяется, но может быть менее распространён. | Нельзя превращать размер «меньше стиральной машины» или «помещается в сумочку» в буквальный физический закон. Нужна матрица по назначению, мощности, цене, ремонту, региону и классу потребителя. |
+| Дирижаблестроение | Массовое производство дирижаблей требует развитой смежной промышленности. Один или несколько тяжёлых промышленных регионов могут выпускать крупные двигатели, шестерни и другие узлы с доставкой на сборку в Петербург. Такая специализация повышает механизацию региона, в том числе его сельской периферии. | Не названы регионы, предприятия, мощности, маршрут, стоимость и состав поставок. Не определено, какие узлы производятся на месте сборки, а какие поступают извне. |
+| Крупная мебель | Объёмная мебель скорее производится внутри региональных хозяйственных кластеров, связанных речными путями; у регионов может быть собственный производственный и визуальный характер. Это не означает отдельную мебельную фабрику при каждом заводе. | Не определены границы рынков, ассортимент, материалы, объём межрегиональной торговли и исключения для дорогой мебели. |
+| Религия и церковь | К 1941 году церковь предлагается изображать как ослабленный государственный институт, постепенно утративший прежнее положение после смены монархии. Религиозная жизнь сохраняется, но больше зависит от местных общин, приходов и элит; влияние духовенства может сильно различаться по регионам. Возможны самостоятельные секты и фундаменталистские группы. | Не определены формальная церковная иерархия, правовой статус, источники финансирования и их пропорции, отношение государства к конфессиям и позиция официальной церкви по механическим протезам. Реплика «30–30–30» не считается финансовой формулой: её смысл и состав источников не установлены. |
+| Социальная структура и грамотность | Большинство населения не сводится к одной однородной группе: различаются рабочие, служащие, специалисты и другие слои. В беседе предложена гипотеза о распространённом практическом чтении — объявлений и газет — при меньшей способности составлять сложные письменные документы. Успех связывается с социальным подъёмом; переход в инженеры воспринимается как значительное повышение статуса. Позор — прежде всего тяжёлое социальное падение. | Нет количественной модели грамотности и единой шкалы классов. Не определено, где проходят границы между рабочим, мастером, бригадиром, техником и инженером. Утрата руки сама по себе не обязана лишать инженера квалификации и статуса. |
+| Охранка и доносительство | Центральная служба безопасности может обладать широкими полномочиями, но иметь ограниченное и неравномерное присутствие на местах. Для работы ей нужны местные посредники и каналы, связанные с логистикой. Доносительство может питаться конкуренцией между людьми одного уровня: рабочие сообщают о рабочих, владельцы — о владельцах. Передача сведений «через этаж» менее вероятна, если у нижестоящего человека нет доступа к доказательствам. | Не установлены ведомственная структура, юрисдикция, численность, процедура получения и проверки сведений, пределы чрезвычайных полномочий и последствия ложного доноса. Не принято существование повсеместной сети осведомителей или прямого аналога ГУЛАГа. |
+| Инвалидность и производственная механизация | Для отдельных производственных задач могут существовать механические протезы, усилители и экзоскелетные устройства. Работодатель может финансировать или предоставлять такое оборудование и использовать его на территории предприятия, продолжая извлекать труд из травмированного работника. | Не определены собственность на устройство, оплата, ремонт, медицинские показания, право работника отказаться, использование вне завода, компенсации и социальная помощь. Формула «не работаешь — не ешь» прозвучала как жёсткая гипотеза, а не как установленное универсальное правило. |
+| Взаимопомощь и артели | Межклассовая солидарность предполагается слабой; внутри локальной группы или одного социального слоя она может быть заметнее. Практическая помощь может принимать артельные формы: общий сбор на случай травмы, безработицы или голода, совместный уход за детьми, локальная поддержка семей. Крупные общенациональные рабочие объединения предполагаются слабее, чем в реальной России 1917 года, из-за федерализации, регионализма и конкурирующих идентичностей. | Не определены юридические формы объединений, источники средств, устойчивость касс, отношения с хозяевами и властями, масштабы профсоюзов, анархистских и других подпольных групп. Конкуренция между работниками не исчезает из-за взаимопомощи. |
+| Социальная идентичность | Человек может связывать себя с самым крупным объединением, которое реально присутствует в его жизни: семьёй или селением, предприятием, профессией, регионом, религиозной общиной либо империей. У разных слоёв набор доступных идентичностей может отличаться; интересы империи и внешней политики ближе владельцам крупных капиталов, чем человеку, чья повседневность ограничена семьёй и местным трудом. | Нельзя закрепить единую лестницу лояльностей для всего населения. Нужны различия по региону, классу, образованию, мобильности, доступу к прессе и личному опыту. |
+
+#### Что нельзя считать уже принятым правилом
+
+- Все малые устройства обязательно механические: это ориентир для проверки, а не универсальный закон.
+- Церковное финансирование делится на три равные доли: в расшифровке нет надёжно установленного смысла такой реплики.
+- Большинство населения одинаково нерелигиозно или, наоборот, одинаково религиозно.
+- Каждый гражданин является осведомителем; доносительство не заменяет доказательства и работу службы.
+- В мире существует прямой аналог советской лагерной системы: вопрос не решён.
+- Каждый инвалид обязан работать на заводе, а массовой благотворительности или помощи не существует.
+- Грамотность, социальная мобильность и сила профсоюзов имеют одинаковые показатели по всей стране.
+- Разговорные слова «колхозник», «ФБР» и другие современные аналогии автоматически являются терминами мира. Они использовались как объяснения, а не как утверждённая лексика 48/24.
+
+#### Связанные материалы и вопросы
+
+Беседа уточняет, но не закрывает существующие вопросы: [электричество и техника](../../../../../world/technology/drafts/technology-and-military-culture-v0-1.md), [экономика и промышленность](../../../../../world/economy/drafts/economy-and-infrastructure-v0-1.md), [общество и религиозная жизнь](../../../../../world/society/drafts/society-and-daily-life-v0-1.md), [государство и институты](../../../../../world/institutions/drafts/state-and-institutions-v0-1.md), [рабочая семья](../../../../../world/society/drafts/daily-life/worker-household-1941.md).
+
+Существующие связанные записи: DIV010, DIV014, DIV019; GAP011–018, GAP021, GAP024–027, GAP033, GAP042–044, GAP058–059. Отдельно см. [PR №21 о механизмах исполнения имперского закона](https://github.com/alexanderyashin/48-24/pull/21). PR №21 остаётся открытым предложением Александра; эта беседа не означает его принятия или закрытия вопросов.
+
+Новые вопросы, которые следует отдельно зарегистрировать после синхронизации реестров:
+
+1. Какие классы бытовых устройств механические, электрические или комбинированные и как различается их доступность?
+2. Как выглядит конкретная производственная цепочка двигателя дирижабля от региона изготовления до сборки в Петербурге?
+3. Как устроены церковное управление, местное финансирование и региональные различия?
+4. Где проходит граница между центральной охранкой, местными властями, частной охраной и информаторами?
+5. Кто владеет производственными протезами и какие права остаются у работника?
+6. Какие формы артельной взаимопомощи реально работают и кто исключён из них?
+7. Как различаются грамотность, социальный подъём и круг лояльности по классам и регионам?
+
+**Регистры пока не изменены.** Открытый PR №5 затрагивает реестр открытых вопросов и реестр источников; PR №10 и №20 также затрагивают реестр источников. Чтобы не создавать конфликтующие версии и не перезаписывать работу авторов, новые GAP-ID и отдельная запись источника будут добавлены после разрешения этих параллельных изменений. До этого вопросы остаются перечисленными здесь без новых ID.
+
+**Статус:** рабочая сводка беседы; не исторически проверено; не утверждено как канон. Новые положения не вносятся в decisions.csv и не переносятся в canon.
+
+
 <a id="en"></a>
 
 ## English
@@ -147,6 +202,61 @@ Editorial follow-up questions: who helps when a child is ill; who pays for nurse
 ### Transport discussion · 30 December 2026
 
 [Outcomes on aircraft, airships, roads and mechanisation](../../../../../world/economy/drafts/resources-and-supply/regional-markets-1941.md#transport-call4-en). Aircraft for expensive urgent transport join the working model; airships do not use coal-powered propulsion; interregional road freight is constrained by roads while regional vehicles exist. Seasonal river logistics and restrained steampunk remain. Private aircraft, motor racing, air races and agricultural uses remain proposals or open questions. Next research question: actual civilian aviation applications by 1941 and the requirements for engines, fuel, infrastructure and maintenance. Historical and engineering verification has not been performed. SRC-IVAN-LIFE-CALL4 is a transcript supplied by Ivan; no personal remarks or original transcript are published, speakers are unlabelled. Canon is unchanged.
+
+
+<a id="call5-en"></a>
+
+### Fifth discussion outcomes · 30 December 2026
+
+**Topics:** household mechanics and electricity; the airship industrial chain; religion; social structure; the secret police and denunciations; industrial disability; mutual aid and identity.
+
+**Source and limitations.** This summary is based on a voice transcript supplied by Ivan. The transcript does not label speakers, so individual ideas are not attributed to either participant. The original recording and full speech-recognition transcript are not published in the public repository. The transcript contains recognition errors; ambiguous phrases are not treated as facts. The discussion primarily concerns the world as it may exist in 1941. This is neither historical research nor canon approval.
+
+#### Working directions discussed
+
+| Area | Working model raised in the discussion | What remains unknown |
+| --- | --- | --- |
+| Household devices and electricity | Electricity exists, but its reliability and stability are problematic. Many small household devices would more often use hand, spring or other mechanical drives. Electric and rare exclusive versions remain possible; the car electric starter is not abolished, though it may be less common. | The phrases “smaller than a washing machine” and “fits in a handbag” must not become literal physical laws. A matrix is needed by function, power, price, repairability, region and consumer class. |
+| Airship production | Mass airship production requires developed supporting industries. One or more heavy-industry regions may manufacture large engines, gears and other assemblies for delivery to St Petersburg for final assembly. Such specialisation would increase mechanisation in the region, including its rural periphery. | No regions, factories, capacities, routes, costs or exact component lists have been selected. It is not clear which components are made at the assembly site and which arrive from elsewhere. |
+| Large furniture | Bulky furniture is more likely to be produced within regional economic clusters connected by river routes; regions may have their own production and visual character. This does not imply a separate furniture factory at every plant. | Market boundaries, product range, materials, interregional trade volumes and exceptions for expensive furniture are not defined. |
+| Religion and the church | By 1941, the church is proposed as a weakened state institution that has gradually lost its former position since the end of the monarchy. Religious life remains, but depends more on local communities, parishes and elites; clerical influence may vary substantially by region. Independent sects and fundamentalist groups may exist. | The formal church hierarchy, legal status, funding sources and their proportions, state policy toward confessions, and the official church’s position on mechanical prostheses remain undefined. The phrase “30–30–30” is not treated as a funding formula: its meaning and the sources involved are unclear. |
+| Social structure and literacy | The population is not one homogeneous group: workers, clerks, specialists and other strata differ. The discussion raised the hypothesis that practical reading — notices and newspapers — is widespread, while composing complex written documents is less common. Success is associated with upward mobility; becoming an engineer is treated as a major status change. Shame is associated above all with severe downward mobility. | There is no quantitative literacy model or single class scale. The boundaries between worker, foreman, brigade leader, technician and engineer are unresolved. Losing a hand does not automatically erase an engineer’s skills or status. |
+| Secret police and denunciations | The central security service may have broad powers but a limited and uneven presence on the ground. It relies on local intermediaries and channels connected to logistics. Denunciations may be driven by competition among people at the same level: workers report on workers, owners on owners. Reporting “up the ladder” is less likely when a lower-status person lacks access to evidence. | The agency structure, jurisdiction, staffing, procedures for collecting and verifying information, limits of emergency powers and consequences of false denunciations are unknown. Neither a ubiquitous informant network nor a direct Gulag equivalent has been established. |
+| Disability and industrial mechanisation | Mechanical prostheses, assistive devices and exoskeletal equipment may exist for specific production tasks. An employer may finance or provide such equipment and use it inside the factory, continuing to extract labour from an injured worker. | Ownership, payment, maintenance, medical eligibility, the worker’s right to refuse, use outside the factory, compensation and social support remain undefined. “No work, no food” was raised as a harsh hypothesis, not a universal rule. |
+| Mutual aid and artels | Interclass solidarity is expected to be weak; solidarity within a local group or social stratum may be stronger. Practical support may take artel-like forms: shared funds for injury, unemployment or hunger, pooled childcare and local assistance to families. Large nationwide workers’ organisations are expected to be weaker than in real Russia in 1917 because of federalisation, regionalism and competing identities. | Legal forms, funding, durability of mutual-aid funds, relations with owners and authorities, the scale of unions, anarchist groups and other underground organisations are not defined. Competition between workers does not disappear because mutual aid exists. |
+| Social identity | People may identify with the largest group that is actually present in their lives: family or village, workplace, profession, region, religious community or empire. The available identities may differ by social group; imperial and foreign-policy interests are closer to major capital owners than to people whose daily lives are bounded by family and local work. | No universal hierarchy of loyalties can be imposed on the whole population. Differences by region, class, education, mobility, access to the press and personal experience are required. |
+
+#### What must not yet be treated as an adopted rule
+
+- All small devices are necessarily mechanical: this is a direction to test, not a universal law.
+- Church funding is split into three equal shares: the transcript does not establish that meaning.
+- Most people are uniformly irreligious or uniformly religious.
+- Every citizen is an informant; denunciation does not replace evidence or professional investigation.
+- A direct equivalent of the Soviet camp system exists: the question remains unresolved.
+- Every disabled person must work at a factory, and no charity or other support exists.
+- Literacy, social mobility and union strength have the same values across the country.
+- Colloquial words such as “kolkhoznik” and modern analogies such as “FBI” are automatically in-world terms. They were explanatory shorthand, not approved 48/24 vocabulary.
+
+#### Related materials and questions
+
+The discussion refines but does not close existing questions: [electricity and technology](../../../../../world/technology/drafts/technology-and-military-culture-v0-1.md), [economy and industry](../../../../../world/economy/drafts/economy-and-infrastructure-v0-1.md), [society and religious life](../../../../../world/society/drafts/society-and-daily-life-v0-1.md), [state and institutions](../../../../../world/institutions/drafts/state-and-institutions-v0-1.md), and the [working family](../../../../../world/society/drafts/daily-life/worker-household-1941.md).
+
+Existing related records: DIV010, DIV014, DIV019; GAP011–018, GAP021, GAP024–027, GAP033, GAP042–044 and GAP058–059. See also [PR #21 on imperial law enforcement](https://github.com/alexanderyashin/48-24/pull/21). PR #21 remains Alexander’s open proposal; this discussion does not imply its approval or close its questions.
+
+New questions to register after the registers are synchronised:
+
+1. Which classes of household devices are mechanical, electric or hybrid, and how does access vary?
+2. What is the specific production chain for an airship engine, from its manufacturing region to assembly in St Petersburg?
+3. How are church governance, local funding and regional differences organised?
+4. Where is the boundary between central security, local authorities, private guards and informants?
+5. Who owns production prostheses, and what rights does the worker retain?
+6. Which forms of artel mutual aid actually operate, and who is excluded?
+7. How do literacy, upward mobility and circles of loyalty differ by class and region?
+
+**Registers have not been changed yet.** Open PR #5 modifies the open-question and source registers; PRs #10 and #20 also modify the source register. To avoid conflicting versions and overwriting the authors’ parallel work, new GAP IDs and a separate source entry will be added after those changes are resolved. Until then, the questions remain listed here without new IDs.
+
+**Status:** working discussion summary; not historically verified; not approved as canon. No new statements are added to decisions.csv or moved into canon.
+
 
 [DIV008, DIV010–011, DIV014, DIV022 · GAP013–014, GAP018–023, GAP026–030, GAP038, GAP042–046, GAP049](../../../../../studio/registers/open-questions.csv) · [Источники / Sources](../../../../../studio/registers/source-register.csv) · [Вклад / Contributions](../../../../../studio/registers/contribution-register.csv)
 
