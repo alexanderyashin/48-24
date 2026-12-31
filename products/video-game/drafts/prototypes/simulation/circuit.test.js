@@ -4,7 +4,8 @@ const assert=require("node:assert/strict");
 const S=require("./simulator");
 const world=require("../../../../../world/economy/drafts/resources-and-supply/flow-example.json");
 const copy=x=>JSON.parse(JSON.stringify(x));
-const run=(options={},until=372)=>S.run(world,options,{until});
+// The v0.2 reference uses one pooled budget per site.
+const run=(options={},until=372)=>S.run(world,{labour:false,...options},{until});
 const base=run();
 const months=a=>a.series.map(r=>r.industry.money);
 const rows=months(base);
@@ -71,7 +72,7 @@ test("unmet need splits into budget gap and missing stock at the current price",
   for(const n of noGoods.nodes) n.initial[4]=0;
   noGoods.routes=noGoods.routes.filter(r=>!r.goods.includes(4));
   for(const n of noGoods.nodes) n.plants=n.plants.filter(p=>p.out!==4);
-  const a2=months(S.run(noGoods,{invest:false},{until:12}));
+  const a2=months(S.run(noGoods,{labour:false,invest:false},{until:12}));
   assert.ok(a2.some(m=>m.orders[4]>0));
   assert.ok(a2.every(m=>!m.consumerCredit && !m.bought[4]));
 });
@@ -145,7 +146,7 @@ test("yearly flows sum once, balances use December, diagnostics expose the regre
 });
 
 test("restore with deposits, delayed cargo, a loan in escrow and after a default",()=>{
-  const options={ask:1,intervene:true,risk:17,freeze:24,dry:true,change:true};
+  const options={labour:false,ask:1,intervene:true,risk:17,freeze:24,dry:true,change:true};
   const full=run(options);
   let resume=null;
   for(const until of [1,2,3,6,9,13,16,24,36,180,371,372]) {

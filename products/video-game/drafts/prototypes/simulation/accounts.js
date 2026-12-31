@@ -37,11 +37,15 @@ const IndustrialAccounts = (()=>{
       f.made=0;
     }
     function open(f) {
-      const charge=f.size*18;
+      const salary=circuit?.workforce?f.payroll:0;
+      const charge=circuit?.workforce?f.size*4+salary:f.size*18;
       const due=charge+f.arrears;
       const payment=Math.min(f.cash,due);
       pay(f,payment);
-      wages(f.site,payment);
+      if(circuit?.workforce) {
+        if(payment<salary) throw new Error("Unfunded payroll");
+        circuit.income(f.site,salary,"wages",f);
+      } else wages(f.site,payment);
       f.month.overhead=charge;
       f.arrears=due-payment;
       f.unpaid=f.arrears?f.unpaid+1:0;
@@ -93,7 +97,7 @@ const IndustrialAccounts = (()=>{
       const f=firms[p.id], lo=affordable(n,p,requested);
       const cost=bill(n,p,lo);
       pay(f,cost);
-      wages(n.id,lo*wage(p.out));
+      circuit?.income(n.id,lo*wage(p.out),"wages",f);
       f.month.expense+=cost;
       f.made+=lo;
       return lo;
@@ -104,7 +108,7 @@ const IndustrialAccounts = (()=>{
       const profit=a.sales-a.costSold-a.overhead-(a.interest??0);
       const payout=Math.min(f.cash,Math.floor(Math.max(0,profit)*(100-retention)/100));
       pay(f,payout);
-      circuit?.income(f.site,payout,"dividends");
+      circuit?.income(f.site,payout,"dividends",f);
       a.dividends=payout;
       f.profit=profit;
       f.loss=profit<0?f.loss+1:0;

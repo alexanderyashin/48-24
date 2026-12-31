@@ -35,6 +35,7 @@ This is a working implementation area, not an approved engine or technology choi
 - [Идентичность объектов и рост хозяйственной сети / Object identity and economic network growth](identity-v0-1.md) — `identity-v0-1.md`.
 - [Распространение информации, доверие и действие / Information, trust and action](information-v0-1.md) — `information-v0-1.md`.
 - [Адресный запрос и зависимости рейса / Addressed inquiry and voyage dependencies](inquiry-v0-1.md) — `inquiry-v0-1.md`.
+- [Экономические агенты, занятость и миграция / Economic agents, employment and migration](labour-v0-1.md) — `labour-v0-1.md`.
 - [Световой конус героя и частота расчёта / The character’s light cone and calculation cadence](observer-v0-1.md) — `observer-v0-1.md`.
 - [Единый симулятор 48/24 · Наблюдение и действие / Observation and action](oc-simulator-v0-1.md) — `oc-simulator-v0-1.md`.
 - [Откуда берутся проекты, объекты и связи / How projects, objects and links arise](proposals-v0-1.md) — `proposals-v0-1.md`.
