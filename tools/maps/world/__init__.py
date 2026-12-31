@@ -113,6 +113,12 @@ def proposals_report(transfer=False):
     return bundle(source / "lab.html", [p.read_text(encoding="utf-8") for p in files])
 
 
+def discovery_report():
+    source = ROOT / "products/video-game/drafts/prototypes/discovery"
+    files = [source.parent / "information" / "information.js", source / "opportunity.js", source / "discovery.js"]
+    return bundle(source / "lab.html", [p.read_text(encoding="utf-8") for p in files])
+
+
 def bundle(page, scripts):
     template = page.read_text(encoding="utf-8")
     if template.count("<!--MODEL-->") != 1 or any("</script" in x.lower() for x in scripts):
@@ -188,6 +194,7 @@ def build():
         ("identity-1911.html", identity_report()),
         ("proposals-1911.html", proposals_report()),
         ("diffusion-1911.html", proposals_report(transfer=True)),
+        ("discovery-1911.html", discovery_report()),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),

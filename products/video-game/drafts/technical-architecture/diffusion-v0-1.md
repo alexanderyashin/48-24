@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-012"
 title: "Распространение технологий, организационных практик и бизнес-моделей / Diffusion of technologies, organisational practices and business models"
 status: "draft"
-version: "0.1.0"
+version: "0.1.1"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-31"
 canon_refs: ["CAN001", "CAN002", "CAN016", "CAN029"]
 supersedes: []
-source: "SRC-AY-DIFFUSION, PRODUCT-VIDEO-GAME-005 v0.1.0, PRODUCT-VIDEO-GAME-010 v0.1.1, PRODUCT-VIDEO-GAME-011 v0.1.1, GAME-DIFFUSION-001 v0.1.0, SRC-LISEVYCH-1993, SRC-SLONEVSKY-2009"
+source: "SRC-AY-DISCOVERY, SRC-AY-DIFFUSION, PRODUCT-VIDEO-GAME-005 v0.1.0, PRODUCT-VIDEO-GAME-010 v0.1.1, PRODUCT-VIDEO-GAME-011 v0.1.1, GAME-DIFFUSION-001 v0.1.0, SRC-LISEVYCH-1993, SRC-SLONEVSKY-2009"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, подбор источников, код, сценарные допущения, проверки и перевод / architecture, source selection, code, scenario assumptions, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -21,6 +21,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, 
 ## Русский
 
 **Два цеха вчера сдали по четыре годные детали. Кто из них возьмёт заказ завтра?** В первом станок настроил приезжий мастер. Во втором он научил наладчика, уехал, и тот дважды повторил результат. При одинаковой вчерашней отгрузке у цехов разные будущие возможности. Это различие должно пережить свёртку.
+
+Если способ ещё никому здесь не известен, отдельно рассматриваем [постановку опыта и возникновение знания](discovery-v0-1.md). Изобретатель может передать образец, сохранив объяснение при себе. Исследователь может передать вывод, ещё не имея работающего изделия.
 
 ### Что именно передаётся
 
@@ -81,6 +83,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, 
 ## English
 
 **Two workshops delivered four acceptable parts each yesterday. Which can take an order tomorrow?** A visitor set up the first machine. At the second shop the visitor trained a local operator who repeated the result twice after the visitor left. Identical shipments conceal different future options. Aggregation must preserve the difference.
+
+For a method unknown locally, consider [experimentation and discovery](discovery-v0-1.md) separately. An inventor can share a sample and withhold the explanation. A researcher can share a finding before a working device exists.
 
 ### What travels
 
