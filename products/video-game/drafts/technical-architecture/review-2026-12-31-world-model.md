@@ -1,5 +1,5 @@
 ---
-id: "PRODUCT-VIDEO-GAME-018"
+id: "TECH-REVIEW-48-24-001"
 title: "Проверка модели мира и экономического симулятора / World model and economic simulator review"
 status: "draft"
 version: "0.1.0"
