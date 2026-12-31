@@ -34,6 +34,7 @@ This is a working implementation area, not an approved engine or technology choi
 - [Цена показаний / The cost of testimony](information/README.md) — `information/`.
 - [Звонок в порт / Calling the port](inquiry/README.md) — `inquiry/`.
 - [Калькулятор снабжения / Supply calculator](logistics/README.md) — `logistics/`.
+- [Почему здесь и сейчас / Why here and now](proposals/README.md) — `proposals/`.
 - [От потока к одной партии / From a flow to a single lot](transitions/README.md) — `transitions/`.
 
 ### Подходящие формы / Relevant forms

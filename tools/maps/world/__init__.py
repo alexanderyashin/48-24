@@ -102,6 +102,14 @@ def identity_report():
     return bundle(source / "lab.html", [p.read_text(encoding="utf-8") for p in files])
 
 
+def proposals_report():
+    source = ROOT / "products/video-game/drafts/prototypes/proposals"
+    files = [source.parent / "cone" / "index.js", source.parent / "transitions" / "transition.js",
+             source.parent / "identity" / "registry.js", source.parent / "information" / "information.js",
+             source / "region.js", source / "proposals.js"]
+    return bundle(source / "lab.html", [p.read_text(encoding="utf-8") for p in files])
+
+
 def bundle(page, scripts):
     template = page.read_text(encoding="utf-8")
     if template.count("<!--MODEL-->") != 1 or any("</script" in x.lower() for x in scripts):
@@ -175,6 +183,7 @@ def build():
         ("detail-1911.html", detail_report()),
         ("horizon-1911-1941.html", horizon_report(s)),
         ("identity-1911.html", identity_report()),
+        ("proposals-1911.html", proposals_report()),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),

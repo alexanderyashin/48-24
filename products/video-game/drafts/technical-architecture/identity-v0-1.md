@@ -2,13 +2,13 @@
 id: "PRODUCT-VIDEO-GAME-010"
 title: "Идентичность объектов и рост хозяйственной сети / Object identity and economic network growth"
 status: "draft"
-version: "0.1.0"
+version: "0.1.1"
 owner: "alexanderyashin"
 reviewers: []
 updated: "2026-12-31"
 canon_refs: ["CAN001", "CAN002", "CAN029"]
 supersedes: []
-source: "SRC-AY-IDENTITY, PRODUCT-VIDEO-GAME-009 v0.1.1, PRODUCT-VIDEO-GAME-008 v0.1.2, GAME-IDENTITY-001 v0.1.0"
+source: "SRC-AY-PROPOSALS, SRC-AY-IDENTITY, PRODUCT-VIDEO-GAME-009 v0.1.1, PRODUCT-VIDEO-GAME-008 v0.1.2, GAME-IDENTITY-001 v0.1.0"
 ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, код, сценарные допущения, проверки и перевод / architecture, code, scenario assumptions, tests and translation. Проверяет Александр Яшин / Review owner Alexander Yashin."
 ---
 
@@ -58,6 +58,8 @@ ai_assistance: "ChatGPT (Codex, GPT-6) · 2026-12-31 · архитектура, 
 
 Обратная связь замыкается через время. Мост даёт доступ к руде. Сбыт стали открывает возможность построить завод деталей. Тот предъявляет заказ на сталь. Его поставщик может расшириться на накопленные деньги. Если первого оплаченного спроса нет, условные будущие заказы двух ещё не построенных предприятий не запускают друг друга. Сам факт появления заказа не гарантирует, что его удастся исполнить.
 
+Вопрос о том, кто вообще заметит возможность вложения, разбирается [отдельно](proposals-v0-1.md). Там проверяются реальные унаследованные связи и условные решения после развилки.
+
 ### Граница расчёта
 
 Для прогона 1911–1941 предлагаем хранить группы взаимозаменяемых единиц и отдельные ссылки там, где различие уже влияет на решение. Пересматривать локальные проекты при изменении нужного входа или наступлении срока. Например, ввод моста меняет доступность конкретных направлений. Дальше пересчёт идёт по изменившимся поставкам и заказам. Глубина наблюдения игроком влияет на детализацию работы. Экономическое следствие сохраняется и при отсутствии игрока.
@@ -105,6 +107,8 @@ An action in a dynamic hypergraph has several required inputs. Expansion can req
 5. Retain active objects, accounts, routes, orders and constraints for the next decision. Losing bids appear only for the author's inspection.
 
 Feedback takes time. The bridge gives access to ore. Steel sales enable a parts plant. That buyer places an order for steel. The supplier can reinvest its savings. Without initial funded demand, two prospective plants cannot bootstrap each other with hypothetical orders. An actual order may still go unfilled.
+
+[A separate trial](proposals-v0-1.md) asks who notices an opportunity to invest. It combines real inherited connections with hypothetical decisions after the divergence.
 
 ### Scope
 
