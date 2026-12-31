@@ -102,11 +102,14 @@ def identity_report():
     return bundle(source / "lab.html", [p.read_text(encoding="utf-8") for p in files])
 
 
-def proposals_report():
+def proposals_report(transfer=False):
     source = ROOT / "products/video-game/drafts/prototypes/proposals"
     files = [source.parent / "cone" / "index.js", source.parent / "transitions" / "transition.js",
              source.parent / "identity" / "registry.js", source.parent / "information" / "information.js",
              source / "region.js", source / "proposals.js"]
+    if transfer:
+        source = source.parent / "diffusion"
+        files.extend([source / "methods.js", source / "transfer.js"])
     return bundle(source / "lab.html", [p.read_text(encoding="utf-8") for p in files])
 
 
@@ -184,6 +187,7 @@ def build():
         ("horizon-1911-1941.html", horizon_report(s)),
         ("identity-1911.html", identity_report()),
         ("proposals-1911.html", proposals_report()),
+        ("diffusion-1911.html", proposals_report(transfer=True)),
         ("networks.json", info),
         ("flow.js", engine),
         ("server.cjs", read("server.cjs")),
