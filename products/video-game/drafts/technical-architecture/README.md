@@ -12,6 +12,8 @@ Architecture decisions, component boundaries, interfaces, data and technical ris
 
 This is a working implementation area, not an approved engine or technology choice. Store projects, configuration, specifications, links to open-source components, experiment results and source code as needed. Record versions, provenance, licenses, dependencies, limitations and acceptance criteria. Reference the [engine data contract](../../../../studio/ENGINE_DATA_CONTRACT.md) and [3D readiness gates](../../../../studio/3D_READINESS_GATES.md) where applicable. Follow the project's binary asset rules.
 
+[Проверка модели мира и экономического симулятора / World model and economic simulator review](review-2026-12-31-world-model.md) — независимый разбор текущих ограничений и рекомендуемой очереди разработки / an independent review of current limits and the recommended development sequence.
+
 <!-- NAVIGATION:START -->
 ## Навигация / Navigation
 
@@ -40,6 +42,7 @@ This is a working implementation area, not an approved engine or technology choi
 - [Световой конус героя и частота расчёта / The character’s light cone and calculation cadence](observer-v0-1.md) — `observer-v0-1.md`.
 - [Единый симулятор 48/24 · Наблюдение и действие / Observation and action](oc-simulator-v0-1.md) — `oc-simulator-v0-1.md`.
 - [Откуда берутся проекты, объекты и связи / How projects, objects and links arise](proposals-v0-1.md) — `proposals-v0-1.md`.
+- [Проверка модели мира и экономического симулятора / World model and economic simulator review](review-2026-12-31-world-model.md) — `review-2026-12-31-world-model.md`.
 - [Эндогенные производственные мощности / Endogenous production capacity](simulation-v0-1.md) — `simulation-v0-1.md`.
 - [Переходы между уровнями и расчёт 1911–1941 / Transitions between levels and the 1911–1941 run](transitions-v0-1.md) — `transitions-v0-1.md`.
 - [Расчёт мира и макрорежим / World simulation and macro mode](world-simulation-v0-1.md) — `world-simulation-v0-1.md`.
