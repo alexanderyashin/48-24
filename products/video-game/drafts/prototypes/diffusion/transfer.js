@@ -13,6 +13,10 @@ const Diffusion = ((Mail,Methods,Proposals) => {
     }
     return {...defaults,...input};
   }
+  function localTrial(streak,pass) {
+    const next=pass?streak+1:0;
+    return {streak:next,qualified:next>=2};
+  }
   function team(id,funds) {
     return {id,funds,spent:0,received:0,receivable:0,unsold:0,heard:false,believes:false,
       paper:false,setting:null,trained:false,crew:1,proof:null,streak:0,block:null,
@@ -127,7 +131,7 @@ const Diffusion = ((Mail,Methods,Proposals) => {
           }
           leave();
         } else {
-          s.streak=result.pass?s.streak+1:0;
+          s.streak=localTrial(s.streak,result.pass).streak;
         }
         if(s.streak>=2) {
           s.proof={site:s.id,version,crew:s.crew,at:now};
@@ -228,7 +232,7 @@ const Diffusion = ((Mail,Methods,Proposals) => {
     const order=Proposals.run({engineer:host.ready,contact:0});
     return {actor:order.award?.actor,price:order.award?.price,site:order.award?.site};
   }
-  return Object.freeze({run,tender,defaults});
+  return Object.freeze({run,tender,defaults,localTrial});
 })(...(typeof module!=="undefined" && module.exports ?
   [require("../information/information"),require("./methods"),require("../proposals/proposals")] :
   [Information,Methods,Proposals]));

@@ -1,6 +1,8 @@
 # От опыта к изобретению / From experiment to invention
 
-**GAME-DISCOVERY-001 · v0.1.0 · draft · 2026-12-31**
+**GAME-DISCOVERY-001 · v0.1.1 · draft · 2026-12-31**
+
+[Единый расчёт / Integrated run](../simulation/README.md) · проверка воспроизводимости на другой партии другой группой / replication on a second batch by a second team. SRC-AY-SIMULATION · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 
 [Архитектура / Design](../../technical-architecture/discovery-v0-1.md) · [Предпосылки / Prerequisites](opportunity.js) · [Опыт / Trial](discovery.js) · [Тесты / Tests](discovery.test.js) · [Сборка / Build](../../../../../tools/maps/world/README.md)
 

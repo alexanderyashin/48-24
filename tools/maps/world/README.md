@@ -70,6 +70,14 @@ RU · Для своего смешанного расчёта добавьте �
 
 EN · Add a profile with unique id, name and a list of disjoint region or territory IDs in pools, e.g. `["volga"]`. Nodes outside pools stay detailed. Inventory, targets, rates and compatible capacities add up. External links retain dispatch order, kilometres, limits, lags, seasons and fuel rates. Internal transport becomes instantaneous and free. Pool markers are schematic. Incompatible recipes, overlaps and interventions on removed links fail explicitly. Compare B − A against the same shock on individual nodes when targets still exist. A pooled-only shock requires a separate allocation rule. Each profile has versioned saves. API run, save and history take `?profile=mixed` and default to nodes.
 
+### Промышленность и инвестиции / Industry and investment
+
+[Месячный симулятор 1911–1941 / Monthly simulator 1911–1941](../../../products/video-game/drafts/prototypes/simulation/README.md) · `simulation-1911-1941.html`
+
+RU · Меняйте спрос, долю реинвестиций и задержку сообщений. Проследите закупку оборудования, ввод, ремонт и закрытие заводов. Сеть и суммы условны.
+
+EN · Vary demand, profit retention and message delays. Trace equipment purchases, commissioning, maintenance and plant closures. The network and amounts are synthetic.
+
 ### Исторический контроль / Historical control
 
 [Выпуск стали / Steel output](../../../products/video-game/drafts/prototypes/control/README.md) · `build/maps/world/control-1911-1941.html`

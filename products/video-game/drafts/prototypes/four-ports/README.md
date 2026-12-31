@@ -1,6 +1,8 @@
 # Четыре порта / Four ports
 
-**GAME-FOUR-PORTS-001 · v0.1.3 · draft · 2026-12-30**
+**GAME-FOUR-PORTS-001 · v0.1.4 · draft · 2026-12-31**
+
+[Единый расчёт / Integrated run](../simulation/README.md) · общий расчёт потерь при перевозке по воде / shared waterborne loss calculation. SRC-AY-SIMULATION · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 
 [Архитектура / Architecture](../../technical-architecture/oc-simulator-v0-1.md) · [Интерфейс / Player UI](index.html) · [Персонаж / Journey](journey.js) · [Рейс / Voyage](engine.js) · [Проверки / Tests](test.js)
 
@@ -153,6 +155,7 @@ In the other walking case first contact is 240 km away. The carrier dies at kilo
 - [material.test.js](material.test.js) — `material.test.js`.
 - [registry.js](registry.js) — `registry.js`.
 - [registry.test.js](registry.test.js) — `registry.test.js`.
+- [risk.js](risk.js) — `risk.js`.
 - [signals.js](signals.js) — `signals.js`.
 - [test.js](test.js) — `test.js`.
 

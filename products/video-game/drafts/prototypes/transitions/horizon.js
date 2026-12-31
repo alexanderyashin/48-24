@@ -39,14 +39,16 @@ const Horizon = (Transition => {
   // Default ends at the 1941 checkpoint. A control may include calendar 1941.
   function run(s, { mode = "macro", dry = false, change = false, demand = 100,
                     sample = "nng", item = 0, region = ["nng","kzn"],
-                    until = 360, resume = null } = {}) {
+                    until = 360, resume = null, industry = null } = {}) {
     if (!s?.fixture || s.start !== "1911-01-01" || s.goods.length !== 5 ||
         !["macro","inspect","delay"].includes(mode) ||
         !Number.isInteger(item) || item < 0 || item > 4 ||
         !Number.isInteger(demand) || demand < 50 || demand > 200)
       throw new Error("Invalid trial");
     const start = resume?.next ?? 0;
-    const scenario = JSON.stringify([s.id, s.nodes, s.routes, dry, change, demand, region]);
+    const signature = [s.id, s.nodes, s.routes, dry, change, demand, region];
+    if (industry) signature.push(industry.signature);
+    const scenario = JSON.stringify(signature);
     if (!Number.isInteger(start) || !Number.isInteger(until) || start < 0 ||
         start >= until || until > 372 || (resume && scenario !== resume.scenario))
       throw new Error("Wrong checkpoint or time");
@@ -74,19 +76,22 @@ const Horizon = (Transition => {
       });
       resume.fleets.forEach(({wear,cargo,repairs,tax},i) =>
         Object.assign(lanes[i], {wear,cargo,repairs,tax}));
-      for (const {due, to, g, q} of resume.bookings)
-        send({b:byId.get(to)},g,due,q);
+      for (const {due, to, g, q, loss} of resume.bookings)
+        send({b:byId.get(to)},g,due,q,loss);
       expected.splice(0,5,...resume.expected);
       delayed = resume.delayed;
     }
-    function post(n,g,q) {
+    industry?.init(nodes,lanes,start,resume?.industry);
+    function post(n,g,q,producer=null) {
+      if (q && g>=3) industry?.goods(n,g,q,producer);
       n.stock[g] += q;
       expected[g] += q;
     }
-    function send(lane,g,due,q) {
+    function send(lane,g,due,q,loss=0) {
+      if(!Number.isSafeInteger(loss) || loss<0 || loss>q) throw new Error("Invalid shipment loss");
       if (!q) return;
       if (!queue.has(due)) queue.set(due, []);
-      queue.get(due).push({ to:lane.b, g, q });
+      queue.get(due).push({ to:lane.b, g, q, ...(loss ? {loss} : {}) });
       lane.b.incoming[g] += q;
     }
 
@@ -99,20 +104,31 @@ const Horizon = (Transition => {
         for (const n of area) n.area = "V";
       const output = blank(), source = blank(), short = blank(), traffic = blank();
       let arrived = 0, oreSent = 0, oreIn = 0, fuel = 0, repairs = 0, tax = 0;
-      for (const { to, g, q } of queue.get(m) || []) {
-        to.incoming[g] -= q;
+      const lost=blank();
+      for (const { to, g, q:bookedKg, loss=0 } of queue.get(m) || []) {
+        // Keep a full reservation until the delivery date. Only the delivered
+        // quantity reaches this store. Loss remains author-side information.
+        const q=bookedKg-loss;
+        lost[g]+=loss;
+        expected[g]-=loss;
+        if (g>=3 && q) industry?.goods(to,g,q);
+        to.incoming[g] -= bookedKg;
         to.stock[g] += q;
         arrived += q;
         if (to.id === "ruhr" && g === 2) oreIn += q;
       }
       queue.delete(m);
+      // One physical ledger. Projects may consume arrivals before other users.
+      industry?.open(m,post,oreIn,lost);
+      const orders=industry?.demand(m,demand) ?? demand;
       for (const n of nodes) {
         n.madeSteel = 0;
         const plans = n.plants.map(p => kg(p.rate * days *
           clamp(.45 + n.price[p.out] / 250, .4, 1)));
         n.need = n.demand.map((d,g) =>
-          order(n.price[g], kg(d * days * (g === 4 ? demand / 100 : 1))));
+          order(n.price[g], kg(d * days * (g === 4 ? orders / 100 : 1))));
         const final = [...n.need];
+        industry?.procure(n);
         n.plants.forEach((p,i) => p.inputs.forEach((x,g) => n.need[g] += Math.ceil(x * plans[i])));
         for (let g = 0; g < 5; g++) {
           const weather = shock && area.includes(n) && g === 0 ? .25 : 1;
@@ -125,16 +141,20 @@ const Horizon = (Transition => {
         final.forEach((need,g) => {
           const used = Math.min(need,n.stock[g]);
           post(n,g,-used);
+          if (used) industry?.use(g,used);
           short[g] += need - used;
+          if (g===4) industry?.shortage(n,g,need-used);
         });
         n.plants.forEach((p,i) => {
           const room = 3 * kg(n.target[p.out]) + n.need[p.out] - n.stock[p.out] - n.incoming[p.out];
           let q = Math.min(plans[i], Math.max(0, room));
+          const wanted=q;
           p.inputs.forEach((x,g) => {
             if (x) q = Math.min(q, Math.floor(n.stock[g] * 1000 / Math.round(x * 1000)));
           });
+          if (industry) q=industry.produce(n,p,q,wanted);
           p.inputs.forEach((x,g) => post(n,g,-Math.ceil(Math.round(x * 1000) * q / 1000)));
-          post(n,p.out,q);
+          post(n,p.out,q,p);
           output[p.out] += q;
           if (p.out === 3) n.madeSteel += q;
           offered[p.out] += q;
@@ -171,6 +191,7 @@ const Horizon = (Transition => {
           const cost = Math.min(Math.ceil(q * burn), a.stock[1] - (g === 1 ? q : 0));
           post(a,1,-cost);
           fuel += cost;
+          if (g>=3) industry?.goods(a,g,-q);
           a.stock[g] -= q;
           capacity -= q;
           lane.wear += q / nominal;
@@ -193,7 +214,7 @@ const Horizon = (Transition => {
           let late = 0;
           if (lane.id === "lehavre-ruhr" && g === 2) {
             oreSent += q;
-            if (mode !== "macro") {
+            if (mode !== "macro" && (!industry || industry.inspect(m))) {
               const view = project({ key:lane.id + "/" + m + "/" + g,
                 owner:lane.owner, quantity:q, days, month:m }, mode === "delay" && delayed === 0);
               visits++;
@@ -203,8 +224,9 @@ const Horizon = (Transition => {
             }
           }
           const due = m + Math.ceil(lane.days / 30);
-          send(lane,g,due,q - late);
-          send(lane,g,due + 1,late);
+          const losses=industry?.risk(lane,g,m,q,late);
+          send(lane,g,due,q - late,losses?.normal);
+          send(lane,g,due + 1,late,losses?.late);
         }
       }
       function update(scores, members) {
@@ -224,8 +246,9 @@ const Horizon = (Transition => {
       for (let g = 0; g < 5; g++)
         if (!Number.isSafeInteger(expected[g]) || stock[g] + transit[g] !== expected[g] ||
             transit[g] !== booked[g]) throw new Error("Unbalanced goods");
+      const accounts=industry?.settle({stock,transit,source,output,fuel});
       const country = nodes.filter(n => n.area === focus.area);
-      series.push({ year, month:month + 1, source, output, short, traffic, stock, transit,
+      series.push({ year, month:month + 1, ...(accounts ? {industry:accounts} : {}), source, output, short, traffic, stock, transit,
         arrived, fuel, oreSent, oreIn, ruhrSteel:byId.get("ruhr").madeSteel, tax, repairs,
         local:focus.price[item], region:average(area,item), national:average(country,item),
         jurisdictions:nodes.map(n => n.area), jurisdiction:focus.area, regional:update(regional,regionalTrade), sector:update(sector,sectorTrade) });
@@ -233,9 +256,10 @@ const Horizon = (Transition => {
     const fleets = lanes.map(({id,owner,cargo,repairs,wear,tax}) => ({id,owner,cargo,repairs,wear,tax}));
     const checkpoint = {
       scenario, next:until, expected, fleets, delayed,
+      ...(industry ? {industry:industry.snapshot()} : {}),
       nodes:nodes.map(n => ({ id:n.id, stock:n.stock, price:n.price, jurisdiction:n.area,
         industry:sector.get(n.id), district:regional.get(n.id) })),
-      bookings:[...queue].flatMap(([due,list]) => list.map(({to,g,q}) => ({due,to:to.id,g,q})))
+      bookings:[...queue].flatMap(([due,list]) => list.map(({to,...lot}) => ({due,to:to.id,...lot})))
     };
     return { series, fleets, groups, visits, sampleFlow, delayed, checkpoint };
   }

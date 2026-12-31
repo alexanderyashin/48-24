@@ -5,6 +5,9 @@ const Growth = (Ledger => {
     ore:10, power:12, buyers:40, goods:48, entry:24, savings:100, term:3, price:10 });
   const sum = xs => xs.reduce((a,b) => a+b,0);
   const firstFailure = tests => tests.find(([ok]) => !ok)?.[1] ?? "";
+  function choose(bids) {
+    return bids.filter(x=>!x.reason && x.gain>0).sort((a,b)=>b.gain-a.gain || a.cost-b.cost)[0];
+  }
   // Retain the current district and its commitments only. Reconstruct the
   // active indexes, never the transient offers or the history panel.
   function unpack(state) {
@@ -89,7 +92,7 @@ const Growth = (Ledger => {
             [[supplier,"supplier"],[parts>0,"orders"],[viable>0,"inputs"]],
             ["labour","power","goods",supplier].filter(Boolean));
         }
-        const best = bids.filter(x=>!x.reason).sort((a,b)=>b.gain-a.gain || a.cost-b.cost)[0];
+        const best = choose(bids);
         let event="wait", target=null, residence="stay";
         if (t===1 && build) {
           cash.public -= 8;
@@ -147,6 +150,6 @@ const Growth = (Ledger => {
     return { ...chosen, params:p, bridge:{net,reason,withTolls:withBridge?.tolls ?? null,
       withoutTolls:without.tolls, trial:withBridge?.history ?? null} };
   }
-  return Object.freeze({run,defaults});
+  return Object.freeze({run,defaults,choose});
 })(typeof module !== "undefined" && module.exports ? require("./registry") : Identity);
 if (typeof module !== "undefined" && module.exports) module.exports = Growth;
