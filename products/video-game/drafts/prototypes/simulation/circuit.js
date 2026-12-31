@@ -30,6 +30,7 @@ const Circuit = (Labour=>{
       state.clearing=state.money.float;
     }
     const workforce=options.labour?Labour.create(state,nodes,lanes,options,note,price):null;
+    const family=workforce?.family;
     const entries=Object.entries(state.money.homes);
     const {homes,bank,float}=state.money, people=Object.values(homes);
     const balances=()=>[bank.cash,...people.map(h=>h.cash)];
@@ -45,7 +46,7 @@ const Circuit = (Labour=>{
       verify(bank.cash+bank.loans===bank.deposits+bank.equity);
     }
 
-    let month, m, local, wallets;
+    let month, m, local, wallets, householdReport;
     // Cash changes hands at drawdown. Lend against paid-in savings, keep
     // 20% liquid at origination, and cap exposure at four times equity.
     function room() {
@@ -169,7 +170,8 @@ const Circuit = (Labour=>{
       // back one order at a time. No loan is drawn for undelivered goods.
       for(const {h,wish:needs} of baskets) {
         const wanted=sum(needs.map((q,g)=>q*prices[g]));
-        const request=Math.min(Math.ceil(wallets.get(h).mature/6),Math.max(0,wanted-h.cash+h.income));
+        const drawdown=family && h.role==="worker" && !h.job && h.spell>=3?3:6;
+        const request=Math.min(Math.ceil(wallets.get(h).mature/drawdown),Math.max(0,wanted-h.cash+h.income));
         m.blocked+=request-withdraw(h,request);
         m.desiredValue+=wanted;
         a.wants+=needs[4];
@@ -210,6 +212,7 @@ const Circuit = (Labour=>{
           a.credit+=gap;
         }
         h.cash-=cost;
+        if(g===0) family?.purchase(h,qty);
         wallets.get(h).spent+=cost;
       });
       state.clearing+=p*q;
@@ -293,6 +296,13 @@ const Circuit = (Labour=>{
       bank.cash-=m.bankIncome;
       state.clearing+=m.bankIncome;
       distribute(m.bankIncome,weights,"dividends");
+      if(family) {
+        const flow=family.finish(nodes,workforce.residents);
+        verify(flow.bought===m.bought[0] && flow.earned===flow.paid);
+        m.services=flow.earned;
+        verify(total(people,"income")===m.wages+m.dividends+m.services);
+        householdReport=flow;
+      }
       const household=total(people,"cash");
       verify(household===m.openingCash+m.wages+m.dividends+m.withdrawn+m.consumerCredit-
         m.spent-m.saved-m.houseService-(m.fares??0));
@@ -314,7 +324,7 @@ const Circuit = (Labour=>{
       return {income:h.income,wages:a.wages,spent:a.spent,wants:a.wants,orders:a.orders,
         bought:a.bought,credit:a.credit,cash:h.cash,savings:h.deposit,debt:h.loan?.left??0};
     }
-    return {workforce,move,summary:()=>workforce.finish(h=>wallets.get(h).spent),
+    return {workforce,move,households:()=>householdReport,summary:()=>workforce.finish(h=>wallets.get(h).spent),
       balances,check,begin,income,orders,buy,quote,finance,cancel,commission,service,abandon,
       finish,report,raw:(n,g,q)=>{if(g<3) local[n.id].raw+=q;},
       tradeLimit:(n,g,q)=>{

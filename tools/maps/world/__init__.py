@@ -121,7 +121,7 @@ def simulation_report(s):
         "identity/registry", "identity/growth", "information/information",
         "proposals/region", "proposals/proposals", "discovery/opportunity",
         "discovery/discovery", "diffusion/methods", "diffusion/transfer",
-        "four-ports/risk", "simulation/accounts", "simulation/labour", "simulation/circuit", "simulation/signals",
+        "four-ports/risk", "simulation/accounts", "simulation/family", "simulation/labour", "simulation/circuit", "simulation/signals",
         "simulation/industry", "simulation/simulator",
     ]
     scripts = [(source / f"{name}.js").read_text(encoding="utf-8") for name in modules]

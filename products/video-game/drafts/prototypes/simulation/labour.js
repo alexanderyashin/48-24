@@ -1,8 +1,11 @@
 "use strict";
-// A row is a stable cohort of 100 households, each with a potential earner
-// and two dependants. No per-person polling or trajectory reconstruction.
-const Labour = (()=>{
+// A stable lineage starts with 100 households. In the fixed #43
+// control it keeps its original headcount and earning capacity.
+const Labour = (Family=>{
   const families=100, persons=3*families, productivity=1000;
+  const headcount=h=>h.kin?.size??persons;
+  const labour=h=>h.kin?.crew??families;
+  const capacityOf=f=>(f.hands??(f.staff*families))*(productivity/families);
   const roles=["worker","farmer","clerk","entrepreneur","owner"];
   const sum=(xs,fn)=>xs.reduce((a,x)=>a+fn(x),0);
   const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
@@ -59,7 +62,7 @@ const Labour = (()=>{
     }
     const ledger=state.labour, sites=ledger.sites, homes=state.money.homes;
     const people=Object.values(homes);
-    const potential=people.filter(h=>h.role!=="owner").length*families;
+    const family=options.family?Family.create(state,people,options,divide):null;
     const routes=new Map(lanes.map(l=>[l.id,l]));
     const inbound=new Map(nodes.map(n=>[n.id,[]]));
     for(const lane of lanes) if(lane.capacity>0 && lane.mode!=="air") inbound.get(lane.end).push(lane);
@@ -68,7 +71,8 @@ const Labour = (()=>{
     let t, stats, bySite, arrivals;
     const requested={};
     function check() {
-      const beds={},staff={};
+      family?.verify();
+      const beds={},staff={},hands={};
       for(const n of nodes) beds[n.id]=0;
       for(const ad of ledger.notices) verify(routes.has(ad.route) && valid(ad.sent) &&
         valid(ad.due) && ad.sent<ad.due && ad.due>(t??-1) && valid(ad.slots) && ad.slots>0 && valid(ad.wage));
@@ -91,17 +95,23 @@ const Labour = (()=>{
         if(h.job?.startsWith("I")) {
           const f=state.firms[h.job];
           staff[h.job]=(staff[h.job]??0)+1;
+          hands[h.job]=(hands[h.job]??0)+labour(h);
           verify(f && !f.closed && f.site===h.site && h.role==="worker" && !h.spell);
         }
       }
       for(const n of nodes) verify(beds[n.id]<=sites[n.id].capacity);
-      for(const f of Object.values(state.firms)) verify((staff[f.id]??0)===(f.staff??0));
+      for(const f of Object.values(state.firms)) {
+        verify((staff[f.id]??0)===(f.staff??0));
+        if(family) verify((hands[f.id]??0)===(f.hands??0));
+      }
     }
     function start(month) {
       t=month;
-      stats={population:ledger.count*persons,travelling:0,travelCash:0,travelSavings:0,travelDebt:0,migrants:0,employed:0,unemployed:0,
+      family?.start(t);
+      stats={population:sum(people,headcount),travelling:0,travelCash:0,travelSavings:0,travelDebt:0,migrants:0,employed:0,unemployed:0,
         workforce:0,vacancies:0,hired:0,changed:0,laidOff:0,departed:0,arrived:0,fares:0,
         stale:0,placed:0,longTerm:0,blocked:0,payroll:0,staffed:[0,0,0,0,0]};
+      if(family) stats.arrivalSeekers=0;
       bySite={};
       arrivals=new Set();
       jobs.clear();
@@ -119,9 +129,10 @@ const Labour = (()=>{
           h.site=to;
           arrivals.add(h.key);
           h.trip=null;
-          stats.arrived+=persons;
-          bySite[to].arrived+=persons;
-          note(to,"arrival",{key:h.key,from,route,people:persons});
+          if(family) stats.arrivalSeekers+=labour(h);
+          stats.arrived+=headcount(h);
+          bySite[to].arrived+=headcount(h);
+          note(to,"arrival",{key:h.key,from,route,people:headcount(h)});
         }
         available[h.trip?.to??h.site]--;
         if(h.site) residents[h.site].push(h);
@@ -135,8 +146,8 @@ const Labour = (()=>{
     function release(h) {
       if(!h.job) return;
       h.previous=h.job;
-      bySite[h.site].laidOff+=families;
-      stats.laidOff+=families;
+      bySite[h.site].laidOff+=labour(h);
+      stats.laidOff+=labour(h);
       h.job=null;
     }
     // A staffed plant buys labour before it can produce. Demand responds
@@ -147,6 +158,7 @@ const Labour = (()=>{
     function match(n,firms) {
       const site=sites[n.id], log=bySite[n.id];
       const workers=residents[n.id].filter(h=>h.role==="worker");
+      for(const h of workers) if(!labour(h)) release(h);
       const offers=firms.map(f=>{
         const load=clamp(.45+n.price[f.g]/250-.08*Math.min(5,f.loss),.2,1);
         const wage=Math.max(1,Math.round((f.g===3?14500:16500)*site.bid*options.wage/10000));
@@ -170,17 +182,27 @@ const Labour = (()=>{
       const accepts=(h,offer)=>offer.wage>=minimum(h,cost);
       let vacant=0, high=0;
       for(const offer of offers) {
-        const crew=[...free].filter(h=>accepts(h,offer)).sort((a,b)=>Number(b.job===offer.id)-Number(a.job===offer.id) ||
-          b.spell-a.spell).slice(0,offer.slots);
+        const candidates=[...free].filter(h=>labour(h) && accepts(h,offer))
+          .sort((a,b)=>Number(b.job===offer.id)-Number(a.job===offer.id) || b.spell-a.spell);
+        const crew=[];
+        let hands=0;
+        for(const h of candidates) {
+          if(crew.length>=offer.slots) break;
+          const f=offer.f;
+          const next=hands+labour(h);
+          if(f && Math.ceil(next*offer.wage/families)>f.cash-f.arrears-f.size*4) continue;
+          hands=next;
+          crew.push(h);
+        }
         for(const h of crew) {
           free.delete(h);
           if(h.job!==offer.id) {
             if(h.job) {
-              log.changed+=families;
-              stats.changed+=families;
+              log.changed+=labour(h);
+              stats.changed+=labour(h);
             } else {
-              log.hired+=families;
-              stats.hired+=families;
+              log.hired+=labour(h);
+              stats.hired+=labour(h);
             }
             h.job=offer.id;
           }
@@ -189,8 +211,8 @@ const Labour = (()=>{
         vacant+=offer.slots-crew.length;
         if(offer.slots>crew.length) high=Math.max(high,offer.wage);
         if(!offer.f) {
-          requested[n.id].remaining=site.count*20000+Math.max(0,crew.length-local)*300000;
-          log.handlers=Math.max(0,crew.length-local)*families;
+          log.handlers=sum(crew.slice(local),labour);
+          requested[n.id].remaining=site.count*20000+log.handlers*3000;
           continue;
         }
         const f=offer.f;
@@ -198,22 +220,23 @@ const Labour = (()=>{
         f.staff=crew.length;
         f.wanted=offer.slots;
         f.bid=offer.wage;
-        f.payroll=f.staff*f.bid;
+        if(family) f.hands=hands;
+        f.payroll=Math.ceil(hands*f.bid/families);
         log.payroll+=f.payroll;
         stats.payroll+=f.payroll;
       }
       const released=new Map();
       for(const h of free) {
-        if(h.job) released.set(h.job,(released.get(h.job)??0)+families);
+        if(h.job) released.set(h.job,(released.get(h.job)??0)+labour(h));
         release(h);
-        h.spell++;
+        if(labour(h)) h.spell++;
       }
       for(const [id,workers] of released) {
         if(id!=="trade") note(n.id,"layoff",{id,workers});
       }
       for(const h of workers) if(arrivals.has(h.key)) {
-        if(h.job) stats.placed+=families;
-        else stats.stale+=families;
+        if(h.job) stats.placed+=labour(h);
+        else stats.stale+=labour(h);
         note(n.id,h.job?"placed":"miss",{key:h.key,work:h.job});
       }
       log.vacancies=vacant*families;
@@ -237,15 +260,16 @@ const Labour = (()=>{
       return take;
     }
     function capacity(f,rate) {
-      const staffed=Math.min(rate,f.staff*productivity);
+      const staffed=Math.min(rate,capacityOf(f));
       stats.staffed[f.g]+=staffed;
       return staffed;
     }
     function close(f) {
       const crew=jobs.get(f.id)??[];
       for(const h of crew) release(h);
-      if(crew.length) note(f.site,"layoff",{id:f.id,workers:crew.length*families});
+      if(crew.length) note(f.site,"layoff",{id:f.id,workers:sum(crew,labour)});
       f.staff=0;
+      if(family) f.hands=0;
       jobs.delete(f.id);
     }
     // Migration takes place after local hiring. Destination housing is
@@ -254,7 +278,7 @@ const Labour = (()=>{
       if(!options.migration) return;
       for(const n of nodes) {
         const ads=inbox[n.id].sort((a,b)=>b.wage-a.wage);
-        const idle=residents[n.id].filter(h=>h.role==="worker" && !h.job && h.spell>=options.search);
+        const idle=residents[n.id].filter(h=>h.role==="worker" && !h.job && labour(h) && h.spell>=options.search);
         idle.sort((a,b)=>b.spell-a.spell);
         for(const ad of ads) {
           if(!idle.length) break;
@@ -264,9 +288,10 @@ const Labour = (()=>{
           if(fare>=ad.wage*3) continue;
           const index=idle.findIndex(h=>ad.wage-Math.ceil(fare/3)>=minimum(h,bySite[n.id].basket) &&
             h.cash-h.income+Math.min(h.deposit,state.money.bank.cash)>=fare);
-          if(available[to]<=0 || index<0) {stats.blocked+=families;continue;}
+          if(available[to]<=0 || index<0) {stats.blocked+=labour(idle[0]);continue;}
           const [h]=idle.splice(index,1);
           payFare(h,fare);
+          family?.move(h);
           const due=t+Math.max(1,Math.ceil(lane.days/30));
           h.moves=(h.moves??0)+1;
           h.trip={route:lane.id,from:n.id,to,sent:t,due,notice:ad.sent};
@@ -274,10 +299,10 @@ const Labour = (()=>{
           available[to]--;
           available[n.id]++;
           stats.fares+=fare;
-          stats.departed+=persons;
-          bySite[n.id].departed+=persons;
+          stats.departed+=headcount(h);
+          bySite[n.id].departed+=headcount(h);
           bySite[n.id].fares+=fare;
-          note(n.id,"depart",{key:h.key,to,route:lane.id,people:persons,notice:ad.sent,
+          note(n.id,"depart",{key:h.key,to,route:lane.id,people:headcount(h),notice:ad.sent,
             due,fare,offer:ad.wage,spell:h.spell,previous:h.previous??null});
         }
         residents[n.id]=residents[n.id].filter(h=>h.site!==null);
@@ -287,7 +312,7 @@ const Labour = (()=>{
       if(!amount) return;
       const group=residents[id];
       if(firm && kind==="wages") {
-        divide(amount,jobs.get(firm.id),()=>1,credit);
+        divide(amount,jobs.get(firm.id),labour,credit);
         return;
       }
       if(kind==="dividends") {
@@ -299,55 +324,57 @@ const Labour = (()=>{
       }
       // Self-employed producers, service clerks and hired handlers share
       // cooperative receipts. Jobseekers have no claim on this payroll.
-      divide(amount,group,h=>h.role==="farmer"?2:h.role==="clerk"?3:h.job==="trade"?2:0,credit);
+      divide(amount,group,h=>labour(h)*(h.role==="farmer"?2:h.role==="clerk"?3:h.job==="trade"?2:0),credit);
     }
     function baskets(n,wish) {
       const group=residents[n.id], site=sites[n.id];
       const result=group.map(h=>({h,wish:[0,0,0,0,0]}));
       for(let g=0;g<5;g++) {
         if(!wish[g]) continue;
-        const weight=g===4?x=>appetite(x.h):()=>1;
-        const demand=Math.round(wish[g]*sum(result,weight)/(g===4?site.baskets:site.count));
+        const weight=x=>(g===4?appetite(x.h):1)*headcount(x.h);
+        const demand=Math.round(wish[g]*sum(result,weight)/((g===4?site.baskets:site.count)*persons));
         divide(demand,result,weight,(x,q)=>{x.wish[g]=q;});
       }
+      if(family) for(const x of result) x.wish[0]=family.order(x.h,x.wish[0]);
       return result;
     }
     // A site may plan one recruiting round beyond its available crews.
     function room(id) {
-      return (residents[id].filter(h=>h.role==="worker" && (!h.job || h.job==="trade")).length+
-        Number(options.migration && available[id]>0 && around(id).length>0))*productivity;
+      const spare=residents[id].filter(h=>h.role==="worker" && (!h.job || h.job==="trade"));
+      return sum(spare,labour)*(productivity/families)+
+        Number(options.migration && available[id]>0 && around(id).length>0)*productivity;
     }
     function finish(sales) {
       const groups=roles.map(role=>({role,population:0,earners:0,income:0,spent:0,
         cash:0,deposits:0,debt:0,unemployed:0}));
       for(const h of people) {
         const g=groups[roles.indexOf(h.role)], row=bySite[h.site];
-        g.population+=persons;
+        g.population+=headcount(h);
         g.income+=h.income;
         g.spent+=sales(h);
         g.cash+=h.cash;
         g.deposits+=h.deposit;
         g.debt+=h.loan?.left??0;
-        if(h.moves) stats.migrants+=persons;
+        if(h.moves) stats.migrants+=h.kin?.distinct??persons;
         if(!row) {
-          stats.travelling+=persons;
+          stats.travelling+=headcount(h);
           stats.travelCash+=h.cash;
           stats.travelSavings+=h.deposit;
           stats.travelDebt+=h.loan?.left??0;
           continue;
         }
-        row.population+=persons;
+        row.population+=headcount(h);
         if(h.role==="owner") continue;
-        stats.workforce+=families;
+        stats.workforce+=labour(h);
         if(h.role==="worker" && !h.job) {
-          g.unemployed+=families;
-          stats.unemployed+=families;
-          row.unemployed+=families;
-          if(h.spell>=6) stats.longTerm+=families;
+          g.unemployed+=labour(h);
+          stats.unemployed+=labour(h);
+          row.unemployed+=labour(h);
+          if(h.spell>=6) stats.longTerm+=labour(h);
         } else {
-          g.earners+=families;
-          stats.employed+=families;
-          row.employed+=families;
+          g.earners+=labour(h);
+          stats.employed+=labour(h);
+          row.employed+=labour(h);
         }
       }
       for(const n of nodes) {
@@ -360,20 +387,20 @@ const Labour = (()=>{
         log.workforce=log.employed+log.unemployed;
       }
       verify(stats.workforce===stats.employed+stats.unemployed);
-      verify(stats.workforce+stats.travelling/3===potential);
+      verify(stats.workforce===sum(people,h=>h.site && h.role!=="owner"?labour(h):0));
       verify(stats.fares===sum(nodes,n=>bySite[n.id].fares));
       verify(stats.population===sum(nodes,n=>bySite[n.id].population)+stats.travelling);
-      verify(stats.placed+stats.stale===stats.arrived/3);
+      verify(stats.placed+stats.stale===(family?stats.arrivalSeekers:stats.arrived/3));
       stats.offMarket=stats.population-stats.workforce;
       stats.groups=groups;
       return stats;
     }
     return {start,match,move,pay,handle,capacity,close,baskets,check,room,finish,
-      limit:(f,days)=>days*f.staff*productivity,
+      family,limit:(f,days)=>days*capacityOf(f),
       residents:id=>residents[id],report:id=>bySite[id],
-      weight:id=>sites[id].weight, saving:h=>Math.min(100,Math.round(options.saving*
+      weight:id=>sites[id].weight, saving:h=>family && h.role==="worker" && !h.job && h.spell>=3?0:Math.min(100,Math.round(options.saving*
         [0.5,0.8,1,1.5,2][roles.indexOf(h.role)]))};
   }
   return Object.freeze({create,divide,roles:Object.freeze(roles)});
-})();
+})(typeof module!=="undefined" && module.exports?require("./family"):Family);
 if(typeof module!=="undefined" && module.exports) module.exports=Labour;

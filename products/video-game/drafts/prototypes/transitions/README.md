@@ -1,6 +1,8 @@
 # От потока к одной партии / From a flow to a single lot
 
-**GAME-TRANSITIONS-001 · v0.1.4 · draft · 2026-12-31**
+**GAME-TRANSITIONS-001 · v0.1.5 · draft · 2026-12-31**
+
+[Семейное хозяйство / Households](../../technical-architecture/family-v0-1.md) · Домашний урожай и рыночное предложение ограничены одним местным потенциалом по зерну. Режим #43 доступен через `family=false` / Home harvest and market supply share a single local grain ceiling. Set `family=false` for #43. SRC-AY-FAMILY · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 
 [Занятость / Employment](../../technical-architecture/labour-v0-1.md) · При планировании потребности в сырье учитываем, сколько дней могут отработать нанятые бригады. Режим #42 доступен через `labour=false` / Input planning uses the days that hired crews can work. Set `labour=false` for #42. SRC-AY-LABOUR · ChatGPT (Codex, GPT-6) · 2026-12-31 · код и перевод / code and translation.
 
