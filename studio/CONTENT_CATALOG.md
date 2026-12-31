@@ -96,6 +96,7 @@ This generated corpus index does not replace source, decision or contribution re
 | PM-SESSION-2026-11-19 | [Сессия 2026-11-19 / Session 2026-11-19](../production/planning/drafts/project-management/sessions/2026-11-19.md) | 0.1.0 | draft | alexanderyashin |
 | PM-SESSION-2026-11-21-NAVIGATION | [Навигация и инструкции / Navigation and instructions](../production/planning/drafts/project-management/sessions/2026-11-21-navigation.md) | 0.1.0 | draft | alexanderyashin |
 | PM-IVAN-LIFE-02 | [Быт и культура · Вопросы Ивану и Александру / Everyday life and culture · Questions for Ivan and Alexander](../production/planning/drafts/project-management/sessions/2026-12-28-life-and-culture.md) | 0.3.0 | draft | ivan-konyushkov |
+| PM-IVAN-CRITICAL-01 | [Критические вопросы мироустройства · 31 декабря 2026 / Critical worldbuilding review](../production/planning/drafts/project-management/sessions/2026-12-31-critical-world-model.md) | 0.1.0 | draft | ivan-konyushkov |
 
 ## products
 
@@ -118,6 +119,7 @@ This generated corpus index does not replace source, decision or contribution re
 | PRODUCT-VIDEO-GAME-008 | [Световой конус героя и частота расчёта / The character’s light cone and calculation cadence](../products/video-game/drafts/technical-architecture/observer-v0-1.md) | 0.1.2 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-004 | [Единый симулятор 48/24 · Наблюдение и действие / Observation and action](../products/video-game/drafts/technical-architecture/oc-simulator-v0-1.md) | 0.1.8 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-011 | [Откуда берутся проекты, объекты и связи / How projects, objects and links arise](../products/video-game/drafts/technical-architecture/proposals-v0-1.md) | 0.1.1 | draft | alexanderyashin |
+| TECH-REVIEW-48-24-001 | [Проверка модели мира и экономического симулятора / World model and economic simulator review](../products/video-game/drafts/technical-architecture/review-2026-12-31-world-model.md) | 0.1.0 | draft | ivan-konyushkov |
 | PRODUCT-VIDEO-GAME-015 | [Эндогенные производственные мощности / Endogenous production capacity](../products/video-game/drafts/technical-architecture/simulation-v0-1.md) | 0.1.0 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-009 | [Переходы между уровнями и расчёт 1911–1941 / Transitions between levels and the 1911–1941 run](../products/video-game/drafts/technical-architecture/transitions-v0-1.md) | 0.1.2 | draft | alexanderyashin |
 | PRODUCT-VIDEO-GAME-003 | [Расчёт мира и макрорежим / World simulation and macro mode](../products/video-game/drafts/technical-architecture/world-simulation-v0-1.md) | 0.1.4 | draft | alexanderyashin |
