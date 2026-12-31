@@ -70,6 +70,14 @@ RU · Для своего смешанного расчёта добавьте �
 
 EN · Add a profile with unique id, name and a list of disjoint region or territory IDs in pools, e.g. `["volga"]`. Nodes outside pools stay detailed. Inventory, targets, rates and compatible capacities add up. External links retain dispatch order, kilometres, limits, lags, seasons and fuel rates. Internal transport becomes instantaneous and free. Pool markers are schematic. Incompatible recipes, overlaps and interventions on removed links fail explicitly. Compare B − A against the same shock on individual nodes when targets still exist. A pooled-only shock requires a separate allocation rule. Each profile has versioned saves. API run, save and history take `?profile=mixed` and default to nodes.
 
+### От сообщения к проекту / From message to project
+
+[Почему здесь и сейчас / Why here and now](../../../products/video-game/drafts/prototypes/proposals/README.md) · `build/maps/world/proposals-1911.html`
+
+RU · Исторические сведения о двух промышленных центрах Приднепровья отделены от условных сигналов, заявок и решений после развилки. Данные не подменяют сеть материального расчёта.
+
+EN · Historical evidence about two industrial centres on the Dnieper is kept separate from hypothetical signals, bids and decisions after the divergence. The material simulation network remains unchanged.
+
 ### Идентичность и инвестиции / Identity and investment
 
 [Завод и переправа / Mill and crossing](../../../products/video-game/drafts/prototypes/identity/README.md) · `build/maps/world/identity-1911.html`

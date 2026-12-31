@@ -195,6 +195,7 @@ Every folder in the current working tree. Titles come from README files; this in
 | [products/video-game/drafts/prototypes/information](../products/video-game/drafts/prototypes/information/README.md) | Цена показаний / The cost of testimony | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/inquiry](../products/video-game/drafts/prototypes/inquiry/README.md) | Звонок в порт / Calling the port | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/logistics](../products/video-game/drafts/prototypes/logistics/README.md) | Калькулятор снабжения / Supply calculator | Разработка / Drafts |
+| [products/video-game/drafts/prototypes/proposals](../products/video-game/drafts/prototypes/proposals/README.md) | Почему здесь и сейчас / Why here and now | Разработка / Drafts |
 | [products/video-game/drafts/prototypes/transitions](../products/video-game/drafts/prototypes/transitions/README.md) | От потока к одной партии / From a flow to a single lot | Разработка / Drafts |
 | [products/video-game/drafts/technical-architecture](../products/video-game/drafts/technical-architecture/README.md) | Техническая архитектура / Technical architecture | Разработка / Drafts |
 | [products/video-game/drafts/tests](../products/video-game/drafts/tests/README.md) | Тесты и приёмка / Tests and acceptance | Разработка / Drafts |

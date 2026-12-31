@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48/24 · Откуда берётся завод</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163c39;--paper:#fffdf6;--rust:#993c23;--line:#c8caba;--gold:#ffdf94}
+body{max-width:1080px;margin:auto;padding:clamp(12px,3vw,34px);font:16px/1.48 system-ui,sans-serif;color:var(--ink);background:#f1eee5;font-variant-numeric:tabular-nums}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,.row{justify-content:space-between}
+header{border-bottom:2px solid;font-weight:650;font-size:14px}
+header b{font-size:29px;color:var(--rust)}
+h1,h2,h3,.big{font-family:Georgia,serif;line-height:1.14}
+h1{font-size:clamp(31px,5vw,47px);margin:18px 0 6px}
+h2{font-size:24px;margin:0 0 8px}
+h3{font-size:21px;margin:7px 0}
+p{margin:6px 0}
+nav{margin:16px 0 12px}
+button,input,summary,select{cursor:pointer;accent-color:var(--rust)}
+button,summary,select{color:inherit;font:inherit;font-weight:600}
+button,select{border:1px solid #87978b;border-radius:4px;padding:8px 11px;background:var(--paper)}
+button:hover{border-color:var(--rust);color:var(--rust)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+summary{padding:10px 0}
+details{border-block:1px solid var(--line);margin:10px 0 14px}
+details p{padding:0 0 10px}
+.controls,.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.split{grid-template-columns:1fr 1fr}
+label,small,footer,th,td{font-size:14px}
+output,.em,a{color:var(--rust);font-weight:bold}
+input[type=range],select{display:block;width:100%;margin:7px 0}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle}
+article,section{padding:clamp(12px,2vw,20px);background:var(--paper);border:1px solid var(--line)}
+#hero{background:var(--ink);color:var(--paper);border:0}
+.big{color:var(--gold);font-size:clamp(24px,4vw,32px)}
+#hero p{margin-bottom:0}
+#clock{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+#clock button{padding:7px 0}
+#clock button[aria-pressed=true]{background:var(--rust);border-color:var(--rust)}
+small,footer{display:block;color:#46605c}
+article p{font-size:15px}
+.chosen{box-shadow:inset 0 4px var(--rust)}
+.tag{font-size:13px;font-weight:650;text-transform:uppercase;letter-spacing:.07em;color:var(--rust)}
+ol{padding:0;list-style:none;margin:0}
+li{display:grid;grid-template-columns:2em 1fr;gap:8px;border-top:1px solid var(--line);padding:7px 0}
+li b{color:var(--rust)}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:6px 0 6px 9px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+#basis{margin-top:16px}
+#sources{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:14px}
+footer{padding:14px 0}
+[hidden]{display:none!important}
+@media(max-width:740px){.grid,.split{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}#clock{grid-template-columns:repeat(6,1fr)}nav button{font-size:14px}article{min-width:0}}
+@media(max-width:420px){.controls{grid-template-columns:1fr}header{font-size:12px}th,td{font-size:13px}}
+</style>
+<header><b>48/24</b>Приднепровье · Авторский стенд</header>
+<h1>Откуда берётся завод</h1>
+<p>Каменское или Екатеринослав? Один заказ на четыре партии деталей. Завод понадобится, только если изготовление на месте выиграет у закупки со склада.</p>
+<nav id="presets" aria-label="Варианты опыта"></nav>
+<main id="experiment">
+<small>Опыт после развилки 1911 года. События, цены, сроки и участники условны.</small>
+<details id="settings"><summary>Изменить письма, спрос и доступность ресурсов</summary>
+<div id="controls" class="controls"></div>
+<small>Наличие руды в регионе не гарантирует, что в Каменском можно купить металл для этого заказа. Остальные условия в Екатеринославе фиксированы.</small>
+</details>
+<section id="hero" aria-live="polite">
+<strong class="big" id="result"></strong>
+<p id="why"></p>
+</section>
+<div class="row" style="margin-top:14px"><b id="period"></b><small>Выберите период, чтобы увидеть ход решений</small></div>
+<nav id="clock" aria-label="Период"></nav>
+<div id="cards" class="grid"></div>
+<section><h2>Что изменилось в хозяйстве</h2><p id="effects"></p><small id="costs"></small></section>
+<details id="journal"><summary>Хронология поступивших сведений и решений</summary><ol id="log"></ol></details>
+<details><summary>Как сравниваются предложения</summary>
+<p>Прежний поставщик дважды получает запрос на четыре партии. Сначала у него две. Перед вторым запросом запас пополняется. При полной отгрузке жалобы по этой накладной нет.</p>
+<p>Инженер начинает поиск после сообщений о двух разных срывах. Нужен также контакт по металлу. Каждая проверка стоит одну единицу и занимает два периода. Торговый дом действует после получения заказа. Заявка идёт один период. Срок подачи истекает в конце восьмого.</p>
+<p>На запуск завода требуется 12 единиц. На партию уходит 4 плюс перевозка, в Екатеринославе она стоит 2. Для производства нужны четыре партии металла, четыре единицы энергии, два работника и участок. Торговый дом может закупить готовые партии по 10. Участник прибавляет к затратам 4 за весь заказ.</p>
+<p>Заказчик выбирает самую дешёвую выполнимую заявку в пределах бюджета. Ресурсы проверяются повторно и закрепляются один раз. Ввод требует ещё три периода. Расчёт с поставщиком происходит при получении деталей.</p>
+</details>
+</main>
+<section id="basis">
+<div class="tag">Историческая основа · до 1911 года</div>
+<h2 style="margin-top:8px">Заводы уже стоят на Днепре</h2>
+<p>К обоим центрам по железной дороге могли поступать криворожская руда и донецкое топливо. Числа ниже относятся ко всей Екатерининской железной дороге.</p>
+<div class="split">
+<div><h3>Каменское</h3>Днепровский завод построен в 1887–1889 годах.
+<h3>Екатеринослав</h3>Александровский завод Брянского общества открыт в 1887 году.</div>
+<div><b>Перевозки, тыс. пудов</b>
+<table><thead><tr><th>Груз</th><th>1888</th><th>1891</th></tr></thead><tbody id="history"></tbody></table>
+<small>ЭСБЕ, том XIа, 1894, с. 580–581. Объёмы 1911 года остаются неизвестными в этом опыте.</small></div>
+</div>
+<p>Сведения о геологии и путях подтверждают возможность снабжения на уровне района. Свободный участок, конкретную партию и цену нужно устанавливать отдельно.</p>
+<div id="sources"></div>
+</section>
+<footer>48/24 · Черновик 0.1 · Расчёт работает без сети. Ссылки на источники открываются в интернете.</footer>
+<!--MODEL-->
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const presets=[["Базовый",{}],["Позднее письмо",{contact:6}],["Копия жалобы",{second:"copy"}],
+  ["Нет заказа",{tender:false}],["Только факты",{archive:true}]];
+const sliders={replenish:["Пополнение у прежнего поставщика",8],contact:["Когда прочли письмо из Каменского",12],capital:["Капитал инженера",55],
+  freight:["Перевозка из Каменского",8],budget:["Бюджет покупателя",60],
+  workers:["Работники в Каменском",4],energy:["Энергия в Каменском",6],stock:["Готовые партии на складе",8]};
+const flags={tender:"Покупатель объявил заказ",read:"Инженер читает почту",engineer:"Известен способ производства",
+  land:"В Каменском доступен участок",withdraw:"Металл забрали до торгов"};
+const selects={second:["Второе сообщение",{independent:"По второй накладной",copy:"Копия первого",lost:"Не дошло"}],
+  metal:["Металл в Каменском",{available:"Есть предложение",busy:"Уже продан",unknown:"Нет сведений"}]};
+const reasons={late:"Не успевает к торгам",noFee:"Нет денег на проверку",capital:"Не хватает капитала",
+  stock:"Мало готовых деталей",metal:"Металл занят",unknown:"Нет ответа о металле",energy:"Не хватает энергии",
+  land:"Нет участка",workers:"Не хватает рабочих",checking:"Идёт проверка",estimated:"Смета готова, заказа пока нет",
+  budget:"Выше бюджета",evidence:"Неизвестны поставщики"};
+const place=id=>Dnieper.nodes[id].name;
+const who=id=>id==="engineer"?"Инженер":"Торговый дом";
+let tick=12, params={};
+function paint() {
+  const r=Proposals.run(params,tick), a=r.award;
+  el("experiment").hidden=params.archive;
+  if(params.archive) return;
+  el("period").textContent="Период "+tick+" из 12";
+  Array.from(el("clock").children).forEach((b,i)=>b.setAttribute("aria-pressed",i+1===tick));
+  const projects=r.plans.filter(x=>x.action==="build");
+  const first=projects[0];
+  const late=projects.find(x=>x.stage==="late");
+  const end=tick>=8;
+  const headline=a?(a.action==="buy"?"Заказ со склада в Екатеринославе":
+    place(a.site)+(r.opened?" · завод введён":" · идёт строительство")):
+    end?(params.tender?"Заказ не размещён":"Нет заказа на детали"):
+    r.bids.length?"Заказчик сравнивает заявки":first?"Инженер проверяет площадки":"Накопление сведений";
+  el("result").textContent=headline;
+  const cause=!params.read?"Инженер не читал почту.":!params.engineer?"Инженеру неизвестна технология.":
+    !first?(r.receipts[1]?.missing===0?"Прежний поставщик исполнил второй заказ полностью.":
+      "Инженеру нужны сведения о двух разных срывах и контакт по металлу.") :
+    "В периоде "+first.at+" инженер связал два срыва с известным источником металла.";
+  el("why").textContent=cause+(late?" Предложение из Каменского опоздало.":"")+
+    (a?" Выбранная цена за четыре партии — "+a.price+".":"");
+  el("cards").innerHTML=r.plans.map(q=>{
+    const bid=r.bids.find(x=>x.id===q.id), won=a?.id===q.id;
+    const rejected=r.log.find(x=>x.type==="reject" && x.id===q.id);
+    const status=won?"Заказ получен":rejected?reasons[rejected.reason]:
+      bid?(end?"Выбрана другая заявка":"Заявка получена"):q.stage==="sent"?"Заявка в пути":reasons[q.stage];
+    return '<article class="'+(won?"chosen":"")+'"><div class="tag">'+who(q.actor)+' · '+(q.action==="buy"?"Закупка":"Завод")+
+      '</div><h3>'+place(q.site)+'</h3><small>Замысел в периоде '+q.at+'</small><p><b>'+status+
+      '</b></p><small>'+(q.quote?.cost?"Затраты "+q.quote.cost+" · Цена "+(q.quote.cost+4):"Проверка "+(q.stage==="noFee"||!r.log.some(l=>l.type==="survey" && l.id===q.id)?"не оплачена":"оплачена"))+'</small></article>';
+  }).join("")||"<p>Замыслов пока нет.</p>";
+  el("effects").textContent=(!a?"Договоров нет.":a.action==="buy"?"Договор на поставку готовых деталей. Новый завод не нужен.":
+    !r.opened?"Заключён договор и закреплены ресурсы. Производство ещё не запущено.":
+    "Завод "+r.opened.id+" введён в периоде 11. Поставщик металла в опыте — "+place(r.edges[1].requires[0])+".")+
+    " Получено партий — "+r.delivered+".";
+  el("costs").textContent="Затраты на проверки "+r.accounts.fees+" · На счету инженера "+r.accounts.engineer+
+    " · У торгового дома "+r.accounts.merchant+" · В резерве покупателя "+r.accounts.escrow;
+  const receipts=r.receipts.map(x=>({type:"receipt",t:x.at,filled:x.filled}));
+  el("log").innerHTML=[...receipts,...r.log].sort((a,b)=>a.t-b.t).map(e=>{
+    const q=r.plans.find(x=>x.id===e.id);
+    const prefix=q?who(q.actor)+", "+place(q.site)+". ":e.actor?who(e.actor)+". ":"";
+    const text={receipt:"Прежний поставщик отгрузил "+e.filled+" из четырёх партий.",read:{"metal/kam":"Есть контакт в Каменском.","metal/eka":"Есть контакт в Екатеринославе.",
+      "stock/eka":"Есть контакт со складом.",failure:"Письмо о срыве поставки за период "+e.asOf+".",order:"Прочитано приглашение к торгам."}[e.topic],
+      unread:"Почта не прочитана.",idea:"Возник замысел.",survey:"Оплачена проверка.",reply:reasons[e.reason]||"Получена смета.",
+      sent:"Предложена цена "+e.price+".",received:"Заявка доставлена.",late:"Срок упущен.",capital:reasons.capital,
+      noFee:reasons.noFee,reject:reasons[e.reason],withdraw:"Металл в Каменском стал недоступен.",award:"Заключён договор.",
+      commission:"Введён завод "+e.object+".",paid:"Поставка оплачена.",none:"Подходящих заявок нет."}[e.type];
+    return "<li><b>"+e.t+"</b><span>"+prefix+text+"</span></li>";
+  }).join("");
+}
+for(const [id,[label,max]] of Object.entries(sliders))
+  el("controls").insertAdjacentHTML("beforeend",'<label>'+label+' · <output id="'+id+'Val"></output><input type="range" min="0" max="'+max+'" id="'+id+'"></label>');
+for(const [id,[label,choices]] of Object.entries(selects))
+  el("controls").insertAdjacentHTML("beforeend",'<label>'+label+'<select id="'+id+'">'+Object.entries(choices).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join("")+'</select></label>');
+for(const [id,label] of Object.entries(flags))
+  el("controls").insertAdjacentHTML("beforeend",'<label><input type="checkbox" id="'+id+'"> '+label+'</label>');
+function show(index) {
+  Array.from(el("presets").children).forEach((b,i)=>b.setAttribute("aria-pressed",i===index));
+  for(const id in sliders) el(id+"Val").textContent=id==="contact"&&!params[id]?"нет письма":params[id];
+  paint();
+}
+el("controls").oninput=e=>{
+  const x=e.target;
+  params[x.id]=x.type==="checkbox"?x.checked:x.type==="range"?Number(x.value):x.value;
+  show(-1);
+};
+presets.forEach(([label,opts],i)=>{
+  const b=document.createElement("button");
+  b.textContent=label;
+  b.onclick=()=>{
+    tick=12;
+    params={...Proposals.defaults,...opts};
+    for(const k in sliders) el(k).value=params[k];
+    for(const k in flags) el(k).checked=params[k];
+    for(const k in selects) el(k).value=params[k];
+    show(i);
+  };
+  el("presets").appendChild(b);
+});
+for(let i=1;i<=12;i++){
+  const b=document.createElement("button");
+  b.textContent=i;
+  b.onclick=()=>{tick=i;paint();};
+  el("clock").appendChild(b);
+}
+for(const [k,name] of Object.entries({ore:"Руда",coal:"Каменный уголь",railAndIronGoods:"Рельсы и другие железные изделия"}))
+  el("history").insertAdjacentHTML("beforeend","<tr><td>"+name+"</td>"+[1888,1891].map(y=>"<td>"+Dnieper.freight[y][k].toLocaleString("ru-RU")+"</td>").join("")+"</tr>");
+for(const [,title,url] of Object.values(Dnieper.sources)) {
+  const link=document.createElement("a");
+  link.href=url;link.textContent=title;link.target="_blank";link.rel="noopener noreferrer";
+  el("sources").appendChild(link);
+}
+el("presets").firstChild.click();
+</script>
+</html>
