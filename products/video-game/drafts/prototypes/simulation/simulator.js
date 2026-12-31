@@ -1,9 +1,10 @@
 "use strict";
 const Simulator = ((Solver,Industry,Control)=>{
-  const defaults=Object.freeze({labour:true,migration:true,search:2,housing:20,fare:100,wage:100,crossBorder:true,
+  const defaults=Object.freeze({family:true,fertility:100,plots:true,aid:true,oddJobs:true,
+    labour:true,migration:true,search:2,housing:20,fare:100,wage:100,crossBorder:true,
     money:true,sweep:true,freeze:null,wealth:100,saving:12,credit:true,rate:12,demand:100,retention:70,fund:1500000,delay:1,read:true,invest:true,
     risk:0,seed:1911,trust:true,inflate:false,research:true,share:true,pays:true,cut:null,after:50,ask:null,intervene:false,dry:false,change:false});
-  const ranges={search:[1,24],housing:[0,100],fare:[0,500],wage:[50,200],freeze:[0,371],wealth:[0,300],saving:[0,100],rate:[0,60],risk:[0,1000],seed:[0,2147483647],demand:[50,200],retention:[0,100],fund:[0,10000000],delay:[1,12],
+  const ranges={fertility:[0,180],search:[1,24],housing:[0,100],fare:[0,500],wage:[50,200],freeze:[0,371],wealth:[0,300],saving:[0,100],rate:[0,60],risk:[0,1000],seed:[0,2147483647],demand:[50,200],retention:[0,100],fund:[0,10000000],delay:[1,12],
     cut:[0,371],after:[0,200],ask:[0,370]};
   function config(input) {
     if(!input || typeof input!=="object" || Array.isArray(input)) throw new Error("Invalid configuration");
@@ -17,12 +18,13 @@ const Simulator = ((Solver,Industry,Control)=>{
       options[k]=v;
     }
     if(!options.money) options.labour=false;
+    if(!options.labour) options.family=false;
     if(options.intervene && options.ask===null) throw new Error("Select an addressed dispatch");
     return Object.freeze(options);
   }
   function run(world,input={}, {until=372,resume=null}={}) {
     const options=config(resume?.industry?{
-      money:!!resume.industry.money,labour:!!resume.industry.labour,...input
+      money:!!resume.industry.money,labour:!!resume.industry.labour,family:!!resume.industry.family,...input
     }:input);
     if(resume!==null && (!resume?.industry || resume.next!==resume.industry.registry?.floor+1 ||
         resume.next<1 || !Number.isSafeInteger(resume.next))) throw new Error("Invalid checkpoint");
@@ -61,6 +63,17 @@ const Simulator = ((Solver,Industry,Control)=>{
         jobs.groups=last.labour.groups.map((g,j)=>({...g,
           income:total(r=>r.industry.labour.groups[j].income),
           spent:total(r=>r.industry.labour.groups[j].spent)}));
+      }
+      if(last.family) {
+        const f=last.family;
+        for(const key of ["young","adults","older","unfit","pantry","shortPeople","chronic","broke","longPoor","casual","gardeners"])
+          jobs[key]=f[key];
+        for(const key of ["births","deaths","matured","retired","kept","eaten","minimum","missing","spoiled","received","earned","bought"])
+          jobs[key==="bought"?"grainBought":key]=total(r=>r.industry.family[key]);
+        jobs.opening=months[0].industry.family.opening;
+        jobs.openingFood=months[0].industry.family.openingFood;
+        jobs.natural=jobs.births-jobs.deaths;
+        jobs.gapRate=jobs.minimum?100*jobs.missing/jobs.minimum:0;
       }
       rows.push({year,...jobs,...finance,steel:total(r=>r.output[3]),machines:total(r=>r.output[4]),
         shortage:total(r=>r.short[4]),investment:total(r=>r.industry.invested),

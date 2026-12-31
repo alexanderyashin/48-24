@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>48/24 · Рынок труда 1911–1941</title>
+<title>48/24 · Семейное хозяйство 1911–1941</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#123b3a;--red:#a33820;--muted:#48635e;--line:#c5cabb;--paper:#fffdf6;--gold:#ffdf92}
@@ -80,10 +80,23 @@ thead th{background:#eeefe6}
 article span{min-width:0;overflow-wrap:anywhere}
 #movement{margin:8px 0 16px}
 #jobsTitle{margin-top:20px}
+#case{border-left:4px solid var(--red)}
+#caseData{grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr))}
+#caseData b,#people b{font-size:22px}
+#caseStatus{margin-top:12px}
+#case .row+.row{margin-top:8px}
+#minimum{display:flex;height:14px;border-radius:4px;overflow:hidden;background:#e9e5d7;margin:12px 0}
+#minimum span:first-child{background:var(--ink)}#minimum span:last-child{background:var(--red)}
+#pair th:first-child{max-width:175px;white-space:normal}
+#case select{font-size:15px}
+#case small{display:block}
+#funding{margin-top:16px}
+#rule{margin-top:10px}
+@media(max-width:550px){#pair{table-layout:fixed}#pair th:first-child{width:39%;min-width:0}#pair th,#pair td{font-size:13px;padding:7px 3px;white-space:normal;overflow-wrap:anywhere}#caseData{grid-template-columns:repeat(2,minmax(0,1fr))}#caseData b{font-size:19px}}
 </style>
 <body>
 <header><b>48/24</b> <span id="brand"></span><button id="lang" type="button">English</button></header>
-<h1 id="title"></h1><p id="subtitle"></p>
+<h1 id="title">48/24 · 1911 — 1941</h1><p id="subtitle">Идёт расчёт 372 месяцев… / Simulating 372 months…</p>
 <nav id="presets"></nav>
 <details id="settings"><summary id="controls"></summary><div id="fields"></div><p id="loss" class="fine"></p></details>
 <main>
@@ -92,11 +105,31 @@ article span{min-width:0;overflow-wrap:anywhere}
 <div class="row"><div class="key" id="legend"></div><select id="comparison"></select></div>
 <svg id="plot" role="img"></svg>
 <div class="row"><button id="prev" aria-label="−1">−</button><b id="yearLabel"></b><button id="next" aria-label="+1">+</button></div>
-<input id="year" type="range" min="1911" max="1941" value="1911" aria-labelledby="yearLabel">
+<input id="year" type="range" min="1911" max="1941" value="1941" aria-labelledby="yearLabel">
 <div id="point" class="facts"></div>
 </section>
 <aside aria-live="polite" id="summary"></aside>
 </main>
+<section>
+<h2 id="compareTitle"></h2>
+<div class="scroll" tabindex="0"><table id="pair" aria-labelledby="compareTitle"></table></div>
+<p class="fine" id="rule"></p>
+</section>
+<section id="case">
+<div class="row"><h2 id="caseTitle"></h2><select id="origin" aria-labelledby="caseTitle"></select></div>
+<div class="row"><p id="caseStatus"></p><select id="sampleMonth"></select></div>
+<div id="minimum"></div>
+<b id="ration"></b>
+<div class="facts" id="caseData"></div>
+<p id="funding" class="fine"></p>
+</section>
+<section>
+<h2 id="generation"></h2>
+<div id="people" class="facts"></div>
+<h2 id="grainTitle" style="margin-top:20px"></h2>
+<div id="grain" class="facts"></div>
+<p class="fine" id="ledger"></p>
+</section>
 <section>
 <div class="row"><h2 id="movementTitle"></h2><b id="unique"></b></div>
 <div class="facts" id="movement"></div>
@@ -143,14 +176,30 @@ const english="Newcastle|Ruhr|Le Havre|Genoa|St Petersburg|Nizhny Novgorod|Kazan
 const place=id=>{const i=world.nodes.findIndex(n=>n.id===id);return en?english[i]:world.nodes[i].name;};
 const units=()=>t("кг/сут","kg/day");
 const set=(id,label)=>{$(id).textContent=label;};
-const presets=[{},{migration:false},{delay:4},{crossBorder:false},{wage:50},{cut:120,after:0},{credit:false}];
+const none={plots:false,aid:false,oddJobs:false};
+const presets=[{},none,{plots:false},{aid:false},{oddJobs:false},{fertility:0},{dry:true},{migration:false}];
+const fixedPopulation=Simulator.compare(Simulator.run(world,{family:false}),baseline,observations).score;
+const cache=new Map();
+const keyOf=o=>JSON.stringify(Simulator.config(o));
+const coping=()=>options.plots && options.aid && options.oddJobs;
 const pooled=Simulator.compare(Simulator.run(world,{labour:false}),baseline,observations).score;
 const previous=Simulator.compare(Simulator.run(world,{money:false}),baseline,observations).score;
 function pair() {
-  const key=$("comparison").value||"migration";
-  control=Simulator.annual(Simulator.run(world,{...options,[key]:!options[key]}).series);
+  const key=$("comparison").value||"coping";
+  const delta=key==="fertility"?{fertility:options.fertility?0:100}:key==="coping"?(coping()?none:{plots:true,aid:true,oddJobs:true}):{[key]:!options[key]};
+  const v={...options,...delta}, id=keyOf(v);
+  if(!cache.has(id)) cache.set(id,Simulator.annual(Simulator.run(world,v).series));
+  control=cache.get(id);
+  if(cache.size>16) cache.delete(cache.keys().next().value);
 }
 function other() {
+  const key=$("comparison").value;
+  if(key==="fertility") return options.fertility?t("Без рождений","No births"):t("Базовая рождаемость","Default fertility");
+  if(key==="dry") return options.dry?t("Без засухи","No drought"):t("С засухой","With drought");
+  if(key==="coping") return coping()?t("Без трёх мер","All three off"):t("Все три включены","All three on");
+  if(key==="plots") return options.plots?t("Без участков","No plots"):t("С участками","With plots");
+  if(key==="aid") return options.aid?t("Без помощи","No aid"):t("С помощью","With aid");
+  if(key==="oddJobs") return options.oddJobs?t("Без подработок","No side work"):t("С подработками","With side work");
   if($("comparison").value==="migration")
     return options.migration?t("Без переездов","No migration"):t("С переездами","With migration");
   if($("comparison").value==="invest")
@@ -160,31 +209,39 @@ function other() {
 function run(v) {
   options=Simulator.config(v);
   output=Simulator.run(world,options);
-  pair();
   report=Simulator.compare(output,baseline,observations);
+  cache.set(keyOf(options),report.rows);
+  pair();
   render();
 }
 function render() {
   set("lang",t("English","Русский"));
   document.documentElement.lang=t("ru","en");
-  set("brand",t("РЫНОК ТРУДА","LABOUR MARKET")+" · 1911 — 1941");
+  set("brand",t("СЕМЕЙНОЕ ХОЗЯЙСТВО","HOUSEHOLD ECONOMY")+" · 1911 — 1941");
   document.title="48/24 · "+$("brand").textContent;
-  set("title",t("Кто находит работу после переезда?","Who finds a job after moving?"));
-  set("subtitle",t("В 19 городах семьи ищут работу по объявлениям. К приезду место может быть занято. Измените срок доставки почты и сравните результаты найма.",
-    "Families across 19 sites act on job notices. Openings can disappear before arrival. Change the mail delay and compare hiring outcomes."));
-  $("presets").innerHTML=[t("Базовый","Default"),t("Без переездов","No migration"),t("Почта идёт 4 месяца","Four-month mail"),
-    t("Только внутри страны","Domestic only"),t("Оклад вдвое ниже","Half factory pay"),
-    t("Снять заказы с 1921","Stop orders from 1921"),t("Без кредита","No credit")].map((x,i)=>'<button aria-pressed="'+(i===lastPreset)+'">'+x+'</button>').join("");
+  set("title",t("Как семья живёт без зарплаты?","How do families live without wages?"));
+  set("subtitle",t("В начале опыта в 19 узлах живут 166 800 человек. Сравните, как свой урожай, помощь соседей и подработка влияют на питание и численность рабочей силы.",
+    "The experiment starts with 166,800 people at 19 sites. Compare how home harvests, help from neighbours and side work affect food shortages and the labour force."));
+  $("presets").innerHTML=[t("Базовый","Default"),t("Без трёх мер","All three off"),t("Без участков","No plots"),
+    t("Без помощи","No food aid"),t("Без подработок","No side work"),t("Без рождений","No births"),
+    t("Засуха","Drought"),t("Без переездов","No migration")].map((x,i)=>'<button aria-pressed="'+(i===lastPreset)+'">'+x+'</button>').join("");
   [...$("presets").children].forEach((el,i)=>el.onclick=()=>{
-    lastPreset=i;$("year").value=[1911,1911,1911,1911,1912,1922,1911][i];
-    $("comparison").value=i===6?"credit":"migration";run(presets[i]);
+    lastPreset=i;
+    if(i===6) $("year").value=1921;
+    $("comparison").value=["coping","coping","plots","aid","oddJobs","fertility","dry","migration"][i];
+    run(presets[i]);
   });
   set("controls",t("Параметры расчёта","Simulation settings")+" · "+t("оклад","base pay")+" "+options.wage+"% · "+t("почта, мес.","mail, months")+" "+options.delay);
-  const comparison=$("comparison").value||"migration";
-  $("comparison").innerHTML=option("migration",t("Менять миграцию","Toggle migration"))+option("credit",t("Менять кредитование","Toggle credit"))+option("invest",t("Менять инвестиции","Toggle investment"));
+  const comparison=$("comparison").value||"coping";
+  $("comparison").innerHTML=option("coping",t("Все три меры","All three measures"))+
+    option("plots",t("Участки","Plots"))+option("aid",t("Помощь","Food aid"))+option("oddJobs",t("Подработки","Side work"))+
+    option("fertility",t("Рождаемость","Fertility"))+option("dry",t("Засуха","Drought"))+option("migration",t("Менять миграцию","Toggle migration"))+option("credit",t("Менять кредитование","Toggle credit"))+option("invest",t("Менять инвестиции","Toggle investment"));
   $("comparison").value=comparison;
   $("comparison").setAttribute("aria-label",t("Меняемый параметр","Comparison factor"));
   const fields=[
+    ["plots",t("Свой участок","Home plots")],["aid",t("Помощь зерном","Share food")],
+    ["oddJobs",t("Семейные подработки","Side work")],
+    ["fertility",t("Рождения на 1 000¹","Births per 1,000¹"),0,180,5],
     ["wage",t("Оклад завода, %","Factory pay, %"),50,200,5],
     ["search",t("Поиск до отъезда, мес.","Search, months"),1,24,1],
     ["fare",t("Тариф на проезд, %","Travel fare, %"),0,500,5],
@@ -225,11 +282,15 @@ function render() {
     };
   }
   const loss=output.series.reduce((a,m)=>a+m.industry.lost.reduce((x,y)=>x+y,0),0);
-  set("loss",t("Потери на воде к сроку поставки · ","Waterborne losses at due date · ")+fmt(loss/1000,1)+t(" т. Риск задаётся на одну долю партии."," t. Risk applies per shipment share."));
-  const id=$("site").value||"lehavre", what=$("measure").value||"joblessRate";
+  set("loss",t("¹ В год на 1 000 человек в расчётной возрастной группе. ","¹ Annual rate per 1,000 in the model's reproductive age band. ")+t("Потери на воде к сроку поставки · ","Waterborne losses at due date · ")+fmt(loss/1000,1)+t(" т. Риск задаётся на одну долю партии."," t. Risk applies per shipment share."));
+  const id=$("site").value||"lehavre", what=$("measure").value||"gapRate";
   $("site").innerHTML=world.nodes.map(n=>option(n.id,place(n.id))).join("");
   $("site").value=id;
-  $("measure").innerHTML=option("joblessRate",t("Безработица","Unemployment rate"))+
+  $("measure").innerHTML=option("gapRate",t("Нехватка зерна","Grain shortfall"))+
+    option("population",t("Население","Population"))+option("births",t("Рождения","Births"))+option("deaths",t("Смерти","Deaths"))+
+    option("workforce",t("Рабочая сила","Labour force"))+option("unfit",t("Временно нетрудоспособны","Temporarily unable to work"))+
+    option("earned",t("Подработки","Side earnings"))+option("kept",t("Свой урожай","Home harvest"))+
+    option("received",t("Помощь зерном","Grain shared"))+option("joblessRate",t("Безработица","Unemployment rate"))+
     option("unemployed",t("Без работы","Unemployed"))+option("longTerm",t("Без работы от 6 мес.","Out of work 6+ months"))+
     option("employed",t("Заняты","Employed"))+option("departed",t("Переезды","Person-moves"))+
     option("vacancies",t("Вакансии","Vacancies"))+option("spent",t("Покупки семей","Household spending"))+
@@ -243,27 +304,27 @@ function render() {
   set("trace",t("Ход событий в узле","Site history"));set("only",t("Только выбранный год","Selected year only"));
   set("compare",t("Проверка по мировой выплавке стали","World steel output check"));
   const {score,fixed,episode}=report;
-  set("scores","WAPE 1912–1941 · "+t("расчёт ","model ")+pct(score.model)+t(" · общий бюджет #42 "," · pooled #42 ")+pct(pooled.model)+t(" · расчёт #41 "," · model #41 ")+pct(previous.model)+t(" · фиксированные мощности #40 "," · fixed capacity #40 ")+pct(fixed.model)+t(" · постоянный индекс "," · flat index ")+pct(score.flat));
+  set("scores","WAPE 1912–1941 · "+t("расчёт ","model ")+pct(score.model)+t(" · состав семей #43 "," · fixed households #43 ")+pct(fixedPopulation.model)+t(" · общий бюджет #42 "," · pooled #42 ")+pct(pooled.model)+t(" · расчёт #41 "," · model #41 ")+pct(previous.model)+t(" · фиксированные мощности #40 "," · fixed capacity #40 ")+pct(fixed.model)+t(" · постоянный индекс "," · flat index ")+pct(score.flat));
   set("crisis",t("1929–1932 · расчёт ","1929–1932 · model ")+pct(episode.model.rate)+t(" · данные "," · observed ")+pct(episode.observed.rate)+
      t(". Совпало направлений с изменением от 5% — ",". Matching moves of at least 5% — ")+score.hits+"/"+score.changes+".");
   set("note",t("Ряды приведены к 1911 = 100. Измеряется ошибка формы ряда. Исторический кризис модель не объясняет. Цифры не служат прогнозом.",
     "Both series use 1911 = 100. The score measures the shape of the series. The model does not explain the historical crisis. This is no forecast."));
   set("method",t("Авторский эксперимент · Данные для сверки — IISI, Steel Statistical Yearbook 1983, табл. 1. Условные цены и деньги. Все вычисления выполняются на устройстве.",
-    "Author experiment · Reference — IISI, Steel Statistical Yearbook 1983, table 1. Synthetic prices and money. Calculated on this device.")+" · GAME-SIMULATION-001 v0.3.0");
+    "Author experiment · Reference — IISI, Steel Statistical Yearbook 1983, table 1. Synthetic prices and money. Calculated on this device.")+" · GAME-SIMULATION-001 v0.4.0");
   update();
 }
 function graph(i) {
   const key=$("measure").value, cap=["works","mills"].includes(key);
-  const rate=key==="joblessRate", people=["unemployed","longTerm","employed","departed","vacancies"].includes(key);
-  const money=!rate && !people && !cap && !["steel","machines"].includes(key);
+  const rate=["gapRate","joblessRate"].includes(key), people=["population","births","deaths","workforce","unfit","unemployed","longTerm","employed","departed","vacancies"].includes(key);
+  const money=!rate && !people && !cap && !["steel","machines","received","kept"].includes(key);
   const a=report.rows.map(r=>r[key]), b=control.map(r=>r[key]);
   const top=Math.max(1,...a,...b)*1.1;
   const w=Math.max(254,$("plot").clientWidth), h=206, axis=47;
   const x=k=>axis+(w-axis-12)*k/30, y=v=>172-152*v/top;
   const line=(vs,color,dash="")=>'<polyline points="'+vs.map((v,k)=>x(k)+','+y(v)).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+dash+'"/>';
   const stock=["deposits","debt"].includes(key);
-  set("chart",rate?t("На конец года, %","Year-end, %"):people?
-    (key==="departed"?t("За год, тыс.","Annual, thousands"):t("На конец года, тыс.","Year-end, thousands")):money?(stock?t("На конец года, млн","Year-end, M"):t("За год, млн","Annual, M")):cap?t("На конец года, т/сут","Year-end, t/day"):t("За год, тыс. т","Annual, kt"));
+  set("chart",key==="gapRate"?t("Дефицит за год, %","Annual gap, %"):rate?t("На конец года, %","Year-end, %"):people?
+    (["departed","births","deaths"].includes(key)?t("За год, тыс.","Annual, thousands"):t("На конец года, тыс.","Year-end, thousands")):money?(stock?t("На конец года, млн","Year-end, M"):t("За год, млн","Annual, M")):cap?t("На конец года, т/сут","Year-end, t/day"):t("За год, тыс. т","Annual, kt"));
   $("legend").innerHTML='<span class="computed">'+t("Сценарий","Scenario")+'</span><span class="flat">'+other()+'</span>';
   $("plot").setAttribute("viewBox","0 0 "+w+" "+h);
   $("plot").setAttribute("aria-label",$("chart").textContent+" · "+$("measure").selectedOptions[0].textContent);
@@ -321,6 +382,7 @@ function statement(i,r) {
     ["На руках в январе","Opening cash",open.openingCash],["Зарплаты","Wages",r.wages],
     ["Доход владельцев","Owner income",r.dividends],["Новые кредиты","New loans",r.consumerCredit],
     ["Изъяли со вкладов","Withdrawals",r.withdrawn],["На покупки","Purchases",-r.spent],
+    ["За услуги семьям","Services earned",r.earned],["Оплата услуг","Services paid",-r.earned],
     ["На переезды","Fares",-r.fares],["На вклады","Deposits made",-r.saved],["Взносы по кредитам","Debt service",-r.houseService],
     ["Осталось в декабре","Closing cash",r.household]])+
   table(t("Ссуды банка","Bank loans"),[
@@ -343,8 +405,8 @@ function labour(i,r) {
     fact(t("Прибыло, с повторами","Arrivals incl. repeats"),fmt(r.arrived))+
     fact(t("Сразу наняты","Hired on arrival"),fmt(r.placed))+
     fact(t("Сразу не нашли места","No job on arrival"),fmt(r.stale));
-  set("passengers",t("В одной группе 100 соискателей и 200 членов семьи. В пути на конец года — ",
-    "Each group includes 100 jobseekers and 200 dependants. Travellers at year end — ")+fmt(r.travelling)+".");
+  set("passengers",t("Выезды и прибытия включают членов семей. Наём учитывает только соискателей. Пассажиров в декабре — ",
+    "Departures and arrivals include dependants. Hiring covers jobseekers only. December travellers — ")+fmt(r.travelling)+".");
   const trips=report.events.filter(e=>e.type==="depart" && Math.floor(e.t/12)===i);
   set("routesTitle",t("Путь групп по месяцу выезда","Cohorts by departure month")+" · "+trips.length);
   $("journeys").innerHTML=trips.map(e=>{
@@ -372,19 +434,72 @@ function labour(i,r) {
   set("agents",t("Доходы и покупки за год, остальные показатели на конец декабря. Только рабочие могут потерять место и переехать. Владельцы капитала и пассажиры исключены из рабочей силы. Все группы условны.",
     "Annual income and purchases, other figures at year end. Only workers can lose jobs and migrate. Owners and travellers are outside the labour force. All groups are synthetic."));
 }
+function family(i,r) {
+  const alt=control[i];
+  const metrics=[
+    ["population","Население","Population"],["workforce","Рабочая сила","Labour force"],
+    ["employed","Заняты","Employed"],["joblessRate","Безработица","Unemployment rate"],
+    ["gapRate","Нехватка зерна","Grain shortfall"],["unfit","Не могут работать","Unable to work"]];
+  set("compareTitle",t("Население и занятость · ","Population and work · ")+r.year);
+  $("pair").innerHTML='<thead><tr><th scope="col">'+t("Показатель","Measure")+'</th><th scope="col">'+t("Сценарий","Scenario")+
+    '</th><th scope="col">'+other()+'</th></tr></thead><tbody>'+metrics.map(([key,ru,eng])=>{
+      const show=key.endsWith("Rate")?pct:fmt;
+      return '<tr><th scope="row">'+t(ru,eng)+'</th><td>'+show(r[key])+'</td><td>'+show(alt[key])+'</td></tr>';
+    }).join("")+'</tbody>';
+  set("rule",t("Нехватка зерна — доля годового минимума, которую семьи не смогли покрыть. Остальные показатели даны на конец декабря. Долгая нехватка еды сокращает рабочую силу. При этом процент безработицы может снизиться.",
+    "The grain shortfall is the unmet share of the annual minimum. Other values refer to December. Prolonged shortages reduce the labour force and can lower the unemployment rate."));
+  const origin=$("origin").value||"ruhr", period=$("sampleMonth").value||"12";
+  $("origin").innerHTML=world.nodes.map(n=>option(n.id,place(n.id))).join("");
+  $("origin").value=origin;
+  $("sampleMonth").innerHTML=Array.from({length:12},(_,k)=>option(k+1,date(12*i+k))).join("");
+  $("sampleMonth").value=period;
+  $("sampleMonth").setAttribute("aria-label",t("Месяц","Month"));
+  const h=output.series[12*i+Number(period)-1].industry.family.trace.find(h=>h.key===origin+"/worker/1");
+  set("caseTitle",t("Группа рабочих по месту происхождения","Worker group by origin"));
+  const occupation=!h.site?t("В дороге","Travelling"):h.job==="trade"?t("Торговля и погрузка","Trade and handling"):
+    h.job||t("Месяцев поиска — ","Months searching — ")+fmt(h.spell);
+  set("caseStatus",(h.site?place(h.site)+" · ":"")+fmt(h.people)+t(" человек · "," people · ")+occupation);
+  const gap=h.minimum?100*h.missing/h.minimum:0;
+  $("minimum").innerHTML='<span style="width:'+(100-gap)+'%"></span><span style="width:'+gap+'%"></span>';
+  set("ration",t("Минимум зерна за месяц — ","Minimum grain this month — ")+fmt(h.minimum)+t(" кг. Не хватило "," kg. Short by ")+
+    fmt(h.missing)+t(" кг"," kg")+" ("+pct(gap)+").");
+  const entries=(fields,obj)=>fields.map(([key,ru,en])=>fact(t(ru,en),fmt(obj[key]))).join("");
+  $("caseData").innerHTML=entries([
+    ["openingFood","В начале, кг","Opening stock, kg"],["kept","С участка, кг","From plot, kg"],["bought","Купили, кг","Purchased, kg"],
+    ["received","Приняли, кг","Received, kg"],["given","Передали, кг","Given, kg"],["spoiled","Потери, кг","Spoilage, kg"],
+    ["eaten","Съели, кг","Consumed, kg"],["pantry","Осталось, кг","Left, kg"],
+    ["income","Доход","Income"],["earned","Из него подработка","Of which side pay"],
+    ["cash","Наличные","Cash"],["savings","Вклад","Savings"],["debt","Долг","Debt"]],h);
+  set("funding",h.key+" · "+t("Одна и та же группа с 1911 года. Состав меняется. Подработка других взрослых не прерывает поиск основного места. Доход можно потратить со следующего месяца.",
+    "Same group since 1911, with changing membership. Other adults’ side work does not end the primary job search. Earnings become spendable next month."));
+  set("generation",t("Смена поколений · ","Generations · ")+r.year);
+  $("people").innerHTML=entries([
+    ["opening","Начало года","Start of year"],["births","Родились","Births"],["deaths","Умерли","Deaths"],["natural","Естественный прирост","Natural change"],
+    ["matured","Достигли рабочего возраста","Reached working age"],["retired","Вышли из рабочего возраста","Aged out"],
+    ["young","Дети в декабре","Children in December"],["adults","Рабочий возраст","Working age"],["older","Старшее поколение","Older generation"],
+    ["casual","Подрабатывают","Side workers"],["gardeners","На участке","Plot workers"],
+    ["longPoor","Долгий поиск и нехватка еды","Long search and food gap"]],r);
+  set("grainTitle",t("Зерно в хозяйствах за год, т","Annual household grain, t"));
+  $("grain").innerHTML=[["openingFood","Было","Opening"],["kept","Вырастили","Harvested"],["grainBought","Купили","Purchased"],
+    ["received","Передали соседям","Shared locally"],["eaten","Съели","Consumed"],["spoiled","Потери","Spoilage"],
+    ["pantry","Осталось","Closing"],["missing","Не хватило до минимума","Unmet minimum"]].map(
+      ([k,ru,en])=>fact(t(ru,en),fmt(r[k]/1000,1))).join("");
+  set("ledger",t("Передачи между соседями не меняют общий запас. Собственный урожай уменьшает предложение зерна на рынке. Меры, состав населения и нормы питания условны.",
+    "Local transfers leave total stock unchanged. Home harvest reduces market supply. Measures, demographics and consumption assumptions are synthetic."));
+}
 function update() {
   const i=+$("year").value-1911, r=report.rows[i], all=report.events;
   set("yearLabel",r.year);$("prev").disabled=!i;$("next").disabled=i===30;
   graph(i);
   statement(i,r);
   labour(i,r);
+  family(i,r);
   const reply=output.series.at(-1).industry.reply;
   const card=(label,x,desc)=>'<div><span class="kicker">'+label+'</span><strong class="big">'+x+'</strong>'+desc+'</div>';
-  $("summary").innerHTML=card(t("Без работы · ","Unemployed · ")+r.year,fmt(r.unemployed),
-      t("из ","of ")+fmt(r.workforce)+t(" участников рынка труда"," in the labour force"))+
-    card(t("От шести месяцев","Six months or more"),fmt(r.longTerm),t("человек ищут работу","people out of work"))+
-    card(t("Вакансии","Vacancies"),fmt(r.vacancies),t("на конец декабря","at the end of December"))+
-    card(t("Действуют","Operating plants"),fmt(r.active),t("предприятий к концу года","at year end"))+
+  $("summary").innerHTML=card(t("Население · ","Population · ")+r.year,fmt(r.population),t("человек в декабре","people in December"))+
+    card(t("Рабочая сила","Labour force"),fmt(r.workforce),t("из них заняты ","employed ")+fmt(r.employed))+
+    card(t("Ищут от полугода","Searching 6+ months"),fmt(r.longTerm),t("из ","of ")+fmt(r.unemployed)+t(" безработных"," unemployed"))+
+    card(t("Временно не могут работать","Unable to work"),fmt(r.unfit),t("взрослых из-за нехватки еды","adults affected by food shortages"))+
     (reply?'<div>'+t("Рур, руда · ","Ruhr ore · ")+date(reply.asOf)+" → "+date(reply.read)+" · "+fmt(reply.kg)+t(" кг. Задержано ", " kg. Delayed ")+fmt(output.delayed)+t(" кг"," kg")+'</div>':"");
   const site=$("site").value;
   set("siteLabel",t("Местный рынок · ","Local market · ")+r.year);
@@ -408,6 +523,10 @@ function update() {
     fact(t("Хотели машин, т","Machines wanted, t"),fmt(localSum("wants")/1000,1))+
     fact(t("Могли оплатить, т","Affordable, t"),fmt(localSum("orders")/1000,1))+
     fact(t("Купили машин, т","Machines bought, t"),fmt(localSum("bought")/1000,1));
+  const demographic=k=>months.reduce((a,m)=>a+m.family[k],0);
+  $("local").innerHTML+=fact(t("Рождения","Births"),fmt(demographic("births")))+
+    fact(t("Смерти","Deaths"),fmt(demographic("deaths")))+fact(t("Свой урожай, т","Home harvest, t"),fmt(demographic("kept")/1000,1))+
+    fact(t("Помощь зерном, т","Food aid, t"),fmt(demographic("received")/1000,1));
   const selected=all.filter(e=>e.site===site && (!$("filter").checked || Math.floor(e.t/12)===i));
   $("events").innerHTML=selected.map(describe).join("")||t("Изменений нет","No events");
   $("events").scrollTop=0;
@@ -415,7 +534,7 @@ function update() {
 }
 $("comparison").onchange=()=>{pair();update();};
 $("lang").onclick=()=>{en=!en;render();};
-for(const id of ["site","measure","filter","year"]) $(id).oninput=update;
+for(const id of ["site","measure","filter","year","origin","sampleMonth"]) $(id).oninput=update;
 $("prev").onclick=()=>{$("year").stepDown();update();};
 $("next").onclick=()=>{$("year").stepUp();update();};
 $("export").onclick=()=>{

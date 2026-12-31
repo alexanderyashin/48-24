@@ -127,14 +127,17 @@ const Horizon = (Transition => {
           clamp(.45 + n.price[p.out] / 250, .4, 1)));
         n.need = n.demand.map((d,g) =>
           order(n.price[g], kg(d * days * (g === 4 ? orders / 100 : 1))));
-        industry?.budget(n,plans,days);
+        const potential=g=>kg(n.supply[g]*days*(shock && area.includes(n) && g===0 ? .25 : 1)*
+          clamp(n.price[g]/100,.25,1.5));
+        const grain=potential(0);
+        const kept=industry?.budget(n,plans,days,grain)??0;
+        if(!Number.isSafeInteger(kept) || kept<0 || kept>grain) throw new Error("Invalid home harvest");
         const final = [...n.need];
         industry?.procure(n);
         n.plants.forEach((p,i) => p.inputs.forEach((x,g) => n.need[g] += Math.ceil(x * plans[i])));
         for (let g = 0; g < 5; g++) {
-          const weather = shock && area.includes(n) && g === 0 ? .25 : 1;
           const room = Math.max(0, 3 * kg(n.target[g]) + n.need[g] - n.stock[g] - n.incoming[g]);
-          const q = Math.min(room, kg(n.supply[g] * days * weather * clamp(n.price[g] / 100, .25, 1.5)));
+          const q = Math.min(room, g===0?grain-kept:potential(g));
           post(n,g,q);
           source[g] += q;
           industry?.raw(n,g,q);

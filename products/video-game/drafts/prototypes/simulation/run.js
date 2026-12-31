@@ -15,7 +15,7 @@ while(args.length) {
     const saved=JSON.parse(fs.readFileSync(args.shift(),"utf8"));
     if(!saved.checkpoint || !saved.options || input!==undefined) throw new Error("Invalid saved run");
     input={money:!!saved.checkpoint.industry?.money,
-      labour:!!saved.checkpoint.industry?.labour,...saved.options};
+      labour:!!saved.checkpoint.industry?.labour,family:!!saved.checkpoint.industry?.family,...saved.options};
     resume=saved.checkpoint;
   } else if(!mode && ["--predict","--checkpoint","--json"].includes(key)) mode=key;
   else throw new Error("Unknown or conflicting argument "+key);

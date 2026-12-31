@@ -4,7 +4,8 @@ const assert=require("node:assert/strict");
 const S=require("./simulator");
 const world=require("../../../../../world/economy/drafts/resources-and-supply/flow-example.json");
 const copy=x=>JSON.parse(JSON.stringify(x));
-const run=(options={},until=372)=>S.run(world,options,{until});
+// Retain the fixed composition of #43 as an executable reference.
+const run=(options={},until=372)=>S.run(world,{family:false,...options},{until});
 const base=run();
 const events=(a,k)=>a.series.flatMap(m=>m.industry.events.filter(e=>e.type===k));
 const sum=(xs,k)=>xs.reduce((v,r)=>v+r[k],0);

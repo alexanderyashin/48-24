@@ -1,8 +1,8 @@
-# Занятость и производство 1911–1941 / Employment and production 1911–1941
+# Семейное хозяйство и воспроизводство населения 1911–1941 / Households and population renewal 1911–1941
 
-**GAME-SIMULATION-001 · v0.3.0 · draft · 2026-12-31**
+**GAME-SIMULATION-001 · v0.4.0 · draft · 2026-12-31**
 
-[Рынок труда / Labour market](../../technical-architecture/labour-v0-1.md) · [Наём / Hiring](labour.js) · [Проверки найма / Labour tests](labour.test.js) · [Денежный оборот / Circulation](../../technical-architecture/demand-v0-1.md) · [Модель / Model](circuit.js) · [Проверки / Checks](circuit.test.js) · [Мощности / Capacity](../../technical-architecture/simulation-v0-1.md) · [Вход / Fixture](../../../../../world/economy/drafts/resources-and-supply/flow-example.json) · [Интерфейс / API](simulator.js) · [Запуск / Runner](run.js) · [Тесты / Tests](simulation.test.js) · [Источники наблюдений / Observation sources](../control/README.md#sources)
+[Воспроизводство / Renewal](../../technical-architecture/family-v0-1.md) · [Семья / Household](family.js) · [Тесты семей / Family tests](family.test.js) · [Рынок труда / Labour market](../../technical-architecture/labour-v0-1.md) · [Наём / Hiring](labour.js) · [Проверки найма / Labour tests](labour.test.js) · [Денежный оборот / Circulation](../../technical-architecture/demand-v0-1.md) · [Модель / Model](circuit.js) · [Проверки / Checks](circuit.test.js) · [Мощности / Capacity](../../technical-architecture/simulation-v0-1.md) · [Вход / Fixture](../../../../../world/economy/drafts/resources-and-supply/flow-example.json) · [Интерфейс / API](simulator.js) · [Запуск / Runner](run.js) · [Тесты / Tests](simulation.test.js) · [Источники наблюдений / Observation sources](../control/README.md#sources)
 
 ## Запуск / Run
 
@@ -10,6 +10,9 @@
 
 ```sh
 node products/video-game/drafts/prototypes/simulation/run.js
+node products/video-game/drafts/prototypes/simulation/run.js --options '{"plots":false,"aid":false,"oddJobs":false}'
+node products/video-game/drafts/prototypes/simulation/run.js --options '{"fertility":0}'
+node products/video-game/drafts/prototypes/simulation/run.js --options '{"family":false}'
 node products/video-game/drafts/prototypes/simulation/run.js --options '{"migration":false}'
 node products/video-game/drafts/prototypes/simulation/run.js --options '{"delay":4}'
 node products/video-game/drafts/prototypes/simulation/run.js --options '{"wage":50}'
@@ -25,21 +28,25 @@ node --test products/video-game/drafts/prototypes/simulation/*test.js
 python -S -m tools.maps world
 ```
 
-RU · Откройте `build/maps/world/simulation-1911-1941.html` без сети. В 1911 году разверните пути групп, затем помесячный наём. Почему в декабре нет вакансий, если в январе их было 2 400? Сравните судьбу рабочих из Гавра и Шанхая. Увеличьте срок почты и сопоставьте трудоустройство по приезде. Пунктир на графике меняет только одно условие — миграцию, кредит или инвестиции. Внизу видны бюджеты, банк и история предприятий выбранного узла.
+RU · Откройте `build/maps/world/simulation-1911-1941.html` без сети. Сравните 1941 год с участками, помощью соседей и подработками и без них. Посмотрите, сколько человек осталось в рабочей силе при каждом уровне безработицы. Выберите Рур и декабрь 1941 года в карточке группы, затем Галифакс и февраль–март 1912 года. Переключайте на графике отдельные меры или все три сразу. По умолчанию пунктир показывает отключение всех трёх. Измените настройки, чтобы проверить другой сценарий.
 
-EN · Open `build/maps/world/simulation-1911-1941.html` offline and select English. In 1911 expand the journeys and monthly hiring tables. Why are there no vacancies in December after 2,400 in January? Compare workers from Le Havre and Shanghai. Increase mail delay and compare hiring on arrival. The dashed run changes just migration, credit or investment. Inspect budgets, bank balances and the selected site's plant records below.
+EN · Open `build/maps/world/simulation-1911-1941.html` offline and select English. Compare 1941 with and without plots, food aid and side work. Check labour force size alongside unemployment. In the group panel select the Ruhr in December 1941, then Halifax in February and March 1912. Compare one measure at a time or all three. By default the dashed run disables all three. Change settings to test another scenario.
 
 RU · Обычный вызов печатает сводку. `--predict` работает без чтения исторического ряда. `--json` печатает настройки, расчёт и оценку, как кнопка JSON. Данные оценки добавляются после завершения сети. Фиксированный контроль #40 всегда использует свои исходные настройки. Его нельзя считать парным опытом на изменённых условиях.
 
 EN · The default command prints a summary. `--predict` never opens the historical series. `--json` prints options, output and report, matching the JSON button. The reference series enters evaluation after the network finishes. Fixed control #40 always uses its original inputs. Only the dashed curve matches changes in scenario conditions.
 
-RU · Версия 0.3 ведёт месячные счета в `series[].industry.money`, местные бюджеты в `industry.sites[].market` и договоры в `checkpoint.industry`. Годовые поля в `report.rows` суммируют потоки и берут остатки за декабрь. Доходы и расходы даны в условных единицах. Для машин `wants`, `orders` и `bought` даны в кг. В `shortage` входят только необслуженные платёжеспособные заказы. Отчёт и выгрузка JSON относятся к выбранному варианту. Пунктир рассчитывается отдельно.
+RU · Версия 0.4 ведёт месячные счета в `series[].industry.money`, местные бюджеты в `industry.sites[].market` и договоры в `checkpoint.industry`. Годовые поля в `report.rows` суммируют потоки и берут остатки за декабрь. Доходы и расходы даны в условных единицах. Для машин `wants`, `orders` и `bought` даны в кг. В `shortage` входят только необслуженные платёжеспособные заказы. Отчёт и выгрузка JSON относятся к выбранному варианту. Пунктир рассчитывается отдельно.
 
-EN · Version 0.3 reports monthly accounts under `series[].industry.money`, local budgets under `industry.sites[].market` and contracts under `checkpoint.industry`. Annual fields in `report.rows` sum flows and take December balances. Money is synthetic. Machinery `wants`, `orders` and `bought` are kilograms. Only unfilled funded orders enter `shortage`. The report and JSON export describe the selected case. The dashed run is separate.
+EN · Version 0.4 reports monthly accounts under `series[].industry.money`, local budgets under `industry.sites[].market` and contracts under `checkpoint.industry`. Annual fields in `report.rows` sum flows and take December balances. Money is synthetic. Machinery `wants`, `orders` and `bought` are kilograms. Only unfilled funded orders enter `shortage`. The report and JSON export describe the selected case. The dashed run is separate.
 
 RU · Помесячно смотрите `industry.labour` и `industry.sites[].labour`. В `checkpoint.industry.money.homes` ключ группы постоянен. `industry.labour.notices` в сохранении содержит недоставленные объявления. В отчёте `departed` и `arrived` считают людей с повторами, `migrants` — разных людей с начала расчёта. `placed` и `stale` учитывают только соискателей в месяц прибытия. `payroll` — заводские оклады без сдельных выплат. `groups` содержит доход и покупки за период и остатки к концу периода.
 
 EN · Read monthly `industry.labour` and `industry.sites[].labour`. Each group keeps its key in `checkpoint.industry.money.homes`. Saved `industry.labour.notices` holds undelivered offers. Reported `departed` and `arrived` include repeats, while `migrants` counts distinct people since the start. Only jobseekers on arrival enter `placed` and `stale`. The `payroll` measure is plant base pay before piece rates. In `groups`, income and purchases cover the period and balances refer to the end of the period.
+
+RU · В `industry.family` и `industry.sites[].family` учитываются демография, зерно и работа других взрослых. В `family.transit` собран баланс пассажиров. В месячном `family.trace` показана первая группа рабочих каждого исходного узла. Это диагностика автора. Сохранение держит текущее состояние в `checkpoint.industry.money.homes[key].kin`, общие итоги — в `checkpoint.industry.family`. В отчёте `grainBought` — купленное зерно, `bought` — купленные машины. `earned` — внутренняя оплата услуг с равным расходом другой семьи. `unfit` — взрослые, временно потерявшие возможность работать. Долгий поиск учитывается по группе основной бригады.
+
+EN · `industry.family` and `industry.sites[].family` cover demography, grain and secondary work. `family.transit` balances passengers. Monthly `family.trace` samples the first worker group of each origin for author inspection. Saves retain current state in `checkpoint.industry.money.homes[key].kin` and totals in `checkpoint.industry.family`. In annual rows `grainBought` is grain purchased, `bought` is machinery. Side work `earned` has an equal expense in another household. `unfit` counts adults temporarily unable to work. Long searches refer to the primary crew as a group.
 
 ## Сохранение / Restart
 
@@ -54,6 +61,9 @@ EN · Once the build directory exists, the first command saves state after June 
 
 | Параметр / Option | Значение по умолчанию / Default | Назначение / Meaning |
 | --- | ---: | --- |
+| family | true | false сохраняет фиксированный состав групп #43. Требует labour=true и money=true для включения / false keeps fixed #43 groups. Requires labour=true and money=true to enable |
+| fertility | 100 | Рождений на 1 000 в расчётной возрастной группе за год, 0–180 / Annual births per 1,000 in the model's reproductive band, 0–180 |
+| plots, aid, oddJobs | true | Домашний урожай, передача зерна и подработки / Home harvest, grain sharing and side work |
 | labour | true | false возвращает общий бюджет узла #42 при money=true / false restores the #42 pooled site account with money=true |
 | migration, crossBorder | true, true | Переезды и пересечение границ в текущем месяце / Migration and crossing current borders |
 | wage | 100 | Базовый оклад заводов 50–200% / Plant base pay 50–200% |
@@ -75,7 +85,28 @@ EN · Once the build directory exists, the first command saves state after June 
 
 ## Контрольные результаты / Reproduction targets
 
-### Наём и переезды / Hiring and migration
+### Воспроизводство / Renewal
+
+RU · Население и занятость за декабрь 1941 года. Нехватка — доля непокрытого годового минимума зерна за 1941 год по всем группам. Последняя колонка сравнивает индекс выпуска стали с контрольным рядом 1912–1941 годов.
+
+EN · Population and work refer to December 1941. The gap is the unmet fraction of annual minimum grain across groups in 1941. The last column compares the steel index with the 1912–1941 reference.
+
+| Вариант / Case | Население / Population | Рабочая сила / Labour force | Заняты / Employed | Безработица / Jobless | Нехватка / Gap | WAPE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Базовый / Default | 205 097 | 55 520 | 37 750 | 32.01% | 2.37% | 83.51% |
+| plots=false | 201 113 | 53 263 | 36 095 | 32.23% | 3.85% | 84.85% |
+| aid=false | 173 029 | 44 253 | 36 665 | 17.15% | 9.90% | 83.71% |
+| oddJobs=false | 197 907 | 52 289 | 35 333 | 32.43% | 5.21% | 87.25% |
+| plots=false, aid=false, oddJobs=false | 154 647 | 38 528 | 33 686 | 12.57% | 23.80% | 87.49% |
+| fertility=0 | 79 387 | 31 695 | 20 609 | 34.98% | 0.05% | 86.05% |
+
+RU · С января 1911 года до конца 1941 года в базовом опыте родились 154 004, умерли 115 707 человек. В рабочий возраст вошли 95 595 человек, вышли 51 078. Первый год открывают 166 800 человек. На конец 1941 года действуют шесть предприятий. По сравнению с #43 ошибка по стали снизилась, однако модель по-прежнему плохо воспроизводит историю. Нужна независимая проверка демографии и доступа к еде.
+
+EN · In the default run from January 1911 to December 1941 there are 154,004 births and 115,707 deaths. Working age gains 95,595 entrants and loses 51,078 to ageing. The initial population is 166,800. Six plants remain at the end of 1941. Steel error declines relative to #43 but historical fit remains poor. Demography and food access need independent validation.
+
+### Предыдущий контроль #43 / Previous control #43
+
+Во всех строках этой таблицы `family=false` / Use `family=false` in every row of this table.
 
 Условная сеть world-demo-01, 372 месяца. Движение за весь срок, безработица и выпуск стали за 1941 год / Synthetic world-demo-01, 372 months. Moves and hiring on arrival cover the entire run. Jobless rates are for December 1941, steel is annual 1941 output.
 
@@ -117,7 +148,7 @@ RU · В последней строке исчезают только коне�
 
 EN · The last case removes only final machinery orders. Steel production vanishes within this small network with few uses for steel. Steel and machinery start at 80 and 31 t/day and end at 65.5 and 45 in the default case. Separate installed capacity, availability after wear and realised output. In `industry`, `capacity` includes commissioning at the start of the month, `usable` reflects maintenance, and `removed` leaves at month end. Arrays list grain, coal, ore, steel and machinery, in kg or kg/day.
 
-SRC-AY-LABOUR · SRC-AY-DEMAND · SRC-AY-SIMULATION · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-31 · проект, программирование, тесты и перевод / design, programming, tests and translation. Проверка автором ожидается / Pending author review.
+SRC-AY-FAMILY · SRC-AY-LABOUR · SRC-AY-DEMAND · SRC-AY-SIMULATION · Александр Яшин / Alexander Yashin · ChatGPT (Codex, GPT-6) · 2026-12-31 · проект, программирование, тесты и перевод / design, programming, tests and translation. Проверка автором ожидается / Pending author review.
 
 <!-- NAVIGATION:START -->
 ## Навигация / Navigation
@@ -137,6 +168,8 @@ SRC-AY-LABOUR · SRC-AY-DEMAND · SRC-AY-SIMULATION · Александр Яши
 - [accounts.js](accounts.js) — `accounts.js`.
 - [circuit.js](circuit.js) — `circuit.js`.
 - [circuit.test.js](circuit.test.js) — `circuit.test.js`.
+- [family.js](family.js) — `family.js`.
+- [family.test.js](family.test.js) — `family.test.js`.
 - [industry.js](industry.js) — `industry.js`.
 - [lab.html](lab.html) — `lab.html`.
 - [labour.js](labour.js) — `labour.js`.
